@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "ts-node index.ts",
+    "dev": "ts-node --transpile-only index.ts",
     "seed": "ts-node prisma/seed.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -18,8 +18,8 @@
     "express": "^5.2.1"
   },
   "devDependencies": {
-    "@prisma/client": "^7.10.0",
-    "prisma": "^8.0.0-rc.15",
+    "@prisma/client": "5.22.0",
+    "prisma": "5.22.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
