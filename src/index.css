@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Custom base styles can be added here if needed */
+body {
+  @apply antialiased text-gray-900 bg-[#FAF6F0] font-sans;
+}
+
+/* Global Heading Typography System standardizing to Cormorant Garamond and brand color #2D0B0C */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif text-[#2D0B0C];
+}
+
+/* Global Spacing System for Content Sections (40px Mobile, 60px Tablet, 80px Desktop) */
+section:not(#hero-section):not(#trust-stats-strip) {
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
+}
+
+@media (min-width: 768px) {
+  section:not(#hero-section):not(#trust-stats-strip) {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  section:not(#hero-section):not(#trust-stats-strip) {
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+  }
+}
+
+/* Shop Banner Styles */
+.shop-banner {
+  width: 100%;
+  background-color: #FAF6F0;
+  overflow: hidden;
+}
+
+.shop-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
