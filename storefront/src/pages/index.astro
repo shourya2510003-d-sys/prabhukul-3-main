@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// --------------------------------------------------------
+// ASTRO SERVER-SIDE FETCHING (Runs at build time or SSR)
+// --------------------------------------------------------
+let heroBlock = null;
+let aboutBlock = null;
+
+try {
+  // Fetch real-time editable sections from our new Node Backend!
+  const res = await fetch('http://localhost:4000/api/cms');
+  if (res.ok) {
+    const blocks = await res.json();
+    
+    const hero = blocks.find((b: any) => b.sectionName === 'hero');
+    if (hero && hero.isActive) heroBlock = JSON.parse(hero.contentJson);
+
+    const about = blocks.find((b: any) => b.sectionName === 'about');
+    if (about && about.isActive) aboutBlock = JSON.parse(about.contentJson);
+  }
+} catch (e) {
+  console.log("Backend not reachable yet. Start backend on port 4000.");
+}
+---
+
+<Layout title="Prabhukul Storefront">
+	<main class="container">
+		
+		{/* DYNAMIC HERO SECTION */}
+		{heroBlock ? (
+			<section class="hero-section">
+				<h1>{heroBlock.headline}</h1>
+				<p>{heroBlock.subheadline}</p>
+				<button class="cta-button">Shop Now</button>
+			</section>
+		) : (
+			<section class="hero-section placeholder">
+				<h1>Welcome to Prabhukul</h1>
+				<p>Backend not connected or Hero block is disabled.</p>
+			</section>
+		)}
+
+		{/* DYNAMIC ABOUT SECTION */}
+		{aboutBlock ? (
+			<section class="about-section">
+				<h2>{aboutBlock.title}</h2>
+				<p>{aboutBlock.content}</p>
+			</section>
+		) : null}
+
+	</main>
+</Layout>
+
+<style>
+	.container {
+		font-family: system-ui, sans-serif;
+		margin: 0;
+		padding: 0;
+	}
+	.hero-section {
+		background-color: #FAF6F0;
+		color: #2D0B0C;
+		padding: 6rem 2rem;
+		text-align: center;
+		border-bottom: 1px solid #E8DDD0;
+	}
+	.hero-section h1 {
+		font-size: 3rem;
+		font-weight: 800;
+		margin-bottom: 1rem;
+	}
+	.hero-section p {
+		font-size: 1.2rem;
+		color: #5C534E;
+		margin-bottom: 2rem;
+	}
+	.cta-button {
+		background-color: #3E0F12;
+		color: #E6B747;
+		padding: 0.8rem 2rem;
+		border: none;
+		border-radius: 4px;
+		font-weight: bold;
+		cursor: pointer;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+	.about-section {
+		padding: 4rem 2rem;
+		text-align: center;
+		max-w-[800px];
+		margin: 0 auto;
+	}
+	.placeholder {
+		background-color: #f3f4f6;
+		color: #9ca3af;
+	}
+</style>
