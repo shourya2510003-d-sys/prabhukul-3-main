@@ -31,6 +31,13 @@ import AdminMedia from '../pages/Admin/Media';
 import AdminContact from '../pages/Admin/Contact';
 import AdminFooter from '../pages/Admin/Footer';
 import AdminSettings from '../pages/Admin/Settings';
+import AdminCalendar from '../pages/Admin/Calendar/index.jsx';
+import AdminContent from '../pages/Admin/Content/index.jsx';
+import AdminCampaigns from '../pages/Admin/Campaigns/index.jsx';
+import AdminAnalytics from '../pages/Admin/Analytics/index.jsx';
+import AdminInbox from '../pages/Admin/Inbox/index.jsx';
+import AdminAIAssistant from '../pages/Admin/AIAssistant/index.jsx';
+import AdminReports from '../pages/Admin/Reports/index.jsx';
 
 export const router = createBrowserRouter([
   {
@@ -166,6 +173,34 @@ export const router = createBrowserRouter([
       {
         path: 'settings',
         element: <AdminSettings />,
+      },
+      {
+        path: 'calendar',
+        element: <AdminCalendar />,
+      },
+      {
+        path: 'content',
+        element: <AdminContent />,
+      },
+      {
+        path: 'campaigns',
+        element: <AdminCampaigns />,
+      },
+      {
+        path: 'analytics',
+        element: <AdminAnalytics />,
+      },
+      {
+        path: 'inbox',
+        element: <AdminInbox />,
+      },
+      {
+        path: 'ai-assistant',
+        element: <AdminAIAssistant />,
+      },
+      {
+        path: 'reports',
+        element: <AdminReports />,
       },
     ],
   },
