@@ -1,11 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles } from 'lucide-react';
+import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield } from 'lucide-react';
 import logoImg from '../../assets/images/logo.png';
-import { getBlocks } from '../../services/db';
+import { getBlocks, checkAuth } from '../../services/db';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const isAdmin = checkAuth();
 
   const primaryNavigation = [
     { name: 'Home', href: '/' },
@@ -29,6 +32,17 @@ export default function Navbar() {
 
   useEffect(() => {
     setAnnConfig(getBlocks().announcementBar || { enabled: true, text: 'Authentic Hathras Hing Since 1985' });
+  }, []);
+
+  // Close account dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setAccountOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   return (
@@ -121,9 +135,58 @@ export default function Navbar() {
                 <Search className="absolute right-2.5 top-2 w-3.5 h-3.5 text-gray-400" />
               </div>
 
-              <button aria-label="Profile" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1">
-                <User className="w-4.5 h-4.5" strokeWidth={1.75} />
-              </button>
+              {/* Account Dropdown */}
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  aria-label="Account"
+                  onClick={() => setAccountOpen(prev => !prev)}
+                  className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 flex items-center gap-1 group"
+                >
+                  <User className="w-4.5 h-4.5" strokeWidth={1.75} />
+                  <span className="text-[10px] font-semibold uppercase tracking-wider hidden xl:inline">Account</span>
+                </button>
+
+                {/* Dropdown panel */}
+                {accountOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-[#E8DDD0] rounded-lg shadow-xl z-50 overflow-hidden">
+                    {/* Header */}
+                    <div className="px-4 py-3 bg-[#FAF6F0] border-b border-[#E8DDD0]">
+                      <p className="text-[10px] uppercase tracking-widest font-bold text-[#8D1B1C]">My Account</p>
+                    </div>
+
+                    {/* Regular user options */}
+                    <div className="py-1">
+                      <button className="w-full text-left px-4 py-2.5 text-[12px] font-medium text-gray-700 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] flex items-center gap-2.5 transition-colors">
+                        <User className="w-3.5 h-3.5" /> My Profile
+                      </button>
+                      <button className="w-full text-left px-4 py-2.5 text-[12px] font-medium text-gray-700 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] flex items-center gap-2.5 transition-colors">
+                        <Heart className="w-3.5 h-3.5" /> Wishlist
+                      </button>
+                    </div>
+
+                    {/* Admin divider */}
+                    <div className="border-t border-[#E8DDD0]">
+                      {isAdmin ? (
+                        <Link
+                          to="/admin/dashboard"
+                          onClick={() => setAccountOpen(false)}
+                          className="w-full text-left px-4 py-3 text-[12px] font-bold text-[#8D1B1C] hover:bg-[#3E0F12] hover:text-[#E6B747] flex items-center gap-2.5 transition-all"
+                        >
+                          <Shield className="w-3.5 h-3.5" /> Go to Dashboard
+                        </Link>
+                      ) : (
+                        <Link
+                          to="/admin/login"
+                          onClick={() => setAccountOpen(false)}
+                          className="w-full text-left px-4 py-3 text-[12px] font-bold text-[#8D1B1C] hover:bg-[#3E0F12] hover:text-[#E6B747] flex items-center gap-2.5 transition-all"
+                        >
+                          <Shield className="w-3.5 h-3.5" /> Login as Admin
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
               <button aria-label="Wishlist" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1">
                 <Heart className="w-4.5 h-4.5" strokeWidth={1.75} />
               </button>
@@ -194,6 +257,17 @@ export default function Navbar() {
                   <Heart className="w-4 h-4" />
                   <span>Wishlist</span>
                 </button>
+              </div>
+              {/* Admin Login in mobile */}
+              <div className="pt-2 pb-2">
+                <Link
+                  to={isAdmin ? '/admin/dashboard' : '/admin/login'}
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-2 w-full px-4 py-3 bg-[#3E0F12] text-[#E6B747] rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#2D0B0C] transition-colors"
+                >
+                  <Shield className="w-4 h-4" />
+                  {isAdmin ? 'Go to Admin Dashboard' : 'Login as Admin'}
+                </Link>
               </div>
             </div>
           </div>
