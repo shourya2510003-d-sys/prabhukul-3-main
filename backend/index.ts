@@ -167,6 +167,7 @@ app.post('/api/seed', async (req, res) => {
 // --- RAZORPAY INTEGRATION ---
 app.post('/api/payment/create-order', async (req, res) => {
   try {
+    const { amount, customerId, cartItems } = req.body;
     let validCustomerId = customerId;
     if (!validCustomerId) {
       let firstCustomer = await prisma.customer.findFirst();
