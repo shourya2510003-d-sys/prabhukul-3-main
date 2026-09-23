@@ -1,14 +1,36 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield } from 'lucide-react';
 import logoImg from '../../assets/images/logo.png';
-import { getBlocks, checkAuth } from '../../services/db';
+import { getHomeData, checkAuth, logout } from '../../services/db';
+import { getCart } from '../../services/cart';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const dropdownRef = useRef(null);
+  const navigate = useNavigate();
+
   const isAdmin = checkAuth();
+
+  // Load basic data
+  const data = getHomeData();
+  const contactInfo = data.contactInfo || { phone: '+91 98765 43210' };
+  
+  // Setup cart listener
+  useEffect(() => {
+    const updateCartCount = () => {
+      const cart = getCart();
+      const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+      setCartCount(count);
+    };
+    
+    updateCartCount(); // initial load
+    window.addEventListener('cartUpdated', updateCartCount);
+    return () => window.removeEventListener('cartUpdated', updateCartCount);
+  }, []);
 
   const primaryNavigation = [
     { name: 'Home', href: '/' },
@@ -190,22 +212,22 @@ export default function Navbar() {
               <button aria-label="Wishlist" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1">
                 <Heart className="w-4.5 h-4.5" strokeWidth={1.75} />
               </button>
-              <button aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 relative">
-                <ShoppingBag className="w-4.5 h-4.5" strokeWidth={1.75} />
+              <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 relative">
+                <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.5} />
                 <span className="absolute -top-1.5 -right-1.5 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold">
-                  0
+                  {cartCount}
                 </span>
-              </button>
+              </Link>
             </div>
 
             {/* Mobile Hamburger and Cart Menu */}
             <div className="flex lg:hidden items-center space-x-3">
-              <button aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative">
+              <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative">
                 <ShoppingBag className="w-5 h-5" />
                 <span className="absolute top-0 right-0 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold">
                   0
                 </span>
-              </button>
+              </Link>
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="text-gray-700 hover:text-[#8D1B1C] p-1.5 focus:outline-none"

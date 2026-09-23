@@ -47,3 +47,40 @@ model CMSBlock {
   isActive    Boolean  @default(true)
   contentJson String   // JSON string storing the editable content
 }
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  address   String
+  city      String
+  state     String
+  pincode   String
+  orders    Order[]
+}
+
+model Order {
+  id                Int         @id @default(autoincrement())
+  customerId        Int
+  customer          Customer    @relation(fields: [customerId], references: [id])
+  totalAmount       Float
+  paymentStatus     String      @default("PENDING") // PENDING, SUCCESS, FAILED
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+  shippingStatus    String      @default("UNSHIPPED") // UNSHIPPED, SHIPPED, DELIVERED
+  awbNumber         String?
+  createdAt         DateTime    @default(now())
+  items             OrderItem[]
+}
+
+model OrderItem {
+  id        Int    @id @default(autoincrement())
+  orderId   Int
+  order     Order  @relation(fields: [orderId], references: [id])
+  productId Int
+  name      String
+  price     Float
+  quantity  Int
+}

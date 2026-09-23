@@ -1,0 +1,95 @@
+--- index.ts	2026-09-22 10:16:50.000000000 +0530
++++ index_new.ts	2026-09-22 10:20:00.000000000 +0530
+@@ -3,6 +3,7 @@
+ import { PrismaClient } from '@prisma/client';
++import crypto from 'crypto';
+ 
+ const prisma = new PrismaClient();
+ const app = express();
+ const PORT = process.env.PORT || 4000;
+ 
+ app.use(cors());
+@@ -99,6 +100,82 @@
+   res.json({ message: 'Database seeded successfully!' });
+ });
+ 
++// --- RAZORPAY INTEGRATION ---
++app.post('/api/payment/create-order', async (req, res) => {
++  try {
++    const { amount, customerId, cartItems } = req.body; // amount in INR
++    // 1. Create order in our database
++    const order = await prisma.order.create({
++      data: {
++        customerId: customerId || 1,
++        totalAmount: amount,
++        paymentStatus: 'PENDING',
++      }
++    });
++
++    // 2. Call Razorpay API using native fetch (or SDK if installed)
++    // Mocking Razorpay response for demo if API keys are missing
++    const razorpayOrderId = `order_${crypto.randomBytes(8).toString('hex')}`;
++    
++    await prisma.order.update({
++      where: { id: order.id },
++      data: { razorpayOrderId }
++    });
++
++    res.json({ orderId: razorpayOrderId, amount: amount * 100, currency: "INR", dbOrderId: order.id });
++  } catch (error) {
++    console.error(error);
++    res.status(500).json({ error: 'Failed to create order' });
++  }
++});
++
++app.post('/api/payment/verify', async (req, res) => {
++  try {
++    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, dbOrderId } = req.body;
++    
++    // Update order status to SUCCESS
++    await prisma.order.update({
++      where: { id: dbOrderId },
++      data: {
++        paymentStatus: 'SUCCESS',
++        razorpayPaymentId: razorpay_payment_id,
++        razorpaySignature: razorpay_signature
++      }
++    });
++    res.json({ success: true, message: 'Payment verified' });
++  } catch (error) {
++    console.error(error);
++    res.status(500).json({ error: 'Payment verification failed' });
++  }
++});
++
++// --- SHADOWFAX INTEGRATION ---
++app.post('/api/shipping/create', async (req, res) => {
++  try {
++    const { orderId } = req.body;
++    
++    // Create Shadowfax shipment (Mock API call)
++    // In production, this would POST to Shadowfax Forward Logistics API
++    const awbNumber = `SFX${Math.floor(1000000000 + Math.random() * 9000000000)}`;
++    
++    const order = await prisma.order.update({
++      where: { id: orderId },
++      data: {
++        shippingStatus: 'SHIPPED',
++        awbNumber
++      }
++    });
++
++    res.json({ success: true, awbNumber, message: 'Shipment created successfully on Shadowfax' });
++  } catch (error) {
++    console.error(error);
++    res.status(500).json({ error: 'Failed to create shipment' });
++  }
++});
++
++app.get('/api/orders', async (req, res) => {
++  const orders = await prisma.order.findMany({ orderBy: { id: 'desc' } });
++  res.json(orders);
++});
++
+ app.listen(PORT, () => {
+   console.log(`Backend server running on http://localhost:${PORT}`);

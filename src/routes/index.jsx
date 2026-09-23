@@ -16,6 +16,7 @@ import FAQ from '../pages/FAQ';
 import Privacy from '../pages/Privacy';
 import Terms from '../pages/Privacy/Terms';
 import NotFound from '../pages/NotFound';
+import Checkout from '../pages/Checkout/index.jsx';
 
 import AdminLayout from '../layouts/AdminLayout';
 import AdminLogin from '../pages/Admin/Login';
@@ -38,6 +39,7 @@ import AdminAnalytics from '../pages/Admin/Analytics/index.jsx';
 import AdminInbox from '../pages/Admin/Inbox/index.jsx';
 import AdminAIAssistant from '../pages/Admin/AIAssistant/index.jsx';
 import AdminReports from '../pages/Admin/Reports/index.jsx';
+import AdminOrders from '../pages/Admin/Orders/index.jsx';
 
 export const router = createBrowserRouter([
   {
@@ -109,6 +111,10 @@ export const router = createBrowserRouter([
         element: <Terms />,
       },
       {
+        path: 'checkout',
+        element: <Checkout />,
+      },
+      {
         path: '*',
         element: <NotFound />,
       },
@@ -129,6 +135,10 @@ export const router = createBrowserRouter([
       {
         path: 'dashboard',
         element: <AdminDashboard />,
+      },
+      {
+        path: 'orders',
+        element: <AdminOrders />,
       },
       {
         path: 'homepage',

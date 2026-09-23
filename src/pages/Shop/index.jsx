@@ -266,10 +266,18 @@ export default function Shop() {
   );
 }
 
+import { addToCart } from '../../services/cart';
+
 /* Redesigned Product Card to match the reference */
 function ProductCard({ product }) {
   const stars = Math.round(product.rating || 5);
   const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard';
+
+  const handleAddToCart = (e) => {
+    e.preventDefault();
+    addToCart(product, 1);
+    alert(`${product.title} added to cart!`);
+  };
 
   return (
     <div 
@@ -354,6 +362,7 @@ function ProductCard({ product }) {
           </div>
 
           <button 
+            onClick={handleAddToCart}
             className="w-8.5 h-8.5 bg-[#163728] hover:bg-[#0C1C12] text-white rounded-full flex items-center justify-center transition-all duration-[220ms] ease-in-out hover:scale-105 active:scale-95 shadow-sm shrink-0" 
             title="Add to Cart"
             aria-label="Add to Cart"

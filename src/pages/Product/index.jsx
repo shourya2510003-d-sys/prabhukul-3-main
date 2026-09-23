@@ -1,24 +1,152 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { getProducts } from '../../services/db';
+import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
+import { ShoppingCart, Heart, Shield, Truck, Star } from 'lucide-react';
 
 export default function Product() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const [product, setProduct] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    const products = getProducts();
+    const found = products.find(p => p.id.toString() === id);
+    if (found) {
+      setProduct(found);
+    }
+  }, [id]);
+
+  if (!product) {
+    return (
+      <div className="py-24 text-center min-h-[60vh] flex flex-col items-center justify-center">
+        <h1 className="text-3xl font-bold text-[#2D0B0C] mb-4">Product Not Found</h1>
+        <button onClick={() => navigate('/shop')} className="text-[#8D1B1C] font-semibold underline">Back to Shop</button>
+      </div>
+    );
+  }
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity);
+    navigate('/checkout'); // Direct to checkout to fulfill the flow
+  };
+
+  const stars = Math.round(product.rating || 5);
+  const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard';
 
   return (
-    <>
+    <div className="bg-[#FAF6F0] min-h-screen">
       <SEO 
-        title="Product Details" 
-        description="View details of handcrafted premium items at Prabhukul." 
+        title={`${product.title} - Prabhukul`}
+        description={product.description} 
       />
-      <div className="py-12 bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center max-w-2xl mx-auto my-12">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">Product Details</h1>
-        <p className="text-gray-500 mb-6">
-          Viewing detailed view for product ID: <span className="font-semibold text-primary-600">{id || 'N/A'}</span>
-        </p>
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800">
-          Placeholder Page
-        </span>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div className="bg-white rounded-3xl shadow-sm border border-[#E5DFD5] overflow-hidden">
+          <div className="flex flex-col lg:flex-row">
+            
+            {/* Image Gallery */}
+            <div className="lg:w-1/2 p-8 lg:p-12 bg-[#FAF6F0]/50 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#E5DFD5]">
+              <img 
+                src={product.image} 
+                alt={product.title} 
+                className="w-full max-w-md object-contain hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            {/* Product Details */}
+            <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+              <div className="mb-2">
+                <span className="text-xs font-bold tracking-widest uppercase text-[#8D1B1C] bg-[#8D1B1C]/10 px-3 py-1 rounded-full">
+                  Premium Category
+                </span>
+              </div>
+              
+              <h1 className="text-3xl lg:text-5xl font-serif font-bold text-[#2D0B0C] leading-tight mb-4 mt-4">
+                {product.title}
+              </h1>
+              
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className={`w-5 h-5 ${i < stars ? 'text-[#E6B747] fill-[#E6B747]' : 'text-gray-300 fill-gray-200'}`} />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-500 font-medium">({product.rating || '5.0'} Reviews)</span>
+              </div>
+
+              <div className="flex items-end gap-3 mb-8">
+                <span className="text-4xl font-bold text-[#163728]">₹{product.price}.00</span>
+                {product.originalPrice && (
+                  <span className="text-xl text-gray-400 line-through mb-1">₹{product.originalPrice}.00</span>
+                )}
+              </div>
+
+              <p className="text-gray-600 leading-relaxed mb-8 text-lg">
+                {product.description}
+              </p>
+
+              <div className="space-y-6 mb-8">
+                <div className="flex items-center gap-3">
+                  <span className="font-semibold text-gray-700 w-24">Size/Weight:</span>
+                  <span className="bg-[#FAF6F0] px-4 py-2 rounded-lg font-medium text-[#2D0B0C] border border-[#E5DFD5]">{weight}</span>
+                </div>
+                
+                <div className="flex items-center gap-3">
+                  <span className="font-semibold text-gray-700 w-24">Quantity:</span>
+                  <div className="flex items-center bg-[#FAF6F0] rounded-lg border border-[#E5DFD5]">
+                    <button 
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="px-4 py-2 text-xl font-bold text-gray-600 hover:text-[#8D1B1C]"
+                    >−</button>
+                    <span className="px-4 py-2 font-bold text-[#2D0B0C] min-w-[3rem] text-center">{quantity}</span>
+                    <button 
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="px-4 py-2 text-xl font-bold text-gray-600 hover:text-[#8D1B1C]"
+                    >+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                <button 
+                  onClick={handleAddToCart}
+                  className="flex-1 bg-[#8D1B1C] hover:bg-[#6c1415] text-white py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-lg"
+                >
+                  <ShoppingCart className="w-5 h-5" /> Buy Now
+                </button>
+                <button className="px-6 py-4 rounded-xl border border-[#E5DFD5] text-gray-600 hover:bg-gray-50 transition-colors flex items-center justify-center">
+                  <Heart className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 pt-8 border-t border-[#E5DFD5]">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-[#163728]/10 rounded-lg shrink-0">
+                    <Shield className="w-5 h-5 text-[#163728]" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#2D0B0C] text-sm">100% Authentic</h4>
+                    <p className="text-xs text-gray-500 mt-1">Premium Indian Heritage</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-[#E6B747]/20 rounded-lg shrink-0">
+                    <Truck className="w-5 h-5 text-amber-700" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#2D0B0C] text-sm">Fast Delivery</h4>
+                    <p className="text-xs text-gray-500 mt-1">Via Shadowfax Logistics</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
