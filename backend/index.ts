@@ -167,10 +167,20 @@ app.post('/api/seed', async (req, res) => {
 // --- RAZORPAY INTEGRATION ---
 app.post('/api/payment/create-order', async (req, res) => {
   try {
-    const { amount, customerId, cartItems } = req.body;
+    let validCustomerId = customerId;
+    if (!validCustomerId) {
+      let firstCustomer = await prisma.customer.findFirst();
+      if (!firstCustomer) {
+        firstCustomer = await prisma.customer.create({
+          data: { name: 'Guest User', email: 'guest@prabhukul.com', phone: '0000000000', address: 'Guest', city: 'Guest', state: 'Guest', pincode: '000000' }
+        });
+      }
+      validCustomerId = firstCustomer.id;
+    }
+
     const order = await prisma.order.create({
       data: {
-        customerId: customerId || 1,
+        customerId: validCustomerId,
         totalAmount: amount,
         paymentStatus: 'PENDING',
       }
