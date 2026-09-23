@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getProducts } from '../../services/db';
+import { products as initialProducts } from '../../data/catalog';
 import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
 import { ShoppingCart, Heart, Shield, Truck, Star } from 'lucide-react';
@@ -12,8 +13,12 @@ export default function Product() {
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
+    window.scrollTo(0, 0); // Always scroll to top when opening a product
     const products = getProducts();
-    const found = products.find(p => p.id.toString() === id);
+    // Fallback to initialProducts if localStorage got corrupted
+    const allProducts = products && products.length > 0 ? products : initialProducts;
+    const found = allProducts.find(p => p.id.toString() === id);
+    
     if (found) {
       setProduct(found);
     }
@@ -33,14 +38,14 @@ export default function Product() {
     navigate('/checkout'); // Direct to checkout to fulfill the flow
   };
 
-  const stars = Math.round(product.rating || 5);
-  const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard';
+  const stars = Math.round(product?.rating || 5);
+  const weight = product?.title?.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard';
 
   return (
     <div className="bg-[#FAF6F0] min-h-screen">
       <SEO 
-        title={`${product.title} - Prabhukul`}
-        description={product.description} 
+        title={`${product?.title || 'Product'} - Prabhukul`}
+        description={product?.description || ''} 
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
@@ -50,8 +55,8 @@ export default function Product() {
             {/* Image Gallery */}
             <div className="lg:w-1/2 p-8 lg:p-12 bg-[#FAF6F0]/50 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#E5DFD5]">
               <img 
-                src={product.image} 
-                alt={product.title} 
+                src={product?.image} 
+                alt={product?.title || 'Product Image'} 
                 className="w-full max-w-md object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
@@ -60,12 +65,12 @@ export default function Product() {
             <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
               <div className="mb-2">
                 <span className="text-xs font-bold tracking-widest uppercase text-[#8D1B1C] bg-[#8D1B1C]/10 px-3 py-1 rounded-full">
-                  Premium Category
+                  {product?.category || 'Premium Category'}
                 </span>
               </div>
               
               <h1 className="text-3xl lg:text-5xl font-serif font-bold text-[#2D0B0C] leading-tight mb-4 mt-4">
-                {product.title}
+                {product?.title || 'Untitled Product'}
               </h1>
               
               <div className="flex items-center gap-4 mb-6">
@@ -74,18 +79,18 @@ export default function Product() {
                     <Star key={i} className={`w-5 h-5 ${i < stars ? 'text-[#E6B747] fill-[#E6B747]' : 'text-gray-300 fill-gray-200'}`} />
                   ))}
                 </div>
-                <span className="text-sm text-gray-500 font-medium">({product.rating || '5.0'} Reviews)</span>
+                <span className="text-sm text-gray-500 font-medium">({product?.rating || '5.0'} Reviews)</span>
               </div>
 
               <div className="flex items-end gap-3 mb-8">
-                <span className="text-4xl font-bold text-[#163728]">₹{product.price}.00</span>
-                {product.originalPrice && (
-                  <span className="text-xl text-gray-400 line-through mb-1">₹{product.originalPrice}.00</span>
+                <span className="text-4xl font-bold text-[#163728]">₹{product?.price || 0}.00</span>
+                {product?.originalPrice && (
+                  <span className="text-xl text-gray-400 line-through mb-1">₹{product?.originalPrice}.00</span>
                 )}
               </div>
 
               <p className="text-gray-600 leading-relaxed mb-8 text-lg">
-                {product.description}
+                {product?.description || 'No description available for this product.'}
               </p>
 
               <div className="space-y-6 mb-8">
