@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield } from 'lucide-react';
 import logoImg from '../../assets/images/logo.png';
-import { getHomeData, checkAuth, logout } from '../../services/db';
+import { getHomeData, checkAuth, logout, getBlocks } from '../../services/db';
 import { getCart } from '../../services/cart';
 
 export default function Navbar() {
