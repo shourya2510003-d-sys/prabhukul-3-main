@@ -31,6 +31,7 @@ export default function Products() {
 
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
+  const [showMediaPicker, setShowMediaPicker] = useState(false);
 
   useEffect(() => {
     loadData();
@@ -324,22 +325,58 @@ export default function Products() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Product Image URL *</label>
-                  <select
-                    value={formFields.image}
-                    onChange={(e) => setFormFields({ ...formFields, image: e.target.value })}
-                    className="w-full border border-[#D4A64A]/30 px-3 py-2 text-[12px] text-[#2D0B0C] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
-                  >
-                    {media.map((m) => (
-                      <option key={m.id} value={m.url}>{m.name} ({m.alt})</option>
-                    ))}
-                  </select>
-                  <div className="mt-3 flex items-center gap-3">
-                    <div className="w-16 h-16 border border-[#E8DDD0] rounded-sm bg-white p-2.5 overflow-hidden flex items-center justify-center">
-                      <img src={formFields.image} alt="Preview" className="max-h-full max-w-full object-contain" />
+                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Product Image *</label>
+                  
+                  <div className="flex gap-4 items-start mt-2">
+                    {/* Current Selection Preview */}
+                    <div className="w-24 h-24 border border-[#D4A64A]/30 rounded-sm bg-white p-2 flex items-center justify-center shrink-0">
+                      {formFields.image ? (
+                        <img src={formFields.image} alt="Selected" className="max-h-full max-w-full object-contain" />
+                      ) : (
+                        <span className="text-[10px] text-gray-400 text-center">No Image</span>
+                      )}
                     </div>
-                    <p className="text-[10px] text-gray-500">Preview image matches current URL selection. You can upload other images inside the Media Library page.</p>
+                    
+                    <div className="flex-1 space-y-2">
+                      <input 
+                        type="text"
+                        value={formFields.image}
+                        onChange={(e) => setFormFields({ ...formFields, image: e.target.value })}
+                        className="w-full border border-[#D4A64A]/30 px-3 py-2 text-[12px] text-[#2D0B0C] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                        placeholder="Image URL"
+                      />
+                      <button 
+                        type="button"
+                        onClick={() => setShowMediaPicker(!showMediaPicker)}
+                        className="text-[11px] font-semibold text-[#8D1B1C] border border-[#8D1B1C] px-3 py-1.5 rounded-sm hover:bg-[#8D1B1C] hover:text-white transition-colors"
+                      >
+                        {showMediaPicker ? 'Close Media Library' : 'Browse Media Library'}
+                      </button>
+                    </div>
                   </div>
+
+                  {/* Visual Media Picker Grid */}
+                  {showMediaPicker && (
+                    <div className="mt-4 p-4 border border-[#E8DDD0] rounded-sm bg-[#FAF6F0]/50 h-64 overflow-y-auto">
+                      <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-3">
+                        {media.map((m) => (
+                          <div 
+                            key={m.id}
+                            onClick={() => {
+                              setFormFields({ ...formFields, image: m.url });
+                              setShowMediaPicker(false);
+                            }}
+                            className={`cursor-pointer border-2 rounded-sm bg-white p-1 flex flex-col items-center justify-center aspect-square transition-all ${
+                              formFields.image === m.url ? 'border-[#8D1B1C] shadow-md' : 'border-transparent hover:border-[#D4A64A]/50'
+                            }`}
+                            title={m.name}
+                          >
+                            <img src={m.url} alt={m.name} className="max-h-full max-w-full object-contain pointer-events-none" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
