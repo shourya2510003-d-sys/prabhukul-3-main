@@ -202,7 +202,7 @@ export default function Product() {
   const mainImageUrl = imageError ? '/images/gallery/logo.png' : product?.image;
 
   const availableTabs = [];
-  if (shortDesc || longDesc) availableTabs.push('Description');
+  if (longDesc) availableTabs.push('Description');
   if (parsedBenefits.length > 0) availableTabs.push('Key Benefits');
   if (parsedFaqs.length > 0) availableTabs.push('FAQs');
 
@@ -422,10 +422,7 @@ export default function Product() {
             <div className="max-w-4xl mx-auto px-4 text-[#5C534E] leading-relaxed text-sm md:text-base">
               
               {activeTab === 'Description' && (
-                <div className="space-y-6">
-                  <p className="font-semibold text-[#2D0B0C] text-lg mb-2">{shortDesc}</p>
-                  <p className="whitespace-pre-wrap">{longDesc}</p>
-                </div>
+                <div className="whitespace-pre-wrap">{longDesc}</div>
               )}
 
               {activeTab === 'Key Benefits' && (
