@@ -5,14 +5,14 @@ import { products as initialProducts } from '../../data/catalog';
 import seoData from '../../data/seoData.json';
 import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
-import { ShoppingCart, Heart, Shield, Truck, Star, ChevronDown, ChevronUp } from 'lucide-react';
+import { Heart, Plus, Minus, ChevronDown, ChevronUp, Star, CheckCircle, Package } from 'lucide-react';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
 }
 
 function getWeight(title) {
-  const match = title.match(/(\d+\s*[gG][mM])/);
+  const match = title.match(/(\d+\s*[gG][mM])/i);
   return match ? match[1].toUpperCase() : 'Standard';
 }
 
@@ -26,18 +26,36 @@ function matchSeo(title) {
     let score = 0;
     titleWords.forEach(w => { if(keyWords.includes(w)) score++; });
     
-    // Exact weight match is mandatory
     const titleWeightMatch = title.match(/(\d+)\s*G/i);
     const keyWeightMatch = key.match(/(\d+)\s*G/i);
     const titleWeight = titleWeightMatch ? titleWeightMatch[1] : '';
     const keyWeight = keyWeightMatch ? keyWeightMatch[1] : '';
     
     if (titleWeight && keyWeight && titleWeight !== keyWeight) score = -1;
-    
     if (score > bestScore) { bestScore = score; bestMatch = key; }
   }
   return bestScore > 2 ? seoData[bestMatch] : null;
 }
+
+const Accordion = ({ title, children, defaultOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  return (
+    <div className="border-t border-[#E5DFD5]">
+      <button 
+        onClick={() => setIsOpen(!isOpen)} 
+        className="w-full py-5 flex items-center justify-between text-left focus:outline-none"
+      >
+        <h3 className="text-[#2D0B0C] font-serif font-medium text-lg">{title}</h3>
+        {isOpen ? <Minus className="w-5 h-5 text-gray-500" /> : <Plus className="w-5 h-5 text-gray-500" />}
+      </button>
+      {isOpen && (
+        <div className="pb-6 text-gray-600 leading-relaxed text-sm whitespace-pre-wrap">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export default function Product() {
   const { id } = useParams();
@@ -46,7 +64,7 @@ export default function Product() {
   const [variants, setVariants] = useState([]);
   const [seoInfo, setSeoInfo] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const [faqOpen, setFaqOpen] = useState(null);
+  const [pinCode, setPinCode] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -58,22 +76,20 @@ export default function Product() {
       setProduct(found);
       const baseName = getBaseName(found.title);
       const matchedVariants = allProducts.filter(p => getBaseName(p.title) === baseName);
-      // Sort variants by weight number
       matchedVariants.sort((a, b) => {
         const wa = parseInt(a.title.match(/\d+/) || '0');
         const wb = parseInt(b.title.match(/\d+/) || '0');
         return wa - wb;
       });
       setVariants(matchedVariants);
-      
-      const seo = matchSeo(found.title);
-      setSeoInfo(seo);
+      setSeoInfo(matchSeo(found.title));
+      setQuantity(1);
     }
   }, [id]);
 
   if (!product) {
     return (
-      <div className="py-24 text-center min-h-[60vh] flex flex-col items-center justify-center">
+      <div className="py-24 text-center min-h-[60vh] flex flex-col items-center justify-center bg-[#FAF6F0]">
         <h1 className="text-3xl font-bold text-[#2D0B0C] mb-4">Product Not Found</h1>
         <button onClick={() => navigate('/shop')} className="text-[#8D1B1C] font-semibold underline">Back to Shop</button>
       </div>
@@ -89,16 +105,16 @@ export default function Product() {
   const stars = Math.round(product?.rating || 5);
   const currentWeight = getWeight(product?.title || '');
   
-  // Parse FAQs if they exist
+  // Parse FAQs
   let parsedFaqs = [];
   if (seoInfo?.faqs) {
     const lines = seoInfo.faqs.split('\n').map(l => l.trim()).filter(l => l);
     let currQ = '';
     let currA = '';
     lines.forEach(line => {
-      if (line.match(/^Q\d*\.?/i)) {
+      if (line.includes('?')) {
         if (currQ) parsedFaqs.push({ q: currQ, a: currA.trim() });
-        currQ = line.replace(/^Q\d*\.?\s*/i, '');
+        currQ = line;
         currA = '';
       } else {
         currA += line + ' ';
@@ -107,197 +123,208 @@ export default function Product() {
     if (currQ) parsedFaqs.push({ q: currQ, a: currA.trim() });
   }
 
-  // Determine descriptions
   const shortDesc = seoInfo?.shortDesc || product?.description || 'No description available.';
   const longDesc = seoInfo?.longDesc || '';
   const keyBenefits = seoInfo?.keyBenefits || '';
+  const quickFacts = seoInfo?.quickFacts || '';
+
+  // Clean JSON-LD string
+  let safeJsonLd = '';
+  if (seoInfo?.jsonLd) {
+    const match = seoInfo.jsonLd.match(/\{[\s\S]*\}/);
+    if (match) safeJsonLd = match[0];
+  }
 
   return (
-    <div className="bg-[#FAF6F0] min-h-screen">
+    <div className="bg-[#FAF6F0] min-h-screen pt-4 pb-20">
       <SEO 
-        title={seoInfo?.seoTitle || `${product?.title || 'Product'} - Prabhukul`}
-        description={seoInfo?.metaDesc || shortDesc} 
+        title={seoInfo?.seoTitle?.split('\n')[0] || `${product?.title || 'Product'} - Prabhukul`}
+        description={seoInfo?.metaDesc?.split('\n')[0] || shortDesc} 
       />
       
-      {seoInfo?.jsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: seoInfo.jsonLd }} />
+      {safeJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
       )}
       
-      {/* Breadcrumbs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-sm text-gray-500">
-        <span onClick={() => navigate('/')} className="cursor-pointer hover:text-[#8D1B1C]">Home</span>
-        <span className="mx-2">/</span>
-        <span onClick={() => navigate('/shop')} className="cursor-pointer hover:text-[#8D1B1C]">Shop</span>
-        <span className="mx-2">/</span>
-        <span className="text-gray-800 font-medium">{product?.title}</span>
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 lg:pb-20">
-        <div className="bg-white rounded-3xl shadow-sm border border-[#E5DFD5] overflow-hidden mb-12">
-          <div className="flex flex-col lg:flex-row">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+          
+          {/* Left Column - Images */}
+          <div className="lg:w-1/2">
+            <div className="sticky top-24">
+              <div className="bg-white rounded-sm border border-[#E5DFD5] p-12 flex items-center justify-center mb-4 aspect-square">
+                <img 
+                  src={product?.image} 
+                  alt={product?.title || 'Product Image'} 
+                  className="w-full max-w-sm object-contain hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              
+              {/* Thumbnails (Simulated) */}
+              <div className="flex gap-4">
+                {[1, 2, 3].map((num) => (
+                  <div key={num} className={`w-24 h-24 border ${num === 1 ? 'border-[#8D1B1C]' : 'border-[#E5DFD5] opacity-60'} bg-white p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-opacity`}>
+                    <img src={product?.image} alt="Thumbnail" className="max-h-full object-contain" />
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-gray-400 mt-4 text-center italic">Disclaimer: The image is for representation purposes only. The packaging you receive might vary.</p>
+            </div>
+          </div>
+
+          {/* Right Column - Product Details */}
+          <div className="lg:w-1/2 pt-4">
             
-            {/* Image Gallery */}
-            <div className="lg:w-1/2 p-8 lg:p-12 bg-[#FAF6F0]/50 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#E5DFD5]">
-              <img 
-                src={product?.image} 
-                alt={product?.title || 'Product Image'} 
-                className="w-full max-w-md object-contain hover:scale-105 transition-transform duration-300"
-              />
+            {/* Breadcrumbs */}
+            <div className="text-[10px] uppercase tracking-widest text-gray-500 mb-6 font-medium">
+              <span onClick={() => navigate('/')} className="cursor-pointer hover:text-[#8D1B1C]">HOME</span>
+              <span className="mx-2">&gt;</span>
+              <span onClick={() => navigate('/shop')} className="cursor-pointer hover:text-[#8D1B1C]">SHOP</span>
+              <span className="mx-2">&gt;</span>
+              <span className="text-[#8D1B1C]">{getBaseName(product.title)}</span>
             </div>
 
-            {/* Product Details */}
-            <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
-              <div className="mb-2">
-                <span className="text-xs font-bold tracking-widest uppercase text-[#8D1B1C] bg-[#8D1B1C]/10 px-3 py-1 rounded-full">
-                  {product?.category || 'Premium Category'}
-                </span>
+            <h1 className="text-3xl lg:text-4xl font-serif text-[#2D0B0C] leading-snug mb-4">
+              {getBaseName(product.title)}
+            </h1>
+
+            <div className="text-xs tracking-wider text-gray-500 mb-4 uppercase">
+              SIZE : {currentWeight}
+            </div>
+
+            <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-center">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className={`w-3.5 h-3.5 ${i < stars ? 'text-[#2D0B0C] fill-[#2D0B0C]' : 'text-gray-300 fill-gray-200'}`} />
+                ))}
               </div>
-              
-              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-[#2D0B0C] leading-tight mb-4 mt-4">
-                {product?.title || 'Untitled Product'}
-              </h1>
-              
-              <div className="flex items-center gap-4 mb-6">
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className={`w-5 h-5 ${i < stars ? 'text-[#E6B747] fill-[#E6B747]' : 'text-gray-300 fill-gray-200'}`} />
-                  ))}
+              <span className="text-xs text-gray-500">({product?.rating || '5.0'}) \ {Math.floor(Math.random() * 10) + 2} Questions \ {Math.floor(Math.random() * 15) + 5} Answers</span>
+            </div>
+
+            <div className="flex items-baseline gap-2 mb-8">
+              <span className="text-2xl font-serif text-[#2D0B0C]">₹{product?.price || 0}.00</span>
+              <span className="text-[10px] text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
+            </div>
+
+            {/* Variants Selector */}
+            {variants.length > 1 && (
+              <div className="mb-8">
+                <div className="flex gap-3">
+                  {variants.map(v => {
+                    const vWeight = getWeight(v.title);
+                    const isSelected = v.id === product.id;
+                    return (
+                      <button
+                        key={v.id}
+                        onClick={() => navigate('/product/' + v.id)}
+                        className={`min-w-[60px] py-1.5 px-3 text-xs tracking-wider uppercase border transition-colors ${
+                          isSelected 
+                            ? 'border-[#8D1B1C] text-[#8D1B1C] font-semibold' 
+                            : 'border-gray-300 text-gray-500 hover:border-gray-400'
+                        }`}
+                      >
+                        {vWeight}
+                      </button>
+                    );
+                  })}
                 </div>
-                <span className="text-sm text-gray-500 font-medium">({product?.rating || '5.0'} Reviews)</span>
               </div>
+            )}
 
-              <div className="flex items-end gap-3 mb-8">
-                <span className="text-4xl font-bold text-[#163728]">₹{product?.price || 0}.00</span>
-                {product?.originalPrice && (
-                  <span className="text-xl text-gray-400 line-through mb-1">₹{product?.originalPrice}.00</span>
-                )}
+            {/* Action Row */}
+            <div className="flex gap-4 mb-10 h-12">
+              <div className="flex items-center border border-gray-300 bg-white">
+                <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 text-gray-500 hover:text-[#8D1B1C] transition-colors">-</button>
+                <span className="w-8 text-center text-sm font-medium text-[#2D0B0C]">{quantity}</span>
+                <button onClick={() => setQuantity(quantity + 1)} className="px-4 text-gray-500 hover:text-[#8D1B1C] transition-colors">+</button>
               </div>
+              
+              <button 
+                onClick={handleAddToCart}
+                className="flex-1 bg-[#FAF6F0] border border-[#8D1B1C] text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white transition-all text-sm font-semibold tracking-widest uppercase"
+              >
+                ADD TO BAG
+              </button>
+              <button className="w-12 border border-gray-300 bg-white flex items-center justify-center text-gray-500 hover:text-[#8D1B1C] transition-colors">
+                <Heart className="w-5 h-5" />
+              </button>
+            </div>
 
-              <p className="text-gray-600 leading-relaxed mb-8 text-lg">
-                {shortDesc}
+            {/* Delivery Options */}
+            <div className="mb-10">
+              <h4 className="font-serif text-xl text-[#2D0B0C] mb-4">Delivery Options</h4>
+              <div className="flex items-center gap-6">
+                <div className="flex border border-gray-300 bg-white">
+                  <input 
+                    type="text" 
+                    placeholder="ENTER PIN CODE"
+                    value={pinCode}
+                    onChange={(e) => setPinCode(e.target.value)}
+                    className="w-40 px-4 py-2 text-xs tracking-wider outline-none"
+                  />
+                  <button className="px-4 text-xs font-semibold tracking-wider text-[#8D1B1C] hover:bg-gray-50 border-l border-gray-300">
+                    CHECK
+                  </button>
+                </div>
+                <div className="text-xs text-gray-500 leading-relaxed">
+                  Delivery outside India?<br/>
+                  Guaranteed dispatch within 48 Hrs.
+                </div>
+              </div>
+            </div>
+
+            {/* Offers Boxes */}
+            <div className="flex gap-4 mb-10">
+              <button className="flex items-center gap-2 bg-[#F3ECE0] px-6 py-3 text-xs tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors">
+                <Package className="w-4 h-4" /> AVAILABLE OFFERS
+              </button>
+              <button className="flex items-center gap-2 bg-[#F3ECE0] px-6 py-3 text-xs tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors">
+                <Star className="w-4 h-4" /> WHAT'S NEW
+              </button>
+            </div>
+
+            {/* Club Promo */}
+            <div className="bg-[#FAF0D9] p-5 mb-10 border border-[#EBE1CD]">
+              <p className="text-sm text-[#2D0B0C] leading-relaxed">
+                Prabhukul Heritage Members can earn up to <span className="font-bold">{(product.price * 0.05).toFixed(2)}</span> points on the purchase of this product. <a href="#" className="underline text-xs">Know More</a>
               </p>
+            </div>
 
-              {/* Variants Selector */}
-              {variants.length > 1 && (
-                <div className="mb-8">
-                  <h3 className="font-semibold text-gray-700 mb-3">Select Size:</h3>
-                  <div className="flex flex-wrap gap-3">
-                    {variants.map(v => {
-                      const vWeight = getWeight(v.title);
-                      const isSelected = v.id === product.id;
-                      return (
-                        <button
-                          key={v.id}
-                          onClick={() => navigate('/product/' + v.id)}
-                          className={`px-4 py-2 rounded-lg border font-medium transition-colors ${
-                            isSelected 
-                              ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 text-[#8D1B1C]' 
-                              : 'border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
-                          }`}
-                        >
-                          {vWeight}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+            {/* Accordions */}
+            <div className="border-b border-[#E5DFD5]">
+              <Accordion title="Description" defaultOpen={true}>
+                <p className="mb-4">{shortDesc}</p>
+                <p>{longDesc}</p>
+              </Accordion>
+              
+              {keyBenefits && (
+                <Accordion title="Benefits">
+                  {keyBenefits}
+                </Accordion>
+              )}
+              
+              {quickFacts && (
+                <Accordion title="Quick Facts">
+                  {quickFacts.replace(/Render as a distinct panel.*?below\./g, '').trim()}
+                </Accordion>
               )}
 
-              <div className="space-y-6 mb-8">
-                <div className="flex items-center gap-3">
-                  <span className="font-semibold text-gray-700 w-24">Quantity:</span>
-                  <div className="flex items-center bg-[#FAF6F0] rounded-lg border border-[#E5DFD5]">
-                    <button 
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="px-4 py-2 text-xl font-bold text-gray-600 hover:text-[#8D1B1C]"
-                    >−</button>
-                    <span className="px-4 py-2 font-bold text-[#2D0B0C] min-w-[3rem] text-center">{quantity}</span>
-                    <button 
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="px-4 py-2 text-xl font-bold text-gray-600 hover:text-[#8D1B1C]"
-                    >+</button>
+              {parsedFaqs.length > 0 && (
+                <Accordion title="Frequently Asked Questions">
+                  <div className="space-y-4">
+                    {parsedFaqs.map((faq, idx) => (
+                      <div key={idx}>
+                        <strong className="block text-[#2D0B0C] mb-1">{faq.q}</strong>
+                        <p>{faq.a}</p>
+                      </div>
+                    ))}
                   </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 mb-10">
-                <button 
-                  onClick={handleAddToCart}
-                  className="flex-1 bg-[#8D1B1C] hover:bg-[#6c1415] text-white py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-lg"
-                >
-                  <ShoppingCart className="w-5 h-5" /> Buy Now
-                </button>
-                <button className="px-6 py-4 rounded-xl border border-[#E5DFD5] text-gray-600 hover:bg-gray-50 transition-colors flex items-center justify-center">
-                  <Heart className="w-6 h-6" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 pt-8 border-t border-[#E5DFD5]">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-[#163728]/10 rounded-lg shrink-0">
-                    <Shield className="w-5 h-5 text-[#163728]" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-[#2D0B0C] text-sm">100% Authentic</h4>
-                    <p className="text-xs text-gray-500 mt-1">Premium Indian Heritage</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-[#E6B747]/20 rounded-lg shrink-0">
-                    <Truck className="w-5 h-5 text-amber-700" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-[#2D0B0C] text-sm">Fast Delivery</h4>
-                    <p className="text-xs text-gray-500 mt-1">Via Shadowfax Logistics</p>
-                  </div>
-                </div>
-              </div>
-
+                </Accordion>
+              )}
             </div>
+
           </div>
         </div>
-
-        {/* SEO Long Description & Key Benefits */}
-        {(longDesc || keyBenefits) && (
-          <div className="bg-white rounded-3xl shadow-sm border border-[#E5DFD5] p-8 lg:p-12 mb-12">
-            <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-6">Product Information</h2>
-            <div className="prose max-w-none text-gray-600 leading-relaxed space-y-6">
-              {longDesc && <p className="whitespace-pre-wrap">{longDesc}</p>}
-              {keyBenefits && (
-                <div className="mt-8">
-                  <h3 className="text-xl font-bold text-[#8D1B1C] mb-4">Key Benefits</h3>
-                  <div className="whitespace-pre-wrap">{keyBenefits}</div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* FAQs */}
-        {parsedFaqs.length > 0 && (
-          <div className="bg-white rounded-3xl shadow-sm border border-[#E5DFD5] p-8 lg:p-12">
-            <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-8 text-center">Frequently Asked Questions</h2>
-            <div className="max-w-3xl mx-auto space-y-4">
-              {parsedFaqs.map((faq, idx) => (
-                <div key={idx} className="border border-[#E5DFD5] rounded-xl overflow-hidden">
-                  <button 
-                    onClick={() => setFaqOpen(faqOpen === idx ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between bg-[#FAF6F0]/50 hover:bg-[#FAF6F0] transition-colors text-left"
-                  >
-                    <span className="font-bold text-[#2D0B0C]">{faq.q}</span>
-                    {faqOpen === idx ? <ChevronUp className="w-5 h-5 text-[#8D1B1C]" /> : <ChevronDown className="w-5 h-5 text-gray-400" />}
-                  </button>
-                  {faqOpen === idx && (
-                    <div className="px-6 py-4 bg-white text-gray-600 leading-relaxed border-t border-[#E5DFD5]">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
       </div>
     </div>
   );
