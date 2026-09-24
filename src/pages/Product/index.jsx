@@ -5,7 +5,7 @@ import { products as initialProducts } from '../../data/catalog';
 import seoData from '../../data/seoData.json';
 import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
-import { Heart, Plus, Minus, Star, Package } from 'lucide-react';
+import { Heart, Plus, Minus, Star, Package, Check } from 'lucide-react';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -56,11 +56,11 @@ const FAQItem = ({ q, a }) => {
         onClick={() => setIsOpen(!isOpen)} 
         className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none"
       >
-        <h4 className="text-[#2D0B0C] font-semibold text-sm">{q}</h4>
-        {isOpen ? <Minus className="w-4 h-4 text-[#D4A64A]" /> : <Plus className="w-4 h-4 text-[#D4A64A]" />}
+        <h4 className="text-[#2D0B0C] font-bold text-base md:text-[1.05rem] pr-4">{q}</h4>
+        {isOpen ? <Minus className="w-5 h-5 text-[#D4A64A] shrink-0" /> : <Plus className="w-5 h-5 text-[#D4A64A] shrink-0" />}
       </button>
       {isOpen && (
-        <div className="px-6 pb-5 pt-1 text-gray-600 text-sm leading-relaxed">
+        <div className="px-6 pb-5 pt-1 text-gray-600 text-sm md:text-base leading-relaxed">
           {a}
         </div>
       )}
@@ -98,7 +98,7 @@ export default function Product() {
       setVariants(matchedVariants);
       setSeoInfo(matchSeo(found.title));
       setQuantity(1);
-      setActiveTab('Description'); // Reset tab on product change
+      setActiveTab('Description'); 
     }
   }, [id]);
 
@@ -112,6 +112,12 @@ export default function Product() {
   }
 
   const handleAddToCart = (e) => {
+    e.preventDefault();
+    addToCart(product, quantity);
+    navigate('/checkout');
+  };
+
+  const handleBuyNow = (e) => {
     e.preventDefault();
     addToCart(product, quantity);
     navigate('/checkout');
@@ -143,6 +149,21 @@ export default function Product() {
   const keyBenefits = seoInfo?.keyBenefits || '';
   const quickFacts = seoInfo?.quickFacts || '';
 
+  let parsedBenefits = [];
+  if (keyBenefits) {
+    parsedBenefits = keyBenefits.split('\n').map(l => l.replace(/^[•\-\*]\s*/, '').trim()).filter(l => l);
+  }
+
+  let parsedQuickFacts = [];
+  if (quickFacts) {
+    const lines = quickFacts.replace(/Render as a distinct panel.*?below\./g, '').split('\n').map(l => l.trim()).filter(l => l);
+    for (let i = 0; i < lines.length; i += 2) {
+      if (lines[i+1]) {
+        parsedQuickFacts.push({ title: lines[i], value: lines[i+1] });
+      }
+    }
+  }
+
   let safeJsonLd = '';
   if (seoInfo?.jsonLd) {
     const match = seoInfo.jsonLd.match(/\{[\s\S]*\}/);
@@ -153,8 +174,7 @@ export default function Product() {
 
   const availableTabs = [];
   if (shortDesc || longDesc) availableTabs.push('Description');
-  if (quickFacts) availableTabs.push('Quick Facts');
-  if (keyBenefits) availableTabs.push('Key Benefits');
+  if (parsedBenefits.length > 0) availableTabs.push('Key Benefits');
   if (parsedFaqs.length > 0) availableTabs.push('FAQs');
 
   return (
@@ -170,7 +190,7 @@ export default function Product() {
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Product Section */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 mb-20">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 mb-16">
           
           {/* Left Column - Images */}
           <div className="lg:w-1/2">
@@ -184,7 +204,7 @@ export default function Product() {
                 />
               </div>
               
-              {/* Thumbnails (Simulated) */}
+              {/* Thumbnails */}
               <div className="flex gap-4">
                 {[1, 2, 3].map((num) => (
                   <div key={num} className={`w-24 h-24 border ${num === 1 ? 'border-[#8D1B1C]' : 'border-[#E5DFD5] opacity-60'} bg-white p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-opacity`}>
@@ -228,14 +248,41 @@ export default function Product() {
               <span className="text-xs text-gray-500">({product?.rating || '5.0'}) \ {Math.floor(Math.random() * 10) + 2} Questions \ {Math.floor(Math.random() * 15) + 5} Answers</span>
             </div>
 
-            <div className="flex items-baseline gap-2 mb-8">
+            <div className="flex items-baseline gap-2 mb-6">
               <span className="text-2xl font-bold text-[#2D0B0C]" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>₹{product?.price || 0}.00</span>
               <span className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
             </div>
 
+            <p className="text-sm text-gray-600 leading-relaxed mb-10 pb-6 border-b border-[#E5DFD5]">
+              {shortDesc}
+            </p>
+
+            {/* Quick Facts Section */}
+            {parsedQuickFacts.length > 0 && (
+              <div className="mb-10">
+                <div className="flex items-center gap-3 mb-6">
+                  <h3 className="text-xs font-bold tracking-widest text-[#D4A64A] uppercase">Quick Facts</h3>
+                  <div className="h-px flex-1 bg-[#E5DFD5]"></div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                  {parsedQuickFacts.map((fact, idx) => (
+                    <div key={idx} className="flex gap-3 items-start">
+                      <Check className="w-4 h-4 text-[#8D1B1C] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="text-[12px] font-bold text-[#2D0B0C] mb-1">{fact.title}</div>
+                        <div className="text-[11px] text-gray-500 leading-relaxed">{fact.value}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Variants Selector */}
             {variants.length > 1 && (
-              <div className="mb-8">
+              <div className="mb-8 pt-6 border-t border-[#E5DFD5]">
+                <div className="text-xs font-bold text-[#2D0B0C] mb-3">SELECT SIZE</div>
                 <div className="flex gap-3 flex-wrap">
                   {variants.map(v => {
                     const vWeight = getWeight(v.title);
@@ -259,7 +306,7 @@ export default function Product() {
             )}
 
             {/* Action Row */}
-            <div className="flex gap-4 mb-10 h-12">
+            <div className="flex gap-4 mb-4 h-12">
               <div className="flex items-center border border-gray-300 bg-white shadow-sm">
                 <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 text-gray-500 hover:text-[#8D1B1C] transition-colors">-</button>
                 <span className="w-8 text-center text-sm font-medium text-[#2D0B0C]">{quantity}</span>
@@ -268,12 +315,28 @@ export default function Product() {
               
               <button 
                 onClick={handleAddToCart}
-                className="flex-1 bg-[#2D0B0C] text-[#D4A64A] hover:bg-[#1A0607] hover:text-[#E8CD90] border-none shadow-md transition-all text-sm font-bold tracking-widest uppercase"
+                className="flex-1 bg-white border border-[#2D0B0C] text-[#2D0B0C] hover:bg-[#FAF6F0] transition-all text-sm font-bold tracking-widest uppercase shadow-sm"
               >
                 ADD TO BAG
               </button>
               <button className="w-12 border border-gray-300 bg-white shadow-sm flex items-center justify-center text-gray-500 hover:text-[#8D1B1C] transition-colors">
                 <Heart className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Buy Now & Bulk Buttons */}
+            <div className="flex flex-col gap-3 mb-10">
+              <button 
+                onClick={handleBuyNow}
+                className="w-full h-12 bg-[#C79C47] hover:bg-[#B38B3E] text-white transition-all text-sm font-bold tracking-widest uppercase shadow-sm"
+              >
+                BUY NOW
+              </button>
+              <button 
+                onClick={() => navigate('/bulk-enquiry')}
+                className="w-full h-12 bg-white border border-[#E5DFD5] text-[#8D1B1C] hover:bg-[#FAF6F0] transition-all text-xs font-bold tracking-widest uppercase shadow-sm"
+              >
+                REQUEST BULK QUOTE
               </button>
             </div>
 
@@ -300,24 +363,15 @@ export default function Product() {
               </div>
             </div>
 
-            {/* Offers Boxes */}
-            <div className="flex gap-4 mb-8">
-              <button className="flex items-center justify-center flex-1 gap-2 bg-[#F3ECE0] px-4 py-3 text-[10px] font-bold tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors border border-[#E8DDD0]">
-                <Package className="w-3.5 h-3.5" /> AVAILABLE OFFERS
-              </button>
-              <button className="flex items-center justify-center flex-1 gap-2 bg-[#F3ECE0] px-4 py-3 text-[10px] font-bold tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors border border-[#E8DDD0]">
-                <Star className="w-3.5 h-3.5" /> WHAT'S NEW
-              </button>
-            </div>
           </div>
         </div>
 
         {/* Horizontal Full-Width Tabs Section */}
         {availableTabs.length > 0 && (
-          <div className="mt-16 w-full">
+          <div className="mt-8 w-full border-t border-[#E5DFD5] pt-12">
             
             {/* Tab Headers */}
-            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-[#E5DFD5] pb-2 mb-10 overflow-x-auto px-4">
+            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-[#E5DFD5] pb-2 mb-12 overflow-x-auto px-4">
               {availableTabs.map(tab => (
                 <button
                   key={tab}
@@ -336,33 +390,27 @@ export default function Product() {
             </div>
 
             {/* Tab Content */}
-            <div className="max-w-4xl mx-auto px-4 text-gray-700 leading-relaxed text-sm md:text-base">
+            <div className="max-w-4xl mx-auto px-4 text-[#5C534E] leading-relaxed text-sm md:text-base">
               
               {activeTab === 'Description' && (
                 <div className="space-y-6">
-                  <p className="font-semibold text-[#2D0B0C]">{shortDesc}</p>
+                  <p className="font-semibold text-[#2D0B0C] text-lg mb-2">{shortDesc}</p>
                   <p className="whitespace-pre-wrap">{longDesc}</p>
                 </div>
               )}
 
               {activeTab === 'Key Benefits' && (
-                <div className="space-y-4">
-                   <div className="whitespace-pre-wrap pl-2 border-l-2 border-[#D4A64A]">
-                      {keyBenefits}
-                   </div>
-                </div>
-              )}
-
-              {activeTab === 'Quick Facts' && (
-                <div className="space-y-4">
-                   <div className="whitespace-pre-wrap bg-white p-6 border border-[#E5DFD5] rounded-sm shadow-sm">
-                      {quickFacts.replace(/Render as a distinct panel.*?below\./g, '').trim()}
-                   </div>
+                <div className="max-w-3xl mx-auto">
+                   <ul className="list-disc pl-6 space-y-3">
+                     {parsedBenefits.map((benefit, idx) => (
+                       <li key={idx} className="text-gray-700">{benefit}</li>
+                     ))}
+                   </ul>
                 </div>
               )}
 
               {activeTab === 'FAQs' && (
-                <div className="space-y-2 mt-4">
+                <div className="space-y-3">
                   {parsedFaqs.map((faq, idx) => (
                     <FAQItem key={idx} q={faq.q} a={faq.a} />
                   ))}
