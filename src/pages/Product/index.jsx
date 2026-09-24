@@ -19,8 +19,13 @@ function getWeight(title) {
 function matchSeo(title) {
   const clean = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ' ');
   const titleWords = clean(title).split(' ').filter(x => x);
-  let bestMatch = null;
-  let bestScore = 0;
+  
+  let bestExactMatch = null;
+  let bestExactScore = 0;
+  
+  let bestBaseMatch = null;
+  let bestBaseScore = 0;
+
   for (const key of Object.keys(seoData)) {
     const keyWords = clean(key).split(' ').filter(x => x);
     let score = 0;
@@ -31,10 +36,16 @@ function matchSeo(title) {
     const titleWeight = titleWeightMatch ? titleWeightMatch[1] : '';
     const keyWeight = keyWeightMatch ? keyWeightMatch[1] : '';
     
-    if (titleWeight && keyWeight && titleWeight !== keyWeight) score = -1;
-    if (score > bestScore) { bestScore = score; bestMatch = key; }
+    if (titleWeight && keyWeight && titleWeight === keyWeight) {
+       if (score > bestExactScore) { bestExactScore = score; bestExactMatch = key; }
+    } else {
+       if (score > bestBaseScore) { bestBaseScore = score; bestBaseMatch = key; }
+    }
   }
-  return bestScore > 2 ? seoData[bestMatch] : null;
+  
+  if (bestExactScore > 2) return seoData[bestExactMatch];
+  if (bestBaseScore > 2) return seoData[bestBaseMatch];
+  return null;
 }
 
 const Accordion = ({ title, children, defaultOpen = false }) => {
@@ -45,7 +56,12 @@ const Accordion = ({ title, children, defaultOpen = false }) => {
         onClick={() => setIsOpen(!isOpen)} 
         className="w-full py-5 flex items-center justify-between text-left focus:outline-none"
       >
-        <h3 className="text-[#2D0B0C] font-serif font-medium text-lg">{title}</h3>
+        <h3 
+           className="text-[#2D0B0C] font-bold text-[1.1rem] tracking-wide"
+           style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+        >
+          {title}
+        </h3>
         {isOpen ? <Minus className="w-5 h-5 text-gray-500" /> : <Plus className="w-5 h-5 text-gray-500" />}
       </button>
       {isOpen && (
@@ -65,6 +81,7 @@ export default function Product() {
   const [seoInfo, setSeoInfo] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [pinCode, setPinCode] = useState('');
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -74,6 +91,7 @@ export default function Product() {
     
     if (found) {
       setProduct(found);
+      setImageError(false);
       const baseName = getBaseName(found.title);
       const matchedVariants = allProducts.filter(p => getBaseName(p.title) === baseName);
       matchedVariants.sort((a, b) => {
@@ -128,15 +146,16 @@ export default function Product() {
   const keyBenefits = seoInfo?.keyBenefits || '';
   const quickFacts = seoInfo?.quickFacts || '';
 
-  // Clean JSON-LD string
   let safeJsonLd = '';
   if (seoInfo?.jsonLd) {
     const match = seoInfo.jsonLd.match(/\{[\s\S]*\}/);
     if (match) safeJsonLd = match[0];
   }
 
+  const mainImageUrl = imageError ? '/images/gallery/logo.png' : product?.image;
+
   return (
-    <div className="bg-[#FAF6F0] min-h-screen pt-4 pb-20">
+    <div className="bg-[#FAF6F0] min-h-screen pt-8 pb-20">
       <SEO 
         title={seoInfo?.seoTitle?.split('\n')[0] || `${product?.title || 'Product'} - Prabhukul`}
         description={seoInfo?.metaDesc?.split('\n')[0] || shortDesc} 
@@ -154,7 +173,8 @@ export default function Product() {
             <div className="sticky top-24">
               <div className="bg-white rounded-sm border border-[#E5DFD5] p-12 flex items-center justify-center mb-4 aspect-square">
                 <img 
-                  src={product?.image} 
+                  src={mainImageUrl} 
+                  onError={() => setImageError(true)}
                   alt={product?.title || 'Product Image'} 
                   className="w-full max-w-sm object-contain hover:scale-105 transition-transform duration-500"
                 />
@@ -164,7 +184,7 @@ export default function Product() {
               <div className="flex gap-4">
                 {[1, 2, 3].map((num) => (
                   <div key={num} className={`w-24 h-24 border ${num === 1 ? 'border-[#8D1B1C]' : 'border-[#E5DFD5] opacity-60'} bg-white p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-opacity`}>
-                    <img src={product?.image} alt="Thumbnail" className="max-h-full object-contain" />
+                    <img src={mainImageUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt="Thumbnail" className="max-h-full object-contain" />
                   </div>
                 ))}
               </div>
@@ -176,19 +196,22 @@ export default function Product() {
           <div className="lg:w-1/2 pt-4">
             
             {/* Breadcrumbs */}
-            <div className="text-[10px] uppercase tracking-widest text-gray-500 mb-6 font-medium">
+            <div className="text-[10px] uppercase tracking-widest text-gray-500 mb-6 font-medium" style={{ fontFamily: "'Inter', sans-serif" }}>
               <span onClick={() => navigate('/')} className="cursor-pointer hover:text-[#8D1B1C]">HOME</span>
               <span className="mx-2">&gt;</span>
               <span onClick={() => navigate('/shop')} className="cursor-pointer hover:text-[#8D1B1C]">SHOP</span>
               <span className="mx-2">&gt;</span>
-              <span className="text-[#8D1B1C]">{getBaseName(product.title)}</span>
+              <span className="text-[#8D1B1C]">{getBaseName(product.title).toUpperCase()}</span>
             </div>
 
-            <h1 className="text-3xl lg:text-4xl font-serif text-[#2D0B0C] leading-snug mb-4">
+            <h1 
+               className="text-3xl lg:text-[2.6rem] text-[#2D0B0C] leading-snug mb-4 font-bold"
+               style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+            >
               {getBaseName(product.title)}
             </h1>
 
-            <div className="text-xs tracking-wider text-gray-500 mb-4 uppercase">
+            <div className="text-[11px] font-bold tracking-wider text-gray-500 mb-5 uppercase" style={{ fontFamily: "'Inter', sans-serif" }}>
               SIZE : {currentWeight}
             </div>
 
@@ -202,8 +225,8 @@ export default function Product() {
             </div>
 
             <div className="flex items-baseline gap-2 mb-8">
-              <span className="text-2xl font-serif text-[#2D0B0C]">₹{product?.price || 0}.00</span>
-              <span className="text-[10px] text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
+              <span className="text-2xl font-bold text-[#2D0B0C]" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>₹{product?.price || 0}.00</span>
+              <span className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
             </div>
 
             {/* Variants Selector */}
@@ -220,7 +243,7 @@ export default function Product() {
                         className={`min-w-[60px] py-1.5 px-3 text-xs tracking-wider uppercase border transition-colors ${
                           isSelected 
                             ? 'border-[#8D1B1C] text-[#8D1B1C] font-semibold' 
-                            : 'border-gray-300 text-gray-500 hover:border-gray-400'
+                            : 'border-gray-300 text-gray-500 hover:border-gray-400 font-medium'
                         }`}
                       >
                         {vWeight}
@@ -252,9 +275,9 @@ export default function Product() {
 
             {/* Delivery Options */}
             <div className="mb-10">
-              <h4 className="font-serif text-xl text-[#2D0B0C] mb-4">Delivery Options</h4>
+              <h4 className="text-[1.3rem] font-bold text-[#2D0B0C] mb-4" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>Delivery Options</h4>
               <div className="flex items-center gap-6">
-                <div className="flex border border-gray-300 bg-white">
+                <div className="flex border border-gray-300 bg-white h-10">
                   <input 
                     type="text" 
                     placeholder="ENTER PIN CODE"
@@ -262,11 +285,11 @@ export default function Product() {
                     onChange={(e) => setPinCode(e.target.value)}
                     className="w-40 px-4 py-2 text-xs tracking-wider outline-none"
                   />
-                  <button className="px-4 text-xs font-semibold tracking-wider text-[#8D1B1C] hover:bg-gray-50 border-l border-gray-300">
+                  <button className="px-4 text-[10px] font-bold tracking-wider text-[#8D1B1C] hover:bg-gray-50 border-l border-gray-300">
                     CHECK
                   </button>
                 </div>
-                <div className="text-xs text-gray-500 leading-relaxed">
+                <div className="text-[11px] text-gray-500 leading-relaxed font-medium">
                   Delivery outside India?<br/>
                   Guaranteed dispatch within 48 Hrs.
                 </div>
@@ -275,18 +298,18 @@ export default function Product() {
 
             {/* Offers Boxes */}
             <div className="flex gap-4 mb-10">
-              <button className="flex items-center gap-2 bg-[#F3ECE0] px-6 py-3 text-xs tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors">
-                <Package className="w-4 h-4" /> AVAILABLE OFFERS
+              <button className="flex items-center gap-2 bg-[#F3ECE0] px-6 py-3 text-[10px] font-bold tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors">
+                <Package className="w-3.5 h-3.5" /> AVAILABLE OFFERS
               </button>
-              <button className="flex items-center gap-2 bg-[#F3ECE0] px-6 py-3 text-xs tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors">
-                <Star className="w-4 h-4" /> WHAT'S NEW
+              <button className="flex items-center gap-2 bg-[#F3ECE0] px-6 py-3 text-[10px] font-bold tracking-wider uppercase text-[#2D0B0C] hover:bg-[#EBE1CD] transition-colors">
+                <Star className="w-3.5 h-3.5" /> WHAT'S NEW
               </button>
             </div>
 
             {/* Club Promo */}
             <div className="bg-[#FAF0D9] p-5 mb-10 border border-[#EBE1CD]">
-              <p className="text-sm text-[#2D0B0C] leading-relaxed">
-                Prabhukul Heritage Members can earn up to <span className="font-bold">{(product.price * 0.05).toFixed(2)}</span> points on the purchase of this product. <a href="#" className="underline text-xs">Know More</a>
+              <p className="text-xs text-[#2D0B0C] leading-relaxed">
+                Prabhukul Heritage Members can earn up to <span className="font-bold">{(product.price * 0.05).toFixed(2)}</span> points on the purchase of this product. <a href="#" className="underline font-semibold">Know More</a>
               </p>
             </div>
 
@@ -311,10 +334,10 @@ export default function Product() {
 
               {parsedFaqs.length > 0 && (
                 <Accordion title="Frequently Asked Questions">
-                  <div className="space-y-4">
+                  <div className="space-y-4 mt-2">
                     {parsedFaqs.map((faq, idx) => (
                       <div key={idx}>
-                        <strong className="block text-[#2D0B0C] mb-1">{faq.q}</strong>
+                        <strong className="block text-[#2D0B0C] mb-1.5">{faq.q}</strong>
                         <p>{faq.a}</p>
                       </div>
                     ))}
