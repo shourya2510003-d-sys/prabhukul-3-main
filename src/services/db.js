@@ -2,7 +2,7 @@ import { products as initialProducts } from '../data/catalog';
 import * as initialHomeData from '../data/homeData';
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'pk_products',
+  PRODUCTS: 'pk_products_v2',
   HOMEPAGE: 'pk_homepage',
   MEDIA: 'pk_media',
   AUTH: 'pk_auth_session'
