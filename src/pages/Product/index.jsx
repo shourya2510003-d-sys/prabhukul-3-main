@@ -68,6 +68,32 @@ const FAQItem = ({ q, a }) => {
   );
 };
 
+const ExpandableFact = ({ title, value }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  // Truncate if string is longer than ~70 characters
+  const needsExpansion = value.length > 70;
+
+  return (
+    <div className="flex gap-4 items-start">
+      <Check className="w-4 h-4 text-[#C79C47] shrink-0 mt-0.5 stroke-[2.5]" />
+      <div className="flex-1">
+        <div className="text-sm font-bold text-[#2D0B0C] mb-1.5">{title}</div>
+        <div className={`text-xs text-gray-600 leading-relaxed ${!isExpanded && needsExpansion ? 'line-clamp-2' : ''}`}>
+          {value}
+        </div>
+        {needsExpansion && (
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-[10px] text-[#8D1B1C] font-semibold mt-1 hover:underline focus:outline-none"
+          >
+            {isExpanded ? 'View Less' : '+ View More'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
 export default function Product() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -276,13 +302,7 @@ export default function Product() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                   {parsedQuickFacts.map((fact, idx) => (
-                    <div key={idx} className="flex gap-4 items-start">
-                      <Check className="w-4 h-4 text-[#C79C47] shrink-0 mt-0.5 stroke-[2.5]" />
-                      <div className="flex-1">
-                        <div className="text-sm font-bold text-[#2D0B0C] mb-1.5">{fact.title}</div>
-                        <div className="text-xs text-gray-600 leading-relaxed">{fact.value}</div>
-                      </div>
-                    </div>
+                    <ExpandableFact key={idx} title={fact.title} value={fact.value} />
                   ))}
                 </div>
               </div>
