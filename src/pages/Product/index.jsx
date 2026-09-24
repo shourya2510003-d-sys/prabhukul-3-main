@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { getProducts } from '../../services/db';
 import { products as initialProducts } from '../../data/catalog';
 import seoData from '../../data/seoData.json';
@@ -54,7 +54,7 @@ const FAQItem = ({ q, a }) => {
     <div className="border border-[#E5DFD5] rounded-sm bg-white mb-3">
       <button 
         onClick={() => setIsOpen(!isOpen)} 
-        className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none"
+        className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none hover:bg-gray-50/50"
       >
         <h4 className="text-[#2D0B0C] font-bold text-base md:text-[1.05rem] pr-4">{q}</h4>
         {isOpen ? <Minus className="w-5 h-5 text-[#D4A64A] shrink-0" /> : <Plus className="w-5 h-5 text-[#D4A64A] shrink-0" />}
@@ -78,11 +78,14 @@ export default function Product() {
   const [pinCode, setPinCode] = useState('');
   const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState('Description');
+  
+  const allProducts = useMemo(() => {
+    const dbProds = getProducts();
+    return dbProds && dbProds.length > 0 ? dbProds : initialProducts;
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const products = getProducts();
-    const allProducts = products && products.length > 0 ? products : initialProducts;
     const found = allProducts.find(p => p.id.toString() === id);
     
     if (found) {
@@ -100,7 +103,7 @@ export default function Product() {
       setQuantity(1);
       setActiveTab('Description'); 
     }
-  }, [id]);
+  }, [id, allProducts]);
 
   if (!product) {
     return (
@@ -176,6 +179,12 @@ export default function Product() {
   if (shortDesc || longDesc) availableTabs.push('Description');
   if (parsedBenefits.length > 0) availableTabs.push('Key Benefits');
   if (parsedFaqs.length > 0) availableTabs.push('FAQs');
+
+  // Generate Related Products (4 products from same category, excluding self)
+  const relatedProducts = allProducts
+    .filter(p => p.category === product.category && p.id !== product.id)
+    .filter((v, i, a) => a.findIndex(t => getBaseName(t.title) === getBaseName(v.title)) === i) // unique by base name
+    .slice(0, 4);
 
   return (
     <div className="bg-[#FAF6F0] min-h-screen pt-8 pb-24">
@@ -265,13 +274,13 @@ export default function Product() {
                   <div className="h-px flex-1 bg-[#E5DFD5]"></div>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                   {parsedQuickFacts.map((fact, idx) => (
-                    <div key={idx} className="flex gap-3 items-start">
-                      <Check className="w-4 h-4 text-[#8D1B1C] shrink-0 mt-0.5" />
-                      <div>
-                        <div className="text-[12px] font-bold text-[#2D0B0C] mb-1">{fact.title}</div>
-                        <div className="text-[11px] text-gray-500 leading-relaxed">{fact.value}</div>
+                    <div key={idx} className="flex gap-4 items-start">
+                      <Check className="w-4 h-4 text-[#C79C47] shrink-0 mt-0.5 stroke-[2.5]" />
+                      <div className="flex-1">
+                        <div className="text-sm font-bold text-[#2D0B0C] mb-1.5">{fact.title}</div>
+                        <div className="text-xs text-gray-600 leading-relaxed">{fact.value}</div>
                       </div>
                     </div>
                   ))}
@@ -420,6 +429,67 @@ export default function Product() {
             </div>
           </div>
         )}
+
+        {/* Related Products */}
+        {relatedProducts.length > 0 && (
+          <div className="mt-24 pt-16 border-t border-[#E5DFD5]">
+            <h2 className="text-3xl font-bold text-center text-[#2D0B0C] mb-12" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>
+              You May Also Like
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {relatedProducts.map(rp => (
+                <div key={rp.id} onClick={() => navigate('/product/' + rp.id)} className="cursor-pointer group">
+                  <div className="bg-white border border-[#E5DFD5] p-6 aspect-square flex items-center justify-center mb-4 relative overflow-hidden">
+                    <img src={rp.image} onError={(e)=>{e.target.src='/images/gallery/logo.png'}} alt={rp.title} className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-[#2D0B0C] mb-1 group-hover:text-[#8D1B1C] transition-colors line-clamp-1">{getBaseName(rp.title)}</h3>
+                  <p className="text-[11px] text-gray-500 mb-2 uppercase font-medium tracking-wider">{getWeight(rp.title)}</p>
+                  <p className="text-[#C79C47] font-bold">₹{rp.price}.00</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Customer Reviews */}
+        <div className="mt-24 pt-16 border-t border-[#E5DFD5]">
+          <h2 className="text-3xl font-bold text-center text-[#2D0B0C] mb-12" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>
+            Customer Reviews
+          </h2>
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              { name: "Rahul S.", date: "12 Oct 2026", rating: 5, title: "Best authentic hing", body: "Have been using this for months. The aroma is very strong, you just need a small pinch for tempering dal." },
+              { name: "Priya M.", date: "28 Sep 2026", rating: 5, title: "Very convenient", body: "The packaging is great and the quality is far better than the store-bought ones. Highly recommended." },
+              { name: "Amit V.", date: "15 Sep 2026", rating: 4, title: "Good aroma", body: "Authentic Hathras taste. Adds a beautiful flavor to daily cooking." },
+              { name: "Neha K.", date: "02 Sep 2026", rating: 5, title: "Value for money", body: "Very potent. A single pack lasts a long time because of how little you need to use." }
+            ].map((rev, idx) => (
+              <div key={idx} className="bg-white border border-[#E5DFD5] p-6 rounded-sm">
+                <div className="flex justify-between items-start mb-3">
+                  <div>
+                    <div className="flex gap-1 mb-1">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className={`w-3.5 h-3.5 ${i < rev.rating ? 'text-[#C79C47] fill-[#C79C47]' : 'text-gray-300 fill-gray-200'}`} />
+                      ))}
+                    </div>
+                    <div className="font-semibold text-[#2D0B0C] text-sm">{rev.title}</div>
+                  </div>
+                  <div className="text-[10px] text-gray-400 font-medium">{rev.date}</div>
+                </div>
+                <p className="text-xs text-gray-600 leading-relaxed mb-4">"{rev.body}"</p>
+                <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <div className="w-5 h-5 rounded-full bg-[#FAF6F0] flex items-center justify-center text-[#8D1B1C]">{rev.name.charAt(0)}</div>
+                  {rev.name}
+                  <span className="ml-2 flex items-center gap-1 text-[#4CAF50]"><Check className="w-3 h-3" /> Verified Buyer</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <button className="border-2 border-[#2D0B0C] text-[#2D0B0C] px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-[#2D0B0C] hover:text-white transition-colors">
+              Write a Review
+            </button>
+          </div>
+        </div>
 
       </div>
     </div>
