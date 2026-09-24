@@ -70,15 +70,15 @@ const FAQItem = ({ q, a }) => {
 
 const ExpandableFact = ({ title, value }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  // Truncate if string is longer than ~70 characters
-  const needsExpansion = value.length > 70;
+  // Truncate if string is longer than ~45 characters (approx 1 line)
+  const needsExpansion = value.length > 45;
 
   return (
     <div className="flex gap-4 items-start">
       <Check className="w-4 h-4 text-[#C79C47] shrink-0 mt-0.5 stroke-[2.5]" />
       <div className="flex-1">
         <div className="text-sm font-bold text-[#2D0B0C] mb-1.5">{title}</div>
-        <div className={`text-xs text-gray-600 leading-relaxed ${!isExpanded && needsExpansion ? 'line-clamp-2' : ''}`}>
+        <div className={`text-xs text-gray-600 leading-relaxed ${!isExpanded && needsExpansion ? 'line-clamp-1' : ''}`}>
           {value}
         </div>
         {needsExpansion && (
