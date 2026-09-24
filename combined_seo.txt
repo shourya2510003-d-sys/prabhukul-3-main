@@ -1,0 +1,142 @@
+SHREE PRABHUKUL
+Prabhukul Select Compound Hing (Asafoetida Powder) — 25gm | SEO / AEO / GEO Optimized Listing
+Prepared for: shreeprabhukul.com product page + JioMart marketplace listing | SKU reference: Prabhukul Select Compound Hing — 25gm
+1. SEO Title Tag (website <title>)
+Prabhukul Compound Hing Powder 25gm — Hathras Asafoetida, Mini Pack
+68 characters. Same core “Compound Hing” + “Asafoetida Powder” + Hathras origin cue used across the 50gm and 100gm pages, with “Mini Pack” swapped in so all three size variants target distinct title tags instead of competing with each other.
+JioMart Listing Title (marketplace field — keyword-dense, up to ~200 characters)
+Prabhukul Select Compound Hing Asafoetida Powder 25g | Hathras Heeng Mini Pack for Tadka, Dal & Pickle | Strong Aroma | Easy to Measure | Vegetarian Cooking Spice
+Same keyword stack as the 50gm/100gm listings (heeng, tadka, dal, pickle) with “25g” and “Mini Pack” substituted in to capture size-specific long-tail searches (“hing 25g pack”, “small hing packet”, “ching sample pack”) without cannibalising the larger packs' rankings. Confirm against your seller dashboard's live character cap before upload.
+2. Meta Description
+Prabhukul Select Compound Hing — Hathras-processed asafoetida powder in a mini 25gm pack. Strong aroma, easy to dose. Perfect first-buy or sample size.
+157 characters. Keeps the same format-honesty language as the other size listings (“compound”, “blended”) but leads with the entry-size reason to pick 25gm, for AEO/GEO matching against “small” / “mini” / “sample” pack queries.
+3. URL Slug
+/product/prabhukul-select-compound-hing-25gm
+Kept parallel to the 50gm and 100gm slugs so all three pack sizes can be cross-linked as size variants of one product (see Section 14) rather than treated as unrelated listings — this also avoids duplicate-content ambiguity for search engines.
+4. Quick Facts (structured summary block)
+Render as a distinct panel near the top of the page, and mirror it in the Product schema in the JSON-LD section below.
+Product Type
+Compound asafoetida (hing) powder — Ferula asafoetida resin blended with an edible carrier for everyday cooking use
+Form
+Fine, free-flowing powder
+Pack Size
+25gm pack (smallest, entry/sample size — see Section 10 for how this compares to the 50gm and 100gm packs)
+Key Attribute
+Processed and graded using the Hathras hing tradition; blended for a milder, easy-to-dose aroma than raw resin/dana
+Composition
+Asafoetida resin blended with an edible starch carrier (commonly wheat or rice flour) and gum arabic as an anti-caking agent — confirm the exact carrier and percentage against Prabhukul's current label/COA before publishing
+Recommended Use
+A small pinch (1/8 tsp or less) added to hot oil/ghee at the start of tempering; milder than Hing Dana or pure resin, so it's commonly measured with a spoon rather than crushed
+Not Recommended For
+Direct undiluted consumption; those with a wheat/gluten allergy should check the carrier ingredient before use; consult a doctor if you have a known Apiaceae-family allergy (celery, fennel, carrot)
+Ideal For
+First-time buyers, single-person households, and anyone who wants to sample Prabhukul's hing before buying a larger pack, since hing is used in tiny amounts and a small jar stays fresher through to the last pinch
+Country of Origin
+Raw resin sourced from Afghanistan/Iran; blended, graded and packed in Hathras, Uttar Pradesh, India
+Shelf Life
+Confirm exact figure against batch COA before publishing (comparable compound hing is typically rated 18–24 months from packing)
+
+5. Short Description
+Prabhukul Select Compound Hing is asafoetida resin blended and processed in the Hathras tradition into an easy-to-measure everyday powder. This 25gm pack is Prabhukul's smallest hing size — built for first-time buyers, single-person kitchens, or anyone who'd rather sample the brand before buying a bigger jar, since a little hing goes a long way.
+6. Long Description
+Raw asafoetida resin is extremely concentrated and hard to dose accurately, which is why most hing sold and used in Indian kitchens is “compound” hing: the resin blended with an edible carrier — typically wheat or rice flour — and a small amount of gum arabic to keep the powder free-flowing and prevent caking. This is the format most people mean when they ask for “hing” or “heeng” at a kitchen level.
+Prabhukul Select Compound Hing follows the Hathras processing tradition — the same Uttar Pradesh hub recognised under the state's One District One Product (ODOP) initiative for hing grading and blending — to produce a powder with a reliable, strong-but-manageable aroma. The 25gm pack carries the exact same blend and processing as the 50gm and 100gm packs; the only difference is quantity, making it Prabhukul's lowest-commitment option for anyone who has never tried the brand, cooks for one, or simply doesn't want a jar of hing sitting half-used for a year.
+Because hing is used in tiny pinches, a 25gm pack still lasts an everyday cook a good while — the smaller size exists mainly so the powder stays aromatic through to the last pinch, rather than losing strength in an oversized jar that takes months to finish.
+7. Key Benefits
+	•	Hathras-processed asafoetida, blended to a consistent, easy-to-measure everyday strength
+	•	Free-flowing powder — doses accurately by the pinch or spoon, unlike raw resin or dana
+	•	Strong aroma that blooms quickly in hot oil or ghee for tadka/tempering
+	•	Mini 25gm size — Prabhukul's most affordable entry point and lowest-waste option for light users
+	•	Same recipe and processing as Prabhukul's 50gm and 100gm packs, just right-sized for trial or single-person use
+8. Sourcing & Ingredient Breakdown (with external references)
+As with Prabhukul's other hing formats, the references below discuss Ferula asafoetida resin as a studied ingredient — not health claims about this specific packaged, blended product. Keep on-page copy in the same register.
+Ferula Asafoetida (Blended Resin)
+The resin used in Prabhukul Select Compound Hing is the same Afghanistan/Iran-sourced Ferula asafoetida used across the Prabhukul range, blended here with an edible carrier for everyday dosing rather than left raw. The resin's documented pharmacological profile — including laboratory-measured anti-inflammatory activity in the oleo-gum-resin — is discussed in peer-reviewed literature on the ingredient itself, independent of the specific carrier blend or pack size used.
+Source: PMC — “Anti-Inflammatory Activity of Ferula assafoetida Oleo-Gum-Resin (Asafoetida) against TNF-α-Stimulated Human Umbilical Vein Endothelial Cells”
+Carrier / Filler Ingredient (Wheat or Rice Flour, Gum Arabic)
+Compound hing is, by definition, mostly carrier: industry sources put the asafoetida resin content of typical compound hing at roughly 15–30%, with the remainder made up of wheat or rice flour and a small proportion of gum arabic as an anti-caking agent. This applies equally across all three Prabhukul pack sizes — confirm the specific carrier used against Prabhukul's own current ingredient declaration rather than assuming from category norms, since it determines whether the product is gluten-free.
+Hathras GI Tag & Processing Tradition
+The grading and blending of asafoetida in Hathras — across both raw dana and compound powder formats, regardless of pack size — is part of the same tradition recognised under Uttar Pradesh's One District One Product (ODOP) initiative.
+Source: ODOP Uttar Pradesh — “Hathras” district product profile
+9. How to Use
+	•	Add a small pinch (about 1/8 teaspoon) to hot oil or ghee at the start of tempering (tadka)
+	•	Stir in at the beginning of cooking dals, sabzis, or pickles for a savoury, onion-garlic-like depth
+	•	Use more liberally than Hing Dana or pure resin, since it's already diluted for everyday dosage
+	•	Store in a well-sealed, airtight container away from moisture and direct sunlight — the 25gm pack is small enough to finish well within its shelf life, so freshness is easy to maintain
+10. Who It's For — 25gm vs 50gm vs 100gm
+This 25gm pack is Prabhukul's smallest compound hing size — ideal for first-time buyers who want to try the brand before committing further, single-person households, occasional cooks, and gifting. The 50gm pack suits small households and regular-but-light users; the 100gm pack is the most economical per gram for larger families or kitchens that go through hing quickly. Cross-link all three sizes on the page (see Section 14) so shoppers can choose by usage rather than price alone.
+As with the larger packs, it's not intended for direct or undiluted consumption; check the carrier ingredient if you require a gluten-free product, and consult a doctor first if you have a known Apiaceae-family allergy.
+11. FAQs (direct-answer format for featured snippets & voice search)
+What's the difference between the 25gm, 50gm, and 100gm compound hing packs?
+All three packs contain the exact same Hathras-processed compound hing blend — only the quantity differs. 25gm suits first-time buyers and single-person households, 50gm suits small households, and 100gm is most economical per gram for regular or larger-family use.
+Is a 25gm pack of hing enough to last?
+Yes — hing is used in tiny pinches (about 1/8 teaspoon per dish), so even a 25gm pack typically lasts an everyday cook several weeks to a couple of months, while staying fresher than a larger jar that takes longer to finish.
+What is compound hing made of?
+Compound hing is asafoetida resin blended with an edible carrier — typically wheat or rice flour — plus a small amount of gum arabic to prevent caking. The resin itself typically makes up a minority of the blend, which is what makes it milder and easier to dose than raw resin.
+Is compound hing the same as pure hing?
+No. Pure hing (or hing dana) is the unblended raw resin, while compound hing is that resin diluted with a carrier for everyday kitchen use. Compound hing is milder and used in larger pinches; pure hing is stronger and used more sparingly.
+Is Prabhukul Select Compound Hing gluten-free?
+That depends on which carrier is used in the current batch — wheat flour is not gluten-free, while a rice-flour carrier would be. Check the ingredient list on the current pack before relying on a gluten-free claim.
+12. Structured Data (JSON-LD) — for developer implementation
+Add inside a <script type="application/ld+json"> tag. Replace bracketed placeholders with live values before publishing. If the 25gm, 50gm, and 100gm packs are variants of one product on your platform, use ProductGroup / hasVariant per schema.org instead of three standalone Product entries — check what your CMS/JioMart integration supports.
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Prabhukul Select Compound Hing (Asafoetida Powder) - 25gm",
+  "image": "[product image URL]",
+  "description": "Hathras-processed compound asafoetida (hing) powder, blended for everyday cooking, 25gm pack.",
+  "sku": "[SKU ID from master data]",
+  "brand": { "@type": "Brand", "name": "Shree Prabhukul" },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "price": "[MRP]",
+    "availability": "https://schema.org/InStock",
+    "url": "https://shreeprabhukul.com/product/prabhukul-select-compound-hing-25gm"
+  }
+}
+FAQPage Schema
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the difference between the 25gm, 50gm, and 100gm compound hing packs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All three packs contain the exact same Hathras-processed compound hing blend; only the quantity differs. 25gm suits first-time buyers, 50gm suits small households, and 100gm is most economical for regular use."
+      }
+    }
+    // repeat one object per FAQ from Section 11
+  ]
+}
+13. Image Alt-Text (per product image)
+	•	Prabhukul Select Compound Hing asafoetida powder, 25gm mini pack
+	•	Close-up of Prabhukul compound hing powder in a spoon, small pack
+	•	Compound hing being added to hot oil for tadka/tempering
+File names should mirror alt text, e.g. prabhukul-select-compound-hing-25gm.jpg.
+14. Internal Links
+Size Variants
+	•	Prabhukul Select Compound Hing — 50gm (same blend, small-household size)
+	•	Prabhukul Select Compound Hing — 100gm (same blend, larger/most economical pack)
+Related Products
+	•	Prabhukul Pure Hing Dana
+	•	Prabhukul Special Hing (Powder)
+	•	Prabhukul Premium Hingwati (Hing Goli)
+Related Blog Posts
+	•	Pure Hing vs Compound Hing: What's the Real Difference?
+	•	How Much Hing Should You Really Use? A Dosage Guide
+Ingredient / Origin Pages
+	•	Hathras GI Tag — What It Means for Authentic Hing
+	•	Ferula Asafoetida — Origin, Grading & Processing
+15. External Reference Links (for on-page citation / further reading)
+	•	PMC — Anti-Inflammatory Activity of Ferula assafoetida Oleo-Gum-Resin — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9453118/
+	•	ODOP Uttar Pradesh — Hathras district product profile — https://odopup.in/en/article/hathras
+16. Regulatory / Claim-Language Note
+Keep this listing framed strictly as a culinary spice. Do not describe compound hing as “pure”, “unadulterated”, or “no filler” anywhere on this page or in JioMart bullet points — those claims belong to the Pure Hing Dana / raw resin line, and using them here would be a misleading-product-format claim regardless of pack size.
+State the carrier ingredient (wheat flour or rice flour) and the approximate resin percentage on the ingredient list and in the ingredient ordering by weight, per FSSAI labelling requirements, for the 25gm pack as well as the 50gm and 100gm packs — confirm the exact figures against the current batch COA before publishing, since supplier runs can vary.
+If claiming “gluten-free” anywhere, this must be verified against the actual carrier used in the current batch — do not default to a gluten-free claim for compound hing without checking the label, since wheat flour is the more common carrier in this format.
+Double-check MRP and per-gram/per-unit pricing are displayed accurately for the 25gm pack under Legal Metrology rules — the smallest pack in a range is the most common place for per-unit price display errors when a listing template is copied down from a larger pack size.
+IMPORTANT: as flagged on the other Prabhukul hing listings, the homepage testimonial attributed to “Dr. Anjali Singh” referencing “therapeutic properties” and “digestive health” benefits, and any homepage copy on “therapeutic benefits”, applies to this page too if that testimonial is displayed sitewide. Flag for legal/compliance review before this product page goes live.
+Confirm current FSSAI licence number and shelf-life figure with your compliance team before publishing on either shreeprabhukul.com or the JioMart listing.

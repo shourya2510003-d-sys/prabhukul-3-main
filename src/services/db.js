@@ -1,10 +1,11 @@
 import { products as initialProducts } from '../data/catalog';
 import * as initialHomeData from '../data/homeData';
+import { galleryMedia } from '../data/galleryData';
 
 const STORAGE_KEYS = {
   PRODUCTS: 'pk_products_v2',
   HOMEPAGE: 'pk_homepage',
-  MEDIA: 'pk_media',
+  MEDIA: 'pk_media_v2',
   AUTH: 'pk_auth_session'
 };
 
@@ -97,7 +98,8 @@ export function initDB() {
       { id: 'about-tea', name: 'about-tea.jpg', url: '/src/assets/images/about-tea.jpg', type: 'image/jpeg', size: '139.45 KB', alt: 'About Tea' },
       { id: 'uploaded-hing-compound-benefits', name: 'uploaded-hing-compound-benefits.jpg', url: '/src/assets/images/uploaded-hing-compound-benefits.jpg', type: 'image/jpeg', size: '428.53 KB', alt: 'Hing Compound Benefits' }
     ];
-    localStorage.setItem(STORAGE_KEYS.MEDIA, JSON.stringify(defaultMedia));
+    const combinedMedia = [...defaultMedia, ...galleryMedia];
+    localStorage.setItem(STORAGE_KEYS.MEDIA, JSON.stringify(combinedMedia));
   }
 }
 
