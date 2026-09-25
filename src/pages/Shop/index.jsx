@@ -3,6 +3,7 @@ import SEO from '../../components/common/SEO';
 import { getProducts, getCategories } from '../../services/db';
 import { Star, Heart, ShoppingCart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import shopBannerImg from '../../assets/images/hero-slide-5.jpg';
 
 export default function Shop() {
   const [products, setProducts] = useState([]);
@@ -58,7 +59,7 @@ export default function Shop() {
       {/* Shop Page Banner */}
       <div className="shop-banner">
         <img 
-          src="/images/prabhukuldana,powder/prabhukulposter/image.png" 
+          src={shopBannerImg} 
           alt="Prabhukul Shop Banner" 
         />
       </div>

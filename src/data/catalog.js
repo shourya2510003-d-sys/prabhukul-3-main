@@ -1,4 +1,11 @@
 import superCompoundHing from '../assets/images/super-compound-hing.png';
+import classicBox from '../assets/images/product-classic-box.jpg';
+import idealBox from '../assets/images/product-ideal-box.jpg';
+import selectGoli from '../assets/images/product-select-goli.jpg';
+import teaDiamond from '../assets/images/uploaded-tea-diamond.jpg';
+import teaPremium from '../assets/images/uploaded-tea-premium.jpg';
+import digestivesImg from '../assets/images/uploaded-digestives.jpg';
+
 
 export const products = [
   {
@@ -9,7 +16,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 2,
@@ -19,7 +26,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 3,
@@ -29,7 +36,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg',
+    image: selectGoli,
     isFeatured: true
   },
   {
@@ -40,7 +47,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 5,
@@ -50,7 +57,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.6,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 6,
@@ -60,7 +67,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.6,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 7,
@@ -70,7 +77,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.7,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 8,
@@ -80,7 +87,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.7,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 9,
@@ -90,7 +97,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 10,
@@ -100,7 +107,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 11,
@@ -110,7 +117,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg',
+    image: selectGoli,
     isFeatured: true
   },
   {
@@ -121,7 +128,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 13,
@@ -131,7 +138,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 14,
@@ -151,7 +158,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: selectGoli
   },
   {
     id: 16,
@@ -161,7 +168,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg',
+    image: selectGoli,
     isFeatured: true
   },
   {
@@ -172,7 +179,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: idealBox
   },
   {
     id: 18,
@@ -182,7 +189,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: idealBox
   },
   {
     id: 19,
@@ -192,7 +199,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 5,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: idealBox
   },
   {
     id: 20,
@@ -202,7 +209,7 @@ export const products = [
     category: 'Hing',
     description: 'Authentic hing from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 5,
-    image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing27-600x744.jpg'
+    image: idealBox
   },
   {
     id: 21,
@@ -212,7 +219,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.7,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/WhatsApp-Image-2025-04-07-at-3.09.58-PM-600x744.jpeg'
+    image: digestivesImg
   },
   {
     id: 22,
@@ -222,7 +229,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/20250116_185039-min-600x744.png'
+    image: digestivesImg
   },
   {
     id: 23,
@@ -232,7 +239,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/20250116_184431-min-600x744.png'
+    image: digestivesImg
   },
   {
     id: 24,
@@ -242,7 +249,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/WhatsApp-Image-2025-04-07-at-3.09.58-PM-600x744.jpeg'
+    image: digestivesImg
   },
   {
     id: 25,
@@ -252,7 +259,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.6,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/20250116_185039-min-600x744.png'
+    image: digestivesImg
   },
   {
     id: 26,
@@ -262,7 +269,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/20250116_184431-min-600x744.png'
+    image: digestivesImg
   },
   {
     id: 27,
@@ -272,7 +279,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/WhatsApp-Image-2025-04-07-at-3.09.58-PM-600x744.jpeg'
+    image: digestivesImg
   },
   {
     id: 28,
@@ -282,7 +289,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.7,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/20250116_185039-min-600x744.png'
+    image: digestivesImg
   },
   {
     id: 29,
@@ -292,7 +299,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/20250116_184431-min-600x744.png'
+    image: digestivesImg
   },
   {
     id: 30,
@@ -302,7 +309,7 @@ export const products = [
     category: 'Digestive',
     description: 'Authentic digestive from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.7,
-    image: 'https://prabhukul.com/wp-content/uploads/2025/01/WhatsApp-Image-2025-04-07-at-3.09.58-PM-600x744.jpeg'
+    image: digestivesImg
   },
   {
     id: 31,
@@ -312,7 +319,7 @@ export const products = [
     category: 'Tea',
     description: 'Authentic tea from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.8,
-    image: 'https://prabhukul.com/wp-content/uploads/2024/07/PremiumTea4-600x744.jpg',
+    image: teaPremium,
     isFeatured: true
   },
   {
@@ -323,6 +330,6 @@ export const products = [
     category: 'Tea',
     description: 'Authentic tea from Prabhukul, ensuring pure quality and traditional taste.',
     rating: 4.9,
-    image: 'https://prabhukul.com/wp-content/uploads/2024/07/DiamondTea4-600x744.jpg'
+    image: teaPremium
   }
 ];

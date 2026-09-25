@@ -4,6 +4,12 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getBlocks } from '../../services/db';
 
+import bgImage from '../../assets/images/about-hing-2.jpg';
+import product1 from '../../assets/images/super-compound-hing.png';
+import product2 from '../../assets/images/product-ideal-box.jpg';
+import product3 from '../../assets/images/product-select-goli.jpg';
+
+
 // Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -132,7 +138,7 @@ export default function BestSellers() {
                 whileHover={{ y: -3, scale: 1.02, transition: { duration: 0.25 } }}
               >
                 <img 
-                  src="/images/prabhukuldana,powder/prabh/IMG-20260718-WA0028.jpg" 
+                  src={bgImage} 
                   alt="Traditional Sourcing Scent"
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
@@ -146,7 +152,7 @@ export default function BestSellers() {
               >
                 <Link to="/product/14" className="w-full h-full flex items-center justify-center">
                   <img 
-                    src="/images/prabhukuldana,powder/file_00000000148c8206810de4683fa18557.png" 
+                    src={product1} 
                     alt="Prabhukul Prime Compound Hing"
                     className="max-w-full max-h-full w-auto h-auto object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                     loading="lazy"
@@ -162,7 +168,7 @@ export default function BestSellers() {
               >
                 <Link to="/product/8" className="w-full h-full flex items-center justify-center">
                   <img 
-                    src="/images/prabhukuldana,powder/file_0000000066a082098e62ae6fa1caad6f.png" 
+                    src={product2} 
                     alt="Prabhukul Choice Compound Hing"
                     className="max-w-full max-h-full w-auto h-auto object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                     loading="lazy"
@@ -178,7 +184,7 @@ export default function BestSellers() {
               >
                 <Link to="/product/1" className="w-full h-full flex items-center justify-center">
                   <img 
-                    src="/images/prabhukuldana,powder/file_0000000002fc81fbb4d5cebe0b7e1ddf.png" 
+                    src={product3} 
                     alt="Pure Hing Matki"
                     className="max-w-full max-h-full w-auto h-auto object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                     loading="lazy"

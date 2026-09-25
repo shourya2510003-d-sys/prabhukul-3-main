@@ -10,21 +10,21 @@ const reviewsData = [
     comment: "The aroma feels genuinely strong and fresh. I only need a small pinch in dal and sabzi, and the flavour comes through beautifully without overpowering the dish.",
     name: "Neha Sharma",
     location: "Delhi",
-    portrait: "/images/reviews/customer-1.jpg"
+    portrait: "/images/gallery/20250116_184431.jpg"
   },
   {
     productName: "Prabhukul Hing Dana",
     comment: "The quality feels consistent, and the fragrance is much richer than the regular Hing I had been using. The packaging also keeps the product secure and easy to store.",
     name: "Ritika Verma",
     location: "Lucknow",
-    portrait: "/images/reviews/customer-2.jpg"
+    portrait: "/images/gallery/20250116_184431.jpg"
   },
   {
     productName: "Prabhukul Hing",
     comment: "It gives homemade food a traditional taste and works especially well in tadka. The aroma is strong, so a little quantity is enough for the whole family.",
     name: "Anjali Gupta",
     location: "Jaipur",
-    portrait: "/images/reviews/customer-3.jpg"
+    portrait: "/images/gallery/20250116_184431.jpg"
   }
 ];
 
