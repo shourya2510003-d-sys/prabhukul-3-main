@@ -8,13 +8,22 @@ import blogImg2 from '../assets/images/about-hing-2.jpg';
 import blogImg3 from '../assets/images/about-digestives.jpg';
 import blogImg4 from '../assets/images/about-tea.jpg';
 
+
+import hingCatImg from '../assets/images/about-hing-1.jpg';
+import digestiveCatImg from '../assets/images/about-digestives.jpg';
+import teaCatImg from '../assets/images/about-tea.jpg';
+import hingDanaCatImg from '../assets/images/about-hing-2.jpg';
+import allProductsCatImg from '../assets/images/ingredients-composite.png';
+import popHing1 from '../assets/images/super-compound-hing.png';
+import popHing2 from '../assets/images/hero-pink-box.png';
+
 // 2. Shop by Category
 export const categories = [
-  { id: 1, name: 'Hing',       slug: '/shop?category=Hing',       image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=800' },
-  { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: 'https://images.unsplash.com/photo-1615486171448-ce88f913d100?q=80&w=800' },
-  { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: 'https://images.unsplash.com/photo-1576092762791-2559560f4eb0?q=80&w=800' },
-  { id: 4, name: 'Hing Dana',  slug: '/shop?category=Hing+Dana',  image: 'https://images.unsplash.com/photo-1611162458324-aae4944122cb?q=80&w=800' },
-  { id: 5, name: 'All Products', slug: '/shop',                   image: 'https://images.unsplash.com/photo-1596645511394-c1464656112f?q=80&w=800' },
+  { id: 1, name: 'Hing',       slug: '/shop?category=Hing',       image: hingCatImg },
+  { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: digestiveCatImg },
+  { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: teaCatImg },
+  { id: 4, name: 'Hing Dana',  slug: '/shop?category=Hing+Dana',  image: hingDanaCatImg },
+  { id: 5, name: 'All Products', slug: '/shop',                   image: allProductsCatImg },
 ];
 
 // 3. Best Sellers – ids from catalog
@@ -29,7 +38,7 @@ export const promoBanners = [
     cta: 'Shop Hing',
     ctaLink: '/shop?category=Hing',
     bg: '#3E0F12',
-    image: 'https://images.unsplash.com/photo-1559815155-7ec24a682136?q=80&w=600',
+    image: popHing1,
   },
   {
     id: 2,
@@ -38,7 +47,7 @@ export const promoBanners = [
     cta: 'Shop Tea',
     ctaLink: '/shop?category=Tea',
     bg: '#163728',
-    image: 'https://images.unsplash.com/photo-1555196168-912f293998b3?q=80&w=600',
+    image: popHing2,
     wide: true,
   },
   {
@@ -48,7 +57,7 @@ export const promoBanners = [
     cta: 'View All',
     ctaLink: '/shop',
     bg: '#5C3A1E',
-    image: 'https://images.unsplash.com/photo-1596645511394-c1464656112f?q=80&w=800',
+    image: allProductsCatImg,
   },
 ];
 
@@ -61,7 +70,7 @@ export const brandStory = {
   ],
   ctaLabel: 'Read Our Story',
   ctaLink: '/about',
-  image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=800',
+  image: hingCatImg,
 };
 
 // 6. Why Choose Us
@@ -108,7 +117,7 @@ export const recipes = [
     desc: 'A classic yellow lentil dal elevated with a generous pinch of Prabhukul hing in the tempering.',
     time: '30 mins',
     serves: '4',
-    image: 'https://images.unsplash.com/photo-1505253758473-96b7015fcd40?w=800&q=80',
+    image: hingCatImg,
     featured: true,
   },
   {
@@ -117,7 +126,7 @@ export const recipes = [
     desc: 'Simple potato stir-fry with cumin and a dash of pure hing for an aromatic finish.',
     time: '20 mins',
     serves: '2',
-    image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80',
+    image: hingDanaCatImg,
   },
   {
     id: 3,
@@ -125,7 +134,7 @@ export const recipes = [
     desc: 'Slow-cooked kidney beans in tomato gravy — Prabhukul compound hing is the secret ingredient.',
     time: '45 mins',
     serves: '4',
-    image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80',
+    image: popHing1,
   },
   {
     id: 4,
@@ -133,7 +142,7 @@ export const recipes = [
     desc: 'Brewed with Prabhukul Diamond Tea, cardamom, ginger, and milk for the perfect cup.',
     time: '10 mins',
     serves: '2',
-    image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80',
+    image: teaCatImg,
   },
 ];
 

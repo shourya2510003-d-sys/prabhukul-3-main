@@ -10,21 +10,21 @@ const reviewsData = [
     comment: "The aroma feels genuinely strong and fresh. I only need a small pinch in dal and sabzi, and the flavour comes through beautifully without overpowering the dish.",
     name: "Neha Sharma",
     location: "Delhi",
-    portrait: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80'
+    portrait: "/images/gallery/20250116_184410.jpg"
   },
   {
     productName: "Prabhukul Hing Dana",
     comment: "The quality feels consistent, and the fragrance is much richer than the regular Hing I had been using. The packaging also keeps the product secure and easy to store.",
     name: "Ritika Verma",
     location: "Lucknow",
-    portrait: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80'
+    portrait: "/images/gallery/20250116_184410.jpg"
   },
   {
     productName: "Prabhukul Hing",
     comment: "It gives homemade food a traditional taste and works especially well in tadka. The aroma is strong, so a little quantity is enough for the whole family.",
     name: "Anjali Gupta",
     location: "Jaipur",
-    portrait: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80'
+    portrait: "/images/gallery/20250116_184410.jpg"
   }
 ];
 
@@ -179,6 +179,7 @@ function ReviewCard({ review }) {
             <img 
               src={review.portrait} 
               alt={`Portrait of ${review.name}`} 
+              onError={(e) => { e.target.onerror = null; e.target.src = '/images/gallery/logo.png'; }}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               loading="lazy"
             />
