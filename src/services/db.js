@@ -28,7 +28,7 @@ export function initDB() {
     localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
   }
   
-  if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
+  if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsReset) {
     const homeDataObj = {
       categories: initialHomeData.categories || [],
       bestSellerIds: initialHomeData.bestSellerIds || [],

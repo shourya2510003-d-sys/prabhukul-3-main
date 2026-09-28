@@ -10,11 +10,11 @@ import blogImg4 from '../assets/images/about-tea.jpg';
 
 // 2. Shop by Category
 export const categories = [
-  { id: 1, name: 'Hing',       slug: '/shop?category=Hing',       image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing24-600x744.jpg' },
-  { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: 'https://prabhukul.com/wp-content/uploads/2025/01/WhatsApp-Image-2025-04-07-at-3.09.58-PM-600x744.jpeg' },
-  { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: 'https://prabhukul.com/wp-content/uploads/2024/07/DiamondTea4-600x744.jpg' },
-  { id: 4, name: 'Hing Dana',  slug: '/shop?category=Hing+Dana',  image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing31-600x744.jpg' },
-  { id: 5, name: 'All Products', slug: '/shop',                   image: 'https://prabhukul.com/wp-content/uploads/2023/05/compound4-600x744.jpg' },
+  { id: 1, name: 'Hing',       slug: '/shop?category=Hing',       image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=800' },
+  { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: 'https://images.unsplash.com/photo-1615486171448-ce88f913d100?q=80&w=800' },
+  { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: 'https://images.unsplash.com/photo-1576092762791-2559560f4eb0?q=80&w=800' },
+  { id: 4, name: 'Hing Dana',  slug: '/shop?category=Hing+Dana',  image: 'https://images.unsplash.com/photo-1611162458324-aae4944122cb?q=80&w=800' },
+  { id: 5, name: 'All Products', slug: '/shop',                   image: 'https://images.unsplash.com/photo-1596645511394-c1464656112f?q=80&w=800' },
 ];
 
 // 3. Best Sellers – ids from catalog
@@ -29,7 +29,7 @@ export const promoBanners = [
     cta: 'Shop Hing',
     ctaLink: '/shop?category=Hing',
     bg: '#3E0F12',
-    image: 'https://prabhukul.com/wp-content/uploads/2023/05/Hing13-600x744.jpg',
+    image: 'https://images.unsplash.com/photo-1559815155-7ec24a682136?q=80&w=600',
   },
   {
     id: 2,
@@ -38,7 +38,7 @@ export const promoBanners = [
     cta: 'Shop Tea',
     ctaLink: '/shop?category=Tea',
     bg: '#163728',
-    image: 'https://prabhukul.com/wp-content/uploads/2024/07/PremiumTea4-600x744.jpg',
+    image: 'https://images.unsplash.com/photo-1555196168-912f293998b3?q=80&w=600',
     wide: true,
   },
   {
@@ -48,7 +48,7 @@ export const promoBanners = [
     cta: 'View All',
     ctaLink: '/shop',
     bg: '#5C3A1E',
-    image: 'https://prabhukul.com/wp-content/uploads/2023/05/compound4-600x744.jpg',
+    image: 'https://images.unsplash.com/photo-1596645511394-c1464656112f?q=80&w=800',
   },
 ];
 
@@ -61,7 +61,7 @@ export const brandStory = {
   ],
   ctaLabel: 'Read Our Story',
   ctaLink: '/about',
-  image: 'https://prabhukul.com/wp-content/uploads/2022/10/Hing24-600x744.jpg',
+  image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=800',
 };
 
 // 6. Why Choose Us
