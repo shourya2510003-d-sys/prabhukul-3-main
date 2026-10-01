@@ -47,8 +47,8 @@ function CategoryCard({ cat }) {
       className="group flex flex-col justify-between bg-white border border-[#E5DFD5] hover:border-[#163728]/60 rounded-[16px] p-3 relative overflow-hidden transition-all duration-[250ms] ease-in-out hover:-translate-y-[6px] aspect-square"
       style={{ aspectRatio: '1 / 1' }}
     >
-      {/* Arched image container with texture bg */}
-      <div className="flex-1 w-full bg-[#FAF6F0] rounded-t-[100px] rounded-b-none flex items-center justify-center p-6 relative overflow-hidden min-h-0">
+      {/* Square image container with texture bg */}
+      <div className="flex-1 w-full bg-[#FAF6F0] rounded-[8px] flex items-center justify-center p-6 relative overflow-hidden min-h-0">
         <img
           src={cat.image}
           alt={cat.name}
