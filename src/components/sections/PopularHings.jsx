@@ -42,9 +42,27 @@ export default function PopularHings() {
     setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
   }, []);
 
-  const filteredProducts = selectedCategory === 'All'
+  // Group products by base name to show unique product types
+  function getBaseName(title) {
+    return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
+  }
+
+  const groupedProducts = [];
+  const seenBaseNames = new Set();
+  
+  const filteredByCategory = selectedCategory === 'All'
     ? products
     : products.filter(p => p.category === selectedCategory);
+
+  filteredByCategory.forEach(p => {
+    const base = getBaseName(p.title);
+    if (!seenBaseNames.has(base)) {
+      seenBaseNames.add(base);
+      groupedProducts.push(p);
+    }
+  });
+
+  const filteredProducts = groupedProducts;
 
   // Show up to 4 popular products per category
   const displayedProducts = filteredProducts.slice(0, 4);
@@ -156,6 +174,7 @@ export default function PopularHings() {
 
 function ProductCard({ product }) {
   const stars = Math.round(product.rating || 5);
+  const baseTitle = product.title.replace(/\s*\d+\s*[gG]m?.*/i, '').trim();
   const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard';
 
   return (
@@ -204,8 +223,8 @@ function ProductCard({ product }) {
         <div className="space-y-2">
           <Link to={`/product/${product.id}`}>
             <h3 className="font-serif text-[15px] font-bold text-[#2D0B0C] leading-snug group-hover:text-[#163728] transition-colors duration-[220ms] ease-in-out line-clamp-2 min-h-[44px]">
-              {product.title}
-            </h3>
+            {baseTitle}
+          </h3>
           </Link>
           
           <p className="font-sans text-[11px] text-[#5C534E] leading-relaxed line-clamp-2 min-h-[32px]">
@@ -230,7 +249,7 @@ function ProductCard({ product }) {
         <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E5DFD5]/35 mt-auto">
           <div className="flex items-baseline gap-1.5">
             <span className="font-sans text-[15px] font-bold text-[#163728]">
-              ₹{product.price}.00
+              From ₹{product.price}
             </span>
             {product.originalPrice && (
               <span className="font-sans text-[11px] text-[#9E9087] line-through">
@@ -239,13 +258,14 @@ function ProductCard({ product }) {
             )}
           </div>
 
-          <button 
+          <Link 
+            to={`/product/${product.id}`}
             className="w-8.5 h-8.5 bg-[#163728] hover:bg-[#0C1C12] text-white rounded-full flex items-center justify-center transition-all duration-[220ms] ease-in-out hover:scale-105 active:scale-95 shadow-sm shrink-0" 
-            title={`Add ${product.title} to cart`}
-            aria-label={`Add ${product.title} to cart`}
+            title="Select Options"
+            aria-label="Select Options"
           >
             <ShoppingCart className="w-3.5 h-3.5" />
-          </button>
+          </Link>
         </div>
       </div>
     </div>
