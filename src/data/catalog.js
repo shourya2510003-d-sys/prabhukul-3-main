@@ -51,7 +51,7 @@ export const products = [
   },
   {
     id: 5,
-    title: 'Local Hing (Granular/Powder) 5 GM',
+    title: 'Local Hing (Granular / Powder) 5 GM',
     price: 10,
     originalPrice: 11,
     category: 'Hing',
@@ -61,7 +61,7 @@ export const products = [
   },
   {
     id: 6,
-    title: 'Local Hing (Granular/Powder) 10 GM',
+    title: 'Local Hing (Granular / Powder) 10 GM',
     price: 20,
     originalPrice: 22,
     category: 'Hing',
@@ -71,7 +71,7 @@ export const products = [
   },
   {
     id: 7,
-    title: 'Local Hing (Granular/Powder) 25 GM',
+    title: 'Local Hing (Granular / Powder) 25 GM',
     price: 45,
     originalPrice: 49,
     category: 'Hing',
@@ -81,7 +81,7 @@ export const products = [
   },
   {
     id: 8,
-    title: 'Local Hing (Granular/Powder) 50 GM',
+    title: 'Local Hing (Granular / Powder) 50 GM',
     price: 85,
     originalPrice: 93,
     category: 'Hing',
@@ -91,7 +91,7 @@ export const products = [
   },
   {
     id: 9,
-    title: 'Select Hing (Granular/Powder) 25 GM',
+    title: 'Select Hing (Granular / Powder) 25 GM',
     price: 120,
     originalPrice: 132,
     category: 'Hing',
@@ -101,7 +101,7 @@ export const products = [
   },
   {
     id: 10,
-    title: 'Select Hing (Granular/Powder) 50 GM',
+    title: 'Select Hing (Granular / Powder) 50 GM',
     price: 230,
     originalPrice: 253,
     category: 'Hing',
@@ -111,7 +111,7 @@ export const products = [
   },
   {
     id: 11,
-    title: 'Select Hing (Granular/Powder) 100 GM',
+    title: 'Select Hing (Granular / Powder) 100 GM',
     price: 430,
     originalPrice: 473,
     category: 'Hing',

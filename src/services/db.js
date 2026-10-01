@@ -12,7 +12,11 @@ const STORAGE_KEYS = {
 // Initialize localStorage with initial data if not already set
 export function initDB() {
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-  let needsReset = true; // Forced reset for new images
+  let needsReset = false;
+  if (localStorage.getItem('pk_data_version') !== 'v4') {
+    needsReset = true;
+    localStorage.setItem('pk_data_version', 'v4');
+  }
   if (currentProducts) {
     try {
       const parsed = JSON.parse(currentProducts);
