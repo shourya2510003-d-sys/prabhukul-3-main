@@ -69,7 +69,7 @@ export default function BestSellers() {
 
   return (
     <motion.section 
-      className="w-full bg-[#F8F3EA] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-[#E5DFD5]/30"
+      className="w-full bg-[#F8F3EA] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-black/[0.05]/30"
       id="best-sellers"
       initial="hidden"
       whileInView="visible"
@@ -133,7 +133,7 @@ export default function BestSellers() {
               
               {/* 1. Background/Lifestyle image (bottom-left, z-0) */}
               <motion.div 
-                className="absolute left-0 bottom-0 w-[42%] h-[54%] rounded-[12px] overflow-hidden border border-[#E5DFD5] shadow-sm z-0 group"
+                className="absolute left-0 bottom-0 w-[42%] h-[54%] rounded-[12px] overflow-hidden border border-black/[0.05] shadow-sm z-0 group"
                 variants={singleImageVariants}
                 whileHover={{ y: -3, scale: 1.02, transition: { duration: 0.25 } }}
               >
@@ -146,7 +146,7 @@ export default function BestSellers() {
 
               {/* 2. Tall Featured Product Box (center-left, z-20) */}
               <motion.div 
-                className="absolute left-[18%] top-[4%] w-[44%] h-[68%] bg-white border border-[#E5DFD5] rounded-[14px] p-4 sm:p-5 shadow-md z-20 group flex items-center justify-center cursor-pointer"
+                className="absolute left-[18%] top-[4%] w-[44%] h-[68%] bg-white border border-black/[0.05] rounded-[14px] p-4 sm:p-5 shadow-md z-20 group flex items-center justify-center cursor-pointer"
                 variants={singleImageVariants}
                 whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.25 } }}
               >
@@ -162,7 +162,7 @@ export default function BestSellers() {
 
               {/* 3. Supporting Product Box slightly behind (top-right, z-10) */}
               <motion.div 
-                className="absolute right-[15%] top-0 w-[32%] h-[42%] bg-white border border-[#E5DFD5] rounded-[14px] p-3 shadow-sm z-10 group flex items-center justify-center cursor-pointer"
+                className="absolute right-[15%] top-0 w-[32%] h-[42%] bg-white border border-black/[0.05] rounded-[14px] p-3 shadow-sm z-10 group flex items-center justify-center cursor-pointer"
                 variants={singleImageVariants}
                 whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.25 } }}
               >
@@ -178,7 +178,7 @@ export default function BestSellers() {
 
               {/* 4. Medium Overlapping Product Box (bottom-right, z-30) */}
               <motion.div 
-                className="absolute right-0 bottom-[4%] w-[38%] h-[50%] bg-white border border-[#E5DFD5] rounded-[14px] p-3 sm:p-4 shadow-lg z-30 group flex items-center justify-center cursor-pointer"
+                className="absolute right-0 bottom-[4%] w-[38%] h-[50%] bg-white border border-black/[0.05] rounded-[14px] p-3 sm:p-4 shadow-lg z-30 group flex items-center justify-center cursor-pointer"
                 variants={singleImageVariants}
                 whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.25 } }}
               >

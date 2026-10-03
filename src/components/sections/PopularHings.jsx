@@ -69,7 +69,7 @@ export default function PopularHings() {
 
   return (
     <motion.section 
-      className="w-full bg-[#FFFFFF] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-[#E5DFD5]/30"
+      className="w-full bg-[#FFFFFF] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-black/[0.05]/30"
       id="popular-hings"
       initial="hidden"
       whileInView="visible"
@@ -98,7 +98,7 @@ export default function PopularHings() {
           {/* Left Category Sidebar (Desktop Navigation) */}
           <div className="w-full lg:w-[24%] shrink-0">
             {/* Desktop vertical tab list with border-indicator side-lines */}
-            <div className="hidden lg:flex flex-col gap-3 relative pl-3 border-l-2 border-[#E5DFD5]">
+            <div className="hidden lg:flex flex-col gap-3 relative pl-3 border-l-2 border-black/[0.05]">
               {categories.map((cat) => {
                 const isSelected = selectedCategory === cat;
                 return (
@@ -110,7 +110,7 @@ export default function PopularHings() {
                     className={`w-full text-left px-4 py-3 text-xs uppercase font-bold tracking-wider rounded-[8px] transition-all duration-[200ms] relative ${
                       isSelected
                         ? 'bg-[#163728] text-white'
-                        : 'bg-white text-[#5C534E] border border-[#E5DFD5] hover:border-[#163728] hover:text-[#163728]'
+                        : 'bg-white text-[#5C534E] border border-black/[0.05] hover:border-[#163728] hover:text-[#163728]'
                     }`}
                   >
                     {isSelected && (
@@ -135,7 +135,7 @@ export default function PopularHings() {
                     className={`shrink-0 px-5 py-2.5 text-[10px] uppercase font-bold tracking-wider rounded-[8px] transition-all duration-[200ms] border ${
                       isSelected
                         ? 'bg-[#163728] text-white border-[#163728]'
-                        : 'bg-white text-[#5C534E] border-[#E5DFD5] hover:border-[#163728] hover:text-[#163728]'
+                        : 'bg-white text-[#5C534E] border-black/[0.05] hover:border-[#163728] hover:text-[#163728]'
                     }`}
                   >
                     {cat}
@@ -148,7 +148,7 @@ export default function PopularHings() {
           {/* Right Product Grid */}
           <div className="w-full lg:w-[76%] flex-1">
             {displayedProducts.length === 0 ? (
-              <div className="bg-white border border-[#E5DFD5] rounded-[14px] p-12 text-center text-xs text-[#5C534E]">
+              <div className="bg-white border border-black/[0.05] rounded-[14px] p-12 text-center text-xs text-[#5C534E]">
                 No products available in this category.
               </div>
             ) : (
@@ -179,7 +179,7 @@ function ProductCard({ product }) {
 
   return (
     <div 
-      className="group flex flex-col justify-between bg-white border border-[#E5DFD5] hover:border-[#163728]/80 hover:-translate-y-1 hover:shadow-lg rounded-[14px] overflow-hidden transition-all duration-[220ms] ease-in-out h-full relative"
+      className="group flex flex-col justify-between bg-white border border-black/[0.05] hover:border-[#163728]/80 hover:-translate-y-1 hover:shadow-lg rounded-[14px] overflow-hidden transition-all duration-[220ms] ease-in-out h-full relative"
     >
       {/* Badges container */}
       <div className="absolute top-5 left-5 z-10 flex flex-col gap-1.5">
@@ -198,7 +198,7 @@ function ProductCard({ product }) {
       {/* Wishlist Button */}
       <button
         aria-label={`Add ${product.title} to wishlist`}
-        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-[#E5DFD5] hover:border-[#163728]/60 flex items-center justify-center transition-all z-10 shadow-sm hover:scale-105 active:scale-95"
+        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-black/[0.05] hover:border-[#163728]/60 flex items-center justify-center transition-all z-10 shadow-sm hover:scale-105 active:scale-95"
       >
         <Heart className="w-3.5 h-3.5 text-[#5C534E] hover:text-[#3E0F12]" />
       </button>
@@ -246,7 +246,7 @@ function ProductCard({ product }) {
         </div>
 
         {/* Price and Add to Cart wrapper */}
-        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E5DFD5]/35 mt-auto">
+        <div className="flex items-center justify-between gap-2 pt-3 border-t border-black/[0.05]/35 mt-auto">
           <div className="flex items-baseline gap-1.5">
             <span className="font-sans text-[15px] font-bold text-[#163728]">
               From ₹{product.price}

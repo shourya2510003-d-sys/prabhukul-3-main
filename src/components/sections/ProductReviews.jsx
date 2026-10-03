@@ -78,7 +78,7 @@ export default function ProductReviews() {
 
   return (
     <motion.section 
-      className="w-full bg-[#FFFFFF] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-[#E5DFD5]/30"
+      className="w-full bg-[#FFFFFF] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-black/[0.05]/30"
       id="product-reviews"
       initial="hidden"
       whileInView="visible"
@@ -170,12 +170,12 @@ export default function ProductReviews() {
 function ReviewCard({ review }) {
   return (
     <div 
-      className="group flex flex-col justify-between bg-white border border-[#E5DFD5] hover:border-[#163728] rounded-[14px] p-6 h-full shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-in-out text-left"
+      className="group flex flex-col justify-between bg-white border border-black/[0.05] hover:border-[#163728] rounded-[14px] p-6 h-full shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-in-out text-left"
     >
       <div>
         {/* Customer Header Info */}
         <div className="flex items-center gap-3.5 mb-4">
-          <div className="w-14 h-14 rounded-full overflow-hidden border border-[#E5DFD5] shrink-0">
+          <div className="w-14 h-14 rounded-full overflow-hidden border border-black/[0.05] shrink-0">
             <img 
               src={review.portrait} 
               alt={`Portrait of ${review.name}`} 
@@ -211,7 +211,7 @@ function ReviewCard({ review }) {
       </div>
 
       {/* Footer reviewed product */}
-      <div className="border-t border-[#E5DFD5]/50 pt-3 mt-auto">
+      <div className="border-t border-black/[0.05]/50 pt-3 mt-auto">
         <span className="font-sans text-[10px] font-bold text-[#163728] uppercase tracking-wider block">
           Product: {review.productName}
         </span>

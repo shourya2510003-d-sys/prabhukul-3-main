@@ -101,7 +101,7 @@ export default function Shop() {
         <div className="max-w-7xl mx-auto">
           
           {/* Product Toolbar */}
-          <div className="flex flex-col md:flex-row items-center justify-between bg-white border border-[#E5DFD5] rounded-[14px] px-5 py-3 gap-4 shadow-sm mb-6 md:mb-8">
+          <div className="flex flex-col md:flex-row items-center justify-between bg-white border border-black/[0.06] rounded-[14px] px-5 py-3 gap-4 shadow-sm mb-6 md:mb-8">
             <div className="text-[13px] text-[#5C534E] font-semibold shrink-0 text-left w-full md:w-auto">
               Showing <span className="font-bold text-[#163728]">{filteredProducts.length}</span> of <span className="font-bold text-[#2D0B0C]">{products.length}</span> products
             </div>
@@ -114,7 +114,7 @@ export default function Shop() {
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full border border-[#E5DFD5] bg-[#FAF6F0]/20 pl-10 pr-4 py-2.5 text-xs text-[#2D0B0C] placeholder-[#9E9087] focus:outline-none focus:border-[#163728] rounded-[8px] transition-colors"
+                className="w-full border border-black/[0.06] bg-[#FAF6F0]/20 pl-10 pr-4 py-2.5 text-xs text-[#2D0B0C] placeholder-[#9E9087] focus:outline-none focus:border-[#163728] rounded-[8px] transition-colors"
               />
             </div>
 
@@ -123,7 +123,7 @@ export default function Shop() {
               {/* Mobile Filter Button */}
               <button
                 onClick={() => setShowMobileFilters(true)}
-                className="lg:hidden inline-flex items-center justify-center gap-1.5 border border-[#E5DFD5] bg-white hover:border-[#163728] text-[#5C534E] hover:text-[#163728] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider rounded-[8px] transition-colors shrink-0"
+                className="lg:hidden inline-flex items-center justify-center gap-1.5 border border-black/[0.06] bg-white hover:border-[#163728] text-[#5C534E] hover:text-[#163728] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider rounded-[8px] transition-colors shrink-0"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 Filters
@@ -132,7 +132,7 @@ export default function Shop() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full border border-[#E5DFD5] bg-white px-3 py-2 text-[12px] font-semibold text-[#2D0B0C] uppercase tracking-wider focus:outline-none focus:border-[#163728] rounded-[8px] transition-colors cursor-pointer"
+                className="w-full border border-black/[0.06] bg-white px-3 py-2 text-[12px] font-semibold text-[#2D0B0C] uppercase tracking-wider focus:outline-none focus:border-[#163728] rounded-[8px] transition-colors cursor-pointer"
               >
                 <option value="default">Default Sort</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -153,7 +153,7 @@ export default function Shop() {
               
               {/* Drawer Content */}
               <div className="relative flex flex-col w-full max-w-xs bg-white h-full shadow-xl z-10 p-6 overflow-y-auto">
-                <div className="flex items-center justify-between border-b border-[#E5DFD5] pb-4 mb-6">
+                <div className="flex items-center justify-between border-b border-black/[0.06] pb-4 mb-6">
                   <h3 className="font-serif text-sm font-bold text-[#2D0B0C] uppercase tracking-wider">Filters</h3>
                   <button 
                     onClick={() => setShowMobileFilters(false)}
@@ -181,7 +181,7 @@ export default function Shop() {
                             className={`w-full text-left px-3 py-2.5 text-xs uppercase font-semibold tracking-wider rounded-[8px] transition-all border ${
                               isSelected
                                 ? 'bg-[#163728] text-white border-[#163728]'
-                                : 'bg-white text-[#5C534E] border-[#E5DFD5] hover:border-[#163728] hover:text-[#163728]'
+                                : 'bg-white text-[#5C534E] border-black/[0.06] hover:border-[#163728] hover:text-[#163728]'
                             }`}
                           >
                             {cat}
@@ -211,7 +211,7 @@ export default function Shop() {
           <div className="flex flex-col lg:flex-row gap-8 relative">
             
             {/* Left Category Column */}
-            <div className="hidden lg:block w-[24%] border-r border-[#E5DFD5]/50 pr-6 space-y-3 relative self-start">
+            <div className="hidden lg:block w-[24%] border-r border-black/[0.06]/50 pr-6 space-y-3 relative self-start">
               {categories.map((cat) => {
                 const isSelected = selectedCategory === cat;
                 return (
@@ -221,7 +221,7 @@ export default function Shop() {
                     className={`w-full text-left px-5 py-3.5 text-xs uppercase font-bold tracking-wider rounded-[8px] transition-all duration-[200ms] relative ${
                       isSelected
                         ? 'bg-[#163728] text-white shadow-sm'
-                        : 'bg-white text-[#2D0B0C] border border-[#E5DFD5] hover:border-[#163728]/60 hover:text-[#163728]'
+                        : 'bg-white text-[#2D0B0C] border border-black/[0.06] hover:border-[#163728]/60 hover:text-[#163728]'
                     }`}
                   >
                     {isSelected && (
@@ -244,7 +244,7 @@ export default function Shop() {
                     className={`shrink-0 px-5 py-2.5 text-[10px] uppercase font-bold tracking-wider rounded-[8px] transition-all duration-[200ms] border ${
                       isSelected
                         ? 'bg-[#163728] text-white border-[#163728]'
-                        : 'bg-white text-[#2D0B0C] border-[#E5DFD5] hover:border-[#163728] hover:text-[#163728]'
+                        : 'bg-white text-[#2D0B0C] border-black/[0.06] hover:border-[#163728] hover:text-[#163728]'
                     }`}
                   >
                     {cat}
@@ -256,7 +256,7 @@ export default function Shop() {
             {/* Right Product Feed area */}
             <div className="flex-1">
               {filteredProducts.length === 0 ? (
-                <div className="bg-white border border-[#E5DFD5] rounded-[14px] p-16 text-center space-y-4 shadow-sm">
+                <div className="bg-white border border-black/[0.06] rounded-[14px] p-16 text-center space-y-4 shadow-sm">
                   <p className="font-serif text-lg text-[#3E0F12] font-semibold uppercase tracking-wide">No products found</p>
                   <p className="font-sans text-xs sm:text-sm text-[#5C534E] max-w-sm mx-auto">
                     Try adjusting your search keywords, switching the category filter, or resetting all search filters.
@@ -295,7 +295,7 @@ function ProductCard({ product }) {
 
     return (
     <div 
-      className="group flex flex-col justify-between bg-white border border-[#E5DFD5] hover:border-[#163728] rounded-[14px] overflow-hidden transition-all duration-[220ms] ease-in-out hover:-translate-y-1 hover:shadow-lg h-full relative"
+      className="group flex flex-col justify-between bg-white border border-black/[0.06] hover:border-[#163728] rounded-[14px] overflow-hidden transition-all duration-[220ms] ease-in-out hover:-translate-y-1 hover:shadow-lg h-full relative"
     >
       {/* Badges container */}
       <div className="absolute top-5 left-5 z-10 flex flex-col gap-1.5">
@@ -314,7 +314,7 @@ function ProductCard({ product }) {
       {/* Wishlist Button */}
       <button
         aria-label="Add to wishlist"
-        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-[#E5DFD5] hover:border-[#163728]/60 flex items-center justify-center transition-all z-10 shadow-sm hover:scale-105 active:scale-95"
+        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-black/[0.06] hover:border-[#163728]/60 flex items-center justify-center transition-all z-10 shadow-sm hover:scale-105 active:scale-95"
       >
         <Heart className="w-3.5 h-3.5 text-[#5C534E] hover:text-[#3E0F12]" />
       </button>
@@ -363,7 +363,7 @@ function ProductCard({ product }) {
         </div>
 
         {/* Price and Add to Cart wrapper */}
-        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E5DFD5]/35 mt-auto">
+        <div className="flex items-center justify-between gap-2 pt-3 border-t border-black/[0.06]/35 mt-auto">
           <div className="flex items-baseline gap-1.5">
             <span className="font-sans text-[15px] font-bold text-[#163728]">
               From ₹{product.price}

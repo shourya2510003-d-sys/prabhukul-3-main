@@ -16,7 +16,7 @@ export default function BlogSection() {
   if (!config || !config.enabled) return null;
 
   return (
-    <section className="w-full bg-[#FAF6F0] py-10 md:py-14 lg:py-20 border-t border-[#E5DFD5]/40" id="blog-section">
+    <section className="w-full bg-[#FAF6F0] py-10 md:py-14 lg:py-20 border-t border-black/[0.05]/40" id="blog-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -46,7 +46,7 @@ export default function BlogSection() {
           {blogs.map((blog) => (
             <div 
               key={blog.id} 
-              className="group flex flex-col justify-between bg-white border border-[#E5DFD5] hover:border-[#163728] hover:-translate-y-1 hover:shadow-md transition-all duration-[250ms] ease-in-out rounded-sm overflow-hidden h-full text-left"
+              className="group flex flex-col justify-between bg-white border border-black/[0.05] hover:border-[#163728] hover:-translate-y-1 hover:shadow-md transition-all duration-[250ms] ease-in-out rounded-sm overflow-hidden h-full text-left"
             >
               <div className="flex flex-col">
                 {/* Article Image */}

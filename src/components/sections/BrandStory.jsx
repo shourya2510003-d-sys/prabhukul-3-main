@@ -58,7 +58,7 @@ export default function BrandStory() {
             </p>
 
             {/* Trust pillars strip (20-30% preview helper) */}
-            <div className="grid grid-cols-4 gap-3 bg-white border border-[#E5DFD5] px-4 py-4 rounded-sm shadow-sm">
+            <div className="grid grid-cols-4 gap-3 bg-white border border-black/[0.05] px-4 py-4 rounded-sm shadow-sm">
               {trustPillars.map(({ icon: Icon, label, sub }) => (
                 <div key={label} className="flex flex-col items-center text-center gap-1.5">
                   <div className="w-8 h-8 rounded-full bg-[#163728]/8 border border-[#163728]/15 flex items-center justify-center">

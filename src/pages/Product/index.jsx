@@ -51,7 +51,7 @@ function matchSeo(title) {
 const FAQItem = ({ q, a }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="border border-[#E5DFD5] rounded-sm bg-white mb-3">
+    <div className="border border-black/[0.04] rounded-sm bg-white mb-3">
       <button 
         onClick={() => setIsOpen(!isOpen)} 
         className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none hover:bg-gray-50/50"
@@ -230,7 +230,7 @@ export default function Product() {
           {/* Left Column - Images */}
           <div className="lg:w-1/2">
             <div className="sticky top-24">
-              <div className="bg-white rounded-sm border border-[#E5DFD5] p-12 flex items-center justify-center mb-4 aspect-square">
+              <div className="bg-white rounded-sm border border-black/[0.04] shadow-[0_4px_20px_rgba(0,0,0,0.02)] p-12 flex items-center justify-center mb-4 aspect-square">
                 <img 
                   src={mainImageUrl} 
                   onError={() => setImageError(true)}
@@ -242,7 +242,7 @@ export default function Product() {
               {/* Thumbnails */}
               <div className="flex gap-4">
                 {[1, 2, 3].map((num) => (
-                  <div key={num} className={`w-24 h-24 border ${num === 1 ? 'border-[#8D1B1C]' : 'border-[#E5DFD5] opacity-60'} bg-white p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-opacity`}>
+                  <div key={num} className={`w-24 h-24 border ${num === 1 ? 'border-[#8D1B1C]/40 ring-1 ring-[#8D1B1C]/10' : 'border-black/[0.04] opacity-70'} bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-all`}>
                     <img src={mainImageUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt="Thumbnail" className="max-h-full object-contain" />
                   </div>
                 ))}
@@ -288,7 +288,7 @@ export default function Product() {
               <span className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
             </div>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-10 pb-6 border-b border-[#E5DFD5]">
+            <p className="text-sm text-gray-600 leading-relaxed mb-10 pb-6 border-b border-black/[0.04]">
               {shortDesc}
             </p>
 
@@ -310,7 +310,7 @@ export default function Product() {
 
             {/* Variants Selector */}
             {variants.length > 1 && (
-              <div className="mb-8 pt-6 border-t border-[#E5DFD5]">
+              <div className="mb-8 pt-6 border-t border-black/[0.04]">
                 <div className="text-xs font-bold text-[#2D0B0C] mb-3">SELECT SIZE</div>
                 <div className="flex gap-3 flex-wrap">
                   {variants.map(v => {
@@ -323,7 +323,7 @@ export default function Product() {
                         className={`min-w-[60px] py-1.5 px-3 text-xs tracking-wider uppercase border transition-colors ${
                           isSelected 
                             ? 'border-[#8D1B1C] text-[#8D1B1C] font-semibold bg-white shadow-sm' 
-                            : 'border-[#E5DFD5] bg-white text-gray-500 hover:border-gray-400 font-medium'
+                            : 'border-black/[0.04] bg-white text-gray-500 hover:border-gray-400 font-medium'
                         }`}
                       >
                         {vWeight}
@@ -363,7 +363,7 @@ export default function Product() {
               </button>
               <button 
                 onClick={() => navigate('/bulk-enquiry')}
-                className="w-full h-12 bg-white border border-[#E5DFD5] text-[#8D1B1C] hover:bg-[#FAF6F0] transition-all text-xs font-bold tracking-widest uppercase shadow-sm"
+                className="w-full h-12 bg-white border border-black/[0.04] text-[#8D1B1C] hover:bg-[#FAF6F0] transition-all text-xs font-bold tracking-widest uppercase shadow-sm"
               >
                 REQUEST BULK QUOTE
               </button>
@@ -397,10 +397,10 @@ export default function Product() {
 
         {/* Horizontal Full-Width Tabs Section */}
         {availableTabs.length > 0 && (
-          <div className="mt-8 w-full border-t border-[#E5DFD5] pt-12">
+          <div className="mt-8 w-full border-t border-black/[0.04] pt-12">
             
             {/* Tab Headers */}
-            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-[#E5DFD5] pb-2 mb-12 overflow-x-auto px-4">
+            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-black/[0.04] pb-2 mb-12 overflow-x-auto px-4">
               {availableTabs.map(tab => (
                 <button
                   key={tab}
@@ -449,14 +449,14 @@ export default function Product() {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-24 pt-16 border-t border-[#E5DFD5]">
+          <div className="mt-24 pt-16 border-t border-black/[0.04]">
             <h2 className="text-3xl font-bold text-center text-[#2D0B0C] mb-12" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>
               You May Also Like
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map(rp => (
                 <div key={rp.id} onClick={() => navigate('/product/' + rp.id)} className="cursor-pointer group">
-                  <div className="bg-white border border-[#E5DFD5] p-6 aspect-square flex items-center justify-center mb-4 relative overflow-hidden">
+                  <div className="bg-white border border-black/[0.04] shadow-[0_4px_15px_rgba(0,0,0,0.02)] p-6 aspect-square flex items-center justify-center mb-4 relative overflow-hidden">
                     <img src={rp.image} onError={(e)=>{e.target.src='/images/gallery/logo.png'}} alt={rp.title} className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="text-sm font-semibold text-[#2D0B0C] mb-1 group-hover:text-[#8D1B1C] transition-colors line-clamp-1">{getBaseName(rp.title)}</h3>
@@ -469,7 +469,7 @@ export default function Product() {
         )}
 
         {/* Customer Reviews */}
-        <div className="mt-24 pt-16 border-t border-[#E5DFD5]">
+        <div className="mt-24 pt-16 border-t border-black/[0.04]">
           <h2 className="text-3xl font-bold text-center text-[#2D0B0C] mb-12" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>
             Customer Reviews
           </h2>
@@ -480,7 +480,7 @@ export default function Product() {
               { name: "Amit V.", date: "15 Sep 2026", rating: 4, title: "Good aroma", body: "Authentic Hathras taste. Adds a beautiful flavor to daily cooking." },
               { name: "Neha K.", date: "02 Sep 2026", rating: 5, title: "Value for money", body: "Very potent. A single pack lasts a long time because of how little you need to use." }
             ].map((rev, idx) => (
-              <div key={idx} className="bg-white border border-[#E5DFD5] p-6 rounded-sm">
+              <div key={idx} className="bg-white border border-black/[0.04] shadow-sm p-6 rounded-sm">
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <div className="flex gap-1 mb-1">
