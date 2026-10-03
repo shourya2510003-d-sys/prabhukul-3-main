@@ -13,9 +13,9 @@ const STORAGE_KEYS = {
 export function initDB() {
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
   let needsReset = false;
-  if (localStorage.getItem('pk_data_version') !== 'v4') {
+  if (localStorage.getItem('pk_data_version') !== 'v5') {
     needsReset = true;
-    localStorage.setItem('pk_data_version', 'v4');
+    localStorage.setItem('pk_data_version', 'v5');
   }
   if (currentProducts) {
     try {
