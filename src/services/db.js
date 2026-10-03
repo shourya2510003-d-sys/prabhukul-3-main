@@ -11,27 +11,26 @@ const STORAGE_KEYS = {
 
 // Initialize localStorage with initial data if not already set
 export function initDB() {
+  let needsProductsReset = false;
+  let needsHomepageReset = false;
+  
+  // Only reset on version change, NEVER dynamically on length
+  if (localStorage.getItem('pk_data_version') !== 'v7') {
+    needsProductsReset = true;
+    needsHomepageReset = true;
+    localStorage.setItem('pk_data_version', 'v7');
+  }
+  
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-  let needsReset = false;
-  if (localStorage.getItem('pk_data_version') !== 'v6') {
-    needsReset = true;
-    localStorage.setItem('pk_data_version', 'v6');
+  if (!currentProducts) {
+    needsProductsReset = true;
   }
-  if (currentProducts) {
-    try {
-      const parsed = JSON.parse(currentProducts);
-      if (!Array.isArray(parsed) || parsed.length < 31) {
-        needsReset = true;
-      }
-    } catch (e) {
-      needsReset = true;
-    }
-  }
-  if (!currentProducts || needsReset) {
+  
+  if (needsProductsReset) {
     localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
   }
   
-  if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsReset) {
+  if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
     const homeDataObj = {
       categories: initialHomeData.categories || [],
       bestSellerIds: initialHomeData.bestSellerIds || [],
