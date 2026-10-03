@@ -13,15 +13,14 @@ const STORAGE_KEYS = {
 export function initDB() {
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
   let needsReset = false;
-  if (localStorage.getItem('pk_data_version') !== 'v5') {
+  if (localStorage.getItem('pk_data_version') !== 'v6') {
     needsReset = true;
-    localStorage.setItem('pk_data_version', 'v5');
+    localStorage.setItem('pk_data_version', 'v6');
   }
   if (currentProducts) {
     try {
       const parsed = JSON.parse(currentProducts);
-      const p1 = parsed.find(p => p.id === 1);
-      if (p1 && p1.image.startsWith('http')) {
+      if (!Array.isArray(parsed) || parsed.length < 31) {
         needsReset = true;
       }
     } catch (e) {
