@@ -2,10 +2,19 @@ import React from 'react';
 import { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { whyChoose } from '../../data/homeData';
+import { getBlocks } from '../../services/db';
+import { useState, useEffect } from 'react';
 
 const iconMap = { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones };
 
 export default function WhyChoose() {
+  const [config, setConfig] = useState(null);
+  useEffect(() => {
+    setConfig(getBlocks().whyChoose || { enabled: true });
+  }, []);
+
+  if (!config || !config.enabled) return null;
+
   // Show only 3 whyChoose items on the Home page preview
   const teaserChoose = whyChoose.slice(0, 3);
 
@@ -16,8 +25,8 @@ export default function WhyChoose() {
         {/* Header */}
         <div className="flex flex-col md:flex-row items-center justify-between mb-10 gap-4">
           <div className="text-center md:text-left">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8922A] font-medium mb-2">Our Promise</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D0B0C]">Why Choose Prabhukul</h2>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8922A] font-medium mb-2">{config.subtitle || 'Our Promise'}</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D0B0C]">{config.heading || 'Why Choose Prabhukul'}</h2>
           </div>
 
           <Link

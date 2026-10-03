@@ -1,9 +1,18 @@
 import React from 'react';
 import { Leaf } from 'lucide-react';
 import { hingBenefits } from '../../data/homeData';
+import { getBlocks } from '../../services/db';
+import { useState, useEffect } from 'react';
 import benefitsImg from '../../assets/images/uploaded-hing-compound-benefits.jpg';
 
 export default function HingBenefits() {
+  const [config, setConfig] = useState(null);
+  useEffect(() => {
+    setConfig(getBlocks().hingBenefits || { enabled: true });
+  }, []);
+
+  if (!config || !config.enabled) return null;
+
   return (
     <section className="w-full py-16" id="hing-benefits">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -12,12 +21,12 @@ export default function HingBenefits() {
           {/* Left Column: Benefits Content */}
           <div className="space-y-6 text-left">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#C8922A] font-bold mb-2">The Spice Science</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#C8922A] font-bold mb-2">{config.subtitle || 'The Spice Science'}</p>
               <h2 
                 className="font-serif text-3xl sm:text-4xl font-bold text-[#3E0F12] uppercase tracking-wide"
                 style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
               >
-                Benefits of Hing
+                {config.heading || 'Benefits of Hing'}
               </h2>
               <div className="mt-3 w-16 h-[2px] bg-[#D4A64A]" />
             </div>
@@ -48,7 +57,7 @@ export default function HingBenefits() {
           <div className="flex justify-center lg:justify-end">
             <div className="relative border border-[#D4A64A]/30 p-2.5 bg-white shadow-md rounded-sm max-w-md w-full overflow-hidden group">
               <img
-                src={benefitsImg}
+                src={config.image || benefitsImg}
                 alt="Prabhukul Ideal Hing Compound Benefits"
                 className="w-full h-auto object-cover rounded-sm group-hover:scale-101 transition-transform duration-500"
               />

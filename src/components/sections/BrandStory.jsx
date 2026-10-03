@@ -83,7 +83,7 @@ export default function BrandStory() {
           {/* Right image */}
           <div className="relative flex justify-center lg:justify-end border border-[#D4A64A]/30 p-2 bg-white/90 shadow-md">
             <img
-              src={aboutContent?.storyImage || productImg}
+              src={config.image || productImg}
               alt="Prabhukul Hing Products"
               className="w-full max-w-lg max-h-[420px] object-contain"
             />

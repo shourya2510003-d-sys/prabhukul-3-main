@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { getBlocks } from '../../services/db';
 import { Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import heroBannerImg from '../../assets/images/WhatsApp Image 2026-07-14 at 02.14.07.jpeg';
 
 export default function Hero() {
+  const [config, setConfig] = useState(null);
+  useEffect(() => {
+    setConfig(getBlocks().hero || { enabled: true });
+  }, []);
+
+  if (!config || !config.enabled) return null;
+
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -40,7 +48,7 @@ export default function Hero() {
           variants={imgZoom}
         >
           <img
-            src={heroBannerImg}
+            src={config.image || heroBannerImg}
             alt="Prabhukul Hing banner"
             className="block w-full h-auto select-none pointer-events-none"
           />
@@ -59,10 +67,10 @@ export default function Hero() {
               {/* Heading */}
               <motion.h1
                 variants={itemFadeRight}
-                className="font-serif text-[clamp(2rem,3.2vw,3.25rem)] font-bold text-[#2D0B0C] leading-[1.12] tracking-tight"
+                className="font-serif text-[clamp(2rem,3.2vw,3.25rem)] font-bold text-[#2D0B0C] leading-[1.12] tracking-tight whitespace-pre-line"
                 style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
               >
-                Pure Taste.<br />Timeless Tradition.
+                {config.heading || "Pure Taste. Timeless Tradition."}
               </motion.h1>
 
               {/* Description */}
@@ -71,18 +79,17 @@ export default function Hero() {
                 className="text-[clamp(0.78rem,1.05vw,1rem)] text-[#5C534E] leading-relaxed max-w-sm"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
-                Prabhukul brings you the finest quality asafoetida and spices,
-                crafted with care and trusted for generations.
+                {config.subtitle || "Prabhukul brings you the finest quality asafoetida and spices, crafted with care and trusted for generations."}
               </motion.p>
 
               {/* Buttons */}
               <motion.div variants={itemFadeUp} className="flex flex-wrap items-center gap-3">
                 <a
-                  href="/shop"
+                  href={config.ctaLink || "/shop"}
                   className="bg-[#2D0B0C] text-white text-[11px] font-semibold tracking-widest uppercase px-7 py-3 hover:bg-[#0C1C12]/90 transition-all shadow-md"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  Shop Now
+                  {config.ctaText || "Shop Now"}
                 </a>
                 <a
                   href="/about"
@@ -114,26 +121,25 @@ export default function Hero() {
         >
           <motion.h1
             variants={itemFadeRight}
-            className="font-serif text-[2rem] sm:text-[2.4rem] font-bold text-[#2D0B0C] leading-[1.12] tracking-tight"
+            className="font-serif text-[2rem] sm:text-[2.4rem] font-bold text-[#2D0B0C] leading-[1.12] tracking-tight whitespace-pre-line"
             style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
           >
-            Pure Taste.<br />Timeless Tradition.
+            {config.heading || "Pure Taste. Timeless Tradition."}
           </motion.h1>
           <motion.p
             variants={itemFadeRight}
             className="text-sm text-[#5C534E] leading-relaxed"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            Prabhukul brings you the finest quality asafoetida and spices,
-            crafted with care and trusted for generations.
+            {config.subtitle || "Prabhukul brings you the finest quality asafoetida and spices, crafted with care and trusted for generations."}
           </motion.p>
 
           <motion.div variants={itemFadeUp} className="flex flex-wrap items-center gap-3">
             <a
-              href="/shop"
+              href={config.ctaLink || "/shop"}
               className="bg-[#2D0B0C] text-white text-[11px] font-semibold tracking-widest uppercase px-6 py-3 hover:bg-[#0C1C12]/90 transition-all shadow-md"
             >
-              Shop Now
+              {config.ctaText || "Shop Now"}
             </a>
             <a
               href="/about"
@@ -155,7 +161,7 @@ export default function Hero() {
           variants={imgZoom}
         >
           <img
-            src={heroBannerImg}
+            src={config.image || heroBannerImg}
             alt="Prabhukul Hing banner"
             className="w-full h-auto select-none pointer-events-none"
           />

@@ -59,10 +59,12 @@ export default function ShopByCategory() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8"
+          className="flex flex-wrap justify-center gap-6 sm:gap-8 max-w-6xl mx-auto"
         >
           {categories.map((cat) => (
-            <CategoryCard key={cat.id} cat={cat} />
+            <div key={cat.id} className="w-full sm:w-[calc(50%-1.5rem)] md:w-[calc(33.333%-1.5rem)] lg:w-[220px] xl:w-[240px]">
+              <CategoryCard cat={cat} />
+            </div>
           ))}
         </motion.div>
 

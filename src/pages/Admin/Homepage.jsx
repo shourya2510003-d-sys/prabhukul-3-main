@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Save, Check, RefreshCw, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { getHomeData, saveHomeData, getMedia } from '../../services/db';
+import ImageUploadInput from '../../components/admin/ImageUploadInput';
 
 export default function Homepage() {
   const [data, setData] = useState(null);
@@ -47,14 +48,14 @@ export default function Homepage() {
 
   const sectionsList = [
     { key: 'announcementBar', name: 'Announcement Bar', fields: [{ name: 'text', label: 'Announcement Banner Text', type: 'text' }] },
-    { key: 'hero', name: 'Hero Slides Banner', fields: [{ name: 'heading', label: 'Slide Heading Title', type: 'text' }, { name: 'subtitle', label: 'Slide Subtitle description', type: 'text' }] },
+    { key: 'hero', name: 'Hero Slides Banner', fields: [{ name: 'heading', label: 'Slide Heading Title', type: 'textarea' }, { name: 'subtitle', label: 'Slide Subtitle description', type: 'textarea' }, { name: 'image', label: 'Banner Image', type: 'image' }, { name: 'ctaText', label: 'Button Text', type: 'text' }, { name: 'ctaLink', label: 'Button Link', type: 'text' }] },
     { key: 'trustStatsStrip', name: 'Trust Statistics Strip', fields: [] },
     { key: 'shopByCategory', name: 'Shop by Category Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }] },
     { key: 'bestSellers', name: 'Best Sellers Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtext', type: 'text' }] },
     { key: 'promoBanners', name: 'Promotional Banners Grid', fields: [] },
-    { key: 'brandStory', name: 'About Preview (Brand Story)', fields: [{ name: 'heading', label: 'Story Header', type: 'text' }, { name: 'subtitle', label: 'Story Label', type: 'text' }] },
-    { key: 'whyChoose', name: 'Why Choose Us', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
-    { key: 'hingBenefits', name: 'Benefits of Hing Grid', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
+    { key: 'brandStory', name: 'About Preview (Brand Story)', fields: [{ name: 'heading', label: 'Story Header', type: 'text' }, { name: 'subtitle', label: 'Story Label', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
+    { key: 'whyChoose', name: 'Why Choose Us', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
+    { key: 'hingBenefits', name: 'Benefits of Hing Grid', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
     { key: 'ingredientsQuality', name: 'Ingredients & Quality Preview', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'manufacturingProcess', name: 'Manufacturing Process', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'testimonials', name: 'Customer Testimonials', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
@@ -150,12 +151,26 @@ export default function Homepage() {
                     {sec.fields.map((f) => (
                       <div key={f.name} className="space-y-1">
                         <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">{f.label}</label>
-                        <input
-                          type="text"
-                          value={blockState[f.name] || ''}
-                          onChange={(e) => handleFieldChange(sec.key, f.name, e.target.value)}
-                          className="w-full border border-[#D4A64A]/30 bg-white px-3.5 py-2.5 text-[12px] text-[#2D0B0C] placeholder-[#9E9087] focus:outline-none focus:border-[#3E0F12] rounded-sm transition-colors"
-                        />
+                        {f.type === 'image' ? (
+                          <ImageUploadInput
+                            value={blockState[f.name] || ''}
+                            onChange={(val) => handleFieldChange(sec.key, f.name, val)}
+                          />
+                        ) : f.type === 'textarea' ? (
+                          <textarea
+                            value={blockState[f.name] || ''}
+                            onChange={(e) => handleFieldChange(sec.key, f.name, e.target.value)}
+                            className="w-full border border-[#D4A64A]/30 bg-white px-3.5 py-2.5 text-[12px] text-[#2D0B0C] placeholder-[#9E9087] focus:outline-none focus:border-[#3E0F12] rounded-sm transition-colors"
+                            rows={3}
+                          />
+                        ) : (
+                          <input
+                            type="text"
+                            value={blockState[f.name] || ''}
+                            onChange={(e) => handleFieldChange(sec.key, f.name, e.target.value)}
+                            className="w-full border border-[#D4A64A]/30 bg-white px-3.5 py-2.5 text-[12px] text-[#2D0B0C] placeholder-[#9E9087] focus:outline-none focus:border-[#3E0F12] rounded-sm transition-colors"
+                          />
+                        )}
                       </div>
                     ))}
                   </div>
