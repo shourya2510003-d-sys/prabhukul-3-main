@@ -3,7 +3,7 @@ import SEO from '../../components/common/SEO';
 import { getProducts, getCategories } from '../../services/db';
 import { Star, Heart, ShoppingCart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import shopBannerImg from '../../assets/images/hero-slide-5.jpg';
+import shopBannerImg from '../../assets/images/shop-banner-new.png';
 
 export default function Shop() {
   const [products, setProducts] = useState([]);
@@ -75,11 +75,16 @@ export default function Shop() {
       />
       
       {/* Shop Page Banner */}
-      <div className="shop-banner">
+      <div className="w-full h-[250px] sm:h-[350px] md:h-[400px] lg:h-[450px] relative overflow-hidden bg-[#2D0B0C]">
         <img 
           src={shopBannerImg} 
           alt="Prabhukul Shop Banner" 
+          className="w-full h-full object-cover object-center opacity-90"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8 md:p-12">
+          <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-wider uppercase mb-2">Our Collection</h1>
+          <p className="text-[#E6B747] text-sm md:text-base tracking-widest uppercase font-medium">Authentic Hathras Hing & Spices</p>
+        </div>
       </div>
 
       {/* Compact Title & Breadcrumb */}
