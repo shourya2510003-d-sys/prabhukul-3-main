@@ -1,0 +1,104 @@
+const fs = require('fs');
+const content = `import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { getCategories, getBlocks } from '../../services/db';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: 'easeOut' },
+  },
+};
+
+export default function ShopByCategory() {
+  const [categories, setCategories] = useState([]);
+  const [config, setConfig] = useState(null);
+
+  useEffect(() => {
+    setCategories(getCategories());
+    setConfig(getBlocks().shopByCategory || { enabled: true, heading: 'Shop by Category', subtitle: 'Explore' });
+  }, []);
+
+  if (!config || !config.enabled) return null;
+
+  return (
+    <section className="w-full bg-[#F8F3EA] py-10 md:py-[60px] lg:py-20" id="shop-by-category">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section header */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          className="text-center mb-10"
+        >
+          <span className="text-[10px] font-sans uppercase tracking-[0.3em] text-[#C8922A] font-semibold block mb-1.5">
+            ✦ {config.subtitle || 'Explore'} ✦
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D0B0C] tracking-wide uppercase">
+            {config.heading || 'Shop by Category'}
+          </h2>
+          <div className="w-12 h-[2px] bg-[#D4A64A] mx-auto mt-3 mb-3" />
+        </motion.div>
+
+        {/* Categories Grid */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8"
+        >
+          {categories.map((cat) => (
+            <CategoryCard key={cat.id} cat={cat} />
+          ))}
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
+
+function CategoryCard({ cat }) {
+  return (
+    <motion.div variants={cardVariants}>
+      <Link
+        to={cat.slug}
+        className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 ease-out hover:-translate-y-2 h-full"
+      >
+        {/* Full-fit image container */}
+        <div className="w-full aspect-square overflow-hidden relative bg-[#FAF6F0]">
+          <img
+            src={cat.image}
+            alt={cat.name}
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
+        </div>
+        
+        {/* Text Area */}
+        <div className="bg-white py-5 text-center flex-grow flex items-center justify-center">
+          <span className="font-serif text-[14px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors duration-300 uppercase tracking-widest block">
+            {cat.name}
+          </span>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+`;
+fs.writeFileSync('src/components/sections/ShopByCategory.jsx', content);
+console.log('Patched ShopByCategory.jsx');
