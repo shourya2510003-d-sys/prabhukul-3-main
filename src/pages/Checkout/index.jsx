@@ -18,7 +18,23 @@ export default function Checkout() {
     setCartItems(items);
   }, []);
 
-  const totalAmount = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+  const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+
+  let deliveryFee = 0;
+  if (subtotal > 399) {
+    deliveryFee = 0;
+  } else {
+    const stateName = formData.state?.toLowerCase().trim() || '';
+    if (stateName === 'uttar pradesh' || stateName === 'up') {
+      deliveryFee = 79;
+    } else if (stateName) {
+      deliveryFee = 149;
+    } else {
+      deliveryFee = 0; // Don't show until state is entered
+    }
+  }
+
+  const totalAmount = subtotal + deliveryFee;
 
   // Load Razorpay Script
   useEffect(() => {
@@ -34,43 +50,16 @@ export default function Checkout() {
     setLoading(true);
 
     try {
-      // 1. Create order on backend
-      const orderRes = await fetch('http://localhost:4000/api/payment/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: totalAmount,
-          customerDetails: formData
-        })
-      });
-      const orderData = await orderRes.json();
-
-      if (!orderData.orderId) throw new Error('Failed to create order');
-
-      // 2. Initialize Razorpay (mock or real depending on backend keys)
-      // Note: If you put real keys in .env, razorpayOrderId will be a real Razorpay ID like `order_IXxxx`.
-      // The `key` below should be passed from the backend in a real scenario, or hardcoded for the frontend.
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_mock_key', 
-        amount: orderData.amount, // in paise
-        currency: orderData.currency,
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_1DP5mmOlF5G5ag', 
+        amount: totalAmount * 100, 
+        currency: 'INR',
         name: 'Prabhukul Heritage',
         description: 'Payment for your spices',
-        order_id: orderData.orderId.startsWith('order_') ? orderData.orderId : undefined, // Razorpay requires valid order ID
-        handler: async function (response) {
-          // 3. Verify payment on backend
-          await fetch('http://localhost:4000/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              razorpay_payment_id: response.razorpay_payment_id || 'mock_payment_id',
-              razorpay_order_id: response.razorpay_order_id || orderData.orderId,
-              razorpay_signature: response.razorpay_signature || 'mock_signature',
-              dbOrderId: orderData.dbOrderId
-            })
-          });
+        handler: function (response) {
           clearCart();
           setSuccess(true);
+          window.scrollTo(0,0);
         },
         prefill: {
           name: formData.name,
@@ -80,19 +69,15 @@ export default function Checkout() {
         theme: { color: '#8D1B1C' }
       };
 
-      // Mock flow if we know it's a mock order ID
-      if (!orderData.orderId.includes('rzp')) {
-          // Simulate payment success directly for demonstration
-          setTimeout(() => options.handler({}), 1500);
-      } else {
-        const rzp = new window.Razorpay(options);
-        rzp.open();
-      }
-
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response){
+         alert(response.error.description);
+         setLoading(false);
+      });
+      rzp.open();
     } catch (error) {
       console.error(error);
-      alert('Payment initialization failed. Is the backend running?');
-    } finally {
+      alert('Payment initialization failed.');
       setLoading(false);
     }
   };
@@ -178,8 +163,8 @@ export default function Checkout() {
             </div>
             
             <div className="space-y-2 text-sm text-gray-600">
-              <div className="flex justify-between"><p>Subtotal</p><p>₹{totalAmount.toLocaleString('en-IN')}</p></div>
-              <div className="flex justify-between"><p>Shipping (Shadowfax)</p><p className="text-green-600">Free</p></div>
+              <div className="flex justify-between"><p>Subtotal</p><p>₹{subtotal.toLocaleString('en-IN')}</p></div>
+              <div className="flex justify-between"><p>Shipping</p><p className={deliveryFee === 0 && subtotal > 399 ? "text-green-600" : ""}>{deliveryFee === 0 ? (subtotal > 399 ? "Free" : "Calculated at next step") : `₹${deliveryFee}`}</p></div>
             </div>
             
             <div className="flex justify-between items-center mt-6 pt-6 border-t font-bold text-xl text-[#2D0B0C]">

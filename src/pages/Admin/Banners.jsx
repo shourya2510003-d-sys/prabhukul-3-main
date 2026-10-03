@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ImageUploadInput from '../../components/admin/ImageUploadInput';
 import { Save, Check, AlertCircle, Edit2, Plus, Trash2 } from 'lucide-react';
 import { getHomeData, saveHomeData, getMedia } from '../../services/db';
 
@@ -273,26 +274,12 @@ export default function Banners() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Image Selector *</label>
-                  <select
-                    value={formFields.image}
-                    onChange={(e) => setFormFields({ ...formFields, image: e.target.value })}
-                    className="w-full border border-[#D4A64A]/30 px-3 py-2 text-[12px] text-[#2D0B0C] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
-                  >
-                    {media.map((m) => (
-                      <option key={m.id} value={m.url}>{m.name}</option>
-                    ))}
-                  </select>
-                  <div className="mt-3 flex items-center gap-3">
-                    <div className="w-14 h-14 border border-[#E8DDD0] bg-white p-1 overflow-hidden flex items-center justify-center">
-                      <img src={formFields.image} alt="Preview" className="max-h-full max-w-full object-contain" />
-                    </div>
-                    <p className="text-[10px] text-gray-500">Preview matches selection.</p>
-                  </div>
+                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Image *</label>
+                  <ImageUploadInput value={formFields.image} onChange={(val) => setFormFields({ ...formFields, image: val })} />
                 </div>
               </div>
-
             </div>
+
 
             <div className="pt-4 border-t border-[#FAF6F0] flex items-center justify-end gap-3">
               <button
