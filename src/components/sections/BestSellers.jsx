@@ -60,9 +60,27 @@ const singleImageVariants = {
 
 export default function BestSellers() {
   const [config, setConfig] = useState(null);
+  const [videoDataUrl, setVideoDataUrl] = useState('');
 
   useEffect(() => {
-    setConfig(getBlocks().bestSellers || { enabled: true, heading: 'Best Sellers', subtitle: 'Our Bestsellers' });
+    const data = getBlocks().bestSellers || { enabled: true, heading: 'Best Sellers', subtitle: 'Our Bestsellers' };
+    setConfig(data);
+    
+    if (data.videoUrl && data.videoUrl.startsWith('idb://')) {
+      const key = data.videoUrl.replace('idb://', '');
+      const request = indexedDB.open('PrabhukulDB', 1);
+      request.onsuccess = (e) => {
+        const db = e.target.result;
+        if (db.objectStoreNames.contains('videos')) {
+          const tx = db.transaction('videos', 'readonly');
+          const store = tx.objectStore('videos');
+          const getReq = store.get(key);
+          getReq.onsuccess = () => {
+            if (getReq.result) setVideoDataUrl(getReq.result);
+          };
+        }
+      };
+    }
   }, []);
 
   if (!config || !config.enabled) return null;

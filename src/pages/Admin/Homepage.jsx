@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Save, Check, RefreshCw, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { getHomeData, saveHomeData, getMedia } from '../../services/db';
 import ImageUploadInput from '../../components/admin/ImageUploadInput';
+import VideoUploadInput from '../../components/admin/VideoUploadInput';
 
 export default function Homepage() {
   const [data, setData] = useState(null);
@@ -51,7 +52,7 @@ export default function Homepage() {
     { key: 'hero', name: 'Hero Slides Banner', fields: [{ name: 'heading', label: 'Slide Heading Title', type: 'textarea' }, { name: 'subtitle', label: 'Slide Subtitle description', type: 'textarea' }, { name: 'image', label: 'Banner Image', type: 'image' }, { name: 'ctaText', label: 'Button Text', type: 'text' }, { name: 'ctaLink', label: 'Button Link', type: 'text' }] },
     { key: 'trustStatsStrip', name: 'Trust Statistics Strip', fields: [] },
     { key: 'shopByCategory', name: 'Shop by Category Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }] },
-    { key: 'bestSellers', name: 'Best Sellers Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtext', type: 'text' }, { name: 'videoUrl', label: 'Video URL (.mp4 or YouTube link)', type: 'text' }] },
+    { key: 'bestSellers', name: 'Best Sellers Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtext', type: 'text' }, { name: 'videoUrl', label: 'Video Upload (.mp4 or YouTube link)', type: 'video' }] },
     { key: 'promoBanners', name: 'Promotional Banners Grid', fields: [] },
     { key: 'brandStory', name: 'About Preview (Brand Story)', fields: [{ name: 'heading', label: 'Story Header', type: 'text' }, { name: 'subtitle', label: 'Story Label', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
     { key: 'whyChoose', name: 'Why Choose Us', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
@@ -151,7 +152,12 @@ export default function Homepage() {
                     {sec.fields.map((f) => (
                       <div key={f.name} className="space-y-1">
                         <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">{f.label}</label>
-                        {f.type === 'image' ? (
+                        {f.type === 'video' ? (
+                          <VideoUploadInput
+                            value={blockState[f.name] || ''}
+                            onChange={(val) => handleFieldChange(sec.key, f.name, val)}
+                          />
+                        ) : f.type === 'image' ? (
                           <ImageUploadInput
                             value={blockState[f.name] || ''}
                             onChange={(val) => handleFieldChange(sec.key, f.name, val)}
