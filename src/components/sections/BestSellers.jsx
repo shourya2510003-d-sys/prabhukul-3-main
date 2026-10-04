@@ -147,7 +147,7 @@ export default function BestSellers() {
             className="lg:col-span-7 flex justify-center items-center w-full"
             variants={fadeUpVariants}
           >
-            <div className="relative w-full aspect-video md:aspect-[4/3] lg:aspect-video rounded-2xl overflow-hidden shadow-2xl border border-black/5 bg-[#2D0B0C]">
+            <div className="relative w-full aspect-video md:aspect-[4/3] mt-8 lg:mt-0 lg:aspect-video rounded-2xl overflow-hidden shadow-2xl border border-black/5 bg-[#2D0B0C]">
               {(videoDataUrl || (config.videoUrl && !config.videoUrl.startsWith('idb://'))) ? (
                 <>
                   <video 

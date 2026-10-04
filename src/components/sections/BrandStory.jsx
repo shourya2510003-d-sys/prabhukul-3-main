@@ -27,17 +27,8 @@ export default function BrandStory() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-          {/* Right image */}
-          <div className="relative flex justify-center w-full h-[300px] md:h-[420px] rounded-xl overflow-hidden shadow-lg border border-black/5">
-            <img
-              src={config.image || productImg}
-              alt="Prabhukul Hing Products"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
           {/* Left Text Block */}
-          <div className="space-y-6">
+          <div className="space-y-6 order-1 lg:order-2">
             <div className="flex items-center gap-2">
               <span className="text-[#C8922A] text-sm">✦</span>
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#C8922A] font-semibold">{config.subtitle || 'About Prabhukul'}</p>
@@ -67,7 +58,7 @@ export default function BrandStory() {
             </p>
 
             {/* Trust pillars strip (20-30% preview helper) */}
-            <div className="grid grid-cols-4 gap-3 bg-white border border-black/[0.05] px-4 py-4 rounded-sm shadow-sm">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-3 bg-white border border-black/[0.05] px-4 py-4 rounded-sm shadow-sm">
               {trustPillars.map(({ icon: Icon, label, sub }) => (
                 <div key={label} className="flex flex-col items-center text-center gap-1.5">
                   <div className="w-8 h-8 rounded-full bg-[#163728]/8 border border-[#163728]/15 flex items-center justify-center">
@@ -87,6 +78,15 @@ export default function BrandStory() {
                 Read More <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
+          </div>
+
+          {/* Right image */}
+          <div className="relative flex justify-center w-full h-[300px] md:h-[420px] rounded-xl overflow-hidden shadow-lg border border-black/5 order-2 lg:order-1 mt-6 lg:mt-0">
+            <img
+              src={config.image || productImg}
+              alt="Prabhukul Hing Products"
+              className="w-full h-full object-cover"
+            />
           </div>
 
         </div>

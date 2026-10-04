@@ -37,7 +37,7 @@ export default function TrustStatsStrip() {
       <div className="absolute inset-x-0 bottom-0.5 h-[1px] bg-[#E6B747]/30" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-[#E6B747]/20">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-y-8 gap-x-2 md:gap-4 md:divide-x divide-[#E6B747]/20">
           {stats.map((item, index) => {
             const Icon = item.icon;
             return (
@@ -54,10 +54,10 @@ export default function TrustStatsStrip() {
                 
                 {/* Stats Info */}
                 <div className="flex flex-col">
-                  <span className="font-serif text-lg md:text-xl font-bold text-[#E6B747] tracking-wide leading-tight">
+                  <span className="font-serif text-base md:text-xl font-bold text-[#E6B747] tracking-wide leading-tight">
                     {item.value}
                   </span>
-                  <span className="font-sans text-[10px] md:text-[11px] uppercase tracking-widest text-gray-300 font-medium leading-tight mt-0.5">
+                  <span className="font-sans text-[8px] md:text-[11px] uppercase tracking-widest text-gray-300 font-medium leading-tight mt-0.5">
                     {item.label}
                   </span>
                 </div>
