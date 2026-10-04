@@ -46,6 +46,13 @@ function SidebarLink({ item, isActive }) {
 }
 
 export default function AdminLayout() {
+  const [, setSyncTick] = useState(0);
+  useEffect(() => {
+    const handleSync = () => setSyncTick(t => t + 1);
+    window.addEventListener('pk_data_updated', handleSync);
+    return () => window.removeEventListener('pk_data_updated', handleSync);
+  }, []);
+  
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -188,7 +195,7 @@ export default function AdminLayout() {
         {/* Page content */}
         <main className="flex-1 p-5 lg:p-7 overflow-y-auto">
           <div className="max-w-[1400px] mx-auto">
-            <Outlet />
+            <Outlet key={syncTick} />
           </div>
         </main>
       </div>

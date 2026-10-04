@@ -1,3 +1,4 @@
+import { initFirebaseSync, pushToFirebase } from './firebase';
 import { products as initialProducts } from '../data/catalog';
 import * as initialHomeData from '../data/homeData';
 import { galleryMedia } from '../data/galleryData';
@@ -203,6 +204,7 @@ export function initDB() {
     shrinkLocalStorageImages();
     migrateStorageToIDB();
     initImageInterceptor();
+    initFirebaseSync();
   }
 
   let needsProductsReset = false;
