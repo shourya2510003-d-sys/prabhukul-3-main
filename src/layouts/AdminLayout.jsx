@@ -46,7 +46,7 @@ function SidebarLink({ item, isActive }) {
 }
 
 export default function AdminLayout() {
-  const [, setSyncTick] = useState(0);
+  const [syncTick, setSyncTick] = useState(0);
   useEffect(() => {
     const handleSync = () => setSyncTick(t => t + 1);
     window.addEventListener('pk_data_updated', handleSync);

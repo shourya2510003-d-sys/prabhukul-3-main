@@ -6,7 +6,7 @@ import ScrollToTop from '../components/common/ScrollToTop';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 
 export default function RootLayout() {
-  const [, setSyncTick] = useState(0);
+  const [syncTick, setSyncTick] = useState(0);
   useEffect(() => {
     const handleSync = () => setSyncTick(t => t + 1);
     window.addEventListener('pk_data_updated', handleSync);
