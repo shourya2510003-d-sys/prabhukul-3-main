@@ -20,11 +20,11 @@ export default function ImageUploadInput({ value, onChange }) {
       reader.onerror = () => reject(new Error("Failed to read file"));
       reader.onload = (e) => {
         const img = new Image();
-        img.onerror = () => reject(new Error("Invalid image format"));
+        img.onerror = () => reject(new Error("Invalid image format. Note: HEIC (iPhone) is not supported, use JPG/PNG."));
         img.onload = () => {
           try {
             const canvas = document.createElement('canvas');
-            const MAX_SIZE = 600;
+            const MAX_SIZE = 500; // Smaller size for safer localStorage fallback
             let width = img.width;
             let height = img.height;
 
@@ -45,7 +45,7 @@ export default function ImageUploadInput({ value, onChange }) {
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.7); 
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.6); 
             resolve({ dataUrl, size: Math.round(dataUrl.length / 1024) + ' KB' });
           } catch(err) {
             reject(err);
@@ -57,29 +57,10 @@ export default function ImageUploadInput({ value, onChange }) {
     });
   };
 
-  const handleFileChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploading(true);
-    const timeout = setTimeout(() => {
-      clearTimeout(timeout); setUploading(false);
-      alert('Upload timed out! The browser database is busy or blocked (e.g. Incognito mode). Please refresh or close other tabs.');
-    }, 15000);
-    try {
-      const { dataUrl, size } = await processImage(file);
-      
-      // Save directly to IDB to bypass Quota issues permanently
+  const saveToIDB = (dataUrl) => {
+    return new Promise((resolve, reject) => {
       const request = indexedDB.open('PrabhukulDB', 1);
-      request.onerror = (ev) => {
-        console.error("IndexedDB Open Error:", ev);
-        // Fallback: Just return base64 if IDB is blocked (like in Incognito)
-        const mediaItem = { name: file.name, url: dataUrl, type: 'image/jpeg', size: size, alt: file.name };
-        try { uploadMedia(mediaItem); } catch(e) {}
-        onChange(dataUrl);
-        clearTimeout(timeout); setUploading(false);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-      };
+      request.onerror = () => reject(new Error("IDB Open Error"));
       request.onupgradeneeded = (ev) => {
         if (!ev.target.result.objectStoreNames.contains('images')) ev.target.result.createObjectStore('images');
         if (!ev.target.result.objectStoreNames.contains('videos')) ev.target.result.createObjectStore('videos');
@@ -87,51 +68,64 @@ export default function ImageUploadInput({ value, onChange }) {
       request.onsuccess = (ev) => {
         const db = ev.target.result;
         const tx = db.transaction('images', 'readwrite');
+        tx.onerror = () => reject(new Error("IDB Tx Error"));
         const key = 'img_' + Math.random().toString(36).substring(2,10) + Date.now();
         tx.objectStore('images').put(dataUrl, key);
-        tx.oncomplete = () => {
-          try {
-            const finalUrl = 'idb://' + key;
-            
-            // Only pass tiny reference to Media Library & Form
-            const mediaItem = {
-              name: file.name,
-              url: finalUrl,
-              type: 'image/jpeg',
-              size: size,
-              alt: file.name
-            };
-            
-            // This might throw QuotaExceededError if localStorage is inexplicably full
-            try {
-              uploadMedia(mediaItem);
-            } catch (mediaErr) {
-              console.warn('Failed to add to media library due to quota, but image is still saved to IDB', mediaErr);
-              // We can still proceed because IDB saved the image!
-            }
-            
-            onChange(finalUrl);
-            
-            if (showLibrary) setLibraryMedia(getMedia());
-          } catch (innerErr) {
-            console.error('Error in oncomplete:', innerErr);
-            alert('An error occurred while finalizing the upload.');
-          } finally {
-            clearTimeout(timeout); setUploading(false);
-            if (fileInputRef.current) fileInputRef.current.value = '';
-          }
-        };
-        
-        tx.onerror = (err) => {
-          console.error('IDB Transaction Error:', err);
-          alert('Failed to save image to IndexedDB. Device storage might be full.');
-          clearTimeout(timeout); setUploading(false);
-        };
+        tx.oncomplete = () => resolve('idb://' + key);
       };
-    } catch (err) {
-      console.error('Error processing image', err);
-      alert('Failed to process image. It might be too large or corrupted.');
-      clearTimeout(timeout); setUploading(false);
+    });
+  };
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploading(true);
+    let finalUrl = '';
+    let finalSize = '';
+    
+    try {
+      // 1. Process Image (with 8s timeout)
+      const { dataUrl, size } = await Promise.race([
+        processImage(file),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('IMAGE_PROCESS_TIMEOUT')), 8000))
+      ]);
+      
+      finalUrl = dataUrl;
+      finalSize = size;
+      
+      // 2. Try IDB (with 2s timeout fallback)
+      try {
+        finalUrl = await Promise.race([
+          saveToIDB(dataUrl),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('IDB_TIMEOUT')), 2000))
+        ]);
+      } catch(idbErr) {
+        console.warn('IDB failed or timed out, falling back to base64', idbErr);
+      }
+      
+      // 3. Save to media library and update form
+      const mediaItem = { name: file.name, url: finalUrl, type: 'image/jpeg', size: finalSize, alt: file.name };
+      try { 
+        uploadMedia(mediaItem); 
+      } catch(mediaErr) { 
+        console.warn('Media library full', mediaErr); 
+      }
+      
+      onChange(finalUrl);
+      if (showLibrary) setLibraryMedia(getMedia());
+      
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      
+    } catch(err) {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      if (err.message === 'IMAGE_PROCESS_TIMEOUT') {
+        alert("Image processing timed out! If you are uploading an iPhone HEIC image, please convert it to JPG/PNG first.");
+      } else {
+        alert("Upload Failed: " + err.message);
+      }
     }
   };
 
