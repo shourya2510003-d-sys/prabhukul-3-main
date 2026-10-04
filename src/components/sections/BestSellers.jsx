@@ -141,75 +141,27 @@ export default function BestSellers() {
             </motion.div>
           </motion.div>
 
-          {/* Right Image Composition (55% on desktop -> col-span-7) */}
+          {/* Right Video Composition (55% on desktop -> col-span-7) */}
           <motion.div 
             className="lg:col-span-7 flex justify-center items-center w-full"
-            variants={imageCompositionVariants}
+            variants={fadeUpVariants}
           >
-            {/* Aspect container to maintain responsive proportions */}
-            <div className="relative w-full aspect-[1.45] max-w-[500px] sm:max-w-[580px] lg:max-w-[620px] min-h-[260px] sm:min-h-[340px]">
-              
-              {/* 1. Background/Lifestyle image (bottom-left, z-0) */}
-              <motion.div 
-                className="absolute left-0 bottom-0 w-[42%] h-[54%] rounded-[12px] overflow-hidden border border-black/[0.05] shadow-sm z-0 group"
-                variants={singleImageVariants}
-                whileHover={{ y: -3, scale: 1.02, transition: { duration: 0.25 } }}
-              >
-                <img 
-                  src={bgImage} 
-                  alt="Traditional Sourcing Scent"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            <div className="relative w-full aspect-video md:aspect-[4/3] lg:aspect-video rounded-2xl overflow-hidden shadow-2xl border border-black/5 bg-[#2D0B0C]">
+              {(videoDataUrl || (config.videoUrl && !config.videoUrl.startsWith('idb://'))) ? (
+                <video 
+                  src={videoDataUrl || config.videoUrl} 
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                 />
-              </motion.div>
-
-              {/* 2. Tall Featured Product Box (center-left, z-20) */}
-              <motion.div 
-                className="absolute left-[18%] top-[4%] w-[44%] h-[68%] bg-white border border-black/[0.05] rounded-[14px] p-4 sm:p-5 shadow-md z-20 group flex items-center justify-center cursor-pointer"
-                variants={singleImageVariants}
-                whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.25 } }}
-              >
-                <Link to="/product/14" className="w-full h-full flex items-center justify-center">
-                  <img 
-                    src={product1} 
-                    alt="Prabhukul Prime Compound Hing"
-                    className="max-w-full max-h-full w-auto h-auto object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </Link>
-              </motion.div>
-
-              {/* 3. Supporting Product Box slightly behind (top-right, z-10) */}
-              <motion.div 
-                className="absolute right-[15%] top-0 w-[32%] h-[42%] bg-white border border-black/[0.05] rounded-[14px] p-3 shadow-sm z-10 group flex items-center justify-center cursor-pointer"
-                variants={singleImageVariants}
-                whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.25 } }}
-              >
-                <Link to="/product/8" className="w-full h-full flex items-center justify-center">
-                  <img 
-                    src={product2} 
-                    alt="Prabhukul Choice Compound Hing"
-                    className="max-w-full max-h-full w-auto h-auto object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </Link>
-              </motion.div>
-
-              {/* 4. Medium Overlapping Product Box (bottom-right, z-30) */}
-              <motion.div 
-                className="absolute right-0 bottom-[4%] w-[38%] h-[50%] bg-white border border-black/[0.05] rounded-[14px] p-3 sm:p-4 shadow-lg z-30 group flex items-center justify-center cursor-pointer"
-                variants={singleImageVariants}
-                whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.25 } }}
-              >
-                <Link to="/product/1" className="w-full h-full flex items-center justify-center">
-                  <img 
-                    src={product3} 
-                    alt="Pure Hing Matki"
-                    className="max-w-full max-h-full w-auto h-auto object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </Link>
-              </motion.div>
-
+              ) : (
+                <div className="w-full h-full bg-[#E5DCCF] flex flex-col gap-3 items-center justify-center text-[#5C534E]">
+                   <span className="opacity-60 text-sm font-semibold tracking-wider uppercase">Video Area</span>
+                   <span className="opacity-40 text-xs text-center px-6">Upload a video in Admin Homepage to replace this placeholder.</span>
+                </div>
+              )}
             </div>
           </motion.div>
 
