@@ -19,6 +19,7 @@ import BlogSection from '../../components/sections/BlogSection';
 import FinalCTA from '../../components/sections/FinalCTA';
 import ContactPreview from '../../components/sections/ContactPreview';
 import Newsletter from '../../components/sections/Newsletter';
+import SocialFeed from '../../components/sections/SocialFeed';
 import { getBlocks, getAdminSettings } from '../../services/db';
 
 export default function Home() {
@@ -123,6 +124,9 @@ export default function Home() {
       )}
 
       {/* 18. Newsletter */}
+      {/* Social Feed */}
+      <ScrollReveal><SocialFeed /></ScrollReveal>
+
       {blocks.newsletter?.enabled && (
         <ScrollReveal><Newsletter /></ScrollReveal>
       )}
