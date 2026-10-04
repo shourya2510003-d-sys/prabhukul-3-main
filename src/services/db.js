@@ -119,9 +119,17 @@ export function initDB() {
   isInitialized = true;
   
   if (typeof window !== 'undefined') {
+    // Aggressive cleanup of old keys to free up localStorage quota
+    try {
+      localStorage.removeItem('pk_products');
+      localStorage.removeItem('pk_media');
+      localStorage.removeItem('pk_test');
+    } catch(e) {}
+    
     migrateStorageToIDB();
     initImageInterceptor();
   }
+
 
   let needsProductsReset = false;
   let needsHomepageReset = false;
