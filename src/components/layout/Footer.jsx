@@ -105,13 +105,18 @@ export default function Footer() {
             </ul>
             <h4 className="text-white text-[11px] font-bold tracking-widest uppercase mt-6 mb-4">Support</h4>
             <ul className="space-y-2">
-              {footerData.support.map((link) => (
-                <li key={link.label}>
-                  <Link to={link.href} className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/faq" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">FAQs</Link>
+              </li>
+              <li>
+                <Link to="/shipping-policy" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">Shipping Policy</Link>
+              </li>
+              <li>
+                <Link to="/terms-of-service" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">Terms of Service</Link>
+              </li>
+              <li>
+                <Link to="/return-and-refund-policy" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">Return & Refund Policy</Link>
+              </li>
             </ul>
           </div>
 

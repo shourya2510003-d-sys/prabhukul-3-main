@@ -16,6 +16,10 @@ import FAQ from '../pages/FAQ';
 import Privacy from '../pages/Privacy';
 import Terms from '../pages/Privacy/Terms';
 import NotFound from '../pages/NotFound';
+import ShippingPolicy from '../pages/Policies/ShippingPolicy';
+import TermsOfService from '../pages/Policies/TermsOfService';
+import ReturnRefundPolicy from '../pages/Policies/ReturnRefundPolicy';
+
 import Checkout from '../pages/Checkout/index.jsx';
 
 import AdminLayout from '../layouts/AdminLayout';
@@ -109,6 +113,18 @@ export const router = createBrowserRouter([
       {
         path: 'terms',
         element: <Terms />,
+      },
+      {
+        path: 'shipping-policy',
+        element: <ShippingPolicy />,
+      },
+      {
+        path: 'terms-of-service',
+        element: <TermsOfService />,
+      },
+      {
+        path: 'return-and-refund-policy',
+        element: <ReturnRefundPolicy />,
       },
       {
         path: 'checkout',
