@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getBlocks } from '../../services/db';
 
@@ -61,6 +61,7 @@ const singleImageVariants = {
 export default function BestSellers() {
   const [config, setConfig] = useState(null);
   const [videoDataUrl, setVideoDataUrl] = useState('');
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const data = getBlocks().bestSellers || { enabled: true, heading: 'Best Sellers', subtitle: 'Our Bestsellers' };
@@ -148,14 +149,23 @@ export default function BestSellers() {
           >
             <div className="relative w-full aspect-video md:aspect-[4/3] lg:aspect-video rounded-2xl overflow-hidden shadow-2xl border border-black/5 bg-[#2D0B0C]">
               {(videoDataUrl || (config.videoUrl && !config.videoUrl.startsWith('idb://'))) ? (
-                <video 
-                  src={videoDataUrl || config.videoUrl} 
-                  className="w-full h-full object-cover"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                />
+                <>
+                  <video 
+                    src={videoDataUrl || config.videoUrl} 
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    loop
+                    muted={isMuted}
+                    playsInline
+                  />
+                  <button 
+                    onClick={() => setIsMuted(!isMuted)}
+                    className="absolute bottom-4 right-4 bg-black/50 hover:bg-black/70 text-white p-2.5 rounded-full backdrop-blur-sm transition-all shadow-md z-10"
+                    aria-label="Toggle Mute"
+                  >
+                    {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                  </button>
+                </>
               ) : (
                 <div className="w-full h-full bg-[#E5DCCF] flex flex-col gap-3 items-center justify-center text-[#5C534E]">
                    <span className="opacity-60 text-sm font-semibold tracking-wider uppercase">Video Area</span>
