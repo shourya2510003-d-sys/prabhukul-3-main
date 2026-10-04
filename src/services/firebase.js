@@ -34,17 +34,48 @@ export function initFirebaseSync() {
 
   const syncDoc = (collectionPath, docId, localKey, dataWrapperKey) => {
     onSnapshot(doc(db, collectionPath, docId), (docSnap) => {
+      const localDataRaw = localStorage.getItem(localKey);
+      
+      const doSeed = () => {
+        if (localDataRaw && localDataRaw.length > 20) { // Has real data
+          try {
+            const parsed = JSON.parse(localDataRaw);
+            // Dont seed if local data is just an empty array/object
+            if (Array.isArray(parsed) && parsed.length === 0) return;
+            if (Object.keys(parsed).length === 0 && parsed.constructor === Object) return;
+            
+            pushToFirebase(collectionPath, docId, dataWrapperKey, parsed);
+            console.log(`Successfully seeded existing local ${localKey} to Firebase cloud!`);
+          } catch(e) {}
+        }
+      };
+
       if (docSnap.exists()) {
-        isSyncingFromServer = true;
         const data = docSnap.data();
         const payload = dataWrapperKey ? data[dataWrapperKey] : data;
+        
+        // Critical protection: If cloud has an empty array/object, but local has REAL data,
+        // it means another empty device initialized the cloud. We must override it with our real local data!
+        let isCloudEmpty = false;
+        if (!payload) isCloudEmpty = true;
+        else if (Array.isArray(payload) && payload.length <= 1) isCloudEmpty = true;
+        else if (Object.keys(payload).length === 0) isCloudEmpty = true;
+        
+        if (isCloudEmpty && localDataRaw && localDataRaw.length > 500) {
+           console.warn(`Cloud ${localKey} is empty, but local has data. Pushing local to cloud!`);
+           doSeed();
+           return;
+        }
+
+        isSyncingFromServer = true;
         localStorage.setItem(localKey, JSON.stringify(payload));
         window.dispatchEvent(new Event('pk_data_updated'));
         
-        // Let the current execution stack finish before releasing the lock
         setTimeout(() => {
           isSyncingFromServer = false;
         }, 100);
+      } else {
+        doSeed();
       }
     });
   };
