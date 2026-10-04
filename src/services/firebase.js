@@ -94,5 +94,6 @@ export async function pushToFirebase(collectionPath, docId, dataWrapperKey, payl
     await setDoc(doc(db, collectionPath, docId), data, { merge: true });
   } catch (error) {
     console.error("Firebase sync failed:", error);
+    throw error; // Throw it so the UI can alert the user
   }
 }
