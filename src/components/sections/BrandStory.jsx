@@ -27,6 +27,15 @@ export default function BrandStory() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
+          {/* Right image */}
+          <div className="relative flex justify-center w-full h-[300px] md:h-[420px] rounded-xl overflow-hidden shadow-lg border border-black/5">
+            <img
+              src={config.image || productImg}
+              alt="Prabhukul Hing Products"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
           {/* Left Text Block */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
@@ -78,15 +87,6 @@ export default function BrandStory() {
                 Read More <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </div>
-
-          {/* Right image */}
-          <div className="relative flex justify-center w-full h-[300px] md:h-[420px] rounded-xl overflow-hidden shadow-lg border border-black/5">
-            <img
-              src={config.image || productImg}
-              alt="Prabhukul Hing Products"
-              className="w-full h-full object-cover"
-            />
           </div>
 
         </div>
