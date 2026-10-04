@@ -525,3 +525,26 @@ export function saveAdminSettings(settings) {
   data.settings = settings;
   saveHomeData(data);
 }
+
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pk_force_sync', async () => {
+    console.log("Forcing manual sync to Firebase...");
+    try {
+      const p = localStorage.getItem('pk_products_v2');
+      if (p) await pushToFirebase("prabhukul", "products", "items", JSON.parse(p));
+      
+      const h = localStorage.getItem('pk_homepage');
+      if (h) await pushToFirebase("prabhukul", "homepage", "data", JSON.parse(h));
+      
+      const m = localStorage.getItem('pk_media_v2');
+      if (m) await pushToFirebase("prabhukul", "media", "items", JSON.parse(m));
+      
+      console.log("Manual sync completed!");
+      alert("Manual Sync to Firebase Completed Successfully!");
+    } catch(err) {
+      console.error("Force sync failed", err);
+      alert("Force sync failed: " + err.message);
+    }
+  });
+}
