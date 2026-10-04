@@ -15,35 +15,41 @@ export default function ImageUploadInput({ value, onChange }) {
   }, [showLibrary]);
 
   const processImage = (file) => {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Failed to read file"));
       reader.onload = (e) => {
         const img = new Image();
+        img.onerror = () => reject(new Error("Invalid image format"));
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const MAX_SIZE = 600; // Safe size for localStorage
-          let width = img.width;
-          let height = img.height;
+          try {
+            const canvas = document.createElement('canvas');
+            const MAX_SIZE = 600;
+            let width = img.width;
+            let height = img.height;
 
-          if (width > height) {
-            if (width > MAX_SIZE) {
-              height *= MAX_SIZE / width;
-              width = MAX_SIZE;
+            if (width > height) {
+              if (width > MAX_SIZE) {
+                height *= MAX_SIZE / width;
+                width = MAX_SIZE;
+              }
+            } else {
+              if (height > MAX_SIZE) {
+                width *= MAX_SIZE / height;
+                height = MAX_SIZE;
+              }
             }
-          } else {
-            if (height > MAX_SIZE) {
-              width *= MAX_SIZE / height;
-              height = MAX_SIZE;
-            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7); 
+            resolve({ dataUrl, size: Math.round(dataUrl.length / 1024) + ' KB' });
+          } catch(err) {
+            reject(err);
           }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.7); 
-          resolve({ dataUrl, size: Math.round(dataUrl.length / 1024) + ' KB' });
         };
         img.src = e.target.result;
       };
@@ -56,11 +62,24 @@ export default function ImageUploadInput({ value, onChange }) {
     if (!file) return;
 
     setUploading(true);
+    const timeout = setTimeout(() => {
+      clearTimeout(timeout); setUploading(false);
+      alert('Upload timed out! The browser database is busy or blocked (e.g. Incognito mode). Please refresh or close other tabs.');
+    }, 15000);
     try {
       const { dataUrl, size } = await processImage(file);
       
       // Save directly to IDB to bypass Quota issues permanently
       const request = indexedDB.open('PrabhukulDB', 1);
+      request.onerror = (ev) => {
+        console.error("IndexedDB Open Error:", ev);
+        // Fallback: Just return base64 if IDB is blocked (like in Incognito)
+        const mediaItem = { name: file.name, url: dataUrl, type: 'image/jpeg', size: size, alt: file.name };
+        try { uploadMedia(mediaItem); } catch(e) {}
+        onChange(dataUrl);
+        clearTimeout(timeout); setUploading(false);
+        if (fileInputRef.current) fileInputRef.current.value = '';
+      };
       request.onupgradeneeded = (ev) => {
         if (!ev.target.result.objectStoreNames.contains('images')) ev.target.result.createObjectStore('images');
         if (!ev.target.result.objectStoreNames.contains('videos')) ev.target.result.createObjectStore('videos');
@@ -98,7 +117,7 @@ export default function ImageUploadInput({ value, onChange }) {
             console.error('Error in oncomplete:', innerErr);
             alert('An error occurred while finalizing the upload.');
           } finally {
-            setUploading(false);
+            clearTimeout(timeout); setUploading(false);
             if (fileInputRef.current) fileInputRef.current.value = '';
           }
         };
@@ -106,13 +125,13 @@ export default function ImageUploadInput({ value, onChange }) {
         tx.onerror = (err) => {
           console.error('IDB Transaction Error:', err);
           alert('Failed to save image to IndexedDB. Device storage might be full.');
-          setUploading(false);
+          clearTimeout(timeout); setUploading(false);
         };
       };
     } catch (err) {
       console.error('Error processing image', err);
       alert('Failed to process image. It might be too large or corrupted.');
-      setUploading(false);
+      clearTimeout(timeout); setUploading(false);
     }
   };
 

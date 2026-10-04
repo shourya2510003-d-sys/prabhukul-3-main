@@ -20,13 +20,25 @@ export default function VideoUploadInput({ value, onChange }) {
     if (!file) return;
 
     setUploading(true);
+    const timeout = setTimeout(() => {
+      clearTimeout(timeout); setUploading(false);
+      alert('Upload timed out! The browser database is busy or blocked (e.g. Incognito mode). Please refresh or close other tabs.');
+    }, 15000);
     
     // Save to IndexedDB
     const reader = new FileReader();
+    reader.onerror = () => {
+      alert("Failed to read video file");
+      clearTimeout(timeout); setUploading(false);
+    };
     reader.onload = (ev) => {
       const base64 = ev.target.result;
       
       const request = indexedDB.open('PrabhukulDB', 1);
+      request.onerror = () => {
+        alert('Failed to open IndexedDB. Try disabling Incognito mode.');
+        clearTimeout(timeout); setUploading(false);
+      };
       request.onupgradeneeded = (e) => {
         if (!e.target.result.objectStoreNames.contains('videos')) {
           e.target.result.createObjectStore('videos');
@@ -35,19 +47,21 @@ export default function VideoUploadInput({ value, onChange }) {
       request.onsuccess = (e) => {
         const db = e.target.result;
         const tx = db.transaction('videos', 'readwrite');
+        
+        tx.onerror = (err) => {
+          alert('Failed to save video. It might be too large.');
+          clearTimeout(timeout); setUploading(false);
+        };
+        
         const store = tx.objectStore('videos');
         const key = 'video_' + Date.now();
         store.put(base64, key);
         
         tx.oncomplete = () => {
           onChange('idb://' + key);
-          setUploading(false);
+          clearTimeout(timeout); setUploading(false);
           if (fileInputRef.current) fileInputRef.current.value = '';
         };
-      };
-      request.onerror = () => {
-        alert('Failed to save video. It might be too large.');
-        setUploading(false);
       };
     };
     reader.readAsDataURL(file);
