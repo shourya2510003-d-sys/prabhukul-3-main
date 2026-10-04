@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, Outlet, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Home, ShoppingBag, FolderHeart, FileImage,
