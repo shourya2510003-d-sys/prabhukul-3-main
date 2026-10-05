@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Upload, Image as ImageIcon } from 'lucide-react';
 import { uploadMedia, getMedia } from '../../services/db';
 import { uploadFileToFirebase } from '../../services/firebase';
+import { getAdminSettings } from '../../services/db';
 
 export default function ImageUploadInput({ value, onChange }) {
   const fileInputRef = useRef(null);

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Upload, Video, Link as LinkIcon } from 'lucide-react';
 import { uploadFileToFirebase } from '../../services/firebase';
+import { getAdminSettings } from '../../services/db';
 
 export default function VideoUploadInput({ value, onChange }) {
   const fileInputRef = useRef(null);
@@ -14,7 +15,35 @@ export default function VideoUploadInput({ value, onChange }) {
     setUploading(true);
     
     try {
-      const downloadURL = await uploadFileToFirebase(file, 'videos');
+      const settings = getAdminSettings();
+      const cloudName = settings?.cloudinaryCloudName;
+      const uploadPreset = settings?.cloudinaryUploadPreset;
+
+      let downloadURL = "";
+
+      if (cloudName && uploadPreset) {
+        // Upload to Cloudinary
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', uploadPreset);
+        
+        const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/video/upload`, {
+          method: 'POST',
+          body: formData,
+        });
+        
+        const data = await response.json();
+        
+        if (data.secure_url) {
+          downloadURL = data.secure_url;
+        } else {
+          throw new Error(data.error?.message || 'Cloudinary upload failed');
+        }
+      } else {
+        // Fallback to Firebase
+        downloadURL = await uploadFileToFirebase(file, 'videos');
+      }
+
       onChange(downloadURL);
       
       setUploading(false);
@@ -23,7 +52,7 @@ export default function VideoUploadInput({ value, onChange }) {
     } catch (err) {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
-      alert('Failed to upload video to Cloud: ' + err.message);
+      alert('Upload failed. Check Cloudinary settings in Admin > Settings. Error: ' + err.message);
     }
   };
 
