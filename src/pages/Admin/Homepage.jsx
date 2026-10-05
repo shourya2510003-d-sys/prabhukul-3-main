@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Check, RefreshCw, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { Save, Check, RefreshCw, Eye, EyeOff, AlertCircle, ArrowUp, ArrowDown } from 'lucide-react';
 import { getHomeData, saveHomeData, getMedia } from '../../services/db';
 import ImageUploadInput from '../../components/admin/ImageUploadInput';
 import VideoUploadInput from '../../components/admin/VideoUploadInput';
@@ -36,6 +36,25 @@ export default function Homepage() {
     setData(updated);
   };
 
+  
+  const handleMoveUp = (index) => {
+    if (index === 0) return;
+    const updated = { ...data };
+    const order = [...updated.blocks.layoutOrder];
+    [order[index - 1], order[index]] = [order[index], order[index - 1]];
+    updated.blocks.layoutOrder = order;
+    setData(updated);
+  };
+
+  const handleMoveDown = (index) => {
+    if (index === data.blocks.layoutOrder.length - 1) return;
+    const updated = { ...data };
+    const order = [...updated.blocks.layoutOrder];
+    [order[index + 1], order[index]] = [order[index], order[index + 1]];
+    updated.blocks.layoutOrder = order;
+    setData(updated);
+  };
+
   const handleSave = () => {
     try {
       saveHomeData(data);
@@ -52,10 +71,12 @@ export default function Homepage() {
     { key: 'hero', name: 'Hero Slides Banner', fields: [{ name: 'heading', label: 'Slide Heading Title', type: 'textarea' }, { name: 'subtitle', label: 'Slide Subtitle description', type: 'textarea' }, { name: 'image', label: 'Banner Image', type: 'image' }, { name: 'ctaText', label: 'Button Text', type: 'text' }, { name: 'ctaLink', label: 'Button Link', type: 'text' }] },
     { key: 'trustStatsStrip', name: 'Trust Statistics Strip', fields: [] },
     { key: 'shopByCategory', name: 'Shop by Category Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }] },
+    { key: 'popularHings', name: 'Popular Hings Section', fields: [] },
     { key: 'bestSellers', name: 'Best Sellers Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtext', type: 'text' }, { name: 'videoUrl', label: 'Video Upload (.mp4 or YouTube link)', type: 'video' }] },
     { key: 'promoBanners', name: 'Promotional Banners Grid', fields: [] },
     { key: 'brandStory', name: 'About Preview (Brand Story)', fields: [{ name: 'heading', label: 'Story Header', type: 'text' }, { name: 'subtitle', label: 'Story Label', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
     { key: 'whyChoose', name: 'Why Choose Us', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
+    { key: 'productReviews', name: 'Product Reviews Slider', fields: [] },
     { key: 'hingBenefits', name: 'Benefits of Hing Grid', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }, { name: 'image', label: 'Side Image', type: 'image' }] },
     { key: 'ingredientsQuality', name: 'Ingredients & Quality Preview', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'manufacturingProcess', name: 'Manufacturing Process', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
@@ -63,8 +84,10 @@ export default function Homepage() {
     { key: 'certifications', name: 'Certifications Standards', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'faqs', name: 'FAQs Accordion Preview', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'blogs', name: 'Latest Blogs Feed', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
+    { key: 'finalCTA', name: 'Final Call to Action', fields: [] },
     { key: 'contactPreview', name: 'Contact Info Preview', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'newsletter', name: 'Newsletter Stay Connected', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
+    { key: 'socialFeed', name: 'As Seen on Social (Reels)', fields: [{ name: 'video1', label: 'Video 1 (MP4)', type: 'video' }, { name: 'link1', label: 'Link 1 (Instagram)', type: 'text' }, { name: 'video2', label: 'Video 2 (MP4)', type: 'video' }, { name: 'link2', label: 'Link 2 (Instagram)', type: 'text' }, { name: 'video3', label: 'Video 3 (MP4)', type: 'video' }, { name: 'link3', label: 'Link 3 (Instagram)', type: 'text' }, { name: 'video4', label: 'Video 4 (MP4)', type: 'video' }, { name: 'link4', label: 'Link 4 (Instagram)', type: 'text' }] },
     { key: 'footer', name: 'Footer Settings', fields: [] },
   ];
 

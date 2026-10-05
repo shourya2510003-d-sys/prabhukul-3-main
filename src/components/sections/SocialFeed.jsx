@@ -1,14 +1,6 @@
-import React from 'react';
-
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-
-const reels = [
-  "DdRETySxZyO",
-  "DdbcXejsuh8",
-  "DdBr1BetsqC",
-  "Ddq4SgvOKL8"
-];
-
+import { getBlocks } from '../../services/db';
 
 const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
@@ -18,17 +10,34 @@ const InstagramIcon = () => (
   </svg>
 );
 
+const PlayIcon = () => (
+  <svg viewBox="0 0 24 24" fill="white" className="w-8 h-8">
+    <path d="M8 5v14l11-7z" />
+  </svg>
+);
+
 export default function SocialFeed() {
+  const blocks = getBlocks();
+  const config = blocks.socialFeed || {};
+
+  const items = [
+    { video: config.video1, link: config.link1, fallback: "DdRETySxZyO" },
+    { video: config.video2, link: config.link2, fallback: "DdbcXejsuh8" },
+    { video: config.video3, link: config.link3, fallback: "DdBr1BetsqC" },
+    { video: config.video4, link: config.link4, fallback: "Ddq4SgvOKL8" }
+  ];
+
   return (
     <section className="py-16 lg:py-24 bg-[#1A0608] text-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
         {/* Header */}
         <div className="text-center mb-12">
           <span className="text-[#E6B747] text-[10px] uppercase tracking-[0.3em] font-semibold mb-3 block">
-            Follow Our Journey
+            {config.subtitle || "Follow Our Journey"}
           </span>
           <h2 className="font-serif text-3xl md:text-5xl font-bold text-white mb-4">
-            As Seen on Social
+            {config.heading || "As Seen on Social"}
           </h2>
           <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
             Watch how Shree Prabhukul Hing is transforming the culinary experience across India.
@@ -37,24 +46,8 @@ export default function SocialFeed() {
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {reels.map((id, index) => (
-            <motion.div 
-              key={id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="rounded-2xl overflow-hidden bg-white/5 aspect-[9/16] relative shadow-2xl border border-white/10 flex items-center justify-center"
-            >
-              <iframe 
-                src={`https://www.instagram.com/reel/${id}/embed/?autoplay=0`}
-                className="absolute top-[-2px] left-[-2px] w-[calc(100%+4px)] h-[calc(100%+4px)] border-0"
-                scrolling="no"
-                allowTransparency="true"
-                allow="encrypted-media"
-                title={`Instagram Reel ${id}`}
-              ></iframe>
-            </motion.div>
+          {items.map((item, index) => (
+            <VideoCard key={index} index={index} item={item} />
           ))}
         </div>
 
@@ -73,7 +66,71 @@ export default function SocialFeed() {
             Follow on Instagram
           </a>
         </div>
+
       </div>
     </section>
+  );
+}
+
+function VideoCard({ item, index }) {
+  const videoRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    if (videoRef.current) {
+      videoRef.current.play().catch(e => console.log("Autoplay blocked:", e));
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+  };
+
+  return (
+    <motion.a 
+      href={item.link || `https://www.instagram.com/reel/${item.fallback}/`}
+      target="_blank"
+      rel="noopener noreferrer"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="group relative rounded-2xl overflow-hidden bg-black/60 aspect-[9/16] shadow-2xl border border-white/10 flex items-center justify-center cursor-pointer block"
+    >
+      {item.video && !item.video.startsWith('idb://') ? (
+        <video 
+          ref={videoRef}
+          src={item.video}
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <div className="text-center p-6 text-gray-500 flex flex-col items-center">
+          <InstagramIcon />
+          <span className="text-[10px] mt-2 uppercase tracking-widest text-center">Video Not Uploaded</span>
+          <span className="text-[9px] text-gray-600 mt-1 text-center">Upload MP4 in Admin Panel</span>
+        </div>
+      )}
+
+      {/* Overlay elements */}
+      <div className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
+      
+      <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 ${isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+        <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
+          <PlayIcon />
+        </div>
+        <span className="text-white text-sm font-semibold tracking-wide">
+          View on Instagram
+        </span>
+      </div>
+    </motion.a>
   );
 }
