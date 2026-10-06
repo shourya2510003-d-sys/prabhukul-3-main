@@ -248,7 +248,31 @@ export function initDB() {
     }
   }
   
+  
+  // One-time migration to force update local hing images (ids 5,6,7,8)
+  if (!localStorage.getItem('pk_migrated_localHing_images')) {
+    const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+    if (currentProducts) {
+      try {
+        const parsedCurrent = JSON.parse(currentProducts);
+        let updated = false;
+        parsedCurrent.forEach(p => {
+          if ([5, 6, 7, 8].includes(p.id)) {
+            p.image = '/assets/images/local-hing-uploaded.jpg';
+            p.isImageManuallyEdited = false;
+            updated = true;
+          }
+        });
+        if (updated) {
+          saveToStorage(STORAGE_KEYS.PRODUCTS, parsedCurrent);
+        }
+      } catch (e) {}
+    }
+    localStorage.setItem('pk_migrated_localHing_images', 'true');
+  }
+  
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
+
     let finalHomepage = {
       categories: initialHomeData.categories || [],
       bestSellerIds: initialHomeData.bestSellerIds || [],

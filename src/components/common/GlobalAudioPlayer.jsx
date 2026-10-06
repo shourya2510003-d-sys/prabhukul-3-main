@@ -4,7 +4,7 @@ import { getBlocks } from '../../services/db';
 
 export default function GlobalAudioPlayer() {
   const [videoUrl, setVideoUrl] = useState('');
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef(null);
 
   const loadVideo = () => {
@@ -33,8 +33,10 @@ export default function GlobalAudioPlayer() {
   };
 
   useEffect(() => {
-    const savedState = localStorage.getItem('pk_global_audio_unmuted');
+    const savedState = localStorage.getItem('pk_global_audio_muted');
     if (savedState === 'true') {
+      setIsMuted(true);
+    } else {
       setIsMuted(false);
     }
     
@@ -62,7 +64,7 @@ export default function GlobalAudioPlayer() {
   const toggleMute = () => {
     const newState = !isMuted;
     setIsMuted(newState);
-    localStorage.setItem('pk_global_audio_unmuted', newState.toString());
+    localStorage.setItem('pk_global_audio_muted', newState.toString());
   };
 
   if (!videoUrl) return null;
