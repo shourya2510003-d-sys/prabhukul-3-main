@@ -250,7 +250,7 @@ export function initDB() {
   
   
   // One-time migration to force update local hing images (ids 5,6,7,8)
-  if (!localStorage.getItem('pk_migrated_localHing_images')) {
+  if (!localStorage.getItem('pk_migrated_localHing_images_v2')) {
     const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
     if (currentProducts) {
       try {
@@ -268,8 +268,27 @@ export function initDB() {
         }
       } catch (e) {}
     }
-    localStorage.setItem('pk_migrated_localHing_images', 'true');
+    localStorage.setItem('pk_migrated_localHing_images_v2', 'true');
   }
+
+  // Force update Instagram Links
+  if (!localStorage.getItem('pk_migrated_social_links')) {
+    const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
+    if (currentHp) {
+      try {
+        const parsedHp = JSON.parse(currentHp);
+        if (parsedHp.blocks && parsedHp.blocks.socialFeed) {
+          parsedHp.blocks.socialFeed.link1 = "https://www.instagram.com/reel/DdBr1BetsqC/?stkn=MWQ0MmllaW9wZmhzeA==";
+          parsedHp.blocks.socialFeed.link2 = "https://www.instagram.com/reel/DdRETySxZyO/?stkn=MXRrbzBzdjQybm0zMg==";
+          parsedHp.blocks.socialFeed.link3 = "https://www.instagram.com/reel/DdbcXejsuh8/?stkn=dmw2a3N1M3cyN2xo";
+          parsedHp.blocks.socialFeed.link4 = "https://www.instagram.com/reel/Ddq4SgvOKL8/?stkn=NGttdjVsNHhubGE2";
+          saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
+        }
+      } catch(e) {}
+    }
+    localStorage.setItem('pk_migrated_social_links', 'true');
+  }
+
   
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
 
@@ -470,10 +489,10 @@ export function getBlocks() {
       enabled: true, 
       heading: "As Seen on Social", 
       video1: "", video2: "", video3: "", video4: "",
-      link1: "https://www.instagram.com/reel/DdRETySxZyO/",
-      link2: "https://www.instagram.com/reel/DdbcXejsuh8/",
-      link3: "https://www.instagram.com/reel/DdBr1BetsqC/",
-      link4: "https://www.instagram.com/reel/Ddq4SgvOKL8/"
+      link1: "https://www.instagram.com/reel/DdBr1BetsqC/?stkn=MWQ0MmllaW9wZmhzeA==", 
+      link2: "https://www.instagram.com/reel/DdRETySxZyO/?stkn=MXRrbzBzdjQybm0zMg==", 
+      link3: "https://www.instagram.com/reel/DdbcXejsuh8/?stkn=dmw2a3N1M3cyN2xo", 
+      link4: "https://www.instagram.com/reel/Ddq4SgvOKL8/?stkn=NGttdjVsNHhubGE2"
     };
   }
 

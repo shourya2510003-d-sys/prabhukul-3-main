@@ -90,47 +90,53 @@ function VideoCard({ item, index }) {
     }
   };
 
+  const link = item.link || `https://www.instagram.com/reel/${item.fallback}/`;
+  const embedUrl = link.split('?')[0].replace(/\/$/, '') + '/embed';
+
   return (
-    <motion.a 
-      href={item.link || `https://www.instagram.com/reel/${item.fallback}/`}
-      target="_blank"
-      rel="noopener noreferrer"
+    <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="group relative rounded-2xl overflow-hidden bg-black/60 aspect-[9/16] shadow-2xl border border-white/10 flex items-center justify-center cursor-pointer block"
+      className="group relative rounded-2xl overflow-hidden bg-black aspect-[9/16] shadow-2xl border border-white/10 flex items-center justify-center cursor-pointer"
     >
       {item.video && !item.video.startsWith('idb://') ? (
-        <video 
-          ref={videoRef}
-          src={item.video}
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+        <a 
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className="absolute inset-0 w-full h-full block"
+        >
+          <video 
+            ref={videoRef}
+            src={item.video}
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
+          <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 ${isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+            <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
+              <PlayIcon />
+            </div>
+            <span className="text-white text-sm font-semibold tracking-wide">
+              View on Instagram
+            </span>
+          </div>
+        </a>
       ) : (
-        <div className="text-center p-6 text-gray-500 flex flex-col items-center">
-          <InstagramIcon />
-          <span className="text-[10px] mt-2 uppercase tracking-widest text-center">Video Not Uploaded</span>
-          <span className="text-[9px] text-gray-600 mt-1 text-center">Upload MP4 in Admin Panel</span>
-        </div>
+        <iframe
+          src={embedUrl}
+          className="absolute inset-0 w-full h-full border-0"
+          scrolling="no"
+          allowTransparency="true"
+          allow="encrypted-media"
+        />
       )}
-
-      {/* Overlay elements */}
-      <div className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
-      
-      <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 ${isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
-        <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
-          <PlayIcon />
-        </div>
-        <span className="text-white text-sm font-semibold tracking-wide">
-          View on Instagram
-        </span>
-      </div>
-    </motion.a>
+    </motion.div>
   );
 }
