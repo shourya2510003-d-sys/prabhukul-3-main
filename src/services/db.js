@@ -271,23 +271,23 @@ export function initDB() {
     localStorage.setItem('pk_migrated_localHing_images_v2', 'true');
   }
 
-  // Force update Instagram Links
-  if (!localStorage.getItem('pk_migrated_social_links')) {
+  // Force update bestSellers video to the permanent mp4
+  if (!localStorage.getItem('pk_migrated_permanent_video')) {
     const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
     if (currentHp) {
       try {
         const parsedHp = JSON.parse(currentHp);
-        if (parsedHp.blocks && parsedHp.blocks.socialFeed) {
-          parsedHp.blocks.socialFeed.link1 = "https://www.instagram.com/reel/DdBr1BetsqC/?stkn=MWQ0MmllaW9wZmhzeA==";
-          parsedHp.blocks.socialFeed.link2 = "https://www.instagram.com/reel/DdRETySxZyO/?stkn=MXRrbzBzdjQybm0zMg==";
-          parsedHp.blocks.socialFeed.link3 = "https://www.instagram.com/reel/DdbcXejsuh8/?stkn=dmw2a3N1M3cyN2xo";
-          parsedHp.blocks.socialFeed.link4 = "https://www.instagram.com/reel/Ddq4SgvOKL8/?stkn=NGttdjVsNHhubGE2";
-          saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
-        }
+        if (!parsedHp.blocks) parsedHp.blocks = {};
+        if (!parsedHp.blocks.bestSellers) parsedHp.blocks.bestSellers = { enabled: true, heading: 'Best Sellers' };
+        parsedHp.blocks.bestSellers.videoUrl = '/assets/videos/brand-video.mp4';
+        saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
       } catch(e) {}
     }
-    localStorage.setItem('pk_migrated_social_links', 'true');
+    localStorage.setItem('pk_migrated_permanent_video', 'true');
   }
+
+  // Force update Instagram Links
+  if (!localStorage.getItem('pk_migrated_social_links')) {
 
   
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
