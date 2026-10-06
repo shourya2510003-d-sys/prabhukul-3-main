@@ -288,6 +288,21 @@ export function initDB() {
 
   // Force update Instagram Links
   if (!localStorage.getItem('pk_migrated_social_links')) {
+    const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
+    if (currentHp) {
+      try {
+        const parsedHp = JSON.parse(currentHp);
+        if (parsedHp.blocks && parsedHp.blocks.socialFeed) {
+          parsedHp.blocks.socialFeed.link1 = "https://www.instagram.com/reel/DdBr1BetsqC/?stkn=MWQ0MmllaW9wZmhzeA==";
+          parsedHp.blocks.socialFeed.link2 = "https://www.instagram.com/reel/DdRETySxZyO/?stkn=MXRrbzBzdjQybm0zMg==";
+          parsedHp.blocks.socialFeed.link3 = "https://www.instagram.com/reel/DdbcXejsuh8/?stkn=dmw2a3N1M3cyN2xo";
+          parsedHp.blocks.socialFeed.link4 = "https://www.instagram.com/reel/Ddq4SgvOKL8/?stkn=NGttdjVsNHhubGE2";
+          saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
+        }
+      } catch(e) {}
+    }
+    localStorage.setItem('pk_migrated_social_links', 'true');
+  }
 
   
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
@@ -721,5 +736,4 @@ if (typeof window !== 'undefined') {
       alert("Force sync failed: " + err.message);
     }
   });
-}
 }
