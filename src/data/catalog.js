@@ -35,15 +35,15 @@ export const products = [
   { id: 11, title: 'Select Hing (Granular / Powder) 100 GM', price: 430, originalPrice: 430, category: 'Hing', description: 'Select premium hing.', rating: 4.9, image: classicBox },
 
   // COMPOUND HING POWDER
-  { id: 12, title: 'Compound Hing Powder 10 GM', price: 35, originalPrice: 35, category: 'Hing', description: 'Compound hing powder.', rating: 4.7, image: superCompoundHing },
-  { id: 13, title: 'Compound Hing Powder 25 GM', price: 85, originalPrice: 85, category: 'Hing', description: 'Compound hing powder.', rating: 4.7, image: superCompoundHing },
+  { id: 12, title: 'Compound Hing Powder 10 GM', price: 35, originalPrice: 35, category: 'Hing', description: 'Compound hing powder.', rating: 4.7, image: hingSpecial1, images: [hingSpecial1, hingSpecial2, hingSpecial3, hingSpecial4, hingSpecial5, hingSpecial6, hingSpecial7, hingSpecial8, hingSpecial9, hingSpecial10, hingSpecial11, hingSpecial12, hingSpecial13, hingSpecial14, hingSpecial15, hingSpecial16, hingSpecial17, hingSpecial18, hingSpecial19, hingSpecial20, hingSpecial21, hingSpecial22] },
+  { id: 13, title: 'Compound Hing Powder 25 GM', price: 85, originalPrice: 85, category: 'Hing', description: 'Compound hing powder.', rating: 4.7, image: hingSpecial1, images: [hingSpecial1, hingSpecial2, hingSpecial3, hingSpecial4, hingSpecial5, hingSpecial6, hingSpecial7, hingSpecial8, hingSpecial9, hingSpecial10, hingSpecial11, hingSpecial12, hingSpecial13, hingSpecial14, hingSpecial15, hingSpecial16, hingSpecial17, hingSpecial18, hingSpecial19, hingSpecial20, hingSpecial21, hingSpecial22] },
 
   // SUPER COMPOUND HING POWDER
   { id: 14, title: 'Super Compound Hing Powder 10 GM', price: 72, originalPrice: 72, category: 'Hing', description: 'Super compound hing.', rating: 4.9, image: superCompoundHing },
 
   // SPECIAL COMPOUND HING POWDER
-  { id: 15, title: 'Special Compound Hing Powder 10 GM', price: 152, originalPrice: 152, category: 'Hing', description: 'Special compound hing.', rating: 5.0, image: superCompoundHing },
-  { id: 16, title: 'Special Compound Hing Powder 25 GM', price: 370, originalPrice: 370, category: 'Hing', description: 'Special compound hing.', rating: 5.0, image: superCompoundHing },
+  { id: 15, title: 'Special Compound Hing Powder 10 GM', price: 152, originalPrice: 152, category: 'Hing', description: 'Special compound hing.', rating: 5.0, image: hingSpecial1, images: [hingSpecial1, hingSpecial2, hingSpecial3, hingSpecial4, hingSpecial5, hingSpecial6, hingSpecial7, hingSpecial8, hingSpecial9, hingSpecial10, hingSpecial11, hingSpecial12, hingSpecial13, hingSpecial14, hingSpecial15, hingSpecial16, hingSpecial17, hingSpecial18, hingSpecial19, hingSpecial20, hingSpecial21, hingSpecial22] },
+  { id: 16, title: 'Special Compound Hing Powder 25 GM', price: 370, originalPrice: 370, category: 'Hing', description: 'Special compound hing.', rating: 5.0, image: hingSpecial1, images: [hingSpecial1, hingSpecial2, hingSpecial3, hingSpecial4, hingSpecial5, hingSpecial6, hingSpecial7, hingSpecial8, hingSpecial9, hingSpecial10, hingSpecial11, hingSpecial12, hingSpecial13, hingSpecial14, hingSpecial15, hingSpecial16, hingSpecial17, hingSpecial18, hingSpecial19, hingSpecial20, hingSpecial21, hingSpecial22] },
 
   // PURE HING DANA
   { id: 17, title: 'Pure Hing Dana 1 GM', price: 40, originalPrice: 40, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: idealBox },
