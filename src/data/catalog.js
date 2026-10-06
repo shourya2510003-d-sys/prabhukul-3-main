@@ -53,12 +53,12 @@ export const products = [
 
   // PRABHUKUL SPECIAL PRODUCTS (Digestives)
   { id: 21, title: 'Amla Candy 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Healthy and tasty amla candy.', rating: 4.6, image: digestivesImg },
-  { id: 22, title: 'Masala Aam Papad 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Tangy masala aam papad.', rating: 4.7, image: digestivesImg },
-  { id: 23, title: 'Premium Hing Peda 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Digestive hing peda.', rating: 4.8, image: digestivesImg },
-  { id: 24, title: 'Special Pudina Wati 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Refreshing pudina wati.', rating: 4.7, image: digestivesImg },
-  { id: 25, title: 'Special Candy 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Special assorted candy.', rating: 4.5, image: digestivesImg },
-  { id: 26, title: 'Special Pathar Hajam Churan 100 GM', price: 200, originalPrice: 200, category: 'Digestive', description: 'Digestive churan for quick relief.', rating: 4.9, image: digestivesImg },
-  { id: 27, title: 'Premium Anardana 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Tangy premium anardana.', rating: 4.8, image: digestivesImg },
+  { id: 22, title: 'Masala Aam Papad 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Tangy masala aam papad.', rating: 4.7, image: aamPapad1, images: [aamPapad1, aamPapad2, aamPapad3, aamPapad4, aamPapad5, aamPapad6] },
+  { id: 23, title: 'Premium Hing Peda 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Digestive hing peda.', rating: 4.8, image: hingPeda1, images: [hingPeda1, hingPeda2, hingPeda3, hingPeda4, hingPeda5, hingPeda6] },
+  { id: 24, title: 'Special Pudina Wati 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Refreshing pudina wati.', rating: 4.7, image: pudinaWati1, images: [pudinaWati1, pudinaWati2, pudinaWati3, pudinaWati4] },
+  { id: 25, title: 'Special Candy 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Special assorted candy.', rating: 4.5, image: candy1, images: [candy1, candy2, candy3] },
+  { id: 26, title: 'Special Pathar Hajam Churan 100 GM', price: 200, originalPrice: 200, category: 'Digestive', description: 'Digestive churan for quick relief.', rating: 4.9, image: patharHajam1, images: [patharHajam1, patharHajam2, patharHajam3, patharHajam4] },
+  { id: 27, title: 'Premium Anardana 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Tangy premium anardana.', rating: 4.8, image: anardana1, images: [anardana1, anardana2, anardana3, anardana4, anardana5] },
   { id: 28, title: 'Mouth Freshner 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Refreshing mouth freshener.', rating: 4.6, image: digestivesImg },
   { id: 29, title: 'Jeera Wati 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Digestive jeera wati.', rating: 4.7, image: digestivesImg },
   { id: 30, title: 'Shodhit Harad 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Healthy shodhit harad.', rating: 4.8, image: digestivesImg },
