@@ -104,6 +104,7 @@ export default function Product() {
   const [pinCode, setPinCode] = useState('');
   const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState('Description');
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   
   const allProducts = useMemo(() => {
     const dbProds = getProducts();
@@ -117,6 +118,7 @@ export default function Product() {
     if (found) {
       setProduct(found);
       setImageError(false);
+      setActiveImageIndex(0);
       const baseName = getBaseName(found.title);
       const matchedVariants = allProducts.filter(p => getBaseName(p.title) === baseName);
       matchedVariants.sort((a, b) => {
@@ -199,7 +201,8 @@ export default function Product() {
     if (match) safeJsonLd = match[0];
   }
 
-  const mainImageUrl = imageError ? '/images/gallery/logo.png' : product?.image;
+  const productImages = product?.images?.length > 0 ? product.images : (product?.image ? [product.image] : []);
+  const mainImageUrl = imageError ? '/images/gallery/logo.png' : productImages[activeImageIndex] || product?.image;
 
   const availableTabs = [];
   if (longDesc) availableTabs.push('Description');
@@ -240,10 +243,14 @@ export default function Product() {
               </div>
               
               {/* Thumbnails */}
-              <div className="flex gap-4">
-                {[1, 2, 3].map((num) => (
-                  <div key={num} className={`w-24 h-24 border ${num === 1 ? 'border-[#8D1B1C]/40 ring-1 ring-[#8D1B1C]/10' : 'border-black/[0.04] opacity-70'} bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-all`}>
-                    <img src={mainImageUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt="Thumbnail" className="max-h-full object-contain" />
+              <div className="flex gap-4 overflow-x-auto pb-2">
+                {productImages.map((imgUrl, index) => (
+                  <div 
+                    key={index} 
+                    onClick={() => { setActiveImageIndex(index); setImageError(false); }}
+                    className={`w-20 h-20 md:w-24 md:h-24 border shrink-0 ${index === activeImageIndex ? 'border-[#8D1B1C]/40 ring-1 ring-[#8D1B1C]/10' : 'border-black/[0.04] opacity-70'} bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-all`}
+                  >
+                    <img src={imgUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt={`Thumbnail ${index + 1}`} className="max-h-full object-contain" />
                   </div>
                 ))}
               </div>

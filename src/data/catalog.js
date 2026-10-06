@@ -4,6 +4,16 @@ import idealBox from '../assets/images/hero-powder-bowl.png';
 import selectGoli from '../assets/images/super-compound-hing.png';
 import teaDiamond from '../assets/images/uploaded-tea-diamond.jpg';
 import teaPremium from '../assets/images/uploaded-tea-premium.jpg';
+
+import teaPremium1 from '../assets/images/tea-premium-1.png';
+import teaPremium2 from '../assets/images/tea-premium-2.png';
+import teaPremium3 from '../assets/images/tea-premium-3.png';
+import teaDiamond1 from '../assets/images/tea-diamond-1.png';
+import teaDiamond2 from '../assets/images/tea-diamond-2.png';
+import teaDiamond3 from '../assets/images/tea-diamond-3.png';
+import teaDiamond4 from '../assets/images/tea-diamond-4.png';
+import teaDiamond5 from '../assets/images/tea-diamond-5.png';
+
 import digestivesImg from '../assets/images/uploaded-digestives.jpg';
 
 export const products = [
@@ -54,5 +64,6 @@ export const products = [
   { id: 30, title: 'Shodhit Harad 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Healthy shodhit harad.', rating: 4.8, image: digestivesImg },
 
   // PRABHUKUL TEA
-  { id: 31, title: 'Premium Tea 250 GM', price: 110, originalPrice: 110, category: 'Tea', description: 'Premium quality tea leaves.', rating: 4.8, image: teaDiamond }
+  { id: 31, title: 'Premium Tea 250 GM', price: 110, originalPrice: 110, category: 'Tea', description: 'Premium quality tea leaves.', rating: 4.8, image: teaPremium1, images: [teaPremium1, teaPremium2, teaPremium3] },
+  { id: 32, title: 'Diamond Tea 250 GM', price: 120, originalPrice: 120, category: 'Tea', description: 'Premium Diamond tea leaves.', rating: 4.9, image: teaDiamond1, images: [teaDiamond4, teaDiamond1, teaDiamond2, teaDiamond3, teaDiamond5] }
 ];
