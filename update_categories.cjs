@@ -22,14 +22,17 @@ async function update() {
     let data = snap.data();
     if (data.data && data.data.categories) {
       const categories = data.data.categories;
+      // Filter out All Products
+      const filteredCategories = categories.filter(c => c.name.toLowerCase() !== 'all products');
+      
       // Update the 4 categories
-      categories.forEach(c => {
+      filteredCategories.forEach(c => {
         if (c.name.toLowerCase() === 'hing') c.image = '/assets/categories/cat-hing.jpg';
         if (c.name.toLowerCase() === 'digestive') c.image = '/assets/categories/cat-digestive.jpg';
         if (c.name.toLowerCase() === 'tea') c.image = '/assets/categories/cat-tea.jpg';
         if (c.name.toLowerCase() === 'hing dana') c.image = '/assets/categories/cat-hing-dana.jpg';
       });
-      data.data.categories = categories;
+      data.data.categories = filteredCategories;
       await setDoc(docRef, data);
       console.log("Successfully updated categories in Firestore");
     } else {

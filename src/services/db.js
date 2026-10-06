@@ -249,61 +249,31 @@ export function initDB() {
   }
   
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
-    const homeDataObj = {
-      categories: initialHomeData.categories || [],
-      bestSellerIds: initialHomeData.bestSellerIds || [],
-      promoBanners: initialHomeData.promoBanners || [],
-      brandStory: initialHomeData.brandStory || {},
-      whyChoose: initialHomeData.whyChoose || [],
-      hingBenefits: initialHomeData.hingBenefits || [],
-      qualityPoints: initialHomeData.qualityPoints || [],
-      processSteps: initialHomeData.processSteps || [],
-      testimonials: initialHomeData.testimonials || [],
-      certifications: initialHomeData.certifications || [],
-      faqs: initialHomeData.faqs || [],
-      blogs: initialHomeData.blogs || [],
-      contactInfo: initialHomeData.contactInfo || {},
-      newsletterContent: initialHomeData.newsletterContent || {},
-      finalCTA: initialHomeData.finalCTA || {},
-      footerData: initialHomeData.footerData || {},
-      aboutContent: {
-        heroTitle: "About Prabhukul",
-        heroSubtitle: "Rooted in Hathras, Uttar Pradesh — Dedicated to Culinary Purity & Legacy.",
-        storyTitle: "Our Story",
-        storySubtitle: "A Legacy of Purity Since 1985",
-        storyBody: "For over four decades, Prabhukul has stood as a beacon of uncompromising spice craftsmanship in Hathras. Our traditional compounded asafoetida resin is processed using methods passed down through generations, combining raw botanical selection with scientific cleanliness.\n\nFrom a small local milling house in Hathras to one of India's most respected names in gourmet hing, we have stayed true to our roots: delivering raw, aromatic, and health-boosting ingredients to every family hearth.",
-        storyImage: "/src/assets/images/about-hing-2.jpg",
-        milestones: [
-          { year: "1985", title: "The Humble Beginning", desc: "Established our first processing unit in Hathras with traditional stone grinders." },
-          { year: "1998", title: "Pan-India Expansion", desc: "Began distribution to major retail stores across Northern and Central India." },
-          { year: "2010", title: "Modernization", desc: "Upgraded our sealing and packaging facilities to preserve aroma for up to 2 years." },
-          { year: "2020", title: "Direct-to-Consumer", desc: "Launched online delivery directly from Hathras to households nationwide." }
-        ],
-        mission: "To restore natural purity and rich ancestral aroma to every modern kitchen while uplifting smallholder spice farming communities.",
-        vision: "To become the global gold standard for premium organic asafoetida and traditional wellness-supporting digestive blends."
-      },
-      blocks: {
-        announcementBar: { enabled: true, text: "Free Pan-India Delivery on orders above ₹499" },
-        hero: { enabled: true, heading: "Pure Taste, Timeless Tradition", subtitle: "Experience premium and authentic asafoetida and spices from Prabhukul — rooted in Hathras, trusted across India." },
-        trustStatsStrip: { enabled: true },
-        shopByCategory: { enabled: true, heading: "Shop by Category" },
-        bestSellers: { enabled: true, heading: "Best Sellers", subtitle: "Handpicked favorites loved by our customers" },
-        promoBanners: { enabled: true },
-        brandStory: { enabled: true, heading: "Rooted in Tradition. Committed to Purity.", subtitle: "About Prabhukul" },
-        whyChoose: { enabled: true, heading: "Why Choose Prabhukul", subtitle: "Our Guarantee" },
-        hingBenefits: { enabled: true, heading: "Benefits of Hing", subtitle: "The Spice Science" },
-        ingredientsQuality: { enabled: true, heading: "Ingredients & Quality", subtitle: "Purity First" },
-        manufacturingProcess: { enabled: true, heading: "Our Manufacturing Process", subtitle: "From Resin to Table" },
-        testimonials: { enabled: true, heading: "Customer Reviews", subtitle: "Testimonials" },
-        certifications: { enabled: true, heading: "Certifications & Trust", subtitle: "Compliance" },
-        faqs: { enabled: true, heading: "Frequently Asked Questions", subtitle: "Common Queries" },
-        blogs: { enabled: true, heading: "From Our Blog", subtitle: "Read Our Story" },
-        contactPreview: { enabled: true, heading: "Contact Us", subtitle: "Reach Out" },
-        newsletter: { enabled: true, heading: "Stay Connected with Prabhukul", subtitle: "Stay in the Loop" },
-        footer: { enabled: true }
-      }
-    };
-    localStorage.setItem(STORAGE_KEYS.HOMEPAGE, JSON.stringify(homeDataObj));
+    let finalHomepage = JSON.parse(JSON.stringify(initialHomepage));
+    const currentHomepage = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
+    
+    if (currentHomepage) {
+      try {
+        const parsedCurrent = JSON.parse(currentHomepage);
+        // Preserve video background
+        if (parsedCurrent.hero && parsedCurrent.hero.backgroundVideo) {
+          finalHomepage.hero.backgroundVideo = parsedCurrent.hero.backgroundVideo;
+        }
+        if (parsedCurrent.hero && parsedCurrent.hero.backgroundVideoMobile) {
+          finalHomepage.hero.backgroundVideoMobile = parsedCurrent.hero.backgroundVideoMobile;
+        }
+        // Preserve manual images
+        if (parsedCurrent.hero && parsedCurrent.hero.isImageManuallyEdited) {
+          finalHomepage.hero.image = parsedCurrent.hero.image;
+          finalHomepage.hero.isImageManuallyEdited = true;
+        }
+        if (parsedCurrent.hero && parsedCurrent.hero.mobileImage) {
+          finalHomepage.hero.mobileImage = parsedCurrent.hero.mobileImage;
+        }
+      } catch(e) {}
+    }
+    
+    localStorage.setItem(STORAGE_KEYS.HOMEPAGE, JSON.stringify(finalHomepage));
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.MEDIA)) {

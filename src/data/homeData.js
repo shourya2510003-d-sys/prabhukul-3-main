@@ -3,19 +3,19 @@
 // Every section's content lives here for easy CMS migration.
 // ─────────────────────────────────────────────────────────────
 
-import blogImg1 from '../assets/images/about-hing-1.jpg';
-import blogImg2 from '../assets/images/about-hing-2.jpg';
-import blogImg3 from '../assets/images/about-digestives.jpg';
-import blogImg4 from '../assets/images/about-tea.jpg';
+const blogImg1 = '/assets/images/about-hing-1.jpg';
+const blogImg2 = '/assets/images/about-hing-2.jpg';
+const blogImg3 = '/assets/images/about-digestives.jpg';
+const blogImg4 = '/assets/images/about-tea.jpg';
 
 
-import hingCatImg from '../assets/images/cat-hing.jpg';
-import digestiveCatImg from '../assets/images/cat-digestive.jpg';
-import teaCatImg from '../assets/images/cat-tea.jpg';
-import hingDanaCatImg from '../assets/images/cat-hing-dana.jpg';
-import allProductsCatImg from '../assets/images/ingredients-composite.png';
-import popHing1 from '../assets/images/super-compound-hing.png';
-import popHing2 from '../assets/images/hero-pink-box.png';
+const hingCatImg = '/assets/images/cat-hing.jpg';
+const digestiveCatImg = '/assets/images/cat-digestive.jpg';
+const teaCatImg = '/assets/images/cat-tea.jpg';
+const hingDanaCatImg = '/assets/images/cat-hing-dana.jpg';
+const allProductsCatImg = '/assets/images/ingredients-composite.png';
+const popHing1 = '/assets/images/super-compound-hing.png';
+const popHing2 = '/assets/images/hero-pink-box.png';
 
 // 2. Shop by Category
 export const categories = [
@@ -23,7 +23,6 @@ export const categories = [
   { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: digestiveCatImg },
   { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: teaCatImg },
   { id: 4, name: 'Hing Dana',  slug: '/shop?category=Hing+Dana',  image: hingDanaCatImg },
-  { id: 5, name: 'All Products', slug: '/shop',                   image: allProductsCatImg },
 ];
 
 // 3. Best Sellers – ids from catalog
