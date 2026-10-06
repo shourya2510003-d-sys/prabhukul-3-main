@@ -68,7 +68,7 @@ export default function PopularHings() {
   const displayedProducts = filteredProducts.slice(0, 4);
 
   return (
-    <motion.section 
+    <section 
       className="w-full bg-[#FFFFFF] py-10 md:py-[60px] lg:py-20 relative overflow-hidden border-b border-black/[0.05]/30"
       id="popular-hings"
       initial="hidden"
@@ -80,13 +80,13 @@ export default function PopularHings() {
         
         {/* Section Heading */}
         <div className="text-center mb-8 lg:mb-12">
-          <motion.h2 
+          <h2 
             className="font-serif text-3xl sm:text-4xl font-bold text-[#2D0B0C] tracking-wide uppercase"
             variants={fadeUpVariants}
           >
             Popular Hings
-          </motion.h2>
-          <motion.div 
+          </h2>
+          <div 
             className="w-12 h-[2px] bg-[#D4A64A] mx-auto mt-3"
             variants={fadeUpVariants}
           />
@@ -152,23 +152,23 @@ export default function PopularHings() {
                 No products available in this category.
               </div>
             ) : (
-              <motion.div 
+              <div 
                 className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
                 variants={containerVariants}
               >
                 {displayedProducts.map((product) => (
-                  <motion.div key={product.id} variants={fadeUpVariants}>
+                  <div key={product.id} className="animate-fade-in">
                     <ProductCard product={product} />
-                  </motion.div>
+                  </div>
                 ))}
-              </motion.div>
+              </div>
             )}
           </div>
 
         </div>
 
       </div>
-    </motion.section>
+    </section>
   );
 }
 

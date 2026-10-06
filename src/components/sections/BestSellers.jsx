@@ -155,16 +155,10 @@ export default function BestSellers() {
                     className="w-full h-full object-cover"
                     autoPlay
                     loop
-                    muted={isMuted}
+                    muted={true}
                     playsInline
                   />
-                  <button 
-                    onClick={() => setIsMuted(!isMuted)}
-                    className="absolute bottom-4 right-4 bg-black/50 hover:bg-black/70 text-white p-2.5 rounded-full backdrop-blur-sm transition-all shadow-md z-10"
-                    aria-label="Toggle Mute"
-                  >
-                    {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-                  </button>
+                  
                 </>
               ) : (
                 <div className="w-full h-full bg-[#E5DCCF] flex flex-col gap-3 items-center justify-center text-[#5C534E]">
