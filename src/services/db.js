@@ -214,7 +214,7 @@ export function initDB() {
   if (localStorage.getItem('pk_data_version') !== 'v10') {
     needsProductsReset = true;
     needsHomepageReset = true;
-    localStorage.setItem('pk_data_version', 'v10');
+    localStorage.setItem('pk_data_version', 'v11');
   }
   
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
@@ -239,12 +239,12 @@ export function initDB() {
           return initProd;
         });
         const newManualProducts = parsedCurrent.filter(p => !initialProducts.some(ip => ip.id === p.id));
-        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify([...mergedProducts, ...newManualProducts]));
+        saveToStorage(STORAGE_KEYS.PRODUCTS, [...mergedProducts, ...newManualProducts]);
       } catch(e) {
-        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
+        saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
       }
     } else {
-      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
+      saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
     }
   }
   
@@ -273,7 +273,7 @@ export function initDB() {
       } catch(e) {}
     }
     
-    localStorage.setItem(STORAGE_KEYS.HOMEPAGE, JSON.stringify(finalHomepage));
+    saveToStorage(STORAGE_KEYS.HOMEPAGE, finalHomepage);
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.MEDIA)) {
