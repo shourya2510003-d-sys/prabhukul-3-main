@@ -46,10 +46,10 @@ export const products = [
   { id: 16, title: 'Special Compound Hing Powder 25 GM', price: 370, originalPrice: 370, category: 'Hing', description: 'Special compound hing.', rating: 5.0, image: hingSpecial1, images: [hingSpecial1, hingSpecial2, hingSpecial3, hingSpecial4, hingSpecial5, hingSpecial6, hingSpecial7, hingSpecial8, hingSpecial9, hingSpecial10, hingSpecial11, hingSpecial12, hingSpecial13, hingSpecial14, hingSpecial15, hingSpecial16, hingSpecial17, hingSpecial18, hingSpecial19, hingSpecial20, hingSpecial21, hingSpecial22] },
 
   // PURE HING DANA
-  { id: 17, title: 'Pure Hing Dana 1 GM', price: 40, originalPrice: 40, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: idealBox },
-  { id: 18, title: 'Pure Hing Dana 2 GM', price: 80, originalPrice: 80, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: idealBox },
-  { id: 19, title: 'Pure Hing Dana 5 GM', price: 200, originalPrice: 200, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: idealBox },
-  { id: 20, title: 'Pure Hing Dana 10 GM', price: 400, originalPrice: 400, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: idealBox },
+  { id: 17, title: 'Pure Hing Dana 1 GM', price: 40, originalPrice: 40, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: hingDana1, images: [hingDana1, hingDana2, hingDana3, hingDana4, hingDana5, hingDana6, hingDana7, hingDana8, hingDana9, hingDana10, hingDana11, hingDana12] },
+  { id: 18, title: 'Pure Hing Dana 2 GM', price: 80, originalPrice: 80, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: hingDana1, images: [hingDana1, hingDana2, hingDana3, hingDana4, hingDana5, hingDana6, hingDana7, hingDana8, hingDana9, hingDana10, hingDana11, hingDana12] },
+  { id: 19, title: 'Pure Hing Dana 5 GM', price: 200, originalPrice: 200, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: hingDana1, images: [hingDana1, hingDana2, hingDana3, hingDana4, hingDana5, hingDana6, hingDana7, hingDana8, hingDana9, hingDana10, hingDana11, hingDana12] },
+  { id: 20, title: 'Pure Hing Dana 10 GM', price: 400, originalPrice: 400, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: hingDana1, images: [hingDana1, hingDana2, hingDana3, hingDana4, hingDana5, hingDana6, hingDana7, hingDana8, hingDana9, hingDana10, hingDana11, hingDana12] },
 
   // PRABHUKUL SPECIAL PRODUCTS (Digestives)
   { id: 21, title: 'Amla Candy 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Healthy and tasty amla candy.', rating: 4.6, image: digestivesImg },
