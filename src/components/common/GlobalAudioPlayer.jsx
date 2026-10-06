@@ -7,13 +7,7 @@ export default function GlobalAudioPlayer() {
   const [isMuted, setIsMuted] = useState(true);
   const audioRef = useRef(null);
 
-  useEffect(() => {
-    // Check if user previously unmuted
-    const savedState = localStorage.getItem('pk_global_audio_unmuted');
-    if (savedState === 'true') {
-      setIsMuted(false);
-    }
-  
+  const loadVideo = () => {
     const data = getBlocks().bestSellers;
     if (data && data.videoUrl) {
       if (data.videoUrl.startsWith('idb://')) {
@@ -33,7 +27,20 @@ export default function GlobalAudioPlayer() {
       } else {
         setVideoUrl(data.videoUrl);
       }
+    } else {
+      setVideoUrl('');
     }
+  };
+
+  useEffect(() => {
+    const savedState = localStorage.getItem('pk_global_audio_unmuted');
+    if (savedState === 'true') {
+      setIsMuted(false);
+    }
+    
+    loadVideo();
+    window.addEventListener('pk_data_updated', loadVideo);
+    return () => window.removeEventListener('pk_data_updated', loadVideo);
   }, []);
 
   useEffect(() => {

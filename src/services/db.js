@@ -344,6 +344,9 @@ export function initDB() {
           finalHomepage.hero.backgroundVideoMobile = parsedCurrent.hero.backgroundVideoMobile;
         }
         // Preserve manual images
+        if (parsedCurrent.blocks) {
+          finalHomepage.blocks = parsedCurrent.blocks;
+        }
         if (parsedCurrent.hero && parsedCurrent.hero.isImageManuallyEdited) {
           finalHomepage.hero.image = parsedCurrent.hero.image;
           finalHomepage.hero.isImageManuallyEdited = true;
@@ -455,7 +458,7 @@ export function getBlocks() {
     'hero', 'trustStatsStrip', 'shopByCategory', 'popularHings', 'bestSellers', 
     'brandStory', 'whyChoose', 'productReviews', 'hingBenefits', 'ingredientsQuality',
     'manufacturingProcess', 'testimonials', 'certifications',
-    'faqs', 'blogs', 'finalCTA', 'contactPreview', 'socialFeed', 'newsletter'
+    'socialFeed', 'faqs', 'blogs', 'finalCTA', 'contactPreview', 'newsletter'
   ];
   
   if (!blocks.popularHings) blocks.popularHings = { enabled: true };
@@ -471,6 +474,17 @@ export function getBlocks() {
         blocks.layoutOrder.push(key);
       }
     });
+    // One-time migration: force socialFeed immediately after certifications
+    if (!localStorage.getItem('pk_migrated_socialFeed')) {
+      const idxCert = blocks.layoutOrder.indexOf('certifications');
+      const idxSoc = blocks.layoutOrder.indexOf('socialFeed');
+      if (idxCert !== -1 && idxSoc !== -1) {
+        blocks.layoutOrder.splice(idxSoc, 1);
+        const newIdxCert = blocks.layoutOrder.indexOf('certifications');
+        blocks.layoutOrder.splice(newIdxCert + 1, 0, 'socialFeed');
+      }
+      localStorage.setItem('pk_migrated_socialFeed', 'true');
+    }
   }
   
   return blocks;
