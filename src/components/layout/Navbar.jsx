@@ -112,16 +112,16 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20">
             
             {/* Prabhukul Logo Block */}
-            <Link to="/" className="flex items-center space-x-3 focus:outline-none shrink-0" id="prabhukul-logo-container">
-              <img src={logoImg} alt="Prabhukul Logo" className="h-14 w-14 lg:h-16 lg:w-16 object-contain select-none scale-110" />
+            <Link to="/" className="flex items-center space-x-2 focus:outline-none shrink-0" id="prabhukul-logo-container">
+              <img src={logoImg} alt="Prabhukul Logo" className="h-16 w-16 lg:h-20 lg:w-20 object-contain select-none scale-110" />
               <div className="flex flex-col text-left ml-1">
                 <div className="flex items-start">
-                  <span className="font-serif text-2xl lg:text-3xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
+                  <span className="font-serif text-xl lg:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
                     PRABHUKUL
                   </span>
-                  <span className="text-[#8D1B1C] text-[10px] font-bold leading-none ml-0.5 mt-1">®</span>
+                  <span className="text-[#8D1B1C] text-[9px] font-bold leading-none ml-0.5 mt-0.5">®</span>
                 </div>
-                <span className="font-sans text-[9px] lg:text-[10px] font-extrabold tracking-[0.25em] text-[#8D1B1C] mt-2 leading-none">
+                <span className="font-sans text-[8px] lg:text-[9px] font-extrabold tracking-[0.25em] text-[#8D1B1C] mt-1.5 leading-none">
                   HATHRAS (U.P.) INDIA
                 </span>
               </div>
