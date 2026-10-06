@@ -62,19 +62,15 @@ export default function ContactPreview() {
           </div>
 
           {/* Map preview */}
-          <div className="border border-[#D4A64A]/30 overflow-hidden bg-white">
-            <div className="aspect-video  flex flex-col items-center justify-center gap-3 p-8 text-center">
-              <MapPin className="w-8 h-8 text-[#3E0F12]" strokeWidth={1.4} />
-              <p className="font-serif text-[15px] font-bold text-[#2D0B0C]">Hathras, Uttar Pradesh</p>
-              <p className="text-[11px] text-[#5C534E]">India's premier hing-producing region</p>
-              <a
-                href={contactInfo.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#C8922A] border-b border-[#C8922A]/40 pb-0.5 hover:border-[#C8922A] transition-colors"
-              >
-                View on Google Maps <ExternalLink className="w-3 h-3" />
-              </a>
+          <div className="border border-[#D4A64A]/30 overflow-hidden bg-white shadow-xl">
+            <div className="aspect-video relative w-full h-full">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113426.69747353982!2d77.96229472620712!3d27.595907409241946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3974a78cc3ec1623%3A0x6e6955a909673a0e!2sHathras%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1709210000000!5m2!1sen!2sin" 
+                className="absolute inset-0 w-full h-full border-0" 
+                allowFullScreen="" 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade">
+              </iframe>
             </div>
           </div>
         </div>
