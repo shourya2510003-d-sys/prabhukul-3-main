@@ -211,10 +211,10 @@ export function initDB() {
   let needsHomepageReset = false;
   
   // Only reset on version change, NEVER dynamically on length
-  if (localStorage.getItem('pk_data_version') !== 'v7') {
+  if (localStorage.getItem('pk_data_version') !== 'v8') {
     needsProductsReset = true;
     needsHomepageReset = true;
-    localStorage.setItem('pk_data_version', 'v7');
+    localStorage.setItem('pk_data_version', 'v8');
   }
   
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);

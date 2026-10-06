@@ -9,10 +9,10 @@ import blogImg3 from '../assets/images/about-digestives.jpg';
 import blogImg4 from '../assets/images/about-tea.jpg';
 
 
-import hingCatImg from '../assets/images/about-hing-1.jpg';
-import digestiveCatImg from '../assets/images/about-digestives.jpg';
-import teaCatImg from '../assets/images/about-tea.jpg';
-import hingDanaCatImg from '../assets/images/about-hing-2.jpg';
+import hingCatImg from '../assets/images/cat-hing.jpg';
+import digestiveCatImg from '../assets/images/cat-digestive.jpg';
+import teaCatImg from '../assets/images/cat-tea.jpg';
+import hingDanaCatImg from '../assets/images/cat-hing-dana.jpg';
 import allProductsCatImg from '../assets/images/ingredients-composite.png';
 import popHing1 from '../assets/images/super-compound-hing.png';
 import popHing2 from '../assets/images/hero-pink-box.png';
