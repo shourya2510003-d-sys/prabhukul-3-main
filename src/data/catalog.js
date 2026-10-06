@@ -18,10 +18,10 @@ import digestivesImg from '../assets/images/uploaded-digestives.jpg';
 
 export const products = [
   // PREMIUM HING GOLI (PELLETS)
-  { id: 1, title: 'Premium Hing Goli (Pellets) 10 GM', price: 20, originalPrice: 20, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: selectGoli },
-  { id: 2, title: 'Premium Hing Goli (Pellets) 20 GM', price: 35, originalPrice: 35, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: selectGoli },
-  { id: 3, title: 'Premium Hing Goli (Pellets) 50 GM', price: 85, originalPrice: 85, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: selectGoli },
-  { id: 4, title: 'Premium Hing Goli (Pellets) 100 GM', price: 165, originalPrice: 165, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: selectGoli },
+  { id: 1, title: 'Premium Hing Goli (Pellets) 10 GM', price: 20, originalPrice: 20, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: hingGoli1, images: [hingGoli1, hingGoli2, hingGoli3, hingGoli4, hingGoli5, hingGoli6, hingGoli7, hingGoli8, hingGoli9, hingGoli10] },
+  { id: 2, title: 'Premium Hing Goli (Pellets) 20 GM', price: 35, originalPrice: 35, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: hingGoli1, images: [hingGoli1, hingGoli2, hingGoli3, hingGoli4, hingGoli5, hingGoli6, hingGoli7, hingGoli8, hingGoli9, hingGoli10] },
+  { id: 3, title: 'Premium Hing Goli (Pellets) 50 GM', price: 85, originalPrice: 85, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: hingGoli1, images: [hingGoli1, hingGoli2, hingGoli3, hingGoli4, hingGoli5, hingGoli6, hingGoli7, hingGoli8, hingGoli9, hingGoli10] },
+  { id: 4, title: 'Premium Hing Goli (Pellets) 100 GM', price: 165, originalPrice: 165, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: hingGoli1, images: [hingGoli1, hingGoli2, hingGoli3, hingGoli4, hingGoli5, hingGoli6, hingGoli7, hingGoli8, hingGoli9, hingGoli10] },
 
   // LOCAL HING (GRANULAR / POWDER)
   { id: 5, title: 'Local Hing (Granular / Powder) 5 GM', price: 10, originalPrice: 10, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: idealBox },
@@ -52,7 +52,7 @@ export const products = [
   { id: 20, title: 'Pure Hing Dana 10 GM', price: 400, originalPrice: 400, category: 'Hing Dana', description: 'Pure hing dana crystals.', rating: 5.0, image: hingDana1, images: [hingDana1, hingDana2, hingDana3, hingDana4, hingDana5, hingDana6, hingDana7, hingDana8, hingDana9, hingDana10, hingDana11, hingDana12] },
 
   // PRABHUKUL SPECIAL PRODUCTS (Digestives)
-  { id: 21, title: 'Amla Candy 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Healthy and tasty amla candy.', rating: 4.6, image: digestivesImg },
+  { id: 21, title: 'Amla Candy 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Healthy and tasty amla candy.', rating: 4.6, image: amlaCandy1, images: [amlaCandy1, amlaCandy2, amlaCandy3] },
   { id: 22, title: 'Masala Aam Papad 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Tangy masala aam papad.', rating: 4.7, image: aamPapad1, images: [aamPapad1, aamPapad2, aamPapad3, aamPapad4, aamPapad5, aamPapad6] },
   { id: 23, title: 'Premium Hing Peda 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Digestive hing peda.', rating: 4.8, image: hingPeda1, images: [hingPeda1, hingPeda2, hingPeda3, hingPeda4, hingPeda5, hingPeda6] },
   { id: 24, title: 'Special Pudina Wati 100 GM', price: 100, originalPrice: 100, category: 'Digestive', description: 'Refreshing pudina wati.', rating: 4.7, image: pudinaWati1, images: [pudinaWati1, pudinaWati2, pudinaWati3, pudinaWati4] },
