@@ -132,10 +132,10 @@ export const products = [
   { id: 4, title: 'Premium Hing Goli (Pellets) 100 GM', price: 165, originalPrice: 165, category: 'Hing', description: 'Authentic hing goli.', rating: 4.8, image: hingGoli1, images: [hingGoli1, hingGoli2, hingGoli3, hingGoli4, hingGoli5, hingGoli6, hingGoli7, hingGoli8, hingGoli9, hingGoli10] },
 
   // LOCAL HING (GRANULAR / POWDER)
-  { id: 5, title: 'Local Hing (Granular / Powder) 5 GM', price: 10, originalPrice: 10, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: idealBox },
-  { id: 6, title: 'Local Hing (Granular / Powder) 10 GM', price: 20, originalPrice: 20, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: idealBox },
-  { id: 7, title: 'Local Hing (Granular / Powder) 25 GM', price: 45, originalPrice: 45, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: idealBox },
-  { id: 8, title: 'Local Hing (Granular / Powder) 50 GM', price: 85, originalPrice: 85, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: idealBox },
+  { id: 5, title: 'Local Hing (Granular / Powder) 5 GM', price: 10, originalPrice: 10, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: localHingImg },
+  { id: 6, title: 'Local Hing (Granular / Powder) 10 GM', price: 20, originalPrice: 20, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: localHingImg },
+  { id: 7, title: 'Local Hing (Granular / Powder) 25 GM', price: 45, originalPrice: 45, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: localHingImg },
+  { id: 8, title: 'Local Hing (Granular / Powder) 50 GM', price: 85, originalPrice: 85, category: 'Hing', description: 'Local hing powder.', rating: 4.5, image: localHingImg },
 
   // SELECT HING (GRANULAR / POWDER)
   { id: 9, title: 'Select Hing (Granular / Powder) 25 GM', price: 120, originalPrice: 120, category: 'Hing', description: 'Select premium hing.', rating: 4.9, image: hingSelect1, images: [hingSelect1, hingSelect2, hingSelect3, hingSelect4, hingSelect5, hingSelect6, hingSelect7, hingSelect8, hingSelect9, hingSelect10, hingSelect11, hingSelect12, hingSelect13, hingSelect14, hingSelect15, hingSelect16, hingSelect17, hingSelect18, hingSelect19, hingSelect20] },

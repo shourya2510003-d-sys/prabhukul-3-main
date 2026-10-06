@@ -214,7 +214,7 @@ export function initDB() {
   if (localStorage.getItem('pk_data_version') !== 'v10') {
     needsProductsReset = true;
     needsHomepageReset = true;
-    localStorage.setItem('pk_data_version', 'v12');
+    localStorage.setItem('pk_data_version', 'v13');
   }
   
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
