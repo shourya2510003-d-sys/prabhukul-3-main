@@ -7,7 +7,7 @@ const firebaseConfig = {
   authDomain: "prabhukulhing.firebaseapp.com",
   databaseURL: "https://prabhukulhing-default-rtdb.firebaseio.com",
   projectId: "prabhukulhing",
-  storageBucket: "prabhukulhing.firebasestorage.app",
+  storageBucket: "prabhukulhing.appspot.com",
   messagingSenderId: "625264423854",
   appId: "1:625264423854:web:08d910c9383112658e8e3f",
   measurementId: "G-J3QEVVZYVW"
