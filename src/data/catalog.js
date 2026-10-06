@@ -109,6 +109,7 @@ const anardana5 = '/assets/images/digestives-download5/anardana/img-5.png';
 const superCompoundHing = '/assets/images/super-compound-hing.png';
 const classicBox = '/assets/images/hero-pink-box.png';
 const idealBox = '/assets/images/hero-powder-bowl.png';
+const localHingImg = '/assets/images/local-hing-uploaded.jpg';
 const selectGoli = '/assets/images/super-compound-hing.png';
 const teaDiamond = '/assets/images/uploaded-tea-diamond.jpg';
 const teaPremium = '/assets/images/uploaded-tea-premium.jpg';
