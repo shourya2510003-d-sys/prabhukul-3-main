@@ -211,10 +211,10 @@ export function initDB() {
   let needsHomepageReset = false;
   
   // Only reset on version change, NEVER dynamically on length
-  if (localStorage.getItem('pk_data_version') !== 'v8') {
+  if (localStorage.getItem('pk_data_version') !== 'v9') {
     needsProductsReset = true;
     needsHomepageReset = true;
-    localStorage.setItem('pk_data_version', 'v8');
+    localStorage.setItem('pk_data_version', 'v9');
   }
   
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
@@ -223,7 +223,29 @@ export function initDB() {
   }
   
   if (needsProductsReset) {
-    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
+    if (currentProducts) {
+      try {
+        const parsedCurrent = JSON.parse(currentProducts);
+        const mergedProducts = initialProducts.map(initProd => {
+          const currProd = parsedCurrent.find(p => p.id === initProd.id);
+          if (currProd) {
+            return {
+              ...initProd,
+              image: currProd.isImageManuallyEdited ? currProd.image : initProd.image,
+              images: currProd.isImageManuallyEdited ? currProd.images : initProd.images,
+              isImageManuallyEdited: currProd.isImageManuallyEdited
+            };
+          }
+          return initProd;
+        });
+        const newManualProducts = parsedCurrent.filter(p => !initialProducts.some(ip => ip.id === p.id));
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify([...mergedProducts, ...newManualProducts]));
+      } catch(e) {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
+      }
+    } else {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initialProducts));
+    }
   }
   
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
