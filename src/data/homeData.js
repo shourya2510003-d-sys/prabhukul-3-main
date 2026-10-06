@@ -3,19 +3,19 @@
 // Every section's content lives here for easy CMS migration.
 // ─────────────────────────────────────────────────────────────
 
-const blogImg1 = '/assets/images/about-hing-1.jpg';
-const blogImg2 = '/assets/images/about-hing-2.jpg';
-const blogImg3 = '/assets/images/about-digestives.jpg';
-const blogImg4 = '/assets/images/about-tea.jpg';
+export const blogImg1 = '/assets/images/about-hing-1.jpg';
+export const blogImg2 = '/assets/images/about-hing-2.jpg';
+export const blogImg3 = '/assets/images/about-digestives.jpg';
+export const blogImg4 = '/assets/images/about-tea.jpg';
 
 
-const hingCatImg = '/assets/images/cat-hing.jpg';
-const digestiveCatImg = '/assets/images/cat-digestive.jpg';
-const teaCatImg = '/assets/images/cat-tea.jpg';
-const hingDanaCatImg = '/assets/images/cat-hing-dana.jpg';
-const allProductsCatImg = '/assets/images/ingredients-composite.png';
-const popHing1 = '/assets/images/super-compound-hing.png';
-const popHing2 = '/assets/images/hero-pink-box.png';
+export const hingCatImg = '/assets/images/cat-hing.jpg';
+export const digestiveCatImg = '/assets/images/cat-digestive.jpg';
+export const teaCatImg = '/assets/images/cat-tea.jpg';
+export const hingDanaCatImg = '/assets/images/cat-hing-dana.jpg';
+export const allProductsCatImg = '/assets/images/ingredients-composite.png';
+export const popHing1 = '/assets/images/super-compound-hing.png';
+export const popHing2 = '/assets/images/hero-pink-box.png';
 
 // 2. Shop by Category
 export const categories = [
