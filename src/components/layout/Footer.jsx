@@ -52,7 +52,7 @@ export default function Footer() {
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1 space-y-4">
             <Link to="/" className="inline-flex items-center gap-2">
-              <img src={logoImg} alt="Prabhukul" className="h-24 lg:h-32 w-auto object-contain" />
+              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="h-24 lg:h-32 w-auto object-contain" />
             </Link>
             <p className="font-sans text-[12px] text-gray-400 leading-relaxed">
               {footerData.description}

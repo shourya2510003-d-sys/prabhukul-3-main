@@ -100,7 +100,7 @@ export default function About() {
           <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left pt-6">
             {/* Left Story Image */}
             <div className="border border-[#D4A64A]/30 p-2.5 bg-white shadow-md max-w-lg mx-auto md:mx-0">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={content.storyImage || brandStoryImg} 
                 alt="Prabhukul Spice Crafting" 
                 className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
@@ -285,7 +285,7 @@ export default function About() {
               ].map((c) => (
                 <div key={c.title} className="bg-white/90 border border-[#D4A64A]/25 rounded-sm overflow-hidden flex flex-col justify-between hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
                   <div className="border-b border-[#D4A64A]/15 overflow-hidden">
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={c.image} 
                       alt={c.title} 
                       className="w-full h-48 object-cover hover:scale-102 transition-transform duration-500"
@@ -333,7 +333,7 @@ export default function About() {
           <section className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center text-left">
             {/* Left Image: MUST USE THE SPECIFIC PNG */}
             <div className="border border-[#D4A64A]/30 p-2.5 bg-white shadow-md max-w-lg mx-auto md:mx-0">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={ingredientsImg} 
                 alt="Prabhukul Quality Sourcing Banner" 
                 className="w-full h-auto object-cover"

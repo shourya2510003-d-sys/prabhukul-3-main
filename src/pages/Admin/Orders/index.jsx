@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Package, Truck, Search, CheckCircle, Clock, AlertCircle } from 'lucide-react';
+import { db } from '../../../services/firebase';
+import { collection, getDocs, orderBy, query } from 'firebase/firestore';
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -8,13 +10,18 @@ export default function AdminOrders() {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch('http://localhost:4000/api/orders');
-      if (res.ok) {
-        const data = await res.json();
-        setOrders(data);
-      }
+      const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+      const snapshot = await getDocs(q);
+      const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setOrders(data);
     } catch (err) {
       console.error('Failed to fetch orders', err);
+      // Fallback if index missing or offline
+      try {
+        const snapshot = await getDocs(collection(db, 'orders'));
+        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setOrders(data);
+      } catch(e) {}
     } finally {
       setLoading(false);
     }
@@ -25,20 +32,7 @@ export default function AdminOrders() {
   }, []);
 
   const handleCreateShipment = async (orderId) => {
-    try {
-      const res = await fetch('http://localhost:4000/api/shipping/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ orderId })
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert(`Shiprocket Shipment Created! AWB/Order ID: ${data.awbNumber}`);
-        fetchOrders(); // refresh list
-      }
-    } catch (err) {
-      alert('Failed to create shipment');
-    }
+    alert("Automatic Shiprocket creation requires a deployed backend. Currently, please log in to your Shiprocket panel to manually fulfill this order.");
   };
 
   const filteredOrders = orders.filter(o => {
@@ -97,7 +91,7 @@ export default function AdminOrders() {
               <tbody className="divide-y divide-[#F0E8DF]">
                 {filteredOrders.map(order => (
                   <tr key={order.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4 font-bold text-[#2D0B0C]">#PRB-{order.id.toString().padStart(4, '0')}</td>
+                    <td className="px-6 py-4 font-bold text-[#2D0B0C]">#PRB-{order.id.substring(0, 6).toUpperCase()}</td>
                     <td className="px-6 py-4">
                       <p className="font-semibold text-gray-800">{order.customer?.name || 'Guest'}</p>
                       <p className="text-xs text-gray-500">{order.customer?.email}</p>

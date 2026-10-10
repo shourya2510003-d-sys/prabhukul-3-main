@@ -136,7 +136,7 @@ export default function Recipes() {
                     className="w-full flex flex-col md:flex-row items-center md:items-stretch text-left focus:outline-none"
                   >
                     <div className="w-full md:w-1/3 aspect-video md:aspect-auto shrink-0 bg-[#FAF6F0]">
-                      <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={recipe.image} alt={recipe.title} className="w-full h-full object-cover" />
                     </div>
                     
                     <div className="w-full md:w-2/3 p-6 flex flex-col justify-between gap-4">

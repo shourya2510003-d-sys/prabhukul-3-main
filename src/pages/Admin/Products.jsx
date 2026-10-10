@@ -225,7 +225,7 @@ export default function Products() {
                     <tr key={p.id} className="hover:bg-[#FAF6F0]/20 transition-colors">
                       <td className="p-4">
                         <div className="w-10 h-10 border border-[#E8DDD0] rounded-sm bg-white flex items-center justify-center p-1 overflow-hidden">
-                          <img src={p.image} alt={p.title} className="max-h-full max-w-full object-contain" />
+                          <img loading="lazy" decoding="async" src={p.image} alt={p.title} className="max-h-full max-w-full object-contain" />
                         </div>
                       </td>
                       <td className="p-4 font-semibold text-[#2D0B0C]">{p.title}</td>

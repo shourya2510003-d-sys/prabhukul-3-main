@@ -76,7 +76,7 @@ export default function AdminLayout() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl overflow-hidden bg-[#FAF6F0] flex items-center justify-center border border-[#E6B747]/30 shadow-lg shadow-[#E6B747]/10">
-              <img src={logoImg} alt="Prabhukul" className="w-7 h-7 object-contain" />
+              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="w-7 h-7 object-contain" />
             </div>
             <div>
               <h1 className="font-serif text-sm font-bold text-white tracking-widest uppercase leading-none">Prabhukul</h1>

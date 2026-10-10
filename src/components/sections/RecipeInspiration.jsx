@@ -32,7 +32,7 @@ export default function RecipeInspiration() {
         {/* Featured recipe preview card */}
         <div className="max-w-3xl mx-auto bg-white border border-[#D4A64A]/25 overflow-hidden flex flex-col md:flex-row shadow-sm hover:shadow-md transition-shadow">
           <div className="md:w-1/2 aspect-video md:aspect-auto">
-            <img 
+            <img loading="lazy" decoding="async" 
               src={featured.image} 
               alt={featured.title} 
               className="w-full h-full object-cover"

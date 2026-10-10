@@ -113,7 +113,7 @@ export default function Navbar() {
             
             {/* Prabhukul Logo Block */}
             <Link to="/" className="flex items-center space-x-2 focus:outline-none shrink-0" id="prabhukul-logo-container">
-              <img src={logoImg} alt="Prabhukul Logo" className="h-16 w-16 lg:h-20 lg:w-20 object-contain select-none scale-110" />
+              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul Logo" className="h-16 w-16 lg:h-20 lg:w-20 object-contain select-none scale-110" />
               <div className="flex flex-col text-left ml-1">
                 <div className="flex items-start">
                   <span className="font-serif text-xl lg:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">

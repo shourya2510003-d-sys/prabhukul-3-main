@@ -52,7 +52,7 @@ export default function BlogSection() {
                 {/* Article Image */}
                 <div className="w-full aspect-[16/10] overflow-hidden bg-[#FAF6F0] relative">
                   <Link to="/blog">
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={blog.image} 
                       alt={blog.title} 
                       className="w-full h-full object-cover transition-transform duration-[300ms] ease-in-out group-hover:scale-[1.02]" 

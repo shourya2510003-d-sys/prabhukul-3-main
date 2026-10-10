@@ -105,7 +105,7 @@ export default function ImageUploadInput({ value, onChange }) {
                 className={`cursor-pointer aspect-square border-2 rounded-sm bg-white p-1 flex items-center justify-center ${value === m.url ? 'border-[#8D1B1C]' : 'border-transparent hover:border-[#D4A64A]/50'}`}
                 title={m.name}
               >
-                <img src={m.url} alt={m.name} className="max-w-full max-h-full object-contain pointer-events-none" />
+                <img loading="lazy" decoding="async" src={m.url} alt={m.name} className="max-w-full max-h-full object-contain pointer-events-none" />
               </div>
             ))}
             {libraryMedia.length === 0 && (
@@ -118,7 +118,7 @@ export default function ImageUploadInput({ value, onChange }) {
       {value && !showLibrary && (
         <div className="mt-2 flex items-center gap-3">
           <div className="w-16 h-16 border border-[#E8DDD0] bg-white p-1 flex items-center justify-center rounded-sm overflow-hidden">
-            <img src={value} alt="Preview" className="max-h-full max-w-full object-contain" />
+            <img loading="lazy" decoding="async" src={value} alt="Preview" className="max-h-full max-w-full object-contain" />
           </div>
           <p className="text-[10px] text-gray-500">Current Image Preview</p>
         </div>

@@ -159,7 +159,7 @@ export default function Blogs() {
             <div key={blog.id} className="bg-white border border-[#E8DDD0] shadow-sm rounded-sm flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="h-44 bg-[#FAF6F0] border-b border-[#E8DDD0] overflow-hidden flex items-center justify-center relative">
-                  <img src={blog.image} alt={blog.title} className="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={blog.image} alt={blog.title} className="w-full h-full object-cover" />
                   {!blog.published && (
                     <span className="absolute top-2 left-2 bg-gray-500 text-white text-[8px] font-bold tracking-wider px-2 py-1 uppercase rounded-sm z-10 shadow">
                       Draft / Hidden

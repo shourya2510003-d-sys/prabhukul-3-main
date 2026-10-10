@@ -176,7 +176,7 @@ function ReviewCard({ review }) {
         {/* Customer Header Info */}
         <div className="flex items-center gap-3.5 mb-4">
           <div className="w-14 h-14 rounded-full overflow-hidden border border-black/[0.05] shrink-0">
-            <img 
+            <img loading="lazy" decoding="async" 
               src={review.portrait} 
               alt={`Portrait of ${review.name}`} 
               onError={(e) => { e.target.onerror = null; e.target.src = '/images/gallery/logo.png'; }}

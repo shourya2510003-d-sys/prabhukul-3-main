@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, Truck, CheckCircle, ShoppingCart } from 'lucide-react';
 import { getCart, clearCart } from '../../services/cart';
+import { db } from '../../services/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -93,16 +95,36 @@ export default function Checkout() {
         handler: async function (response) {
           try {
             // Verify on backend
-            await fetch('http://localhost:4000/api/payment/verify', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                razorpay_payment_id: response.razorpay_payment_id || 'mock_payment_id',
-                razorpay_order_id: response.razorpay_order_id || orderData.orderId,
-                razorpay_signature: response.razorpay_signature || 'mock_signature',
-                dbOrderId: orderData.dbOrderId
-              })
-            });
+            // Try backend first
+            try {
+              await fetch('http://localhost:4000/api/payment/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_payment_id: response.razorpay_payment_id || 'mock_payment_id',
+                  razorpay_order_id: response.razorpay_order_id || orderData.orderId,
+                  razorpay_signature: response.razorpay_signature || 'mock_signature',
+                  dbOrderId: orderData.dbOrderId
+                })
+              });
+            } catch(e) {
+              console.warn("Backend unavailable, saving order directly to Firebase");
+            }
+            
+            // ALWAYS save to Firebase so admin can see it on production
+            try {
+              await addDoc(collection(db, 'orders'), {
+                customer: formData,
+                items: cartItems,
+                totalAmount,
+                paymentStatus: 'SUCCESS',
+                shippingStatus: 'PENDING',
+                razorpayPaymentId: response.razorpay_payment_id || 'mock_payment_id',
+                createdAt: serverTimestamp()
+              });
+            } catch(firebaseErr) {
+              console.error("Firebase order save failed:", firebaseErr);
+            }
           } catch (err) {
             console.log("Verify backend offline, proceeding on frontend");
           }
@@ -199,7 +221,7 @@ export default function Checkout() {
                 <div key={i} className="flex justify-between items-center">
                   <div className="flex items-center gap-4">
                     <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center">
-                       {item.image ? <img src={item.image} alt={item.name} className="w-full h-full object-cover" /> : <Package className="text-gray-400" />}
+                       {item.image ? <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="w-full h-full object-cover" /> : <Package className="text-gray-400" />}
                     </div>
                     <div>
                       <p className="font-semibold text-[#2D0B0C]">{item.name}</p>

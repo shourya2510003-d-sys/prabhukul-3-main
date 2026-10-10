@@ -155,7 +155,7 @@ export default function Banners() {
                 </div>
                 <h4 className="font-serif text-lg font-bold text-[#2D0B0C]">{banner.title}</h4>
                 <div className="w-10 h-10 border border-[#E8DDD0] rounded-sm bg-white p-1 overflow-hidden flex items-center justify-center">
-                  <img src={banner.image} alt={banner.title} className="max-h-full max-w-full object-contain" />
+                  <img loading="lazy" decoding="async" src={banner.image} alt={banner.title} className="max-h-full max-w-full object-contain" />
                 </div>
               </div>
 

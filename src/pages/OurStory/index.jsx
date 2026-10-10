@@ -69,7 +69,7 @@ export default function OurStory() {
               </p>
             </div>
             <div className="border border-[#D4A64A]/35 p-2 bg-[#FAF6F0]">
-              <img src={heritageImg} alt="Hathras Heritage" className="w-full h-[220px] object-cover" />
+              <img loading="lazy" decoding="async" src={heritageImg} alt="Hathras Heritage" className="w-full h-[220px] object-cover" />
             </div>
           </div>
 

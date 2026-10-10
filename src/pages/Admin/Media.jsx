@@ -285,7 +285,7 @@ export default function Media() {
                     {isVideo ? (
                       <video src={item.url} className="max-h-full max-w-full object-cover" muted />
                     ) : (
-                      <img src={item.url} alt={item.alt || item.name} className="max-h-full max-w-full object-contain" />
+                      <img loading="lazy" decoding="async" src={item.url} alt={item.alt || item.name} className="max-h-full max-w-full object-contain" />
                     )}
                     
                     {/* Hover actions panel */}

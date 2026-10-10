@@ -56,7 +56,7 @@ export default function HingBenefits() {
           {/* Right Column: Premium Image Frame */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative border border-[#D4A64A]/30 p-2.5 bg-white shadow-md rounded-sm max-w-md w-full overflow-hidden group">
-              <img
+              <img loading="lazy" decoding="async"
                 src={config.image || benefitsImg}
                 alt="Prabhukul Ideal Hing Compound Benefits"
                 className="w-full h-auto object-cover rounded-sm group-hover:scale-101 transition-transform duration-500"

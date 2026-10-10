@@ -151,7 +151,7 @@ export default function Testimonials() {
               <div className="flex items-center justify-between border-t border-[#FAF6F0] pt-4 gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full overflow-hidden border border-[#E8DDD0]">
-                    <img src={t.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'} alt={t.name} className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={t.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'} alt={t.name} className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <h5 className="font-serif text-[13px] font-bold text-[#2D0B0C] leading-none">{t.name}</h5>

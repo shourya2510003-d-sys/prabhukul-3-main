@@ -55,7 +55,7 @@ export default function OurStoryPreview() {
           {/* Right Image Block */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <div className="border border-[#D4A64A]/35 p-3 bg-white/80 shadow-md w-full max-w-md">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={heritageImg} 
                 alt="Our Heritage in Hathras" 
                 className="w-full h-[260px] object-cover"

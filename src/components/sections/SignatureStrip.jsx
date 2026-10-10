@@ -49,7 +49,7 @@ const SignatureStrip = ({ onProductSelect }) => {
             >
               {/* Product Thumbnail */}
               <div className="w-14 h-14  overflow-hidden flex-shrink-0 shadow-sm border border-brand-sage/10">
-                <img
+                <img loading="lazy" decoding="async"
                   src={item.image}
                   alt={item.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

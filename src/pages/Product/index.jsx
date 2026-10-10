@@ -234,7 +234,7 @@ export default function Product() {
           <div className="lg:w-1/2">
             <div className="sticky top-24">
               <div className="bg-white rounded-sm border border-black/[0.04] shadow-[0_4px_20px_rgba(0,0,0,0.02)] p-4 md:p-6 flex items-center justify-center mb-4 aspect-square">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src={mainImageUrl} 
                   onError={() => setImageError(true)}
                   alt={product?.title || 'Product Image'} 
@@ -250,7 +250,7 @@ export default function Product() {
                     onClick={() => { setActiveImageIndex(index); setImageError(false); }}
                     className={`w-20 h-20 md:w-24 md:h-24 border shrink-0 ${index === activeImageIndex ? 'border-[#8D1B1C]/40 ring-1 ring-[#8D1B1C]/10' : 'border-black/[0.04] opacity-70'} bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-all`}
                   >
-                    <img src={imgUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt={`Thumbnail ${index + 1}`} className="max-h-full object-contain" />
+                    <img loading="lazy" decoding="async" src={imgUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt={`Thumbnail ${index + 1}`} className="max-h-full object-contain" />
                   </div>
                 ))}
               </div>
@@ -464,7 +464,7 @@ export default function Product() {
               {relatedProducts.map(rp => (
                 <div key={rp.id} onClick={() => navigate('/product/' + rp.id)} className="cursor-pointer group">
                   <div className="bg-white border border-black/[0.04] shadow-[0_4px_15px_rgba(0,0,0,0.02)] p-6 aspect-square flex items-center justify-center mb-4 relative overflow-hidden">
-                    <img src={rp.image} onError={(e)=>{e.target.src='/images/gallery/logo.png'}} alt={rp.title} className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                    <img loading="lazy" decoding="async" src={rp.image} onError={(e)=>{e.target.src='/images/gallery/logo.png'}} alt={rp.title} className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="text-sm font-semibold text-[#2D0B0C] mb-1 group-hover:text-[#8D1B1C] transition-colors line-clamp-1">{getBaseName(rp.title)}</h3>
                   <p className="text-[11px] text-gray-500 mb-2 uppercase font-medium tracking-wider">{getWeight(rp.title)}</p>

@@ -265,7 +265,7 @@ export default function Dashboard() {
               <div key={p.id} className="flex items-center gap-4 p-3 rounded-xl hover:bg-[#FAF6F0] transition-colors">
                 <div className="w-6 h-6 rounded-full bg-[#FAF6F0] flex items-center justify-center text-[10px] font-bold text-[#8D1B1C] border border-[#E8DDD0]">{i+1}</div>
                 <div className="w-10 h-10 rounded-lg overflow-hidden bg-[#FAF6F0] border border-[#E8DDD0] shrink-0">
-                  {p.image && <img src={p.image} alt={p.name} className="w-full h-full object-cover" onError={e => e.target.style.display='none'} />}
+                  {p.image && <img loading="lazy" decoding="async" src={p.image} alt={p.name} className="w-full h-full object-cover" onError={e => e.target.style.display='none'} />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-[#2D0B0C] truncate">{p.name}</p>

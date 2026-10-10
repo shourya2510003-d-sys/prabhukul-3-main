@@ -46,7 +46,7 @@ export default function Blog() {
             {blogs.map((blog) => (
               <div key={blog.id} className="group flex flex-col bg-white border border-[#D4A64A]/25 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="aspect-[16/10] overflow-hidden bg-[#FAF6F0]">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={blog.image} 
                     alt={blog.title} 
                     className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" 

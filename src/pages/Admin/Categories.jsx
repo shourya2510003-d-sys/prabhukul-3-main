@@ -171,7 +171,7 @@ export default function Categories() {
                   <tr key={c.id} className="hover:bg-[#FAF6F0]/20 transition-colors">
                     <td className="p-4">
                       <div className="w-9 h-9 rounded-full border border-[#E8DDD0] bg-white flex items-center justify-center p-0.5 overflow-hidden">
-                        <img src={c.image} alt={c.name} className="w-full h-full object-cover rounded-full" />
+                        <img loading="lazy" decoding="async" src={c.image} alt={c.name} className="w-full h-full object-cover rounded-full" />
                       </div>
                     </td>
                     <td className="p-4 font-semibold text-[#2D0B0C]">{c.name}</td>

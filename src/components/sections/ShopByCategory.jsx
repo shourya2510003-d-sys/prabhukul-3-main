@@ -82,7 +82,7 @@ function CategoryCard({ cat }) {
       >
         {/* Full-fit image container */}
         <div className="w-full aspect-square overflow-hidden relative bg-[#FAF6F0]">
-          <img
+          <img loading="lazy" decoding="async"
             src={cat.image}
             alt={cat.name}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

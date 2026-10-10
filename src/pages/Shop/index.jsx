@@ -76,7 +76,7 @@ export default function Shop() {
       
       {/* Shop Page Banner */}
       <div className="w-full h-[250px] sm:h-[350px] md:h-[400px] lg:h-[450px] relative overflow-hidden bg-[#2D0B0C]">
-        <img 
+        <img loading="lazy" decoding="async" 
           src={shopBannerImg} 
           alt="Prabhukul Shop Banner" 
           className="w-full h-full object-cover object-center opacity-90"

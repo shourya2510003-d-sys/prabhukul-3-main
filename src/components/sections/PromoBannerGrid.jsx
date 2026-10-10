@@ -195,7 +195,7 @@ function CollectionCard({ product, _badge }) {
           <Heart className="w-3.5 h-3.5 text-[#9E9087]" />
         </button>
         <Link to={`/product/${product.id}`} className="absolute inset-0 flex items-center justify-center p-8">
-          <img
+          <img loading="lazy" decoding="async"
             src={product.image}
             alt={product.title}
             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"

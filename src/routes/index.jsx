@@ -19,6 +19,8 @@ import NotFound from '../pages/NotFound';
 import ShippingPolicy from '../pages/Policies/ShippingPolicy';
 import TermsOfService from '../pages/Policies/TermsOfService';
 import ReturnRefundPolicy from '../pages/Policies/ReturnRefundPolicy';
+import Connect from '../pages/Connect/index.jsx';
+
 
 import Checkout from '../pages/Checkout/index.jsx';
 
@@ -36,6 +38,7 @@ import AdminMedia from '../pages/Admin/Media';
 import AdminContact from '../pages/Admin/Contact';
 import AdminFooter from '../pages/Admin/Footer';
 import AdminSettings from '../pages/Admin/Settings';
+import ConnectPage from '../pages/Connect';
 import AdminCalendar from '../pages/Admin/Calendar/index.jsx';
 import AdminContent from '../pages/Admin/Content/index.jsx';
 import AdminCampaigns from '../pages/Admin/Campaigns/index.jsx';
@@ -125,6 +128,10 @@ export const router = createBrowserRouter([
       {
         path: 'return-and-refund-policy',
         element: <ReturnRefundPolicy />,
+      },
+      {
+        path: 'connect',
+        element: <Connect />,
       },
       {
         path: 'checkout',
