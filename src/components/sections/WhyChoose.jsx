@@ -43,9 +43,9 @@ export default function WhyChoose() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-start mt-4">
         
         {/* Left Side: Scrollable Text Content */}
-        <div className="w-full md:w-1/2 pb-[10vh] pt-4 z-20 relative">
+        <div className="w-full md:w-1/2 pb-10 pt-4 z-20 relative">
           {/* Reduced space between items */}
-          <div className="space-y-[15vh]">
+          <div className="space-y-10 md:space-y-12">
             {whyChoose.map((item, index) => {
               const Icon = iconMap[item.icon] || BadgeCheck;
               return (
@@ -75,7 +75,7 @@ export default function WhyChoose() {
         </div>
 
         {/* Right Side: Sticky Floating Image (Desktop) - Smaller & Better Placed */}
-        <div className="hidden md:flex w-1/2 h-[60vh] sticky top-[20vh] items-center justify-center z-10 pointer-events-none">
+        <div className="hidden md:flex w-1/2 h-fit sticky top-32 items-center justify-center z-10 pointer-events-none">
           <motion.div style={{ y: yOffset }} className="relative w-full max-w-[350px] flex justify-center transition-all">
             <div className="absolute inset-0 bg-[#C8922A]/10 blur-[50px] rounded-full scale-150"></div>
             <img loading="lazy" decoding="async" 
