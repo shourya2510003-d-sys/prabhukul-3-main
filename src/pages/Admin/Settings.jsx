@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Check, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { Save, Check, AlertCircle, Eye, EyeOff, Truck } from 'lucide-react';
 import { getAdminSettings, saveAdminSettings } from '../../services/db';
 
 export default function Settings() {
