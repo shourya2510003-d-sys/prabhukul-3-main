@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import ScrollToTop from '../components/common/ScrollToTop';
 import GlobalAudioPlayer from '../components/common/GlobalAudioPlayer';
+import StallConnectWidget from '../components/common/StallConnectWidget';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 
 export default function RootLayout() {
@@ -18,6 +19,7 @@ export default function RootLayout() {
     <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800">
       <ScrollToTop />
       <GlobalAudioPlayer />
+      <StallConnectWidget />
       <Navbar />
       <main
         className="flex-grow"
