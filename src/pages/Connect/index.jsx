@@ -131,8 +131,28 @@ export default function ConnectPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F3EA] py-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F8F3EA] py-10 px-4 sm:px-6">
       
+      {/* Top Banner for Regular Shoppers */}
+      <div className="max-w-4xl mx-auto mb-8 bg-[#8D1B1C] text-white p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg border border-[#E6B747]/40">
+        <div className="flex items-center gap-3 text-center sm:text-left">
+          <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-xl shrink-0">
+            🛒
+          </div>
+          <div>
+            <p className="font-bold text-sm text-[#FAF6F0]">Looking to Buy Hing for Family & Home Use?</p>
+            <p className="text-xs text-[#E6B747] mt-0.5">Explore our online retail store & products</p>
+          </div>
+        </div>
+        <button
+          onClick={() => navigate('/home')}
+          className="bg-[#E6B747] hover:bg-[#d4a638] text-[#2D0B0C] px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shrink-0 flex items-center gap-2 shadow-sm"
+        >
+          <span>Explore Full Store</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+
       {/* Header */}
       <div className="max-w-3xl mx-auto text-center mb-10">
         <p className="text-[11px] tracking-[0.2em] uppercase text-[#C8922A] font-bold mb-2">Welcome to Prabhukul®️</p>

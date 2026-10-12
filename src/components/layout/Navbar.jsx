@@ -33,12 +33,12 @@ export default function Navbar() {
   }, []);
 
   const primaryNavigation = [
-    { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about-us' },
+    { name: 'Store', href: '/home' },
     { name: 'Shop', href: '/shop' },
+    { name: 'Partner Portal', href: '/' },
+    { name: 'About Us', href: '/about-us' },
     { name: 'Best Sellers', href: '/best-sellers' },
     { name: 'Blogs', href: '/blog' },
-    { name: 'FAQs', href: '/faq' },
     { name: 'Contact Us', href: '/contact' },
   ];
 
@@ -113,7 +113,7 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20">
             
             {/* Prabhukul Logo Block */}
-            <Link to="/" className="flex items-center space-x-2 focus:outline-none shrink-0" id="prabhukul-logo-container">
+            <Link to="/home" className="flex items-center space-x-2 focus:outline-none shrink-0" id="prabhukul-logo-container">
               <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul Logo" className="h-16 w-16 lg:h-20 lg:w-20 object-contain select-none scale-110" />
               <div className="flex flex-col text-left ml-1">
                 <div className="flex items-start">

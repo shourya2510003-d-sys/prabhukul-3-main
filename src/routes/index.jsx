@@ -55,6 +55,10 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
+        element: <ConnectPage />,
+      },
+      {
+        path: 'home',
         element: <Home />,
       },
       {
