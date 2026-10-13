@@ -47,6 +47,7 @@ import AdminInbox from '../pages/Admin/Inbox/index.jsx';
 import AdminAIAssistant from '../pages/Admin/AIAssistant/index.jsx';
 import AdminReports from '../pages/Admin/Reports/index.jsx';
 import AdminOrders from '../pages/Admin/Orders/index.jsx';
+import AdminLeads from '../pages/Admin/Leads/index.jsx';
 
 export const router = createBrowserRouter([
   {
@@ -162,6 +163,10 @@ export const router = createBrowserRouter([
       {
         path: 'dashboard',
         element: <AdminDashboard />,
+      },
+      {
+        path: 'leads',
+        element: <AdminLeads />,
       },
       {
         path: 'orders',

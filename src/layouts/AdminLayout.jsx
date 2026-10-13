@@ -4,13 +4,14 @@ import {
   LayoutDashboard, Home, ShoppingBag, FolderHeart, FileImage,
   BookOpen, MessageSquare, HelpCircle, Image, Phone, Award,
   Settings, LogOut, Menu, X, Search, Bell, ExternalLink,
-  ChevronRight, Package
+  ChevronRight, Package, Users
 } from 'lucide-react';
 import { checkAuth, logout } from '../services/db';
 import logoImg from '../assets/images/logo.png';
 
 const menuItems = [
   { name: 'Dashboard',       path: '/admin/dashboard',    icon: LayoutDashboard },
+  { name: 'Enquiries / Leads', path: '/admin/leads',      icon: Users },
   { name: 'Orders',          path: '/admin/orders',       icon: Package },
   { name: 'Homepage',        path: '/admin/homepage',      icon: Home },
   { name: 'Products',        path: '/admin/products',      icon: ShoppingBag },
