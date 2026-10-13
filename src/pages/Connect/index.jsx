@@ -1206,22 +1206,31 @@ export default function ConnectPage() {
         </p>
       </div>
 
-      {/* 10 Clickable Category Cards Grid */}
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* 10 Clickable Category Cards Grid (Glassmorphism & Advanced Hover Effects) */}
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 relative z-10">
         {CATEGORIES.map((cat, idx) => (
           <div
             key={cat.id}
             onClick={() => handleCardClick(cat)}
-            className={`group bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-[#E8DDD0] hover:shadow-lg hover:border-[#D4A64A] transition-all duration-200 cursor-pointer flex flex-col justify-between relative overflow-hidden bg-gradient-to-br ${cat.color}`}
+            className={`group relative p-6 rounded-3xl cursor-pointer transition-all duration-300 ease-out 
+              bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)]
+              hover:shadow-[0_20px_40px_rgba(141,27,28,0.12)] hover:border-[#C8922A]/50 
+              hover:-translate-y-1.5 active:scale-[0.98] overflow-hidden flex flex-col justify-between`}
           >
+            {/* Ambient Background Gradient Glow on Hover */}
+            <div className="absolute -top-12 -right-12 w-32 h-32 bg-gradient-to-br from-[#C8922A]/20 via-[#8D1B1C]/10 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            
+            {/* Top Shine highlight border */}
+            <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-80" />
+
             <div>
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-3xl sm:text-4xl w-14 h-14 rounded-2xl bg-white shadow-sm border border-[#E8DDD0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <div className="flex items-start justify-between gap-3 mb-3.5">
+                <div className="flex items-center gap-3.5">
+                  <span className="text-3xl sm:text-4xl w-14 h-14 rounded-2xl bg-white/80 backdrop-blur-md shadow-sm border border-white/90 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                     {cat.icon}
                   </span>
                   <div>
-                    <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#FAF6F0] text-[#8D1B1C] border border-[#E8DDD0]">
+                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-white/90 text-[#8D1B1C] border border-[#E8DDD0]/80 shadow-xs">
                       {cat.badge}
                     </span>
                     <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D0B0C] mt-1 group-hover:text-[#8D1B1C] transition-colors">
@@ -1235,12 +1244,12 @@ export default function ConnectPage() {
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between">
-              <span className="text-xs font-bold text-[#8D1B1C] group-hover:translate-x-1 transition-transform flex items-center gap-1.5">
+            <div className="mt-5 pt-3.5 border-t border-gray-200/50 flex items-center justify-between">
+              <span className="text-xs font-bold text-[#8D1B1C] group-hover:text-[#6c1415] group-hover:translate-x-1.5 transition-all duration-300 flex items-center gap-1.5">
                 {cat.btn} <ArrowRight className="w-3.5 h-3.5" />
               </span>
-              <span className="w-7 h-7 rounded-full bg-[#FAF6F0] group-hover:bg-[#8D1B1C] group-hover:text-white text-[#8D1B1C] flex items-center justify-center transition-colors">
-                <ChevronRight className="w-4 h-4" />
+              <span className="w-8 h-8 rounded-xl bg-white/80 group-hover:bg-[#8D1B1C] group-hover:text-white text-[#8D1B1C] border border-white/80 flex items-center justify-center transition-all duration-300 shadow-xs">
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </div>
           </div>

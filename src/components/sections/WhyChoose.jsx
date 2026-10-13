@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones, Sparkles, CheckCircle2 } from 'lucide-react';
 import { whyChoose } from '../../data/homeData';
 import { getBlocks } from '../../services/db';
 
@@ -11,6 +11,7 @@ const iconMap = { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones };
 export default function WhyChoose() {
   const [config, setConfig] = useState(null);
   const containerRef = useRef(null);
+  const [activeItemIndex, setActiveItemIndex] = useState(0);
 
   useEffect(() => {
     setConfig(getBlocks().whyChoose || { enabled: true });
@@ -18,102 +19,127 @@ export default function WhyChoose() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"]
+    offset: ["start end", "end start"]
   });
 
-  // Rotate smoothly as user scrolls through the section
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
-
-  // Determine which text item to show based on scroll percentage
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.onChange((latest) => {
-      // Map 0-1 progress to an index between 0 and whyChoose.length - 1
-      let index = Math.floor(latest * whyChoose.length);
-      // Ensure index doesn't exceed bounds at exactly 1.0 progress
-      if (index >= whyChoose.length) index = whyChoose.length - 1;
-      setActiveIndex(index);
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
+  // Smooth continuous rotation as user moves past the section
+  const rotate = useTransform(scrollYProgress, [0, 1], [-45, 180]);
+  const floatY = useTransform(scrollYProgress, [0, 1], [-20, 25]);
 
   if (!config || !config.enabled) return null;
 
-  const activeItem = whyChoose[activeIndex];
-  const Icon = activeItem ? (iconMap[activeItem.icon] || BadgeCheck) : BadgeCheck;
-
   return (
-    // Section height is 300vh to give enough scroll distance for 6 items to smoothly transition
-    <section ref={containerRef} className="relative bg-[#F8F3EA] w-full h-[300vh]" id="why-choose">
-      
-      {/* Sticky Container - exactly 100vh, everything pins to the screen inside this */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center">
+    <section 
+      ref={containerRef} 
+      className="relative bg-gradient-to-b from-[#F8F3EA] via-[#FAF6F0] to-[#F8F3EA] w-full py-16 md:py-24 overflow-hidden" 
+      id="why-choose"
+    >
+      {/* Background ambient gold/maroon glow */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#C8922A]/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#8D1B1C]/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header - Stays Fixed at Top */}
-        <div className="absolute top-0 w-full pt-16 md:pt-24 z-30 text-center">
-          <p className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#C8922A] font-bold mb-2">
-            {config.subtitle || 'Our Guarantee'}
-          </p>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#2D0B0C] tracking-wide uppercase drop-shadow-sm">
-            {config.heading || 'Why Choose Prabhukul'}
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+          <div className="inline-flex items-center gap-1.5 bg-[#8D1B1C]/10 text-[#8D1B1C] px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase mb-3 border border-[#8D1B1C]/20">
+            <Sparkles className="w-3.5 h-3.5 text-[#C8922A]" /> {config.subtitle || 'Our Guarantee & Heritage'}
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2D0B0C] tracking-tight uppercase">
+            {config.heading || 'Why Choose Prabhukul?'}
           </h2>
+          <div className="w-16 h-[2px] bg-[#C8922A] mx-auto mt-4 mb-3" />
+          <p className="text-xs sm:text-sm text-[#5C534E] max-w-xl mx-auto">
+            Generations of unadulterated Hathras craftsmanship, authentic potency, and pure asafoetida aroma trusted by thousands of Indian households.
+          </p>
         </div>
 
-        {/* Content Wrapper */}
-        <div className="flex w-full max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8">
+        {/* 2-Column Responsive Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Left Side: Text Fades in Place */}
-          <div className="w-full md:w-1/2 h-full flex flex-col justify-center z-20 relative">
-            <AnimatePresence mode="wait">
-              {activeItem && (
-                <motion.div 
-                  key={activeItem.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -30 }}
-                  transition={{ duration: 0.4 }}
-                  className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mt-10 md:mt-20"
+          {/* Left Column: Interactive Glassmorphism Benefits List */}
+          <div className="lg:col-span-7 space-y-3.5">
+            {whyChoose.map((item, index) => {
+              const Icon = iconMap[item.icon] || BadgeCheck;
+              const isActive = activeItemIndex === index;
+
+              return (
+                <div
+                  key={item.title}
+                  onMouseEnter={() => setActiveItemIndex(index)}
+                  className={`group relative p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer border ${
+                    isActive 
+                      ? 'bg-white/80 backdrop-blur-md border-[#C8922A]/60 shadow-[0_10px_30px_rgba(200,146,42,0.15)] translate-x-1.5'
+                      : 'bg-white/40 backdrop-blur-sm border-[#E8DDD0]/70 hover:bg-white/60 hover:border-[#C8922A]/30'
+                  }`}
                 >
-                  <div className="w-16 h-16 shrink-0 rounded-full bg-[#C8922A]/10 border border-[#C8922A]/20 flex items-center justify-center shadow-sm">
-                    <Icon className="w-8 h-8 text-[#C8922A]" strokeWidth={1.5} />
+                  <div className="flex items-start sm:items-center gap-4">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      isActive
+                        ? 'bg-[#8D1B1C] text-white shadow-md shadow-[#8D1B1C]/25 scale-105'
+                        : 'bg-[#FAF6F0] text-[#8D1B1C] border border-[#E8DDD0] group-hover:bg-[#8D1B1C]/10'
+                    }`}>
+                      <Icon className="w-6 h-6" strokeWidth={1.75} />
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className={`font-serif text-base sm:text-lg font-bold tracking-wide uppercase transition-colors ${
+                          isActive ? 'text-[#8D1B1C]' : 'text-[#2D0B0C]'
+                        }`}>
+                          {item.title}
+                        </h3>
+                        {isActive && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#C8922A] bg-[#C8922A]/10 px-2 py-0.5 rounded-full border border-[#C8922A]/30">
+                            Prabhukul Standard
+                          </span>
+                        )}
+                      </div>
+                      <p className="font-sans text-xs sm:text-sm text-[#5C534E] mt-1 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-serif text-xl md:text-2xl font-bold text-[#2D0B0C] mb-2 uppercase tracking-wider">
-                      {activeItem.title}
-                    </h3>
-                    <p className="font-sans text-[15px] text-[#5C534E] leading-relaxed max-w-sm">
-                      {activeItem.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Right Side: Image permanently centered vertically */}
-          <div className="hidden md:flex w-1/2 h-full items-center justify-center z-10 mt-10 md:mt-20">
-            <motion.div style={{ rotate }} className="relative w-full max-w-[350px] flex justify-center">
-              <div className="absolute inset-0 bg-[#C8922A]/10 blur-[50px] rounded-full scale-150"></div>
-              <img loading="lazy" decoding="async" 
-                src={IngredientsImage} 
-                alt="Prabhukul Guarantee"
-                className="relative w-full h-auto object-contain drop-shadow-xl rounded-2xl"
-              />
-            </motion.div>
-          </div>
+          {/* Right Column: Centered Rotating Heritage Image with Glass Podium */}
+          <div className="lg:col-span-5 flex justify-center items-center relative py-6">
+            
+            {/* Glowing Backdrop Ring */}
+            <div className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-[#C8922A]/25 bg-gradient-to-tr from-[#8D1B1C]/10 via-[#C8922A]/15 to-transparent blur-sm pointer-events-none" />
 
-          {/* Background Image (Mobile fallback) */}
-          <div className="md:hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] opacity-15 pointer-events-none z-0">
-            <motion.img 
-              src={IngredientsImage} 
-              alt="Background Spice"
-              className="w-full h-auto object-contain rounded-xl"
-              style={{ rotate }}
-            />
+            {/* Glass Podium Card */}
+            <div className="relative p-6 sm:p-8 rounded-3xl bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.06)] flex flex-col items-center max-w-[380px] w-full text-center">
+              
+              {/* Spinning Plate */}
+              <motion.div 
+                style={{ rotate, y: floatY }} 
+                className="relative w-56 sm:w-64 aspect-square flex items-center justify-center my-2"
+              >
+                <div className="absolute inset-0 bg-[#C8922A]/20 blur-2xl rounded-full scale-110 pointer-events-none" />
+                <img 
+                  loading="lazy" 
+                  decoding="async"
+                  src={IngredientsImage} 
+                  alt="Prabhukul Pure Hing Ingredients"
+                  className="relative w-full h-auto object-contain drop-shadow-[0_15px_25px_rgba(45,11,12,0.25)]"
+                />
+              </motion.div>
+
+              {/* Quality Seal Tag */}
+              <div className="mt-4 pt-4 border-t border-[#E8DDD0]/80 w-full flex items-center justify-center gap-2 text-xs font-serif font-bold text-[#2D0B0C]">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span>100% Hathras Raw Asafoetida Handcrafted</span>
+              </div>
+            </div>
+
           </div>
 
         </div>
+
       </div>
     </section>
   );
