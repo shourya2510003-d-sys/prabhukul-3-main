@@ -39,6 +39,7 @@ import AdminContact from '../pages/Admin/Contact';
 import AdminFooter from '../pages/Admin/Footer';
 import AdminSettings from '../pages/Admin/Settings';
 import ConnectPage from '../pages/Connect';
+import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
 import AdminCalendar from '../pages/Admin/Calendar/index.jsx';
 import AdminContent from '../pages/Admin/Content/index.jsx';
 import AdminCampaigns from '../pages/Admin/Campaigns/index.jsx';
@@ -56,6 +57,10 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
+        element: <SmartRootDispatcher />,
+      },
+      {
+        path: 'connect',
         element: <ConnectPage />,
       },
       {

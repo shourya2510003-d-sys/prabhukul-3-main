@@ -33,9 +33,9 @@ export default function Navbar() {
   }, []);
 
   const primaryNavigation = [
-    { name: 'Store', href: '/home' },
+    { name: 'Home', href: '/home' },
     { name: 'Shop', href: '/shop' },
-    { name: 'Partner Portal', href: '/' },
+    { name: 'Partner Portal', href: '/connect' },
     { name: 'About Us', href: '/about-us' },
     { name: 'Best Sellers', href: '/best-sellers' },
     { name: 'Blogs', href: '/blog' },
