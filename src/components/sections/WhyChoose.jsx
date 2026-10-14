@@ -4,7 +4,7 @@ import { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones, Sparkles, CheckCirc
 import { whyChoose } from '../../data/homeData';
 import { getBlocks } from '../../services/db';
 
-import IngredientsImage from '../../assets/images/ingredients-composite.png';
+import IngredientsImage from '../../assets/images/ingredients-composite-opt.png';
 
 const iconMap = { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones };
 

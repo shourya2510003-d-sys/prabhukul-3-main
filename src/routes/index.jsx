@@ -1,54 +1,68 @@
+import React, { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
-import Home from '../pages/Home';
-import About from '../pages/About';
-import OurStory from '../pages/OurStory';
-import Shop from '../pages/Shop';
-import IngredientsQuality from '../pages/IngredientsQuality';
-import BestSellersPage from '../pages/BestSellers';
-import WhyChooseUs from '../pages/WhyChooseUs';
-import Recipes from '../pages/Recipes';
-import Product from '../pages/Product';
-import Contact from '../pages/Contact';
-import BulkEnquiry from '../pages/BulkEnquiry';
-import Blog from '../pages/Blog';
-import FAQ from '../pages/FAQ';
-import Privacy from '../pages/Privacy';
-import Terms from '../pages/Privacy/Terms';
-import NotFound from '../pages/NotFound';
-import ShippingPolicy from '../pages/Policies/ShippingPolicy';
-import TermsOfService from '../pages/Policies/TermsOfService';
-import ReturnRefundPolicy from '../pages/Policies/ReturnRefundPolicy';
-import Connect from '../pages/Connect/index.jsx';
 
+// Loading fallback for silky-smooth route transitions
+const PageLoader = () => (
+  <div className="min-h-[50vh] w-full flex items-center justify-center bg-[#FAF6F0]">
+    <div className="w-8 h-8 border-3 border-[#8D1B1C]/20 border-t-[#8D1B1C] rounded-full animate-spin" />
+  </div>
+);
 
-import Checkout from '../pages/Checkout/index.jsx';
+const withSuspense = (Component) => (props) => (
+  <Suspense fallback={<PageLoader />}>
+    <Component {...props} />
+  </Suspense>
+);
 
-import AdminLayout from '../layouts/AdminLayout';
-import AdminLogin from '../pages/Admin/Login';
-import AdminDashboard from '../pages/Admin/Dashboard';
-import AdminHomepage from '../pages/Admin/Homepage';
-import AdminProducts from '../pages/Admin/Products';
-import AdminCategories from '../pages/Admin/Categories';
-import AdminBanners from '../pages/Admin/Banners';
-import AdminBlogs from '../pages/Admin/Blogs';
-import AdminTestimonials from '../pages/Admin/Testimonials';
-import AdminFAQs from '../pages/Admin/FAQs';
-import AdminMedia from '../pages/Admin/Media';
-import AdminContact from '../pages/Admin/Contact';
-import AdminFooter from '../pages/Admin/Footer';
-import AdminSettings from '../pages/Admin/Settings';
-import ConnectPage from '../pages/Connect';
-import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
-import AdminCalendar from '../pages/Admin/Calendar/index.jsx';
-import AdminContent from '../pages/Admin/Content/index.jsx';
-import AdminCampaigns from '../pages/Admin/Campaigns/index.jsx';
-import AdminAnalytics from '../pages/Admin/Analytics/index.jsx';
-import AdminInbox from '../pages/Admin/Inbox/index.jsx';
-import AdminAIAssistant from '../pages/Admin/AIAssistant/index.jsx';
-import AdminReports from '../pages/Admin/Reports/index.jsx';
-import AdminOrders from '../pages/Admin/Orders/index.jsx';
-import AdminLeads from '../pages/Admin/Leads/index.jsx';
+// High-Priority Public Pages
+const Home = withSuspense(lazy(() => import('../pages/Home')));
+const SmartRootDispatcher = withSuspense(lazy(() => import('../pages/Connect/SmartRootDispatcher.jsx')));
+const ConnectPage = withSuspense(lazy(() => import('../pages/Connect')));
+const Shop = withSuspense(lazy(() => import('../pages/Shop')));
+const About = withSuspense(lazy(() => import('../pages/About')));
+const OurStory = withSuspense(lazy(() => import('../pages/OurStory')));
+const IngredientsQuality = withSuspense(lazy(() => import('../pages/IngredientsQuality')));
+const BestSellersPage = withSuspense(lazy(() => import('../pages/BestSellers')));
+const WhyChooseUs = withSuspense(lazy(() => import('../pages/WhyChooseUs')));
+const Recipes = withSuspense(lazy(() => import('../pages/Recipes')));
+const Product = withSuspense(lazy(() => import('../pages/Product')));
+const Contact = withSuspense(lazy(() => import('../pages/Contact')));
+const BulkEnquiry = withSuspense(lazy(() => import('../pages/BulkEnquiry')));
+const Blog = withSuspense(lazy(() => import('../pages/Blog')));
+const FAQ = withSuspense(lazy(() => import('../pages/FAQ')));
+const Privacy = withSuspense(lazy(() => import('../pages/Privacy')));
+const Terms = withSuspense(lazy(() => import('../pages/Privacy/Terms')));
+const NotFound = withSuspense(lazy(() => import('../pages/NotFound')));
+const ShippingPolicy = withSuspense(lazy(() => import('../pages/Policies/ShippingPolicy')));
+const TermsOfService = withSuspense(lazy(() => import('../pages/Policies/TermsOfService')));
+const ReturnRefundPolicy = withSuspense(lazy(() => import('../pages/Policies/ReturnRefundPolicy')));
+const Checkout = withSuspense(lazy(() => import('../pages/Checkout/index.jsx')));
+
+// Admin Portal Pages (Completely isolated into separate deferred bundle)
+const AdminLayout = withSuspense(lazy(() => import('../layouts/AdminLayout')));
+const AdminLogin = withSuspense(lazy(() => import('../pages/Admin/Login')));
+const AdminDashboard = withSuspense(lazy(() => import('../pages/Admin/Dashboard')));
+const AdminHomepage = withSuspense(lazy(() => import('../pages/Admin/Homepage')));
+const AdminProducts = withSuspense(lazy(() => import('../pages/Admin/Products')));
+const AdminCategories = withSuspense(lazy(() => import('../pages/Admin/Categories')));
+const AdminBanners = withSuspense(lazy(() => import('../pages/Admin/Banners')));
+const AdminBlogs = withSuspense(lazy(() => import('../pages/Admin/Blogs')));
+const AdminTestimonials = withSuspense(lazy(() => import('../pages/Admin/Testimonials')));
+const AdminFAQs = withSuspense(lazy(() => import('../pages/Admin/FAQs')));
+const AdminMedia = withSuspense(lazy(() => import('../pages/Admin/Media')));
+const AdminContact = withSuspense(lazy(() => import('../pages/Admin/Contact')));
+const AdminFooter = withSuspense(lazy(() => import('../pages/Admin/Footer')));
+const AdminSettings = withSuspense(lazy(() => import('../pages/Admin/Settings')));
+const AdminCalendar = withSuspense(lazy(() => import('../pages/Admin/Calendar/index.jsx')));
+const AdminContent = withSuspense(lazy(() => import('../pages/Admin/Content/index.jsx')));
+const AdminCampaigns = withSuspense(lazy(() => import('../pages/Admin/Campaigns/index.jsx')));
+const AdminAnalytics = withSuspense(lazy(() => import('../pages/Admin/Analytics/index.jsx')));
+const AdminInbox = withSuspense(lazy(() => import('../pages/Admin/Inbox/index.jsx')));
+const AdminAIAssistant = withSuspense(lazy(() => import('../pages/Admin/AIAssistant/index.jsx')));
+const AdminReports = withSuspense(lazy(() => import('../pages/Admin/Reports/index.jsx')));
+const AdminOrders = withSuspense(lazy(() => import('../pages/Admin/Orders/index.jsx')));
+const AdminLeads = withSuspense(lazy(() => import('../pages/Admin/Leads/index.jsx')));
 
 export const router = createBrowserRouter([
   {
@@ -138,10 +152,6 @@ export const router = createBrowserRouter([
       {
         path: 'return-and-refund-policy',
         element: <ReturnRefundPolicy />,
-      },
-      {
-        path: 'connect',
-        element: <Connect />,
       },
       {
         path: 'checkout',

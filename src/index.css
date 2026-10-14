@@ -15,6 +15,24 @@ body,
 /* Custom base styles can be added here if needed */
 body {
   @apply antialiased text-gray-900 bg-[#FAF6F0] font-sans;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU hardware acceleration for smooth 60fps animations */
+img, svg, button {
+  transform: translateZ(0);
+}
+
+/* Reduce motion for users with low-end devices or battery saver */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Global Heading Typography System standardizing to Cormorant Garamond and brand color #2D0B0C */

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getBlocks, getHomeData } from '../../services/db';
-import qualityBannerImg from '../../assets/images/ingredients-composite.png';
+import qualityBannerImg from '../../assets/images/ingredients-composite-opt.png';
 
 export default function IngredientsQuality() {
   const [config, setConfig] = useState(null);

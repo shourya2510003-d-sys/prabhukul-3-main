@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import banner1 from '../../assets/images/hero-banner-new-1.png';
-import banner2 from '../../assets/images/hero-banner-new-2.png';
+import banner1 from '../../assets/images/hero-banner-new-1.jpg';
+import banner2 from '../../assets/images/hero-banner-new-2.jpg';
 
 const SLIDES = [
   {
