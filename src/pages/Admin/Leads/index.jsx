@@ -594,6 +594,91 @@ export default function AdminLeads() {
                   </div>
                 )}
 
+                {/* Specific Category Qualification Fields */}
+                {selectedLead.preferredModel && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Preferred Partner Model</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.preferredModel}</span>
+                  </div>
+                )}
+
+                {selectedLead.salesTarget && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Expected Monthly Target</span>
+                    <span className="font-semibold text-emerald-700">{selectedLead.salesTarget}</span>
+                  </div>
+                )}
+
+                {selectedLead.reachableNetwork && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Reachable Network & Weekly Hours</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.reachableNetwork} ({selectedLead.timeWeekly || 'Flexible'})</span>
+                  </div>
+                )}
+
+                {selectedLead.shopType && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Shop / Business Type</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.shopType} ({selectedLead.yearsOperating || 'New'})</span>
+                  </div>
+                )}
+
+                {selectedLead.sellsHingNow && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Currently Sells Hing?</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.sellsHingNow} {selectedLead.currentlySellsBrands ? `(${selectedLead.currentlySellsBrands})` : ''}</span>
+                  </div>
+                )}
+
+                {selectedLead.expectedFirstOrder && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Expected First Order Budget</span>
+                    <span className="font-semibold text-[#8D1B1C]">{selectedLead.expectedFirstOrder}</span>
+                  </div>
+                )}
+
+                {selectedLead.monthlyHingRequirement && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Monthly Hing Requirement</span>
+                    <span className="font-bold text-gray-800">{selectedLead.monthlyHingRequirement}</span>
+                  </div>
+                )}
+
+                {selectedLead.activeOutletsCount && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Distribution Network & Capital</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.activeOutletsCount} • Capital: {selectedLead.initialStockCapacity || 'Negotiable'}</span>
+                  </div>
+                )}
+
+                {selectedLead.portOfDischarge && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Export Destination & Shipment</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.portOfDischarge} ({selectedLead.frequency || 'LCL/FCL'})</span>
+                  </div>
+                )}
+
+                {selectedLead.batchVolume && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Private Label Volume & Samples</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.batchVolume} • {selectedLead.sampleRequest || 'Standard'}</span>
+                  </div>
+                )}
+
+                {selectedLead.rawMaterialForm && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Raw Hing Grade & Quantity</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.rawMaterialForm} ({selectedLead.quantityRange || 'Bulk'})</span>
+                  </div>
+                )}
+
+                {selectedLead.enquiryProfile && (
+                  <div>
+                    <span className="text-[10px] text-gray-500 uppercase font-semibold block">Enquiring As</span>
+                    <span className="font-semibold text-gray-800">{selectedLead.enquiryProfile} — {selectedLead.interestArea}</span>
+                  </div>
+                )}
+
                 {selectedLead.productsRequired && selectedLead.productsRequired.length > 0 && (
                   <div>
                     <span className="text-[10px] text-gray-500 uppercase font-semibold block">Products Required</span>

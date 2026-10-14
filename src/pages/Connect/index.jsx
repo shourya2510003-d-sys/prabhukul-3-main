@@ -420,12 +420,35 @@ export default function ConnectPage() {
                 <input
                   type="text"
                   name="societyArea"
-                  placeholder="e.g. ATS Greens / Sector 62"
+                  placeholder="e.g. ATS Greens / Sector 62 / City Center"
                   value={formData.societyArea || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
                 />
               </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Primary Language for Communication
+                </label>
+                <select
+                  name="language"
+                  value={formData.language || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
+                >
+                  <option value="">Select language...</option>
+                  <option value="Hindi">Hindi (हिंदी)</option>
+                  <option value="English">English</option>
+                  <option value="Hinglish / Both">Hindi + English</option>
+                  <option value="Gujarati">Gujarati</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Other">Other Regional Language</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
                   Prior Selling Experience? <span className="text-[#8D1B1C]">*</span>
@@ -441,23 +464,23 @@ export default function ConnectPage() {
                   <option value="No">No prior experience, excited to learn</option>
                 </select>
               </div>
-            </div>
 
-            {formData.priorSelling === 'Yes' && (
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  What products or brands have you sold previously?
-                </label>
-                <input
-                  type="text"
-                  name="priorBrands"
-                  placeholder="e.g. Tupperware, Oriflame, Spices, Apparel, etc."
-                  value={formData.priorBrands || ''}
-                  onChange={handleChange}
-                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
-                />
-              </div>
-            )}
+              {formData.priorSelling === 'Yes' && (
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                    What products/brands sold previously?
+                  </label>
+                  <input
+                    type="text"
+                    name="priorBrands"
+                    placeholder="e.g. Tupperware, Oriflame, Spices, Apparel, etc."
+                    value={formData.priorBrands || ''}
+                    onChange={handleChange}
+                    className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
+                  />
+                </div>
+              )}
+            </div>
 
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
@@ -484,7 +507,7 @@ export default function ConnectPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Reachable Network
+                  Reachable Network <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="reachableNetwork"
@@ -503,7 +526,7 @@ export default function ConnectPage() {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Time Available Weekly
+                  Time Available Weekly <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="timeWeekly"
@@ -521,7 +544,7 @@ export default function ConnectPage() {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Preferred Model
+                  Preferred Model <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="preferredModel"
@@ -530,10 +553,45 @@ export default function ConnectPage() {
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
                   <option value="">Select model...</option>
-                  <option value="Refer customers">Refer customers (Earn margin)</option>
-                  <option value="Buy approved stock and resell">Buy stock & resell directly</option>
-                  <option value="Need guidance">Need guidance from Prabhukul</option>
+                  <option value="Refer customers">Refer customers (Earn margin on orders)</option>
+                  <option value="Buy approved stock and resell">Buy approved stock & resell directly</option>
+                  <option value="Need guidance">Need guidance from Prabhukul team</option>
                 </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Expected Monthly Sales Target (Optional)
+                </label>
+                <select
+                  name="salesTarget"
+                  value={formData.salesTarget || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select expected target...</option>
+                  <option value="Below ₹5k">Below ₹5,000</option>
+                  <option value="₹5–15k">₹5,000 – ₹15,000</option>
+                  <option value="₹15–30k">₹15,000 – ₹30,000</option>
+                  <option value="Above ₹30k">Above ₹30,000</option>
+                  <option value="Undecided">Undecided / Flexible</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Motivation / What made you choose Prabhukul?
+                </label>
+                <input
+                  type="text"
+                  name="motivation"
+                  placeholder="e.g. Love pure hing, want side income, recommend to society..."
+                  value={formData.motivation || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                />
               </div>
             </div>
           </div>
@@ -559,12 +617,13 @@ export default function ConnectPage() {
                   <option value="Spices Specialist">Dry Fruits & Spices Store</option>
                   <option value="Organic / Ayurveda Store">Organic / Ayurveda Store</option>
                   <option value="General Store">General Merchant Store</option>
+                  <option value="Other">Other Retail Counter</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Years Operating
+                  Years Operating <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="yearsOperating"
@@ -582,7 +641,7 @@ export default function ConnectPage() {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Currently Sell Hing?
+                  Currently Sell Hing? <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="sellsHingNow"
@@ -597,14 +656,30 @@ export default function ConnectPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {formData.sellsHingNow === 'Yes' && (
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Which Hing brands do you currently keep on your shelf?
+                </label>
+                <input
+                  type="text"
+                  name="currentlySellsBrands"
+                  placeholder="e.g. Catch, MDH, Everest, Local loose hing..."
+                  value={formData.currentlySellsBrands || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
                   GST Status
                 </label>
                 <select
                   name="gstStatus"
-                  value={formData.gstStatus || ''}
+                  value={formData.gstStatus || 'Not Registered'}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
@@ -615,7 +690,7 @@ export default function ConnectPage() {
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Expected First Order Budget
+                  Expected First Order Budget <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="expectedFirstOrder"
@@ -623,6 +698,7 @@ export default function ConnectPage() {
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
+                  <option value="">Select budget...</option>
                   <option value="Trial Batch">Trial Counter Display Batch</option>
                   <option value="₹5–10k">₹5,000 – ₹10,000</option>
                   <option value="₹10–25k">₹10,000 – ₹25,000</option>
@@ -630,6 +706,36 @@ export default function ConnectPage() {
                   <option value="Need Price List First">Need Price List First</option>
                 </select>
               </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Repeat Frequency Expected
+                </label>
+                <select
+                  name="repeatFrequency"
+                  value={formData.repeatFrequency || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select frequency...</option>
+                  <option value="Weekly replenishment">Weekly replenishment</option>
+                  <option value="Monthly reorder">Monthly reorder</option>
+                  <option value="As required / On-demand">As required / On-demand</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                FMCG Brands or Primary Distributor Source (Optional)
+              </label>
+              <input
+                type="text"
+                name="fmcgDistributorSource"
+                placeholder="e.g. Sourced from local wholesale mandi / direct FMCG agency"
+                value={formData.fmcgDistributorSource || ''}
+                onChange={handleChange}
+                className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+              />
             </div>
           </div>
         )}
@@ -654,16 +760,18 @@ export default function ConnectPage() {
                   <option value="Outdoor Caterer">Wedding & Banquet Caterer</option>
                   <option value="Cloud Kitchen / QSR">Cloud Kitchen / QSR Chain</option>
                   <option value="Institutional Canteen">Mess / Corporate Canteen</option>
+                  <option value="Sweet / Namkeen Maker">Sweet / Farsan / Namkeen Maker</option>
+                  <option value="Other">Other Food Establishment</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Number of Outlets
+                  Number of Outlets <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="outletsCount"
-                  value={formData.outletsCount || ''}
+                  value={formData.outletsCount || '1'}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
@@ -690,6 +798,60 @@ export default function ConnectPage() {
                   <option value="6–20 kg">6–20 Kg / month</option>
                   <option value="21–50 kg">21–50 Kg / month</option>
                   <option value="Above 50 kg">Above 50 Kg / month (Large Canteen)</option>
+                  <option value="Not sure">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Current Hing Usage
+                </label>
+                <select
+                  name="currentHingUse"
+                  value={formData.currentHingUse || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select usage pattern...</option>
+                  <option value="Regular daily commercial kitchen use">Regular daily use in tadka / curries</option>
+                  <option value="Occasional / event based">Occasional / event based</option>
+                  <option value="Not currently using hing">Not currently using hing</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Packaging Preference
+                </label>
+                <select
+                  name="packagingPreference"
+                  value={formData.packagingPreference || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select pack format...</option>
+                  <option value="Bulk packs (500g, 1kg, 5kg)">Bulk packs (500g, 1 Kg, 5 Kg bags)</option>
+                  <option value="Small packs (50g, 100g bottles)">Small retail jars (50g, 100g)</option>
+                  <option value="Both bulk and small packs">Both bulk & small packs</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Purchase Frequency Expected
+                </label>
+                <select
+                  name="purchaseFrequency"
+                  value={formData.purchaseFrequency || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select frequency...</option>
+                  <option value="Weekly kitchen supply">Weekly kitchen replenishment</option>
+                  <option value="Monthly bulk indent">Monthly bulk indent</option>
+                  <option value="As required / seasonal">As required / Event-wise</option>
                 </select>
               </div>
             </div>
@@ -708,6 +870,7 @@ export default function ConnectPage() {
                 <option value="Inconsistent Aroma & Quality">Inconsistent Aroma & Potency across batches</option>
                 <option value="High Price / Middlemen Margin">High Price / Middlemen Trading Margins</option>
                 <option value="Delayed Delivery & Supply Shortage">Delayed Delivery & Stockout Shortages</option>
+                <option value="Adulteration issues">Fear of chemical adulteration / weak smell</option>
               </select>
             </div>
           </div>
@@ -731,12 +894,13 @@ export default function ConnectPage() {
                   <option value="Semi-Wholesaler">Semi-Wholesaler / Regional Trader</option>
                   <option value="Food Manufacturer">Snacks / Namkeen / Pickle Manufacturer</option>
                   <option value="Institutional Supplier">Institutional Government / Military Canteen Supplier</option>
+                  <option value="Other">Other Bulk Buyer</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Procurement Pattern
+                  Procurement Pattern <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="orderPattern"
@@ -744,6 +908,7 @@ export default function ConnectPage() {
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
+                  <option value="">Select pattern...</option>
                   <option value="One-time bulk order">One-time bulk order</option>
                   <option value="Monthly recurring contract">Monthly recurring contract</option>
                   <option value="Quarterly seasonal buying">Quarterly seasonal buying</option>
@@ -768,6 +933,36 @@ export default function ConnectPage() {
                 </select>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Customer Network Served (Retailers / Cities / Institutions)
+                </label>
+                <input
+                  type="text"
+                  name="marketsServed"
+                  placeholder="e.g. Supplying to 80+ retailers across Delhi NCR & Haryana"
+                  value={formData.marketsServed || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  GSTIN / Tax ID (Optional)
+                </label>
+                <input
+                  type="text"
+                  name="gstin"
+                  placeholder="e.g. 09AAAAA0000A1Z5"
+                  value={formData.gstin || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+                />
+              </div>
+            </div>
           </div>
         )}
 
@@ -785,10 +980,11 @@ export default function ConnectPage() {
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
+                  <option value="">Select counter count...</option>
                   <option value="Under 50 outlets">Under 50 retail outlets</option>
                   <option value="50–100 outlets">50–100 active counters</option>
                   <option value="100–300 outlets">100–300 active grocery shops</option>
-                  <option value="300+ outlets">300+ strong retail distribution</option>
+                  <option value="300+ outlets">300+ strong retail distribution network</option>
                 </select>
               </div>
 
@@ -802,16 +998,34 @@ export default function ConnectPage() {
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
+                  <option value="">Select investment readiness...</option>
                   <option value="Below ₹1 Lakh">Below ₹1 Lakh</option>
                   <option value="₹1–3 Lakhs">₹1 Lakh – ₹3 Lakhs</option>
                   <option value="₹3–5 Lakhs">₹3 Lakhs – ₹5 Lakhs</option>
                   <option value="Above ₹5 Lakhs">Above ₹5 Lakhs</option>
-                  <option value="Discuss commercial terms">Discuss commercial terms</option>
+                  <option value="Discuss commercial terms">Discuss commercial terms / credit</option>
                 </select>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Working Capital Readiness <span className="text-[#8D1B1C]">*</span>
+                </label>
+                <select
+                  name="workingCapitalReady"
+                  value={formData.workingCapitalReady || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select status...</option>
+                  <option value="Immediate Funds Ready">Immediate working capital ready</option>
+                  <option value="Within 15 days">Funds available within 15 days</option>
+                  <option value="Prefer to discuss credit/terms">Prefer to discuss terms first</option>
+                </select>
+              </div>
+
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
                   Sales Team Strength
@@ -846,18 +1060,39 @@ export default function ConnectPage() {
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                Existing Brands & Categories Handled
-              </label>
-              <input
-                type="text"
-                name="existingBrands"
-                placeholder="e.g. Spices (Everest/MDH), Mustard Oil, Tea, Biscuits, etc."
-                value={formData.existingBrands || ''}
-                onChange={handleChange}
-                className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Existing Brands & Categories Handled
+                </label>
+                <input
+                  type="text"
+                  name="existingBrands"
+                  placeholder="e.g. Spices (Everest/MDH), Mustard Oil, Tea, Biscuits, etc."
+                  value={formData.existingBrands || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Brand / Launch Support Needed from Prabhukul
+                </label>
+                <select
+                  name="supportNeeded"
+                  value={formData.supportNeeded || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select support needed...</option>
+                  <option value="Sampling & Counter Display Units">Sampling & Retail Counter Display Units</option>
+                  <option value="Marketing collaterals & Banners">Marketing collaterals & Banners</option>
+                  <option value="Sales team training on Hing purity">Sales team training on Hing purity</option>
+                  <option value="Area exclusivity & aggressive margins">Area exclusivity & aggressive margins</option>
+                  <option value="All of the above">Comprehensive launch support</option>
+                </select>
+              </div>
             </div>
           </div>
         )}
@@ -881,12 +1116,13 @@ export default function ConnectPage() {
                   <option value="Supermarket Chain">Ethnic / Asian Supermarket Chain</option>
                   <option value="Food Manufacturer">Overseas Food Manufacturer</option>
                   <option value="Trading Agent">Trading Agent / Broker</option>
+                  <option value="Other">Other Overseas Entity</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Currently Import Hing?
+                  Currently Import Hing? <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="currentHingImports"
@@ -894,14 +1130,14 @@ export default function ConnectPage() {
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="No, new category for us">No, new product category</option>
-                  <option value="Yes, actively importing">Yes, actively importing Indian spices</option>
+                  <option value="No, new category for us">No, new product category for us</option>
+                  <option value="Yes, actively importing">Yes, actively importing Indian spices/hing</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Target Shipment Size
+                  Target Shipment Size <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <select
                   name="frequency"
@@ -917,20 +1153,21 @@ export default function ConnectPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Destination Port / City
+                  Destination Port / City <span className="text-[#8D1B1C]">*</span>
                 </label>
                 <input
                   type="text"
                   name="portOfDischarge"
-                  placeholder="e.g. Jebel Ali, Dubai / Port of New York"
+                  placeholder="e.g. Jebel Ali / Port of NY / Felixstowe"
                   value={formData.portOfDischarge || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
                 />
               </div>
+
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
                   Incoterms Preference
@@ -946,6 +1183,20 @@ export default function ConnectPage() {
                   <option value="Ex-Works Hathras Factory">Ex-Works Hathras Factory</option>
                   <option value="Need Guidance">Need Shipping Guidance</option>
                 </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Company Website / IEC / LinkedIn
+                </label>
+                <input
+                  type="text"
+                  name="companyWebsite"
+                  placeholder="e.g. https://company.com"
+                  value={formData.companyWebsite || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+                />
               </div>
             </div>
           </div>
@@ -1004,6 +1255,40 @@ export default function ConnectPage() {
                 </select>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Need Pre-Production Product Samples?
+                </label>
+                <select
+                  name="sampleRequest"
+                  value={formData.sampleRequest || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="Yes, please courier formulation samples">Yes, please courier formulation samples</option>
+                  <option value="No, ready for direct production batch">No, ready for direct commercial production</option>
+                  <option value="Would like to visit Hathras factory first">Would like to visit Hathras factory first</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  FSSAI / Business Registration Status
+                </label>
+                <select
+                  name="fssaiStatus"
+                  value={formData.fssaiStatus || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="FSSAI License Active">FSSAI License Active</option>
+                  <option value="FSSAI Applied / In Process">FSSAI Applied / In Process</option>
+                  <option value="Need Prabhukul Guidance for FSSAI">Need Prabhukul guidance for FSSAI compliance</option>
+                </select>
+              </div>
+            </div>
           </div>
         )}
 
@@ -1059,6 +1344,83 @@ export default function ConnectPage() {
                   <option value="25–100 kg">25–100 Kg</option>
                   <option value="100–500 kg">100–500 Kg</option>
                   <option value="500+ kg bulk batch">500+ Kg bulk batch</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Procurement Frequency
+                </label>
+                <select
+                  name="orderPattern"
+                  value={formData.orderPattern || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="One-time trial batch">One-time trial batch</option>
+                  <option value="Monthly raw material supply">Monthly raw material contract</option>
+                  <option value="Quarterly bulk dispatch">Quarterly bulk dispatch</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Target Price Range per Kg (Optional)
+                </label>
+                <input
+                  type="text"
+                  name="targetPriceRange"
+                  placeholder="e.g. ₹8,000 – ₹12,000 / Kg or Need Prabhukul quote"
+                  value={formData.targetPriceRange || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* J. GENERAL ENQUIRY / HELP ME CHOOSE SPECIFIC */}
+        {cid === 'GENERAL_ENQUIRY' && (
+          <div className="space-y-4 pt-3 border-t border-gray-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  You are enquiring as: <span className="text-[#8D1B1C]">*</span>
+                </label>
+                <select
+                  name="enquiryProfile"
+                  value={formData.enquiryProfile || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select your profile...</option>
+                  <option value="Individual Consumer / Family Kitchen">Individual Consumer / Family Kitchen</option>
+                  <option value="Retailer / Shopkeeper">Retailer / Shopkeeper</option>
+                  <option value="Restaurant / Food Caterer">Restaurant / Food Caterer</option>
+                  <option value="Wholesale / Distributor Candidate">Wholesale / Distributor Candidate</option>
+                  <option value="Other Business / Corporate Gifting">Other Business / Corporate Gifting</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
+                  Primary Area of Interest <span className="text-[#8D1B1C]">*</span>
+                </label>
+                <select
+                  name="interestArea"
+                  value={formData.interestArea || ''}
+                  onChange={handleChange}
+                  className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
+                >
+                  <option value="">Select interest...</option>
+                  <option value="Hing Quality & Purity Testing Advice">Hing Quality & Purity Guidance</option>
+                  <option value="Product Samples & Price List">Product Samples & Price List</option>
+                  <option value="Bulk Purchase Quotation">Bulk Purchase Quotation</option>
+                  <option value="Partnership / Reselling Opportunity">Partnership / Reselling Opportunity</option>
+                  <option value="Other Query">Other Query</option>
                 </select>
               </div>
             </div>
