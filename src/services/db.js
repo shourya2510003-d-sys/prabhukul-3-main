@@ -706,7 +706,14 @@ export function logout() {
 
 export function getAdminSettings() {
   const data = getHomeData();
-  return data.settings || { adminUsername: 'admin', adminPassword: 'prabhukul1985', siteTitle: 'Prabhukul – Indian Heritage Food Brand' };
+  return (
+    data.settings || {
+      adminUsername: 'admin',
+      adminPassword: 'prabhukul1985',
+      siteTitle: 'Prabhukul – Indian Heritage Food Brand',
+      adminAlertPhone: '919876543210'
+    }
+  );
 }
 
 export function saveAdminSettings(settings) {

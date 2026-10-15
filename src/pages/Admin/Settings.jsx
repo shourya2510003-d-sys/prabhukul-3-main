@@ -130,6 +130,36 @@ export default function Settings() {
               </div>
             </div>
 
+            {/* Admin Notifications & WhatsApp Alert Config */}
+            <div className="space-y-4">
+              <h3 className="font-serif text-md font-bold text-[#2D0B0C] border-b border-[#FAF6F0] pb-2">Admin Alerts & Notifications</h3>
+              
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Admin Notification WhatsApp / Mobile No. *</label>
+                <input
+                  type="tel"
+                  placeholder="e.g. 919876543210 (with country code)"
+                  value={settings.adminAlertPhone || ''}
+                  onChange={(e) => handleFieldChange('adminAlertPhone', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+                <p className="text-[11px] text-gray-500 mt-1 leading-normal">
+                  Jab bhi koi nayi inquiry, customer signup ya naya order aayega, is primary number par direct alert / WhatsApp notification send hogi.
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Admin Alert Email</label>
+                <input
+                  type="email"
+                  placeholder="e.g. sales@prabhukul.com"
+                  value={settings.adminAlertEmail || ''}
+                  onChange={(e) => handleFieldChange('adminAlertEmail', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+              </div>
+            </div>
+
             {/* Global Meta Info */}
             <div className="space-y-4">
               <h3 className="font-serif text-md font-bold text-[#2D0B0C] border-b border-[#FAF6F0] pb-2">Site Configuration</h3>

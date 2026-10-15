@@ -5,6 +5,7 @@ import { getCart, clearCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { getCurrentCustomer, recordCustomerPurchase } from '../../services/customerAuth';
+import { getAdminSettings } from '../../services/db';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -159,6 +160,30 @@ export default function Checkout() {
             } catch(recordErr) {
               console.warn("Failed recording customer purchase:", recordErr);
             }
+
+            // Dispatch admin notification alert for new paid order
+            const settings = getAdminSettings() || {};
+            fetch('/api/enquiry-notify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                type: 'NEW_ORDER',
+                enquiryId: orderRefId,
+                categoryTitle: `New Order Received (₹${totalAmount})`,
+                leadPriority: 'HOT',
+                name: formData.name,
+                phone: formData.phone,
+                email: formData.email,
+                city: formData.city,
+                details: {
+                  amount: totalAmount,
+                  itemsCount: cartItems.length,
+                  address: `${formData.address}, ${formData.city}, ${formData.pincode}`,
+                  paymentStatus: 'PAID'
+                },
+                adminAlertPhone: settings.adminAlertPhone || ''
+              })
+            }).catch(err => console.log('Order notification dispatch error:', err));
           } catch (err) {
             console.log("Verify backend offline, proceeding on frontend");
           }

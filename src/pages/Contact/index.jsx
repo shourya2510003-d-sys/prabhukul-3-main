@@ -3,9 +3,13 @@ import SEO from '../../components/common/SEO';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { contactInfo } from '../../data/homeData';
 import { MapPin, Phone, Mail, CheckCircle, Clock } from 'lucide-react';
+import { db } from '../../services/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { getAdminSettings } from '../../services/db';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -14,9 +18,62 @@ export default function Contact() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+
+    try {
+      const uniqueId = `CNT-${Date.now().toString().slice(-6)}`;
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        enquiryId: uniqueId,
+        category: 'GENERAL_ENQUIRY',
+        categoryTitle: 'General Contact / Support',
+        subject: formData.subject,
+        message: formData.message,
+        leadScore: 65,
+        leadPriority: 'WARM',
+        status: 'New',
+        assignedTo: 'Unassigned',
+        submittedAtFormatted: new Date().toLocaleString('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        }),
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, 'leads'), payload);
+      } catch (err) {
+        console.warn('Firestore fallback on contact save:', err);
+      }
+
+      const settings = getAdminSettings() || {};
+      fetch('/api/enquiry-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'CONTACT_ENQUIRY',
+          enquiryId: uniqueId,
+          categoryTitle: `Contact Query: ${formData.subject}`,
+          leadPriority: 'WARM',
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          city: '',
+          details: { message: formData.message, subject: formData.subject },
+          adminAlertPhone: settings.adminAlertPhone || ''
+        })
+      }).catch(err => console.log('Notification dispatched:', err));
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

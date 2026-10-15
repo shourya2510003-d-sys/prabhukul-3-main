@@ -2,9 +2,13 @@ import React, { useState } from 'react';
 import SEO from '../../components/common/SEO';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { Mail, Phone, Building, CheckCircle } from 'lucide-react';
+import { db } from '../../services/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { getAdminSettings } from '../../services/db';
 
 export default function BulkEnquiry() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,10 +19,64 @@ export default function BulkEnquiry() {
     notes: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simulate API submission
-    setSubmitted(true);
+    setLoading(true);
+
+    try {
+      const uniqueId = `BLK-${Date.now().toString().slice(-6)}`;
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        businessName: formData.company,
+        city: formData.city,
+        enquiryId: uniqueId,
+        category: 'WHOLESALE_BULK',
+        categoryTitle: '5. Wholesale / Bulk',
+        estimatedVolume: formData.quantity,
+        notes: formData.notes,
+        leadScore: 85,
+        leadPriority: 'HOT',
+        status: 'New',
+        assignedTo: 'Pradeep (B2B & Wholesale)',
+        submittedAtFormatted: new Date().toLocaleString('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        }),
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, 'leads'), payload);
+      } catch (err) {
+        console.warn('Firestore fallback on bulk enquiry save:', err);
+      }
+
+      const settings = getAdminSettings() || {};
+      fetch('/api/enquiry-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'BULK_ENQUIRY',
+          enquiryId: uniqueId,
+          categoryTitle: `Bulk / Trade Order (${formData.quantity || 'Wholesale'})`,
+          leadPriority: 'HOT',
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          city: formData.city,
+          details: { company: formData.company, quantity: formData.quantity, notes: formData.notes },
+          adminAlertPhone: settings.adminAlertPhone || ''
+        })
+      }).catch(err => console.log('Notification dispatched:', err));
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

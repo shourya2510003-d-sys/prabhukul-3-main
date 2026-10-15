@@ -13,11 +13,21 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { enquiryId, categoryTitle, name, phone, email, city, details } = req.body;
+  const { 
+    type = 'ENQUIRY',
+    enquiryId, 
+    categoryTitle, 
+    name, 
+    phone, 
+    email, 
+    city, 
+    details,
+    adminAlertPhone 
+  } = req.body;
 
-  // Telegram bot notification or Webhook or Email can be dispatched here if env variables exist
   try {
     const notifyPayload = {
+      type,
       enquiryId,
       categoryTitle,
       name,
@@ -25,12 +35,13 @@ export default async function handler(req, res) {
       email,
       city,
       details,
+      adminAlertPhone: adminAlertPhone || process.env.ADMIN_ALERT_PHONE || '',
       timestamp: new Date().toISOString()
     };
 
-    console.log('Production Lead Received:', notifyPayload);
+    console.log(`[ALERT] ${type} Received for Admin (${notifyPayload.adminAlertPhone}):`, notifyPayload);
 
-    // Optional webhook forwarding if configured
+    // 1. Optional Webhook (Discord, Slack, Zapier, Make, n8n)
     if (process.env.LEAD_WEBHOOK_URL) {
       await fetch(process.env.LEAD_WEBHOOK_URL, {
         method: 'POST',
@@ -39,7 +50,22 @@ export default async function handler(req, res) {
       }).catch(err => console.error('Webhook error:', err));
     }
 
-    return res.status(200).json({ success: true, message: 'Lead notified' });
+    // 2. Optional Fast2SMS / WhatsApp Gateway / Twilio integration if configured
+    if (process.env.SMS_API_KEY && notifyPayload.adminAlertPhone) {
+      const cleanAdminPhone = notifyPayload.adminAlertPhone.replace(/[^0-9]/g, '');
+      const smsText = `🔔 PRABHUKUL ALERT: New ${type}! Name: ${name || 'User'}, Phone: ${phone || 'N/A'}, Details: ${categoryTitle}. Ref: ${enquiryId}`;
+      
+      // Fast2SMS API example
+      fetch(`https://www.fast2sms.com/dev/bulkV2?authorization=${process.env.SMS_API_KEY}&route=q&message=${encodeURIComponent(smsText)}&language=english&flash=0&numbers=${cleanAdminPhone}`, {
+        method: 'GET'
+      }).catch(err => console.warn('SMS dispatch failed:', err));
+    }
+
+    return res.status(200).json({ 
+      success: true, 
+      message: 'Alert processed and notified to admin',
+      recipientPhone: notifyPayload.adminAlertPhone
+    });
   } catch (error) {
     console.error('Lead Notification Error:', error);
     return res.status(500).json({ error: error.message });

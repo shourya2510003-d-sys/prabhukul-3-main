@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, Mail, Phone, Lock, Sparkles, Award, ArrowRight, ShieldCheck, Gift } from 'lucide-react';
 import { customerLogin, customerSignup } from '../../../services/customerAuth';
+import { getAdminSettings } from '../../../services/db';
 import SEO from '../../../components/common/SEO';
 
 export default function CustomerAuthPage() {
@@ -44,6 +45,25 @@ export default function CustomerAuthPage() {
           phone: formData.phone,
           password: formData.password
         });
+
+        // Notify Admin of new customer signup & loyalty coins credit
+        const settings = getAdminSettings() || {};
+        fetch('/api/enquiry-notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'CUSTOMER_SIGNUP',
+            enquiryId: `USER-${Date.now().toString().slice(-6)}`,
+            categoryTitle: 'New Customer Signup (+2,000 Gold Coins)',
+            leadPriority: 'HOT',
+            name: formData.name,
+            phone: formData.phone,
+            email: formData.email,
+            city: '',
+            details: { bonusCoins: 2000, valueDiscount: '₹200' },
+            adminAlertPhone: settings.adminAlertPhone || ''
+          })
+        }).catch(err => console.log('Signup notification error:', err));
       }
 
       navigate('/customer/profile');

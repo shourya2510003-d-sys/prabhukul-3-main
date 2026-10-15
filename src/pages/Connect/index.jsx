@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { calculateLeadScoreAndPriority } from '../../services/leadScoring';
+import { getAdminSettings } from '../../services/db';
 import { 
   X, CheckCircle, ArrowRight, ShieldCheck, Phone, Mail, 
   MessageSquare, Sparkles, Building2, Store, Truck, Globe, 
@@ -238,10 +239,12 @@ export default function ConnectPage() {
       await addDoc(collection(db, 'leads'), payload);
 
       // 2. Dispatch Serverless notification
+      const settings = getAdminSettings() || {};
       fetch('/api/enquiry-notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          type: 'ENQUIRY',
           enquiryId: uniqueLeadId,
           categoryTitle: selectedCat.title,
           leadPriority: scoreData.priority,
@@ -249,7 +252,8 @@ export default function ConnectPage() {
           phone: formData.phone,
           email: formData.email,
           city: formData.city,
-          details: formData
+          details: formData,
+          adminAlertPhone: settings.adminAlertPhone || ''
         })
       }).catch(err => console.log('Notification dispatched:', err));
 
