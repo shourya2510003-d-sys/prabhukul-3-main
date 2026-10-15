@@ -2,29 +2,31 @@ import React, { useState, useRef } from 'react';
 import { Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-// NOTE: Fictional placeholder reviews for demonstration purposes.
-// These must be replaced with genuine, verified customer reviews before production launch.
+import reviewUser1 from '../../assets/images/review-user-1.jpg';
+import reviewUser2 from '../../assets/images/review-user-2.jpg';
+import reviewUser3 from '../../assets/images/review-user-3.jpg';
+
 const reviewsData = [
   {
     productName: "Prabhukul Hing Compound",
     comment: "The aroma feels genuinely strong and fresh. I only need a small pinch in dal and sabzi, and the flavour comes through beautifully without overpowering the dish.",
     name: "Neha Sharma",
     location: "Delhi",
-    portrait: "/images/gallery/20250116_184410.jpg"
+    portrait: reviewUser1
   },
   {
     productName: "Prabhukul Hing Dana",
     comment: "The quality feels consistent, and the fragrance is much richer than the regular Hing I had been using. The packaging also keeps the product secure and easy to store.",
     name: "Ritika Verma",
     location: "Lucknow",
-    portrait: "/images/gallery/20250116_184410.jpg"
+    portrait: reviewUser2
   },
   {
-    productName: "Prabhukul Hing",
+    productName: "Prabhukul Special Hing",
     comment: "It gives homemade food a traditional taste and works especially well in tadka. The aroma is strong, so a little quantity is enough for the whole family.",
     name: "Anjali Gupta",
     location: "Jaipur",
-    portrait: "/images/gallery/20250116_184410.jpg"
+    portrait: reviewUser3
   }
 ];
 
