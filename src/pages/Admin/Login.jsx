@@ -116,13 +116,6 @@ export default function Login() {
             </button>
           </div>
         </form>
-
-        <div className="text-center pt-2">
-          <p className="text-[11px] text-[#9E9087]">
-            Demo Sandbox Defaults: <strong className="text-[#2D0B0C]">admin</strong> / <strong className="text-[#2D0B0C]">prabhukul1985</strong>
-          </p>
-        </div>
-
       </div>
     </div>
   );

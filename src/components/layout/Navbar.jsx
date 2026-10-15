@@ -276,9 +276,9 @@ export default function Navbar() {
                       )}
                     </div>
 
-                    {/* Admin divider */}
-                    <div className="p-2 bg-gray-50/70">
-                      {isAdmin ? (
+                    {/* Admin shortcut (only if already authenticated as Admin) */}
+                    {isAdmin && (
+                      <div className="p-2 bg-gray-50/70 border-t border-gray-100">
                         <Link
                           to="/admin/dashboard"
                           onClick={() => setAccountOpen(false)}
@@ -286,16 +286,8 @@ export default function Navbar() {
                         >
                           <Shield className="w-3.5 h-3.5" /> Admin Dashboard
                         </Link>
-                      ) : (
-                        <Link
-                          to="/admin/login"
-                          onClick={() => setAccountOpen(false)}
-                          className="w-full text-left px-3 py-2 text-[11px] font-medium text-gray-500 hover:text-[#8D1B1C] hover:bg-white rounded-lg flex items-center gap-2 transition-all"
-                        >
-                          <Shield className="w-3.5 h-3.5" /> Admin Access
-                        </Link>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -404,17 +396,18 @@ export default function Navbar() {
                   </Link>
                 )}
               </div>
-              {/* Admin Login in mobile */}
-              <div className="pt-2 pb-2">
-                <Link
-                  to={isAdmin ? '/admin/dashboard' : '/admin/login'}
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 w-full px-4 py-3 bg-[#3E0F12] text-[#E6B747] rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#2D0B0C] transition-colors"
-                >
-                  <Shield className="w-4 h-4" />
-                  {isAdmin ? 'Go to Admin Dashboard' : 'Login as Admin'}
-                </Link>
-              </div>
+              {/* Admin shortcut (only if already authenticated as Admin) */}
+              {isAdmin && (
+                <div className="pt-2 pb-2">
+                  <Link
+                    to="/admin/dashboard"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-2 w-full px-4 py-3 bg-[#3E0F12] text-[#E6B747] rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#2D0B0C] transition-colors"
+                  >
+                    <Shield className="w-4 h-4" /> Go to Admin Dashboard
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         )}
