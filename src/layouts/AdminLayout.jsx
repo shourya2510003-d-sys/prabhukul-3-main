@@ -6,7 +6,7 @@ import {
   Settings, LogOut, Menu, X, Search, Bell, ExternalLink,
   ChevronRight, Package, Users, Coins, UserCheck, Flame, CheckCircle, Clock
 } from 'lucide-react';
-import { checkAuth, logout, getAdminSettings } from '../services/db';
+import { checkAuth, logout, getAdminSettings, updateAdminActivity } from '../services/db';
 import { db } from '../services/firebase';
 import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestore';
 import logoImg from '../assets/images/logo-transparent.png';
@@ -84,6 +84,39 @@ export default function AdminLayout() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Track User Activity & 10-minute Inactivity Auto-Logout
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const handleUserActivity = () => {
+      updateAdminActivity();
+    };
+
+    // User interaction listeners
+    window.addEventListener('mousemove', handleUserActivity);
+    window.addEventListener('mousedown', handleUserActivity);
+    window.addEventListener('keydown', handleUserActivity);
+    window.addEventListener('scroll', handleUserActivity, true);
+    window.addEventListener('touchstart', handleUserActivity);
+
+    // Periodic check every 15 seconds to see if 10 minutes elapsed without activity
+    const interval = setInterval(() => {
+      if (!checkAuth()) {
+        logout();
+        navigate('/admin/login', { replace: true });
+      }
+    }, 15000);
+
+    return () => {
+      window.removeEventListener('mousemove', handleUserActivity);
+      window.removeEventListener('mousedown', handleUserActivity);
+      window.removeEventListener('keydown', handleUserActivity);
+      window.removeEventListener('scroll', handleUserActivity, true);
+      window.removeEventListener('touchstart', handleUserActivity);
+      clearInterval(interval);
+    };
+  }, [isAuthenticated, navigate]);
 
   // Listen for sync events
   useEffect(() => {
@@ -364,20 +397,29 @@ export default function AdminLayout() {
                     )}
                   </div>
 
-                  <div className="p-3 bg-gray-50 border-t border-gray-100 text-center flex items-center justify-between text-xs">
+                  <div className="p-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs">
                     <Link
                       to="/admin/leads"
                       onClick={() => setShowNotificationsMenu(false)}
                       className="font-bold text-[#8D1B1C] hover:underline"
                     >
-                      View All Leads ({counts.leads})
+                      Leads ({counts.leads})
                     </Link>
+                    <a
+                      href={`https://wa.me/${alertPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`🔔 Prabhukul Admin WhatsApp Alert Connected!\nActive Number: +${alertPhone}\nYou will receive live customer inquiries and orders here.`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded-lg text-[11px] transition-colors"
+                      title="Open WhatsApp with current alert status"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" /> Test WhatsApp
+                    </a>
                     <Link
                       to="/admin/orders"
                       onClick={() => setShowNotificationsMenu(false)}
                       className="font-bold text-[#8D1B1C] hover:underline"
                     >
-                      View All Orders ({counts.orders})
+                      Orders ({counts.orders})
                     </Link>
                   </div>
                 </div>

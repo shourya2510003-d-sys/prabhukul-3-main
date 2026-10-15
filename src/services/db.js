@@ -686,22 +686,57 @@ export function deleteMedia(id) {
 // ─────────────────────────────────────────────────────────────
 // AUTHENTICATION & SESSION MANAGEMENT API
 // ─────────────────────────────────────────────────────────────
+const SESSION_TIMEOUT_MS = 10 * 60 * 1000; // 10 Minutes Inactivity Logout
+
 export function checkAuth() {
-  return !!localStorage.getItem(STORAGE_KEYS.AUTH);
+  if (typeof window === 'undefined') return false;
+  
+  // Clean legacy persistent auth key so closing browser forces relogin
+  if (localStorage.getItem(STORAGE_KEYS.AUTH)) {
+    localStorage.removeItem(STORAGE_KEYS.AUTH);
+  }
+
+  const session = sessionStorage.getItem(STORAGE_KEYS.AUTH);
+  if (!session) return false;
+
+  const lastActivity = parseInt(sessionStorage.getItem('pk_admin_last_activity') || '0', 10);
+  const now = Date.now();
+
+  // If inactive for more than 10 minutes, automatically log out
+  if (!lastActivity || now - lastActivity > SESSION_TIMEOUT_MS) {
+    logout();
+    return false;
+  }
+
+  // Update activity timestamp
+  sessionStorage.setItem('pk_admin_last_activity', now.toString());
+  return true;
+}
+
+export function updateAdminActivity() {
+  if (typeof window !== 'undefined' && sessionStorage.getItem(STORAGE_KEYS.AUTH)) {
+    sessionStorage.setItem('pk_admin_last_activity', Date.now().toString());
+  }
 }
 
 export function login(username, password) {
-  // Demo password stored in settings or fallback
   const config = getHomeData().settings || { adminUsername: 'admin', adminPassword: 'prabhukul1985' };
   if (username === config.adminUsername && password === config.adminPassword) {
-    localStorage.setItem(STORAGE_KEYS.AUTH, 'true');
+    // Stored in sessionStorage so browser/tab close automatically clears session!
+    sessionStorage.setItem(STORAGE_KEYS.AUTH, 'true');
+    sessionStorage.setItem('pk_admin_last_activity', Date.now().toString());
+    localStorage.removeItem(STORAGE_KEYS.AUTH); // Ensure not persisted
     return true;
   }
   return false;
 }
 
 export function logout() {
-  localStorage.removeItem(STORAGE_KEYS.AUTH);
+  if (typeof window !== 'undefined') {
+    sessionStorage.removeItem(STORAGE_KEYS.AUTH);
+    sessionStorage.removeItem('pk_admin_last_activity');
+    localStorage.removeItem(STORAGE_KEYS.AUTH);
+  }
 }
 
 export function getAdminSettings() {

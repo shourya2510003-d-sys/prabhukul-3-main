@@ -158,6 +158,43 @@ export default function Settings() {
                   className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
                 />
               </div>
+
+              {/* Free Instant WhatsApp Alerts (CallMeBot) */}
+              <div className="pt-2 border-t border-[#FAF6F0] space-y-1">
+                <div className="flex items-center justify-between">
+                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">WhatsApp Direct API Key (CallMeBot - Optional Free)</label>
+                  <a
+                    href="https://www.callmebot.com/blog/free-api-whatsapp-messages/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[10px] text-emerald-700 underline font-semibold"
+                  >
+                    Get Free WhatsApp Key
+                  </a>
+                </div>
+                <input
+                  type="text"
+                  placeholder="e.g. 1234567 (Send 'I allow callmebot to send me messages' to +34 941 01 99 63)"
+                  value={settings.whatsappApiKey || ''}
+                  onChange={(e) => handleFieldChange('whatsappApiKey', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+                <p className="text-[10px] text-gray-500">
+                  Yeh key enter karte hi website se koi bhi order ya inquiry aate hi CallMeBot automated WhatsApp message aapke number par seedha bhej dega.
+                </p>
+              </div>
+
+              {/* Custom Webhook (Zapier/Make/Wati/Interakt) */}
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">WhatsApp Webhook URL (WATI / Interakt / Zapier)</label>
+                <input
+                  type="url"
+                  placeholder="https://hooks.zapier.com/hooks/catch/..."
+                  value={settings.whatsappWebhookUrl || ''}
+                  onChange={(e) => handleFieldChange('whatsappWebhookUrl', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+              </div>
             </div>
 
             {/* Global Meta Info */}

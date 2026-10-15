@@ -50,12 +50,31 @@ export default async function handler(req, res) {
       }).catch(err => console.error('Webhook error:', err));
     }
 
-    // 2. Optional Fast2SMS / WhatsApp Gateway / Twilio integration if configured
+    // 2. Direct CallMeBot WhatsApp Message Gateway (Free WhatsApp API)
+    const callmebotKey = details?.whatsappApiKey || process.env.CALLMEBOT_API_KEY;
+    if (callmebotKey && notifyPayload.adminAlertPhone) {
+      const cleanPhone = notifyPayload.adminAlertPhone.replace(/[^0-9]/g, '');
+      const waMsg = `🔔 *PRABHUKUL NOTIFICATION*\n\n📌 *Type:* ${type}\n👤 *Name:* ${name || 'N/A'}\n📞 *Phone:* ${phone || 'N/A'}\n📦 *Details:* ${categoryTitle}\n🏷️ *ID:* ${enquiryId}\n\n_Login to admin panel to respond._`;
+      
+      const callmebotUrl = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodeURIComponent(waMsg)}&apikey=${callmebotKey}`;
+      fetch(callmebotUrl).catch(err => console.warn('CallMeBot WhatsApp error:', err));
+    }
+
+    // 3. Custom WhatsApp Webhook URL (WATI / Interakt / Zapier / Make)
+    const customWebhook = details?.whatsappWebhookUrl || process.env.WHATSAPP_WEBHOOK_URL;
+    if (customWebhook) {
+      fetch(customWebhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(notifyPayload)
+      }).catch(err => console.warn('Custom WhatsApp Webhook error:', err));
+    }
+
+    // 4. Optional Fast2SMS Gateway if configured
     if (process.env.SMS_API_KEY && notifyPayload.adminAlertPhone) {
       const cleanAdminPhone = notifyPayload.adminAlertPhone.replace(/[^0-9]/g, '');
       const smsText = `🔔 PRABHUKUL ALERT: New ${type}! Name: ${name || 'User'}, Phone: ${phone || 'N/A'}, Details: ${categoryTitle}. Ref: ${enquiryId}`;
       
-      // Fast2SMS API example
       fetch(`https://www.fast2sms.com/dev/bulkV2?authorization=${process.env.SMS_API_KEY}&route=q&message=${encodeURIComponent(smsText)}&language=english&flash=0&numbers=${cleanAdminPhone}`, {
         method: 'GET'
       }).catch(err => console.warn('SMS dispatch failed:', err));
