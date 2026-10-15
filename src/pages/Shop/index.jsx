@@ -4,6 +4,7 @@ import { getProducts, getCategories } from '../../services/db';
 import { Star, Heart, ShoppingCart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import shopBannerImg from '../../assets/images/shop-banner-new.png';
+import PremiumProductCard from '../../components/common/PremiumProductCard';
 
 export default function Shop() {
   const [products, setProducts] = useState([]);
@@ -276,7 +277,7 @@ export default function Shop() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                    <PremiumProductCard key={product.id} product={product} />
                   ))}
                 </div>
               )}

@@ -1,19 +1,36 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield } from 'lucide-react';
+import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield, Coins, Gift, LogOut, ChevronRight } from 'lucide-react';
 import logoImg from '../../assets/images/logo.png';
 import { getHomeData, checkAuth, logout, getBlocks } from '../../services/db';
 import { getCart } from '../../services/cart';
+import { getCurrentCustomer, customerLogout, trackCustomerHeartbeat } from '../../services/customerAuth';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [customer, setCustomer] = useState(getCurrentCustomer());
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
 
   const isAdmin = checkAuth();
+
+  // Setup customer auth listener & heartbeat
+  useEffect(() => {
+    const handleAuthChange = () => setCustomer(getCurrentCustomer());
+    window.addEventListener('pk_customer_auth_changed', handleAuthChange);
+    return () => window.removeEventListener('pk_customer_auth_changed', handleAuthChange);
+  }, []);
+
+  useEffect(() => {
+    if (!customer?.customerId) return;
+    const interval = setInterval(() => {
+      trackCustomerHeartbeat(1);
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [customer?.customerId]);
 
   // Load basic data
   const data = getHomeData();
@@ -158,52 +175,124 @@ export default function Navbar() {
                 <Search className="absolute right-2.5 top-2 w-3.5 h-3.5 text-gray-400" />
               </div>
 
+              {/* Gold Coins Badge / Login Promo Pill */}
+              {customer ? (
+                <Link
+                  to="/customer/profile"
+                  className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500/10 via-[#E6B747]/20 to-amber-500/10 border border-[#E6B747]/50 rounded-full text-[11px] font-bold text-[#8D1B1C] hover:scale-105 transition-all shadow-sm"
+                  title="Prabhukul Loyalty Wallet"
+                >
+                  <Coins className="w-3.5 h-3.5 text-amber-500 fill-[#E6B747]" />
+                  <span>{(customer.goldCoins || 0).toLocaleString('en-IN')} Coins</span>
+                </Link>
+              ) : (
+                <Link
+                  to="/customer/login"
+                  className="hidden xl:flex items-center gap-1.5 px-3 py-1 bg-[#8D1B1C]/5 hover:bg-[#8D1B1C] text-[#8D1B1C] hover:text-white border border-[#8D1B1C]/20 rounded-full text-[10px] font-bold transition-all shadow-sm group"
+                >
+                  <Gift className="w-3.5 h-3.5 text-[#E6B747] group-hover:animate-bounce" />
+                  <span>Get 2,000 Coins</span>
+                </Link>
+              )}
+
               {/* Account Dropdown */}
               <div className="relative" ref={dropdownRef}>
                 <button
                   aria-label="Account"
                   onClick={() => setAccountOpen(prev => !prev)}
-                  className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 flex items-center gap-1 group"
+                  className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 flex items-center gap-1.5 group"
                 >
-                  <User className="w-4.5 h-4.5" strokeWidth={1.75} />
-                  <span className="text-[10px] font-semibold uppercase tracking-wider hidden xl:inline">Account</span>
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${customer ? 'bg-[#8D1B1C] text-[#E6B747] font-bold text-xs shadow-sm' : 'bg-gray-100 text-gray-700 group-hover:bg-[#8D1B1C]/10'}`}>
+                    {customer ? customer.name?.charAt(0).toUpperCase() || 'C' : <User className="w-4 h-4" strokeWidth={1.75} />}
+                  </div>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider hidden xl:inline">
+                    {customer ? customer.name?.split(' ')[0] : 'Account'}
+                  </span>
                 </button>
 
                 {/* Dropdown panel */}
                 {accountOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-[#E8DDD0] rounded-lg shadow-xl z-50 overflow-hidden">
-                    {/* Header */}
-                    <div className="px-4 py-3 bg-[#FAF6F0] border-b border-[#E8DDD0]">
-                      <p className="text-[10px] uppercase tracking-widest font-bold text-[#8D1B1C]">My Account</p>
-                    </div>
+                  <div className="absolute right-0 top-full mt-2 w-60 bg-white border border-[#E8DDD0] rounded-xl shadow-2xl z-50 overflow-hidden divide-y divide-gray-100 animate-in fade-in zoom-in-95 duration-150">
+                    {/* Header with customer info */}
+                    {customer ? (
+                      <div className="p-4 bg-gradient-to-br from-[#FAF6F0] to-[#F5ECE1] border-b border-[#E8DDD0]">
+                        <p className="text-[10px] uppercase tracking-wider font-bold text-gray-500">Namaste,</p>
+                        <p className="text-sm font-bold text-[#2D0B0C] truncate">{customer.name}</p>
+                        <div className="mt-2.5 flex items-center justify-between p-2 bg-white rounded-lg border border-[#E6B747]/40 shadow-sm">
+                          <div className="flex items-center gap-1.5">
+                            <Coins className="w-4 h-4 text-amber-500 fill-[#E6B747]" />
+                            <span className="text-xs font-black text-[#8D1B1C]">{(customer.goldCoins || 0).toLocaleString('en-IN')}</span>
+                          </div>
+                          <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                            ₹{Math.floor((customer.goldCoins || 0) / 10)} Off Value
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-4 bg-[#FAF6F0] border-b border-[#E8DDD0]">
+                        <p className="text-[10px] uppercase tracking-widest font-bold text-[#8D1B1C]">Prabhukul Family</p>
+                        <p className="text-xs text-gray-600 mt-1">Sign up & get instant 2,000 Gold Coins (₹200 discount)</p>
+                      </div>
+                    )}
 
-                    {/* Regular user options */}
-                    <div className="py-1">
-                      <button className="w-full text-left px-4 py-2.5 text-[12px] font-medium text-gray-700 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] flex items-center gap-2.5 transition-colors">
-                        <User className="w-3.5 h-3.5" /> My Profile
-                      </button>
-                      <button className="w-full text-left px-4 py-2.5 text-[12px] font-medium text-gray-700 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] flex items-center gap-2.5 transition-colors">
-                        <Heart className="w-3.5 h-3.5" /> Wishlist
-                      </button>
+                    {/* Customer options */}
+                    <div className="py-2 px-1">
+                      {customer ? (
+                        <>
+                          <Link
+                            to="/customer/profile"
+                            onClick={() => setAccountOpen(false)}
+                            className="w-full text-left px-3 py-2 text-[12px] font-semibold text-gray-700 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] rounded-lg flex items-center justify-between transition-colors"
+                          >
+                            <span className="flex items-center gap-2">
+                              <Sparkles className="w-3.5 h-3.5 text-[#E6B747]" /> My Wallet & Spin Win
+                            </span>
+                            <ChevronRight className="w-3 h-3 text-gray-400" />
+                          </Link>
+                          <Link
+                            to="/customer/profile"
+                            onClick={() => setAccountOpen(false)}
+                            className="w-full text-left px-3 py-2 text-[12px] font-medium text-gray-700 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] rounded-lg flex items-center gap-2 transition-colors"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5 text-gray-400" /> My Purchases
+                          </Link>
+                          <button
+                            onClick={() => { customerLogout(); setAccountOpen(false); }}
+                            className="w-full text-left px-3 py-2 text-[12px] font-medium text-red-600 hover:bg-red-50 rounded-lg flex items-center gap-2 transition-colors mt-1"
+                          >
+                            <LogOut className="w-3.5 h-3.5" /> Sign Out
+                          </button>
+                        </>
+                      ) : (
+                        <div className="p-1">
+                          <Link
+                            to="/customer/login"
+                            onClick={() => setAccountOpen(false)}
+                            className="w-full text-center block py-2.5 px-3 bg-[#8D1B1C] text-white text-[12px] font-bold rounded-lg hover:bg-[#6c1415] transition-colors shadow-sm"
+                          >
+                            Customer Login / Sign Up
+                          </Link>
+                        </div>
+                      )}
                     </div>
 
                     {/* Admin divider */}
-                    <div className="border-t border-[#E8DDD0]">
+                    <div className="p-2 bg-gray-50/70">
                       {isAdmin ? (
                         <Link
                           to="/admin/dashboard"
                           onClick={() => setAccountOpen(false)}
-                          className="w-full text-left px-4 py-3 text-[12px] font-bold text-[#8D1B1C] hover:bg-[#3E0F12] hover:text-[#E6B747] flex items-center gap-2.5 transition-all"
+                          className="w-full text-left px-3 py-2 text-[11px] font-bold text-[#8D1B1C] hover:bg-white rounded-lg flex items-center gap-2 transition-all border border-transparent hover:border-[#8D1B1C]/20"
                         >
-                          <Shield className="w-3.5 h-3.5" /> Go to Dashboard
+                          <Shield className="w-3.5 h-3.5" /> Admin Dashboard
                         </Link>
                       ) : (
                         <Link
                           to="/admin/login"
                           onClick={() => setAccountOpen(false)}
-                          className="w-full text-left px-4 py-3 text-[12px] font-bold text-[#8D1B1C] hover:bg-[#3E0F12] hover:text-[#E6B747] flex items-center gap-2.5 transition-all"
+                          className="w-full text-left px-3 py-2 text-[11px] font-medium text-gray-500 hover:text-[#8D1B1C] hover:bg-white rounded-lg flex items-center gap-2 transition-all"
                         >
-                          <Shield className="w-3.5 h-3.5" /> Login as Admin
+                          <Shield className="w-3.5 h-3.5" /> Admin Access
                         </Link>
                       )}
                     </div>
@@ -271,15 +360,49 @@ export default function Navbar() {
                 </NavLink>
               ))}
 
-              <div className="pt-4 border-t border-gray-100 flex justify-around text-gray-600">
-                <button className="flex items-center space-x-2 py-2 text-xs font-semibold uppercase hover:text-[#8D1B1C]">
-                  <User className="w-4 h-4" />
-                  <span>Account</span>
-                </button>
-                <button className="flex items-center space-x-2 py-2 text-xs font-semibold uppercase hover:text-[#8D1B1C]">
-                  <Heart className="w-4 h-4" />
-                  <span>Wishlist</span>
-                </button>
+              {/* Customer Account / Loyalty banner in mobile */}
+              <div className="pt-4 border-t border-gray-100">
+                {customer ? (
+                  <div className="p-3 bg-gradient-to-r from-[#FAF6F0] to-[#F5ECE1] rounded-xl border border-[#E6B747]/30 mb-2">
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <p className="text-[10px] text-gray-500 font-bold uppercase">Logged in as</p>
+                        <p className="text-sm font-bold text-[#8D1B1C]">{customer.name}</p>
+                      </div>
+                      <div className="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-[#E6B747]/40 shadow-xs">
+                        <Coins className="w-3.5 h-3.5 text-amber-500 fill-[#E6B747]" />
+                        <span className="text-xs font-black text-[#8D1B1C]">{(customer.goldCoins || 0).toLocaleString('en-IN')}</span>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                      <Link
+                        to="/customer/profile"
+                        onClick={() => setIsOpen(false)}
+                        className="py-1.5 px-2 bg-[#8D1B1C] text-white text-[11px] font-bold rounded-lg text-center"
+                      >
+                        Wallet & Spin
+                      </Link>
+                      <button
+                        onClick={() => { customerLogout(); setIsOpen(false); }}
+                        className="py-1.5 px-2 bg-gray-200 text-gray-700 text-[11px] font-semibold rounded-lg text-center"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    to="/customer/login"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center justify-between p-3 bg-gradient-to-r from-[#8D1B1C] to-[#5a1112] text-white rounded-xl mb-2 shadow-sm"
+                  >
+                    <div>
+                      <p className="text-xs font-bold text-[#E6B747]">🎁 Join & Claim 2,000 Coins</p>
+                      <p className="text-[10px] text-white/80">Get ₹200 off your first purchase</p>
+                    </div>
+                    <span className="text-xs bg-[#E6B747] text-[#2D0B0C] font-bold px-2.5 py-1 rounded-full">Sign Up</span>
+                  </Link>
+                )}
               </div>
               {/* Admin Login in mobile */}
               <div className="pt-2 pb-2">

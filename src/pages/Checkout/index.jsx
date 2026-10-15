@@ -1,18 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check } from 'lucide-react';
 import { getCart, clearCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { getCurrentCustomer, recordCustomerPurchase } from '../../services/customerAuth';
 
 export default function Checkout() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [cartItems, setCartItems] = useState([]);
+  const [customer, setCustomer] = useState(getCurrentCustomer());
+  const [applyCoins, setApplyCoins] = useState(false);
   
   const [formData, setFormData] = useState({
-    name: '', email: '', phone: '', address: '', city: '', state: '', pincode: ''
+    name: customer?.name || '',
+    email: customer?.email || '',
+    phone: customer?.phone || '',
+    address: '',
+    city: '',
+    state: '',
+    pincode: ''
   });
 
   useEffect(() => {
@@ -36,7 +45,11 @@ export default function Checkout() {
     }
   }
 
-  const totalAmount = subtotal + deliveryFee;
+  // Loyalty rules: 2000 coins = ₹200 discount on minimum purchase ₹999
+  const isEligibleForCoinsDiscount = (customer?.goldCoins || 0) >= 2000 && subtotal >= 999;
+  const discountAmount = (applyCoins && isEligibleForCoinsDiscount) ? 200 : 0;
+  const totalAmount = Math.max(0, subtotal + deliveryFee - discountAmount);
+  const coinsEarnedOnOrder = Math.floor(totalAmount);
 
   // Load Razorpay Script
   useEffect(() => {
@@ -114,9 +127,17 @@ export default function Checkout() {
             // ALWAYS save to Firebase so admin can see it on production
             try {
               await addDoc(collection(db, 'orders'), {
-                customer: formData,
+                customer: {
+                  ...formData,
+                  customerId: customer?.customerId || null
+                },
                 items: cartItems,
+                subtotal,
+                discountAmount,
+                deliveryFee,
                 totalAmount,
+                coinsRedeemed: discountAmount > 0 ? 2000 : 0,
+                coinsEarned: coinsEarnedOnOrder,
                 paymentStatus: 'SUCCESS',
                 shippingStatus: 'PENDING',
                 razorpayPaymentId: response.razorpay_payment_id || 'mock_payment_id',
@@ -124,6 +145,19 @@ export default function Checkout() {
               });
             } catch(firebaseErr) {
               console.error("Firebase order save failed:", firebaseErr);
+            }
+
+            // Sync with Customer Profile & Wallet Ledger
+            const orderRefId = response.razorpay_payment_id || orderData.orderId || ('ORD-' + Date.now());
+            try {
+              await recordCustomerPurchase({
+                orderId: orderRefId,
+                amount: totalAmount,
+                coinsRedeemed: discountAmount > 0 ? 2000 : 0,
+                items: cartItems
+              });
+            } catch(recordErr) {
+              console.warn("Failed recording customer purchase:", recordErr);
             }
           } catch (err) {
             console.log("Verify backend offline, proceeding on frontend");
@@ -156,12 +190,32 @@ export default function Checkout() {
   if (success) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
-        <CheckCircle className="w-20 h-20 text-green-500 mb-6" />
-        <h1 className="text-4xl font-bold text-[#2D0B0C] mb-4">Payment Successful!</h1>
-        <p className="text-gray-600 mb-8 max-w-md">Your order has been placed and is being prepared for shipping via Shadowfax.</p>
-        <button onClick={() => navigate('/')} className="bg-[#8D1B1C] text-white px-8 py-3 rounded-full font-bold hover:bg-[#6c1415] transition-colors">
-          Return to Home
-        </button>
+        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
+          <CheckCircle className="w-12 h-12 text-green-600" />
+        </div>
+        <h1 className="text-4xl font-serif font-bold text-[#2D0B0C] mb-3">Order Confirmed!</h1>
+        <p className="text-gray-600 mb-4 max-w-md">Your payment was successful and your pure Hathras spices are being prepared for dispatch.</p>
+        
+        {customer && (
+          <div className="mb-6 p-4 bg-gradient-to-r from-amber-50 to-amber-100 border border-[#E6B747]/60 rounded-2xl max-w-md text-left flex items-center gap-3">
+            <Coins className="w-8 h-8 text-amber-500 fill-[#E6B747] shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-[#8D1B1C]">🎉 +{coinsEarnedOnOrder} Gold Coins Earned!</p>
+              <p className="text-[11px] text-gray-700">Added to your Prabhukul Loyalty Wallet (₹1 spent = 1 Coin).</p>
+            </div>
+          </div>
+        )}
+
+        <div className="flex gap-4">
+          {customer && (
+            <button onClick={() => navigate('/customer/profile')} className="border border-[#8D1B1C] text-[#8D1B1C] px-6 py-3 rounded-full font-bold hover:bg-[#FAF6F0] transition-colors">
+              View Loyalty Wallet
+            </button>
+          )}
+          <button onClick={() => navigate('/')} className="bg-[#8D1B1C] text-white px-8 py-3 rounded-full font-bold hover:bg-[#6c1415] transition-colors shadow-md">
+            Return to Home
+          </button>
+        </div>
       </div>
     );
   }
@@ -185,18 +239,48 @@ export default function Checkout() {
         
         {/* Checkout Form */}
         <div>
-          <h2 className="text-3xl font-bold text-[#2D0B0C] mb-8">Secure Checkout</h2>
+          <h2 className="text-3xl font-serif font-bold text-[#2D0B0C] mb-6">Secure Checkout</h2>
+          
+          {/* Customer Logged In status banner */}
+          {customer ? (
+            <div className="mb-6 p-4 bg-white rounded-2xl border border-[#E8DDD0] flex items-center justify-between shadow-xs">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[#8D1B1C] text-[#E6B747] font-bold flex items-center justify-center text-sm">
+                  {customer.name?.charAt(0) || 'C'}
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-[#2D0B0C]">{customer.name}</p>
+                  <p className="text-[11px] text-gray-500">{customer.phone || customer.email}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-50 rounded-full border border-[#E6B747]/40 text-xs font-bold text-[#8D1B1C]">
+                <Coins className="w-3.5 h-3.5 text-amber-500 fill-[#E6B747]" />
+                {(customer.goldCoins || 0).toLocaleString('en-IN')} Coins
+              </div>
+            </div>
+          ) : (
+            <div className="mb-6 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl border border-[#E6B747]/50 flex items-center justify-between shadow-xs">
+              <div>
+                <p className="text-xs font-bold text-[#8D1B1C]">🎁 New Customer? Get ₹200 OFF!</p>
+                <p className="text-[11px] text-gray-600">Register & claim 2,000 Gold Coins instantly.</p>
+              </div>
+              <Link to="/customer/login" className="px-3.5 py-1.5 bg-[#8D1B1C] text-white rounded-lg text-xs font-bold hover:bg-[#6c1415] transition-all">
+                Login / Sign Up
+              </Link>
+            </div>
+          )}
+
           <form onSubmit={handlePayment} className="space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF]">
             <h3 className="font-bold text-[#8D1B1C] border-b pb-2">Shipping Details</h3>
             
             <div className="grid grid-cols-2 gap-4">
-              <input required placeholder="Full Name" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, name: e.target.value})} />
-              <input required type="email" placeholder="Email Address" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, email: e.target.value})} />
-              <input required type="tel" placeholder="Phone Number" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, phone: e.target.value})} />
-              <input required placeholder="Full Address" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, address: e.target.value})} />
-              <input required placeholder="City" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, city: e.target.value})} />
-              <input required placeholder="State" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, state: e.target.value})} />
-              <input required placeholder="PIN Code" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, pincode: e.target.value})} />
+              <input required value={formData.name} placeholder="Full Name" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, name: e.target.value})} />
+              <input required type="email" value={formData.email} placeholder="Email Address" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, email: e.target.value})} />
+              <input required type="tel" value={formData.phone} placeholder="Phone Number" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, phone: e.target.value})} />
+              <input required value={formData.address} placeholder="Full Address" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, address: e.target.value})} />
+              <input required value={formData.city} placeholder="City" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, city: e.target.value})} />
+              <input required value={formData.state} placeholder="State (e.g. Uttar Pradesh)" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, state: e.target.value})} />
+              <input required value={formData.pincode} placeholder="PIN Code" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, pincode: e.target.value})} />
             </div>
 
             <button 
@@ -232,10 +316,65 @@ export default function Checkout() {
                 </div>
               ))}
             </div>
+
+            {/* Loyalty Gold Coins Redemption Section */}
+            <div className="mb-6 p-4 bg-gradient-to-br from-amber-50/60 to-[#FAF6F0] rounded-xl border border-[#E6B747]/40">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <Coins className="w-4 h-4 text-amber-500 fill-[#E6B747]" />
+                  <span className="text-xs font-bold text-[#2D0B0C]">Prabhukul Loyalty Coins</span>
+                </div>
+                {customer && (
+                  <span className="text-[11px] text-gray-500 font-semibold">
+                    Balance: {(customer.goldCoins || 0).toLocaleString('en-IN')}
+                  </span>
+                )}
+              </div>
+
+              {customer ? (
+                isEligibleForCoinsDiscount ? (
+                  <label className="flex items-start gap-3 mt-3 p-3 bg-white rounded-lg border border-[#E6B747] cursor-pointer hover:bg-amber-50/30 transition-colors">
+                    <input
+                      type="checkbox"
+                      checked={applyCoins}
+                      onChange={e => setApplyCoins(e.target.checked)}
+                      className="mt-0.5 accent-[#8D1B1C] w-4 h-4 rounded"
+                    />
+                    <div className="flex-1 text-xs">
+                      <p className="font-bold text-[#8D1B1C]">Redeem 2,000 Gold Coins (-₹200 OFF)</p>
+                      <p className="text-[10px] text-gray-600">Applied to your total since order is above ₹999.</p>
+                    </div>
+                  </label>
+                ) : (
+                  <div className="mt-2 text-[11px] text-gray-600 leading-relaxed bg-white/70 p-2.5 rounded-lg border border-dashed border-[#E6B747]/60">
+                    {(customer.goldCoins || 0) < 2000 ? (
+                      <p>You need 2,000 Coins for ₹200 discount. Complete this order to earn +{coinsEarnedOnOrder} Coins!</p>
+                    ) : (
+                      <p>
+                        🪙 <strong>Add ₹{(999 - subtotal).toLocaleString('en-IN')} more</strong> to unlock ₹200 discount using your 2,000 Gold Coins (min. order ₹999).
+                      </p>
+                    )}
+                  </div>
+                )
+              ) : (
+                <div className="mt-2 text-[11px] text-gray-600 bg-white/80 p-2.5 rounded-lg border border-dashed border-[#E6B747]/60">
+                  <p>
+                    <Link to="/customer/login" className="text-[#8D1B1C] font-bold underline">Login</Link> or{' '}
+                    <Link to="/customer/signup" className="text-[#8D1B1C] font-bold underline">Register</Link> to use 2,000 welcome coins for ₹200 OFF on orders ₹999+.
+                  </p>
+                </div>
+              )}
+            </div>
             
             <div className="space-y-2 text-sm text-gray-600">
               <div className="flex justify-between"><p>Subtotal</p><p>₹{subtotal.toLocaleString('en-IN')}</p></div>
-              <div className="flex justify-between"><p>Shipping</p><p className={deliveryFee === 0 && subtotal > 399 ? "text-green-600" : ""}>{deliveryFee === 0 ? (subtotal > 399 ? "Free" : "Calculated at next step") : `₹${deliveryFee}`}</p></div>
+              {discountAmount > 0 && (
+                <div className="flex justify-between text-emerald-700 font-semibold">
+                  <p className="flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> 2,000 Coins Discount</p>
+                  <p>-₹{discountAmount}</p>
+                </div>
+              )}
+              <div className="flex justify-between"><p>Shipping</p><p className={deliveryFee === 0 && subtotal > 399 ? "text-green-600 font-semibold" : ""}>{deliveryFee === 0 ? (subtotal > 399 ? "Free" : "Calculated at next step") : `₹${deliveryFee}`}</p></div>
             </div>
             
             <div className="flex justify-between items-center mt-6 pt-6 border-t font-bold text-xl text-[#2D0B0C]">
@@ -243,7 +382,16 @@ export default function Checkout() {
               <p>₹{totalAmount.toLocaleString('en-IN')}</p>
             </div>
 
-            <div className="mt-8 bg-gray-50 p-4 rounded-xl flex items-start gap-3">
+            {/* Coins Earning Indicator */}
+            <div className="mt-4 p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center justify-between text-xs">
+              <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
+                <Coins className="w-4 h-4 text-emerald-600" />
+                <span>You will earn</span>
+              </div>
+              <span className="font-extrabold text-emerald-700">+{coinsEarnedOnOrder} Gold Coins</span>
+            </div>
+
+            <div className="mt-6 bg-gray-50 p-4 rounded-xl flex items-start gap-3">
                <Truck className="w-5 h-5 text-[#8D1B1C] shrink-0 mt-0.5" />
                <p className="text-xs text-gray-600 leading-relaxed">
                  We ship all orders via **Shadowfax Logistics**. You will receive an AWB tracking number once the payment is verified and the package is dispatched.

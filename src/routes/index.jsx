@@ -38,6 +38,8 @@ const ShippingPolicy = withSuspense(lazy(() => import('../pages/Policies/Shippin
 const TermsOfService = withSuspense(lazy(() => import('../pages/Policies/TermsOfService')));
 const ReturnRefundPolicy = withSuspense(lazy(() => import('../pages/Policies/ReturnRefundPolicy')));
 const Checkout = withSuspense(lazy(() => import('../pages/Checkout/index.jsx')));
+const CustomerAuthPage = withSuspense(lazy(() => import('../pages/Customer/Auth/index.jsx')));
+const CustomerProfile = withSuspense(lazy(() => import('../pages/Customer/Profile/index.jsx')));
 
 // Admin Portal Pages (Completely isolated into separate deferred bundle)
 const AdminLayout = withSuspense(lazy(() => import('../layouts/AdminLayout')));
@@ -63,6 +65,7 @@ const AdminAIAssistant = withSuspense(lazy(() => import('../pages/Admin/AIAssist
 const AdminReports = withSuspense(lazy(() => import('../pages/Admin/Reports/index.jsx')));
 const AdminOrders = withSuspense(lazy(() => import('../pages/Admin/Orders/index.jsx')));
 const AdminLeads = withSuspense(lazy(() => import('../pages/Admin/Leads/index.jsx')));
+const AdminCustomers = withSuspense(lazy(() => import('../pages/Admin/Customers/index.jsx')));
 
 export const router = createBrowserRouter([
   {
@@ -156,6 +159,18 @@ export const router = createBrowserRouter([
       {
         path: 'checkout',
         element: <Checkout />,
+      },
+      {
+        path: 'customer/login',
+        element: <CustomerAuthPage />,
+      },
+      {
+        path: 'customer/signup',
+        element: <CustomerAuthPage />,
+      },
+      {
+        path: 'customer/profile',
+        element: <CustomerProfile />,
       },
       {
         path: '*',
@@ -258,6 +273,10 @@ export const router = createBrowserRouter([
       {
         path: 'reports',
         element: <AdminReports />,
+      },
+      {
+        path: 'customers',
+        element: <AdminCustomers />,
       },
     ],
   },

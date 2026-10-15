@@ -4,26 +4,27 @@ import {
   LayoutDashboard, Home, ShoppingBag, FolderHeart, FileImage,
   BookOpen, MessageSquare, HelpCircle, Image, Phone, Award,
   Settings, LogOut, Menu, X, Search, Bell, ExternalLink,
-  ChevronRight, Package, Users
+  ChevronRight, Package, Users, Coins, UserCheck
 } from 'lucide-react';
 import { checkAuth, logout } from '../services/db';
 import logoImg from '../assets/images/logo.png';
 
 const menuItems = [
-  { name: 'Dashboard',       path: '/admin/dashboard',    icon: LayoutDashboard },
-  { name: 'Enquiries / Leads', path: '/admin/leads',      icon: Users },
-  { name: 'Orders',          path: '/admin/orders',       icon: Package },
-  { name: 'Homepage',        path: '/admin/homepage',      icon: Home },
-  { name: 'Products',        path: '/admin/products',      icon: ShoppingBag },
-  { name: 'Categories',      path: '/admin/categories',    icon: FolderHeart },
-  { name: 'Banners',         path: '/admin/banners',       icon: FileImage },
-  { name: 'Blogs',           path: '/admin/blogs',         icon: BookOpen },
-  { name: 'Testimonials',    path: '/admin/testimonials',  icon: MessageSquare },
-  { name: 'FAQs',            path: '/admin/faqs',          icon: HelpCircle },
-  { name: 'Media Library',   path: '/admin/media',         icon: Image },
-  { name: 'Contact Details', path: '/admin/contact',       icon: Phone },
-  { name: 'Footer Settings', path: '/admin/footer',        icon: Award },
-  { name: 'Settings',        path: '/admin/settings',      icon: Settings },
+  { name: 'Dashboard',           path: '/admin/dashboard',    icon: LayoutDashboard },
+  { name: 'Customers & Loyalty', path: '/admin/customers',    icon: UserCheck },
+  { name: 'Enquiries / Leads',   path: '/admin/leads',        icon: Users },
+  { name: 'Orders',              path: '/admin/orders',       icon: Package },
+  { name: 'Homepage',            path: '/admin/homepage',      icon: Home },
+  { name: 'Products',            path: '/admin/products',      icon: ShoppingBag },
+  { name: 'Categories',          path: '/admin/categories',    icon: FolderHeart },
+  { name: 'Banners',             path: '/admin/banners',       icon: FileImage },
+  { name: 'Blogs',               path: '/admin/blogs',         icon: BookOpen },
+  { name: 'Testimonials',        path: '/admin/testimonials',  icon: MessageSquare },
+  { name: 'FAQs',                path: '/admin/faqs',          icon: HelpCircle },
+  { name: 'Media Library',       path: '/admin/media',         icon: Image },
+  { name: 'Contact Details',     path: '/admin/contact',       icon: Phone },
+  { name: 'Footer Settings',     path: '/admin/footer',        icon: Award },
+  { name: 'Settings',            path: '/admin/settings',      icon: Settings },
 ];
 
 function SidebarLink({ item, isActive }) {
