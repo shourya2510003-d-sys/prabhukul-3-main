@@ -4,7 +4,7 @@ import { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones, Sparkles, CheckCirc
 import { whyChoose } from '../../data/homeData';
 import { getBlocks } from '../../services/db';
 
-import IngredientsImage from '../../assets/images/ingredients-composite-opt.png';
+import ShowcaseImage from '../../assets/images/why-choose-showcase.jpg';
 
 const iconMap = { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones };
 
@@ -22,9 +22,9 @@ export default function WhyChoose() {
     offset: ["start end", "end start"]
   });
 
-  // Smooth continuous rotation as user moves past the section
-  const rotate = useTransform(scrollYProgress, [0, 1], [-45, 180]);
-  const floatY = useTransform(scrollYProgress, [0, 1], [-20, 25]);
+  // Elegant subtle float effect without flipping or rotating upside down
+  const floatY = useTransform(scrollYProgress, [0, 1], [-10, 15]);
+  const subtleScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.98, 1.02, 0.99]);
 
   if (!config || !config.enabled) return null;
 
@@ -105,34 +105,33 @@ export default function WhyChoose() {
             })}
           </div>
 
-          {/* Right Column: Centered Rotating Heritage Image with Glass Podium */}
+          {/* Right Column: Centered Heritage Showcase Image with Glass Podium */}
           <div className="lg:col-span-5 flex justify-center items-center relative py-6">
             
             {/* Glowing Backdrop Ring */}
-            <div className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-[#C8922A]/25 bg-gradient-to-tr from-[#8D1B1C]/10 via-[#C8922A]/15 to-transparent blur-sm pointer-events-none" />
+            <div className="absolute w-72 h-72 sm:w-84 sm:h-84 rounded-full border border-[#C8922A]/25 bg-gradient-to-tr from-[#8D1B1C]/10 via-[#C8922A]/15 to-transparent blur-md pointer-events-none" />
 
             {/* Glass Podium Card */}
-            <div className="relative p-6 sm:p-8 rounded-3xl bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.06)] flex flex-col items-center max-w-[380px] w-full text-center">
+            <div className="relative p-4 sm:p-5 rounded-3xl bg-white/60 backdrop-blur-md border border-[#E8DDD0] shadow-[0_20px_50px_rgba(45,11,12,0.08)] flex flex-col items-center max-w-[420px] w-full text-center">
               
-              {/* Spinning Plate */}
+              {/* Upright Floating Showcase Image */}
               <motion.div 
-                style={{ rotate, y: floatY }} 
-                className="relative w-56 sm:w-64 aspect-square flex items-center justify-center my-2"
+                style={{ y: floatY, scale: subtleScale }} 
+                className="relative w-full aspect-square flex items-center justify-center overflow-hidden rounded-2xl shadow-inner bg-[#F8F3EA]"
               >
-                <div className="absolute inset-0 bg-[#C8922A]/20 blur-2xl rounded-full scale-110 pointer-events-none" />
                 <img 
                   loading="lazy" 
                   decoding="async"
-                  src={IngredientsImage} 
-                  alt="Prabhukul Pure Hing Ingredients"
-                  className="relative w-full h-auto object-contain drop-shadow-[0_15px_25px_rgba(45,11,12,0.25)]"
+                  src={ShowcaseImage} 
+                  alt="Why Choose Prabhukul - 100% Hathras Raw Asafoetida Handcrafted"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
               </motion.div>
 
               {/* Quality Seal Tag */}
-              <div className="mt-4 pt-4 border-t border-[#E8DDD0]/80 w-full flex items-center justify-center gap-2 text-xs font-serif font-bold text-[#2D0B0C]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>100% Hathras Raw Asafoetida Handcrafted</span>
+              <div className="mt-3.5 pt-3 border-t border-[#E8DDD0]/80 w-full flex items-center justify-center gap-2 text-xs font-serif font-bold text-[#2D0B0C]">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>100% Authentic Hathras Raw Hing Handcrafted</span>
               </div>
             </div>
 
