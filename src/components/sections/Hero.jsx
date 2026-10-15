@@ -1,18 +1,22 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import banner1 from '../../assets/images/hero-banner-new-1.jpg';
-import banner2 from '../../assets/images/hero-banner-new-2.jpg';
+import banner1Std from '../../assets/images/hero-banner-new-1.jpg';
+import banner1Hd from '../../assets/images/hero-banner-new-1-hd.jpg';
+import banner2Std from '../../assets/images/hero-banner-new-2.jpg';
+import banner2Hd from '../../assets/images/hero-banner-new-2-hd.jpg';
 
 const SLIDES = [
   {
     id: 1,
-    image: banner1,
+    image: banner1Hd,
+    srcSet: `${banner1Std} 1024w, ${banner1Hd} 2048w`,
     alt: 'Prabhukul Authentic Hathras Hing - Taste the Difference, Trust the Tradition',
     link: '/shop'
   },
   {
     id: 2,
-    image: banner2,
+    image: banner2Hd,
+    srcSet: `${banner2Std} 1024w, ${banner2Hd} 2048w`,
     alt: 'Prabhukul 40+ Years Expertise - Dharmendra Kumar & Sons',
     link: '/shop'
   }
@@ -67,9 +71,15 @@ export default function Hero() {
               >
                 <img
                   src={slide.image}
+                  srcSet={slide.srcSet}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 2048px"
                   alt={slide.alt}
+                  width="2048"
+                  height="768"
                   className="w-full h-auto block object-cover md:object-contain select-none"
                   loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding={index === 0 ? 'sync' : 'async'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
                   draggable={false}
                 />
               </a>
