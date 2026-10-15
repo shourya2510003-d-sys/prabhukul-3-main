@@ -15,6 +15,7 @@ body,
 /* Custom base styles can be added here if needed */
 body {
   @apply antialiased text-gray-900 bg-[#FAF6F0] font-sans;
+  font-family: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -35,9 +36,14 @@ img, svg, button {
   }
 }
 
-/* Global Heading Typography System standardizing to Cormorant Garamond and brand color #2D0B0C */
-h1, h2, h3, h4, h5, h6 {
-  @apply font-serif text-[#2D0B0C];
+/* Global Foodie & Spice Heading Typography System (Playfair Display & Marcellus) */
+h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
+  font-family: 'Playfair Display', 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+  @apply text-[#2D0B0C];
+}
+
+p, li, label, .font-sans, .font-body {
+  font-family: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Global Spacing System for Content Sections (40px Mobile, 60px Tablet, 80px Desktop) */

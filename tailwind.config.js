@@ -7,8 +7,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Marcellus', '"Cormorant Garamond"', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        heading: ['"Playfair Display"', 'Marcellus', '"Cormorant Garamond"', 'serif'],
+        body: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
       },
       colors: {
         primary: {

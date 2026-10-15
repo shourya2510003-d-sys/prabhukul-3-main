@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Shield } from 'lucide-react';
 import { getFooterSettings, getContactInfo } from '../../services/db';
 import logoImg from '../../assets/images/logo.png';
 
@@ -148,17 +148,28 @@ export default function Footer() {
           <p className="text-[11px] text-gray-500">
             © {year} Prabhukul. All rights reserved.
           </p>
-          <p className="text-[11px] text-gray-500">
-            Powered by{' '}
-            <a
-              href={footerData.poweredBy.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#E6B747]/70 hover:text-[#E6B747] transition-colors font-medium"
+          <div className="flex items-center gap-2">
+            <p className="text-[11px] text-gray-500">
+              Powered by{' '}
+              <a
+                href={footerData.poweredBy.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#E6B747]/70 hover:text-[#E6B747] transition-colors font-medium"
+              >
+                {footerData.poweredBy.label}
+              </a>
+            </p>
+            {/* Discreet Admin Login Icon (No Text) */}
+            <Link
+              to="/admin/login"
+              aria-label="Admin Portal"
+              title="Admin Portal"
+              className="text-gray-600 hover:text-[#E6B747] transition-all p-1 rounded opacity-50 hover:opacity-100 flex items-center justify-center"
             >
-              {footerData.poweredBy.label}
-            </a>
-          </p>
+              <Shield className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
