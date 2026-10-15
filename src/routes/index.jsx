@@ -2,6 +2,60 @@ import React, { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
 
+// Fallback Error Boundary Component for Graceful Chunk/Network Error Recovery
+const RouteErrorBoundary = () => {
+  const handleReload = () => {
+    window.location.reload();
+  };
+
+  return (
+    <div className="min-h-[70vh] w-full flex flex-col items-center justify-center p-6 text-center bg-[#FAF6F0]">
+      <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-amber-900/10 shadow-xl">
+        <div className="w-16 h-16 rounded-full bg-amber-500/10 text-[#8D1B1C] flex items-center justify-center mx-auto mb-4">
+          <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </div>
+        <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-2">New Update Available</h2>
+        <p className="text-stone-600 text-sm mb-6 leading-relaxed">
+          A fresh version of Prabhukul has been published. Please refresh to load the latest high-speed experience.
+        </p>
+        <button
+          onClick={handleReload}
+          className="w-full py-3.5 px-6 rounded-xl font-bold bg-gradient-to-r from-[#8D1B1C] to-[#5c1112] text-white shadow-lg hover:shadow-xl hover:brightness-105 transition-all cursor-pointer"
+        >
+          Refresh Page Now
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// Resilient lazy import that automatically refreshes stale chunks on deployment
+const lazyWithRetry = (importFn) =>
+  lazy(async () => {
+    try {
+      return await importFn();
+    } catch (err) {
+      const msg = err?.message || '';
+      const isChunkError =
+        msg.includes('Failed to fetch dynamically imported module') ||
+        msg.includes('Importing a module script failed') ||
+        msg.includes('error loading dynamically imported module') ||
+        err?.name === 'ChunkLoadError';
+
+      if (isChunkError) {
+        const lastReload = parseInt(sessionStorage.getItem('pk_chunk_reload') || '0', 10);
+        if (Date.now() - lastReload > 5000) {
+          sessionStorage.setItem('pk_chunk_reload', Date.now().toString());
+          window.location.reload();
+          return new Promise(() => {}); // hold suspense while reloading
+        }
+      }
+      throw err;
+    }
+  });
+
 // Loading fallback for silky-smooth route transitions
 const PageLoader = () => (
   <div className="min-h-[50vh] w-full flex items-center justify-center bg-[#FAF6F0]">
@@ -16,61 +70,62 @@ const withSuspense = (Component) => (props) => (
 );
 
 // High-Priority Public Pages
-const Home = withSuspense(lazy(() => import('../pages/Home')));
-const SmartRootDispatcher = withSuspense(lazy(() => import('../pages/Connect/SmartRootDispatcher.jsx')));
-const ConnectPage = withSuspense(lazy(() => import('../pages/Connect')));
-const Shop = withSuspense(lazy(() => import('../pages/Shop')));
-const About = withSuspense(lazy(() => import('../pages/About')));
-const OurStory = withSuspense(lazy(() => import('../pages/OurStory')));
-const IngredientsQuality = withSuspense(lazy(() => import('../pages/IngredientsQuality')));
-const BestSellersPage = withSuspense(lazy(() => import('../pages/BestSellers')));
-const WhyChooseUs = withSuspense(lazy(() => import('../pages/WhyChooseUs')));
-const Recipes = withSuspense(lazy(() => import('../pages/Recipes')));
-const Product = withSuspense(lazy(() => import('../pages/Product')));
-const Contact = withSuspense(lazy(() => import('../pages/Contact')));
-const BulkEnquiry = withSuspense(lazy(() => import('../pages/BulkEnquiry')));
-const Blog = withSuspense(lazy(() => import('../pages/Blog')));
-const FAQ = withSuspense(lazy(() => import('../pages/FAQ')));
-const Privacy = withSuspense(lazy(() => import('../pages/Privacy')));
-const Terms = withSuspense(lazy(() => import('../pages/Privacy/Terms')));
-const NotFound = withSuspense(lazy(() => import('../pages/NotFound')));
-const ShippingPolicy = withSuspense(lazy(() => import('../pages/Policies/ShippingPolicy')));
-const TermsOfService = withSuspense(lazy(() => import('../pages/Policies/TermsOfService')));
-const ReturnRefundPolicy = withSuspense(lazy(() => import('../pages/Policies/ReturnRefundPolicy')));
-const Checkout = withSuspense(lazy(() => import('../pages/Checkout/index.jsx')));
-const CustomerAuthPage = withSuspense(lazy(() => import('../pages/Customer/Auth/index.jsx')));
-const CustomerProfile = withSuspense(lazy(() => import('../pages/Customer/Profile/index.jsx')));
+const Home = withSuspense(lazyWithRetry(() => import('../pages/Home')));
+const SmartRootDispatcher = withSuspense(lazyWithRetry(() => import('../pages/Connect/SmartRootDispatcher.jsx')));
+const ConnectPage = withSuspense(lazyWithRetry(() => import('../pages/Connect')));
+const Shop = withSuspense(lazyWithRetry(() => import('../pages/Shop')));
+const About = withSuspense(lazyWithRetry(() => import('../pages/About')));
+const OurStory = withSuspense(lazyWithRetry(() => import('../pages/OurStory')));
+const IngredientsQuality = withSuspense(lazyWithRetry(() => import('../pages/IngredientsQuality')));
+const BestSellersPage = withSuspense(lazyWithRetry(() => import('../pages/BestSellers')));
+const WhyChooseUs = withSuspense(lazyWithRetry(() => import('../pages/WhyChooseUs')));
+const Recipes = withSuspense(lazyWithRetry(() => import('../pages/Recipes')));
+const Product = withSuspense(lazyWithRetry(() => import('../pages/Product')));
+const Contact = withSuspense(lazyWithRetry(() => import('../pages/Contact')));
+const BulkEnquiry = withSuspense(lazyWithRetry(() => import('../pages/BulkEnquiry')));
+const Blog = withSuspense(lazyWithRetry(() => import('../pages/Blog')));
+const FAQ = withSuspense(lazyWithRetry(() => import('../pages/FAQ')));
+const Privacy = withSuspense(lazyWithRetry(() => import('../pages/Privacy')));
+const Terms = withSuspense(lazyWithRetry(() => import('../pages/Privacy/Terms')));
+const NotFound = withSuspense(lazyWithRetry(() => import('../pages/NotFound')));
+const ShippingPolicy = withSuspense(lazyWithRetry(() => import('../pages/Policies/ShippingPolicy')));
+const TermsOfService = withSuspense(lazyWithRetry(() => import('../pages/Policies/TermsOfService')));
+const ReturnRefundPolicy = withSuspense(lazyWithRetry(() => import('../pages/Policies/ReturnRefundPolicy')));
+const Checkout = withSuspense(lazyWithRetry(() => import('../pages/Checkout/index.jsx')));
+const CustomerAuthPage = withSuspense(lazyWithRetry(() => import('../pages/Customer/Auth/index.jsx')));
+const CustomerProfile = withSuspense(lazyWithRetry(() => import('../pages/Customer/Profile/index.jsx')));
 
 // Admin Portal Pages (Completely isolated into separate deferred bundle)
-const AdminLayout = withSuspense(lazy(() => import('../layouts/AdminLayout')));
-const AdminLogin = withSuspense(lazy(() => import('../pages/Admin/Login')));
-const AdminDashboard = withSuspense(lazy(() => import('../pages/Admin/Dashboard')));
-const AdminHomepage = withSuspense(lazy(() => import('../pages/Admin/Homepage')));
-const AdminProducts = withSuspense(lazy(() => import('../pages/Admin/Products')));
-const AdminCategories = withSuspense(lazy(() => import('../pages/Admin/Categories')));
-const AdminBanners = withSuspense(lazy(() => import('../pages/Admin/Banners')));
-const AdminBlogs = withSuspense(lazy(() => import('../pages/Admin/Blogs')));
-const AdminTestimonials = withSuspense(lazy(() => import('../pages/Admin/Testimonials')));
-const AdminFAQs = withSuspense(lazy(() => import('../pages/Admin/FAQs')));
-const AdminMedia = withSuspense(lazy(() => import('../pages/Admin/Media')));
-const AdminContact = withSuspense(lazy(() => import('../pages/Admin/Contact')));
-const AdminFooter = withSuspense(lazy(() => import('../pages/Admin/Footer')));
-const AdminSettings = withSuspense(lazy(() => import('../pages/Admin/Settings')));
-const AdminCalendar = withSuspense(lazy(() => import('../pages/Admin/Calendar/index.jsx')));
-const AdminContent = withSuspense(lazy(() => import('../pages/Admin/Content/index.jsx')));
-const AdminCampaigns = withSuspense(lazy(() => import('../pages/Admin/Campaigns/index.jsx')));
-const AdminAnalytics = withSuspense(lazy(() => import('../pages/Admin/Analytics/index.jsx')));
-const AdminInbox = withSuspense(lazy(() => import('../pages/Admin/Inbox/index.jsx')));
-const AdminAIAssistant = withSuspense(lazy(() => import('../pages/Admin/AIAssistant/index.jsx')));
-const AdminReports = withSuspense(lazy(() => import('../pages/Admin/Reports/index.jsx')));
-const AdminOrders = withSuspense(lazy(() => import('../pages/Admin/Orders/index.jsx')));
-const AdminLeads = withSuspense(lazy(() => import('../pages/Admin/Leads/index.jsx')));
-const AdminCustomers = withSuspense(lazy(() => import('../pages/Admin/Customers/index.jsx')));
+const AdminLayout = withSuspense(lazyWithRetry(() => import('../layouts/AdminLayout')));
+const AdminLogin = withSuspense(lazyWithRetry(() => import('../pages/Admin/Login')));
+const AdminDashboard = withSuspense(lazyWithRetry(() => import('../pages/Admin/Dashboard')));
+const AdminHomepage = withSuspense(lazyWithRetry(() => import('../pages/Admin/Homepage')));
+const AdminProducts = withSuspense(lazyWithRetry(() => import('../pages/Admin/Products')));
+const AdminCategories = withSuspense(lazyWithRetry(() => import('../pages/Admin/Categories')));
+const AdminBanners = withSuspense(lazyWithRetry(() => import('../pages/Admin/Banners')));
+const AdminBlogs = withSuspense(lazyWithRetry(() => import('../pages/Admin/Blogs')));
+const AdminTestimonials = withSuspense(lazyWithRetry(() => import('../pages/Admin/Testimonials')));
+const AdminFAQs = withSuspense(lazyWithRetry(() => import('../pages/Admin/FAQs')));
+const AdminMedia = withSuspense(lazyWithRetry(() => import('../pages/Admin/Media')));
+const AdminContact = withSuspense(lazyWithRetry(() => import('../pages/Admin/Contact')));
+const AdminFooter = withSuspense(lazyWithRetry(() => import('../pages/Admin/Footer')));
+const AdminSettings = withSuspense(lazyWithRetry(() => import('../pages/Admin/Settings')));
+const AdminCalendar = withSuspense(lazyWithRetry(() => import('../pages/Admin/Calendar/index.jsx')));
+const AdminContent = withSuspense(lazyWithRetry(() => import('../pages/Admin/Content/index.jsx')));
+const AdminCampaigns = withSuspense(lazyWithRetry(() => import('../pages/Admin/Campaigns/index.jsx')));
+const AdminAnalytics = withSuspense(lazyWithRetry(() => import('../pages/Admin/Analytics/index.jsx')));
+const AdminInbox = withSuspense(lazyWithRetry(() => import('../pages/Admin/Inbox/index.jsx')));
+const AdminAIAssistant = withSuspense(lazyWithRetry(() => import('../pages/Admin/AIAssistant/index.jsx')));
+const AdminReports = withSuspense(lazyWithRetry(() => import('../pages/Admin/Reports/index.jsx')));
+const AdminOrders = withSuspense(lazyWithRetry(() => import('../pages/Admin/Orders/index.jsx')));
+const AdminLeads = withSuspense(lazyWithRetry(() => import('../pages/Admin/Leads/index.jsx')));
+const AdminCustomers = withSuspense(lazyWithRetry(() => import('../pages/Admin/Customers/index.jsx')));
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       {
         index: true,
@@ -185,6 +240,7 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     element: <AdminLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       {
         path: '',
