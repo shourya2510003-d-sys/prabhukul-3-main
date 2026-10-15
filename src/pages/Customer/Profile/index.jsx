@@ -8,12 +8,66 @@ import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../../components/common/SEO';
 
 const SPIN_SLICES = [
-  { id: 1, text: "50 Coins", coins: 50, color: "#8D1B1C", textCol: "#FFFFFF" },
-  { id: 2, text: "100 Coins", coins: 100, color: "#E6B747", textCol: "#2D0B0C" },
-  { id: 3, text: "Free Sample Pack", coins: 150, color: "#163728", textCol: "#FFFFFF" },
-  { id: 4, text: "200 Coins", coins: 200, color: "#FAF6F0", textCol: "#8D1B1C" },
-  { id: 5, text: "500 Coins (Super)", coins: 500, color: "#C8922A", textCol: "#FFFFFF" },
-  { id: 6, text: "75 Coins", coins: 75, color: "#2D0B0C", textCol: "#E6B747" },
+  { 
+    id: 1, 
+    value: "50", 
+    label: "COINS", 
+    text: "50 Gold Coins", 
+    coins: 50, 
+    color: "#8D1B1C", 
+    textCol: "#FFFFFF", 
+    badgeCol: "#FDE047" 
+  },
+  { 
+    id: 2, 
+    value: "100", 
+    label: "COINS", 
+    text: "100 Gold Coins", 
+    coins: 100, 
+    color: "#C8922A", 
+    textCol: "#2D0B0C", 
+    badgeCol: "#3E0F12" 
+  },
+  { 
+    id: 3, 
+    value: "SAMPLE", 
+    label: "PACK", 
+    text: "Free Hing Sample Pack", 
+    coins: 150, 
+    color: "#163728", 
+    textCol: "#FFFFFF", 
+    badgeCol: "#6EE7B7" 
+  },
+  { 
+    id: 4, 
+    value: "200", 
+    label: "COINS", 
+    text: "200 Gold Coins", 
+    coins: 200, 
+    color: "#FAF6F0", 
+    textCol: "#8D1B1C", 
+    badgeCol: "#C8922A" 
+  },
+  { 
+    id: 5, 
+    value: "500", 
+    label: "JACKPOT", 
+    text: "500 Gold Coins (Jackpot)", 
+    coins: 500, 
+    color: "#731113", 
+    textCol: "#FDE047", 
+    badgeCol: "#FFFFFF" 
+  },
+  { 
+    id: 6, 
+    value: "75", 
+    label: "COINS", 
+    text: "75 Gold Coins", 
+    coins: 75, 
+    color: "#2D0B0C", 
+    textCol: "#FDE047", 
+    badgeCol: "#E8DDD0" 
+  },
 ];
 
 export default function CustomerProfile() {
@@ -51,16 +105,17 @@ export default function CustomerProfile() {
     setSpinning(true);
     setWonPrize(null);
 
-    // Pick random slice
+    // Pick random slice index (0 to 5)
     const randomIndex = Math.floor(Math.random() * SPIN_SLICES.length);
     const chosenSlice = SPIN_SLICES[randomIndex];
 
-    // Compute degree (5 full spins + slice offset)
+    // Compute angle to align chosenSlice with top pointer (12 o'clock / 0 deg)
     const sliceAngle = 360 / SPIN_SLICES.length;
-    const extraRounds = 5 * 360;
-    const finalDegree = extraRounds + (randomIndex * sliceAngle) + (sliceAngle / 2);
+    const midAngle = (randomIndex * sliceAngle) + (sliceAngle / 2);
+    const extraRounds = 5 * 360; // 5 full rotations (1800 deg)
+    const targetDegree = extraRounds + (360 - midAngle);
 
-    setSpinDegree(finalDegree);
+    setSpinDegree(targetDegree);
 
     setTimeout(async () => {
       setSpinning(false);
@@ -238,47 +293,85 @@ export default function CustomerProfile() {
               </div>
 
               {/* The Wheel Visual */}
-              <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center shrink-0">
-                {/* Pointer Arrow */}
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-x-8 border-x-transparent border-t-[18px] border-t-[#8D1B1C] drop-shadow-md" />
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center shrink-0">
+                {/* Pointer Arrow at Top (12 o'clock) */}
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-lg">
+                  <div className="w-5 h-5 bg-[#8D1B1C] border-2 border-[#E6B747] rounded-full flex items-center justify-center shadow-md">
+                    <div className="w-1.5 h-1.5 bg-[#E6B747] rounded-full" />
+                  </div>
+                  <div className="w-0 h-0 border-x-[8px] border-x-transparent border-t-[16px] border-t-[#8D1B1C] -mt-1" />
+                </div>
 
                 {/* Rotating Wheel Circle */}
                 <div 
-                  className="w-full h-full rounded-full border-4 border-[#E6B747] shadow-2xl overflow-hidden relative"
+                  className="w-full h-full rounded-full border-4 border-[#E6B747] shadow-2xl overflow-hidden relative bg-[#2D0B0C]"
                   style={{
                     transform: `rotate(${spinDegree}deg)`,
                     transition: spinning ? 'transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99)' : 'none'
                   }}
                 >
-                  {/* Wheel Slices generated dynamically */}
-                  <svg viewBox="0 0 100 100" className="w-full h-full">
+                  {/* Wheel Slices generated dynamically with 12 o'clock coordinates */}
+                  <svg viewBox="0 0 100 100" className="w-full h-full select-none">
+                    <circle cx="50" cy="50" r="50" fill="#2D0B0C" />
                     {SPIN_SLICES.map((slice, i) => {
                       const angle = 360 / SPIN_SLICES.length;
                       const startAngle = i * angle;
                       const endAngle = (i + 1) * angle;
+                      const midAngle = startAngle + angle / 2;
 
-                      // Convert polar to cartesian
-                      const x1 = 50 + 50 * Math.cos((Math.PI * startAngle) / 180);
-                      const y1 = 50 + 50 * Math.sin((Math.PI * startAngle) / 180);
-                      const x2 = 50 + 50 * Math.cos((Math.PI * endAngle) / 180);
-                      const y2 = 50 + 50 * Math.sin((Math.PI * endAngle) / 180);
+                      // 12 o'clock clockwise radians:
+                      const radStart = (Math.PI * startAngle) / 180;
+                      const radEnd = (Math.PI * endAngle) / 180;
+
+                      const x1 = 50 + 50 * Math.sin(radStart);
+                      const y1 = 50 - 50 * Math.cos(radStart);
+                      const x2 = 50 + 50 * Math.sin(radEnd);
+                      const y2 = 50 - 50 * Math.cos(radEnd);
 
                       const pathData = `M 50 50 L ${x1} ${y1} A 50 50 0 0 1 ${x2} ${y2} Z`;
 
                       return (
                         <g key={slice.id}>
+                          {/* Segment Path */}
                           <path d={pathData} fill={slice.color} />
-                          <text
-                            x="50"
-                            y="20"
-                            transform={`rotate(${startAngle + angle / 2}, 50, 50)`}
-                            fontSize="4.5"
-                            fontWeight="bold"
-                            fill={slice.textCol}
-                            textAnchor="middle"
-                          >
-                            {slice.text}
-                          </text>
+                          
+                          {/* Gold Divider Line */}
+                          <line x1="50" y1="50" x2={x1} y2={y1} stroke="#E6B747" strokeWidth="0.5" opacity="0.7" />
+
+                          {/* Upright Slice Content rotated to centerline */}
+                          <g transform={`rotate(${midAngle}, 50, 50)`}>
+                            {/* Primary Value */}
+                            <text
+                              x="50"
+                              y="16.5"
+                              textAnchor="middle"
+                              fontSize="4.8"
+                              fontWeight="900"
+                              fontFamily="sans-serif"
+                              fill={slice.textCol}
+                              style={{ textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}
+                            >
+                              {slice.value}
+                            </text>
+
+                            {/* Secondary Label */}
+                            <text
+                              x="50"
+                              y="22.5"
+                              textAnchor="middle"
+                              fontSize="2.7"
+                              fontWeight="800"
+                              fontFamily="sans-serif"
+                              letterSpacing="0.08em"
+                              fill={slice.badgeCol}
+                              style={{ textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}
+                            >
+                              {slice.label}
+                            </text>
+
+                            {/* Decorative Pip */}
+                            <circle cx="50" cy="27" r="0.75" fill={slice.badgeCol} opacity="0.9" />
+                          </g>
                         </g>
                       );
                     })}
@@ -286,8 +379,11 @@ export default function CustomerProfile() {
                 </div>
 
                 {/* Center Hub */}
-                <div className="absolute w-14 h-14 rounded-full bg-white border-4 border-[#E6B747] shadow-lg flex items-center justify-center z-10 font-bold text-[9px] uppercase tracking-tighter text-[#8D1B1C] text-center">
-                  WIN
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#8D1B1C] via-[#520E0F] to-[#2D0B0C] border-4 border-[#E6B747] shadow-xl flex flex-col items-center justify-center text-center">
+                    <Sparkles className="w-3.5 h-3.5 text-[#E6B747] animate-pulse" />
+                    <span className="text-[9px] font-black tracking-widest text-[#E6B747] uppercase leading-none mt-0.5">SPIN</span>
+                  </div>
                 </div>
               </div>
 
