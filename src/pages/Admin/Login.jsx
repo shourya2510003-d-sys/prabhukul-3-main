@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { Lock, User, AlertCircle } from 'lucide-react';
 import { login, checkAuth } from '../../services/db';
+import logoImg from '../../assets/images/logo.png';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -45,7 +46,9 @@ export default function Login() {
         
         {/* Brand header */}
         <div className="text-center">
-          <div className="w-12 h-12 rounded bg-[#3E0F12] flex items-center justify-center text-[#E6B747] font-serif font-bold text-2xl mx-auto mb-4">P</div>
+          <div className="w-16 h-16 rounded-2xl bg-[#FAF6F0] border border-[#E6B747]/40 p-2.5 mx-auto mb-4 flex items-center justify-center shadow-md">
+            <img src={logoImg} alt="Prabhukul" className="w-full h-full object-contain" />
+          </div>
           <h2 className="font-serif text-3xl font-bold text-[#2D0B0C] tracking-wide uppercase leading-none">Prabhukul</h2>
           <p className="text-[11px] uppercase tracking-widest text-[#C8922A] font-semibold mt-2">Admin Panel Login</p>
         </div>

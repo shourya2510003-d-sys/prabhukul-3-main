@@ -77,12 +77,12 @@ export default function AdminLayout() {
       <div className="px-5 py-5 border-b border-white/5 shrink-0 z-10">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl overflow-hidden bg-[#FAF6F0] flex items-center justify-center border border-[#E6B747]/30 shadow-lg shadow-[#E6B747]/10">
-              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="w-7 h-7 object-contain" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#FAF6F0] flex items-center justify-center border border-[#E6B747]/40 shadow-lg shadow-[#E6B747]/10 p-1 shrink-0">
+              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="w-full h-full object-contain" />
             </div>
             <div>
-              <h1 className="font-serif text-sm font-bold text-white tracking-widest uppercase leading-none">Prabhukul</h1>
-              <span className="text-[9px] tracking-[0.2em] text-[#E6B747]/70 font-medium uppercase">Admin Panel</span>
+              <h1 className="font-serif text-sm font-bold !text-white tracking-widest uppercase leading-none">Prabhukul</h1>
+              <span className="text-[9px] tracking-[0.2em] text-[#E6B747] font-semibold uppercase mt-1 block">Admin Panel</span>
             </div>
           </div>
           {onClose && <button onClick={onClose} className="text-gray-500 hover:text-white lg:hidden"><X className="w-5 h-5" /></button>}
@@ -124,10 +124,10 @@ export default function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FDFBF7]">
+    <div className="h-screen w-screen overflow-hidden flex bg-[#FDFBF7]">
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-60 shrink-0 h-screen sticky top-0 shadow-xl shadow-black/20">
+      {/* Desktop Sidebar - 100% Fixed and never moves */}
+      <aside className="hidden lg:flex flex-col w-60 shrink-0 h-screen shadow-xl shadow-black/20 z-40 select-none">
         <Sidebar />
       </aside>
 
@@ -141,11 +141,11 @@ export default function AdminLayout() {
         </div>
       )}
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+      {/* Main content - this window scrolls smoothly while sidebar stays completely fixed */}
+      <div className="flex-1 h-screen overflow-y-auto overflow-x-hidden flex flex-col min-w-0">
 
         {/* Top Header */}
-        <header className="h-16 bg-white/90 backdrop-blur-md sticky top-0 z-30 border-b border-[#F0E8DF] flex items-center justify-between px-5 shrink-0 shadow-sm">
+        <header className="h-16 bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-[#F0E8DF] flex items-center justify-between px-5 shrink-0 shadow-sm">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileOpen(true)}
@@ -195,7 +195,7 @@ export default function AdminLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-5 lg:p-7 overflow-y-auto">
+        <main className="flex-1 p-5 lg:p-7">
           <div className="max-w-[1400px] mx-auto">
             <Outlet key={syncTick} />
           </div>

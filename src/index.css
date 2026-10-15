@@ -39,7 +39,10 @@ img, svg, button {
 /* Global Foodie & Spice Heading Typography System (Playfair Display & Marcellus) */
 h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
   font-family: 'Playfair Display', 'Marcellus', 'Cormorant Garamond', Georgia, serif;
-  @apply text-[#2D0B0C];
+}
+
+:where(h1, h2, h3, h4, h5, h6):not([class*="text-"]) {
+  color: #2D0B0C;
 }
 
 p, li, label, .font-sans, .font-body {

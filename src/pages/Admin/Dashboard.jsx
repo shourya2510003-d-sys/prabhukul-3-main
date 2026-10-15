@@ -133,8 +133,8 @@ export default function Dashboard() {
         </div>
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-extrabold tracking-wide">Welcome back, Admin 👋</h2>
-            <p className="text-white/70 text-sm mt-1">Prabhukul Heritage Dashboard — {new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <h2 className="text-2xl font-extrabold tracking-wide text-white !text-white">Welcome back, Admin 👋</h2>
+            <p className="text-white/80 text-sm mt-1">Prabhukul Heritage Dashboard — {new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
           <div className="flex items-center gap-6">
             <div className="text-center">
