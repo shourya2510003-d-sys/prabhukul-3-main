@@ -1,0 +1,87 @@
+import React, { useState, useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Home, ShoppingBag, Gift, User, ShieldCheck } from 'lucide-react';
+import { getCart } from '../../services/cart';
+import { checkAuth } from '../../services/db';
+
+export default function MobileAppBottomBar() {
+  const [cartCount, setCartCount] = useState(0);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const location = useLocation();
+
+  // Hide on admin routes because admin has its own dedicated navigation/sidebar
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  useEffect(() => {
+    const updateCount = () => {
+      const items = getCart();
+      const count = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      setCartCount(count);
+    };
+
+    updateCount();
+    window.addEventListener('cartUpdated', updateCount);
+    return () => window.removeEventListener('cartUpdated', updateCount);
+  }, []);
+
+  useEffect(() => {
+    setIsAdmin(checkAuth());
+  }, [location.pathname]);
+
+  if (isAdminRoute) return null;
+
+  const navItems = [
+    { label: 'Home', path: '/home', icon: Home },
+    { label: 'Shop', path: '/shop', icon: ShoppingBag },
+    { label: 'Spin & Win', path: '/customer/profile#spin', icon: Gift },
+    { label: 'Cart', path: '/checkout', icon: ShoppingBag, badge: cartCount },
+    { 
+      label: isAdmin ? 'Admin Desk' : 'Account', 
+      path: isAdmin ? '/admin/dashboard' : '/customer/profile', 
+      icon: isAdmin ? ShieldCheck : User,
+      highlight: isAdmin
+    },
+  ];
+
+  return (
+    <nav 
+      aria-label="Mobile Bottom Navigation"
+      className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#FAF6F0]/95 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))]"
+    >
+      <div className="flex items-center justify-around max-w-md mx-auto">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = location.pathname === item.path || 
+            (item.path === '/home' && (location.pathname === '/' || location.pathname === '/home'));
+
+          return (
+            <NavLink
+              key={item.label}
+              to={item.path}
+              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative ${
+                isActive
+                  ? 'text-[#8D1B1C] font-bold scale-105'
+                  : 'text-stone-500 hover:text-stone-800 font-medium'
+              }`}
+            >
+              <div className="relative">
+                <Icon className={`w-5 h-5 ${item.highlight ? 'text-[#8D1B1C]' : ''}`} />
+                {item.badge > 0 && (
+                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#8D1B1C] text-white text-[9px] font-bold flex items-center justify-center shadow-sm">
+                    {item.badge}
+                  </span>
+                )}
+                {item.highlight && (
+                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                )}
+              </div>
+              <span className="text-[10px] mt-0.5 tracking-tight font-serif">
+                {item.label}
+              </span>
+            </NavLink>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}

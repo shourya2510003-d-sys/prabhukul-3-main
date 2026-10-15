@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Prabhukul</string>
+    <string name="title_activity_main">Prabhukul</string>
+    <string name="package_name">com.prabhukul.app</string>
+    <string name="custom_url_scheme">com.prabhukul.app</string>
+</resources>

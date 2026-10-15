@@ -1,0 +1,21 @@
+{
+  "appId": "com.prabhukul.app",
+  "appName": "Prabhukul",
+  "webDir": "dist",
+  "backgroundColor": "#FAF6F0",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#8D1B1C"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "style": "DARK"
+    }
+  }
+}
+
