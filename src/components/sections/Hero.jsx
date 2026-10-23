@@ -117,7 +117,7 @@ export default function Hero() {
                     alt={slide.alt}
                     width="2880"
                     height="1350"
-                    className="w-full h-auto block object-cover md:object-contain select-none"
+                    className="w-full h-auto block object-contain select-none"
                     style={{ aspectRatio: '2880 / 1350' }}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     decoding={index === 0 ? 'sync' : 'async'}
