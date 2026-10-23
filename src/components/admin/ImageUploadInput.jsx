@@ -4,9 +4,12 @@ import { uploadMedia, getMedia } from '../../services/db';
 import { uploadFileToFirebase } from '../../services/firebase';
 import { getAdminSettings } from '../../services/db';
 
+import { compressAndOptimizeImage } from '../../utils/mediaOptimizer';
+
 export default function ImageUploadInput({ value, onChange }) {
   const fileInputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
+  const [compressing, setCompressing] = useState(false);
   const [showLibrary, setShowLibrary] = useState(false);
   const [libraryMedia, setLibraryMedia] = useState([]);
 
@@ -17,18 +20,28 @@ export default function ImageUploadInput({ value, onChange }) {
   }, [showLibrary]);
 
   const handleFileChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const rawFile = e.target.files[0];
+    if (!rawFile) return;
 
+    setCompressing(true);
     setUploading(true);
     
     try {
+      // Automatic client-side compression to high-definition WebP (saves 80-90% space)
+      const file = await compressAndOptimizeImage(rawFile, {
+        maxWidth: 2048,
+        maxHeight: 2048,
+        quality: 0.88,
+        targetType: 'image/webp'
+      });
+      setCompressing(false);
+
       // 1. Upload directly to Firebase Storage
       const downloadURL = await uploadFileToFirebase(file, 'images');
       
       // 2. Save to media library
       const sizeStr = Math.round(file.size / 1024) + ' KB';
-      const mediaItem = { name: file.name, url: downloadURL, type: file.type || 'image/jpeg', size: sizeStr, alt: file.name };
+      const mediaItem = { name: file.name, url: downloadURL, type: file.type || 'image/webp', size: sizeStr, alt: file.name };
       
       try { 
         uploadMedia(mediaItem); 
@@ -79,7 +92,7 @@ export default function ImageUploadInput({ value, onChange }) {
           className="shrink-0 bg-[#8D1B1C] text-white px-3 py-2 rounded-sm text-[11px] uppercase tracking-wider font-bold flex items-center gap-1.5 hover:bg-[#6c1415] transition-colors h-[34px] disabled:opacity-50"
         >
           <Upload size={14} />
-          {uploading ? 'Wait...' : 'Upload PC'}
+          {compressing ? 'Optimizing...' : uploading ? 'Uploading...' : 'Upload PC'}
         </button>
       </div>
 

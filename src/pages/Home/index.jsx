@@ -20,16 +20,33 @@ import FinalCTA from '../../components/sections/FinalCTA';
 import ContactPreview from '../../components/sections/ContactPreview';
 import Newsletter from '../../components/sections/Newsletter';
 import SocialFeed from '../../components/sections/SocialFeed';
-import { getBlocks, getAdminSettings } from '../../services/db';
+import { useSearchParams } from 'react-router-dom';
+import { getBlocks, getAdminSettings, getHomeData } from '../../services/db';
 
 export default function Home() {
+  const [searchParams] = useSearchParams();
+  const isPreviewDraft = searchParams.get('preview') === 'draft';
   const [blocks, setBlocks] = useState(null);
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
-    setBlocks(getBlocks());
-    setSettings(getAdminSettings());
-  }, []);
+    const loadContent = () => {
+      setBlocks(getBlocks(isPreviewDraft));
+      setSettings(getAdminSettings());
+    };
+
+    loadContent();
+
+    // Listen to real-time draft updates from the Admin editor
+    const handleDraftEvent = (e) => {
+      if (isPreviewDraft && e.detail?.blocks) {
+        setBlocks(e.detail.blocks);
+      }
+    };
+
+    window.addEventListener('pk_draft_updated', handleDraftEvent);
+    return () => window.removeEventListener('pk_draft_updated', handleDraftEvent);
+  }, [isPreviewDraft]);
 
   if (!blocks) return null;
 
@@ -40,6 +57,17 @@ export default function Home() {
         description="Experience premium and authentic asafoetida and spices from Prabhukul — rooted in Hathras, trusted across India."
       />
 
+      {isPreviewDraft && (
+        <div className="sticky top-0 z-50 bg-[#8D1B1C] text-white py-2 px-4 text-xs font-bold flex items-center justify-between shadow-md">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>HOMEPAGE DRAFT LIVE PREVIEW (Unpublished Changes)</span>
+          </div>
+          <span className="text-[10px] uppercase tracking-wider text-amber-200 bg-black/25 px-2 py-0.5 rounded">
+            Only visible in Admin Preview
+          </span>
+        </div>
+      )}
       
       {blocks.layoutOrder?.map((blockKey) => {
         const block = blocks[blockKey];

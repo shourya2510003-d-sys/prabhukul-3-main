@@ -496,11 +496,52 @@ export function deleteProduct(id) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// HOMEPAGE BLOCK & CONTENT DATA API
+// HOMEPAGE BLOCK & CONTENT DATA API (With Draft & Publish Support)
 // ─────────────────────────────────────────────────────────────
-export function getHomeData() {
+const HOMEPAGE_DRAFT_KEY = 'pk_homepage_draft';
+
+export function getHomeData(previewDraft = false) {
   initDB();
+  if (previewDraft) {
+    const draft = getFromStorage(HOMEPAGE_DRAFT_KEY);
+    if (draft && Object.keys(draft).length > 0) return draft;
+  }
   return getFromStorage(STORAGE_KEYS.HOMEPAGE) || {};
+}
+
+export function getHomeDraftData() {
+  initDB();
+  const draft = getFromStorage(HOMEPAGE_DRAFT_KEY);
+  if (draft && Object.keys(draft).length > 0) return draft;
+  return getFromStorage(STORAGE_KEYS.HOMEPAGE) || {};
+}
+
+export function saveHomeDraftData(draftData) {
+  saveToStorage(HOMEPAGE_DRAFT_KEY, draftData);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pk_draft_updated', { detail: draftData }));
+  }
+}
+
+export function hasHomeDraft() {
+  const draft = getFromStorage(HOMEPAGE_DRAFT_KEY);
+  return !!(draft && Object.keys(draft).length > 0);
+}
+
+export function discardHomeDraft() {
+  if (typeof localStorage !== 'undefined') {
+    localStorage.removeItem(HOMEPAGE_DRAFT_KEY);
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pk_draft_updated', { detail: null }));
+  }
+}
+
+export function publishHomeDraft() {
+  const draft = getHomeDraftData();
+  saveHomeData(draft);
+  discardHomeDraft();
+  return draft;
 }
 
 export function saveHomeData(data) {
@@ -508,8 +549,8 @@ export function saveHomeData(data) {
 }
 
 // Sub-getters & setters for blocks
-export function getBlocks() {
-  const blocks = getHomeData().blocks || {};
+export function getBlocks(previewDraft = false) {
+  const blocks = getHomeData(previewDraft).blocks || {};
   
   // Inject missing socialFeed if it doesn't exist
   if (!blocks.socialFeed) {

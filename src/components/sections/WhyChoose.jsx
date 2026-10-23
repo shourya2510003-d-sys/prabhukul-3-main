@@ -122,7 +122,7 @@ export default function WhyChoose() {
                 <img 
                   loading="lazy" 
                   decoding="async"
-                  src={ShowcaseImage} 
+                  src={config.image || ShowcaseImage} 
                   alt="Why Choose Prabhukul - 100% Hathras Raw Asafoetida Handcrafted"
                   className="w-full h-full object-cover rounded-2xl"
                 />

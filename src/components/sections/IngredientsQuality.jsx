@@ -45,7 +45,7 @@ export default function IngredientsQuality() {
           {/* Left: Quality Banner Image */}
           <div className="border border-[#D4A64A]/30 p-2 bg-white shadow-md">
             <img loading="lazy" decoding="async"
-              src={qualityBannerImg}
+              src={config.image || qualityBannerImg}
               alt="Prabhukul Hing Varieties and Quality"
               className="w-full h-auto object-cover rounded-sm hover:scale-101 transition-transform duration-300"
             />
