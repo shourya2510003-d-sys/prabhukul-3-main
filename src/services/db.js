@@ -304,6 +304,19 @@ export function initDB() {
     localStorage.setItem('pk_migrated_social_links', 'true');
   }
 
+  // Force update Category Images to new studio packshots
+  if (!localStorage.getItem('pk_migrated_category_packshots_v1')) {
+    const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
+    if (currentHp) {
+      try {
+        const parsedHp = JSON.parse(currentHp);
+        parsedHp.categories = initialHomeData.categories || [];
+        saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
+      } catch(e) {}
+    }
+    localStorage.setItem('pk_migrated_category_packshots_v1', 'true');
+  }
+
   
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
 
