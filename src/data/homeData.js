@@ -22,7 +22,7 @@ export const categories = [
   { id: 1, name: 'Hing',       slug: '/shop?category=Hing',       image: hingCatImg },
   { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: digestiveCatImg },
   { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: teaCatImg },
-  { id: 4, name: 'Hing Dana',  slug: '/shop?category=Hing+Dana',  image: hingDanaCatImg },
+  { id: 4, name: 'All Products', slug: '/shop', image: hingDanaCatImg },
 ];
 
 // 3. Best Sellers – ids from catalog

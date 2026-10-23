@@ -304,8 +304,8 @@ export function initDB() {
     localStorage.setItem('pk_migrated_social_links', 'true');
   }
 
-  // Force update Category Images to new studio packshots
-  if (!localStorage.getItem('pk_migrated_category_packshots_v1')) {
+  // Force update Category Images & names to new studio packshots with All Products link
+  if (!localStorage.getItem('pk_migrated_category_all_products_v2')) {
     const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
     if (currentHp) {
       try {
@@ -314,7 +314,7 @@ export function initDB() {
         saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
       } catch(e) {}
     }
-    localStorage.setItem('pk_migrated_category_packshots_v1', 'true');
+    localStorage.setItem('pk_migrated_category_all_products_v2', 'true');
   }
 
   
