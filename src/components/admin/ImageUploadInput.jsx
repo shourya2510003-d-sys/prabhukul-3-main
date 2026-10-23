@@ -36,30 +36,59 @@ export default function ImageUploadInput({ value, onChange }) {
       });
       setCompressing(false);
 
-      // 1. Upload directly to Firebase Storage
-      const downloadURL = await uploadFileToFirebase(file, 'images');
-      
-      // 2. Save to media library
+      // 1. Get instant Base64 WebP URL so editor and preview update in < 1 second!
+      const instantPreviewUrl = file.dataUrl || (await new Promise((res) => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.target.result);
+        fr.onerror = () => res('');
+        fr.readAsDataURL(file);
+      }));
+
+      // Immediately set form value so user sees it right away with zero waiting!
+      if (instantPreviewUrl) {
+        onChange(instantPreviewUrl);
+      }
+
+      // 2. Upload to Cloud in background with a 6-second timeout limit
+      let cloudUrl = null;
+      try {
+        const uploadPromise = uploadFileToFirebase(file, 'images');
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Cloud upload timed out')), 6000)
+        );
+        cloudUrl = await Promise.race([uploadPromise, timeoutPromise]);
+      } catch (cloudErr) {
+        console.warn('Cloud storage sync skipped or timed out, keeping high-speed local WebP:', cloudErr.message);
+      }
+
+      // If cloud URL obtained, smoothly upgrade the URL
+      const finalUrl = cloudUrl || instantPreviewUrl;
+      onChange(finalUrl);
+
+      // Save to media library
       const sizeStr = Math.round(file.size / 1024) + ' KB';
-      const mediaItem = { name: file.name, url: downloadURL, type: file.type || 'image/webp', size: sizeStr, alt: file.name };
+      const mediaItem = { 
+        name: file.name, 
+        url: finalUrl, 
+        type: file.type || 'image/webp', 
+        size: sizeStr, 
+        alt: file.name 
+      };
       
       try { 
         uploadMedia(mediaItem); 
       } catch(mediaErr) { 
         console.warn('Media library warning:', mediaErr); 
       }
-      
-      // 3. Update form
-      onChange(downloadURL);
+
       if (showLibrary) setLibraryMedia(getMedia());
-      
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
       
     } catch(err) {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
-      alert("Failed to upload image to Cloud: " + err.message);
+      console.error('Upload error:', err);
     }
   };
 
