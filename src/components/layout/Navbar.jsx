@@ -88,13 +88,13 @@ export default function Navbar() {
   return (
     <div className="w-full flex flex-col z-50 bg-white">
       {/* 1. Top Mini Bar (Secondary Nav + Trust Indicators) */}
-      <div className="w-full bg-[#3E0F12] text-[#FAF6F0] py-2 text-[10px] tracking-widest font-semibold border-b border-[#D4A64A]/25">
+      <div className="w-full bg-[#3E0F12] text-[#FAF6F0] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 text-[10px] tracking-widest font-semibold border-b border-[#D4A64A]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-2">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-1.5 md:gap-2">
             {annConfig?.enabled !== false && (
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center justify-center space-x-2 text-center w-full md:w-auto">
                 <Leaf className="w-3.5 h-3.5 text-[#E6B747] shrink-0" />
-                <span className="uppercase text-gray-200">{annConfig?.text || 'Authentic Hathras Hing Since 1985'}</span>
+                <span className="uppercase text-gray-200 text-[9px] sm:text-[10px]">{annConfig?.text || 'FREE PAN-INDIA DELIVERY ON ORDERS ABOVE ₹499'}</span>
               </div>
             )}
             
@@ -116,9 +116,9 @@ export default function Navbar() {
             </div>
 
             {/* Mobile secondary indicator */}
-            <div className="flex lg:hidden items-center space-x-2">
+            <div className="flex lg:hidden items-center justify-center space-x-2 pb-0.5">
               <Sparkles className="w-3 h-3 text-[#E6B747]" />
-              <span className="text-gray-300 text-[9px] uppercase">Premium Quality Guaranteed</span>
+              <span className="text-gray-300 text-[8.5px] uppercase tracking-wider">Premium Quality Guaranteed</span>
             </div>
           </div>
         </div>
@@ -130,16 +130,22 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20">
             
             {/* Prabhukul Logo Block */}
-            <Link to="/home" className="flex items-center space-x-2 focus:outline-none shrink-0" id="prabhukul-logo-container">
-              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul Logo" className="h-16 w-16 lg:h-20 lg:w-20 object-contain select-none scale-110" />
-              <div className="flex flex-col text-left ml-1">
-                <div className="flex items-start">
-                  <span className="font-serif text-xl lg:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
+            <Link to="/home" className="flex items-center space-x-2 sm:space-x-2.5 focus:outline-none shrink-0 py-1" id="prabhukul-logo-container">
+              <img 
+                loading="eager" 
+                decoding="async" 
+                src={logoImg} 
+                alt="Prabhukul Logo" 
+                className="h-10 w-10 sm:h-12 sm:w-12 lg:h-13 lg:w-13 object-contain select-none transition-transform hover:scale-105" 
+              />
+              <div className="flex flex-col text-left justify-center">
+                <div className="flex items-baseline">
+                  <span className="font-serif text-lg sm:text-xl lg:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
                     PRABHUKUL
                   </span>
-                  <span className="text-[#8D1B1C] text-[9px] font-bold leading-none ml-0.5 mt-0.5">®</span>
+                  <span className="text-[#8D1B1C] text-[8px] sm:text-[9px] font-bold leading-none ml-0.5">®</span>
                 </div>
-                <span className="font-sans text-[8px] lg:text-[9px] font-extrabold tracking-[0.25em] text-[#8D1B1C] mt-1.5 leading-none">
+                <span className="font-sans text-[7px] sm:text-[8px] lg:text-[9px] font-extrabold tracking-[0.22em] text-[#8D1B1C] mt-1 leading-none">
                   HATHRAS (U.P.) INDIA
                 </span>
               </div>
@@ -306,8 +312,8 @@ export default function Navbar() {
             <div className="flex lg:hidden items-center space-x-3">
               <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative">
                 <ShoppingBag className="w-5 h-5" />
-                <span className="absolute top-0 right-0 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold">
-                  0
+                <span className="absolute top-0 right-0 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center font-bold">
+                  {cartCount}
                 </span>
               </Link>
               <button

@@ -1,23 +1,58 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import banner1Std from '../../assets/images/hero-banner-new-1.jpg';
-import banner1Hd from '../../assets/images/hero-banner-new-1-hd.jpg';
-import banner2Std from '../../assets/images/hero-banner-new-2.jpg';
-import banner2Hd from '../../assets/images/hero-banner-new-2-hd.jpg';
+
+// Modern WebP & High-Definition Image Assets (Ultra Fast Loading & Razor Sharp)
+import banner1Webp from '../../assets/images/hero-banner-new-1.webp';
+import banner1HdWebp from '../../assets/images/hero-banner-new-1-hd.webp';
+import banner1Jpg from '../../assets/images/hero-banner-new-1.jpg';
+import banner1HdJpg from '../../assets/images/hero-banner-new-1-hd.jpg';
+
+import banner2Webp from '../../assets/images/hero-banner-new-2.webp';
+import banner2HdWebp from '../../assets/images/hero-banner-new-2-hd.webp';
+import banner2Jpg from '../../assets/images/hero-banner-new-2.jpg';
+import banner2HdJpg from '../../assets/images/hero-banner-new-2-hd.jpg';
+
+import banner3Webp from '../../assets/images/hero-banner-new-3.webp';
+import banner3HdWebp from '../../assets/images/hero-banner-new-3-hd.webp';
+import banner3Jpg from '../../assets/images/hero-banner-new-3.jpg';
+import banner3HdJpg from '../../assets/images/hero-banner-new-3-hd.jpg';
+
+import banner4Webp from '../../assets/images/hero-banner-new-4.webp';
+import banner4HdWebp from '../../assets/images/hero-banner-new-4-hd.webp';
+import banner4Jpg from '../../assets/images/hero-banner-new-4.jpg';
+import banner4HdJpg from '../../assets/images/hero-banner-new-4-hd.jpg';
 
 const SLIDES = [
   {
     id: 1,
-    image: banner1Hd,
-    srcSet: `${banner1Std} 1024w, ${banner1Hd} 2048w`,
-    alt: 'Prabhukul Authentic Hathras Hing - Taste the Difference, Trust the Tradition',
+    webpSrcSet: `${banner1Webp} 1920w, ${banner1HdWebp} 2880w`,
+    fallbackSrc: banner1HdJpg,
+    fallbackSrcSet: `${banner1Jpg} 1920w, ${banner1HdJpg} 2880w`,
+    alt: 'Prabhukul Authentic Hathras Hing - Pure Taste, Trust & Tradition',
     link: '/shop'
   },
   {
     id: 2,
-    image: banner2Hd,
-    srcSet: `${banner2Std} 1024w, ${banner2Hd} 2048w`,
-    alt: 'Prabhukul 40+ Years Expertise - Dharmendra Kumar & Sons',
+    webpSrcSet: `${banner2Webp} 1920w, ${banner2HdWebp} 2880w`,
+    fallbackSrc: banner2HdJpg,
+    fallbackSrcSet: `${banner2Jpg} 1920w, ${banner2HdJpg} 2880w`,
+    alt: 'Prabhukul 40+ Years of Purity & Heritage Spices',
+    link: '/shop'
+  },
+  {
+    id: 3,
+    webpSrcSet: `${banner3Webp} 1920w, ${banner3HdWebp} 2880w`,
+    fallbackSrc: banner3HdJpg,
+    fallbackSrcSet: `${banner3Jpg} 1920w, ${banner3HdJpg} 2880w`,
+    alt: 'Prabhukul Premium Hing & Traditional Digestives Selection',
+    link: '/shop'
+  },
+  {
+    id: 4,
+    webpSrcSet: `${banner4Webp} 1920w, ${banner4HdWebp} 2880w`,
+    fallbackSrc: banner4HdJpg,
+    fallbackSrcSet: `${banner4Jpg} 1920w, ${banner4HdJpg} 2880w`,
+    alt: 'Prabhukul Special Offers & Premium Wellness Collection',
     link: '/shop'
   }
 ];
@@ -69,19 +104,27 @@ export default function Hero() {
                 className="block w-full cursor-pointer focus:outline-none"
                 tabIndex={currentIndex === index ? 0 : -1}
               >
-                <img
-                  src={slide.image}
-                  srcSet={slide.srcSet}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 2048px"
-                  alt={slide.alt}
-                  width="2048"
-                  height="768"
-                  className="w-full h-auto block object-cover md:object-contain select-none"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding={index === 0 ? 'sync' : 'async'}
-                  fetchPriority={index === 0 ? 'high' : 'auto'}
-                  draggable={false}
-                />
+                <picture className="block w-full">
+                  <source
+                    type="image/webp"
+                    srcSet={slide.webpSrcSet}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                  />
+                  <img
+                    src={slide.fallbackSrc}
+                    srcSet={slide.fallbackSrcSet}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                    alt={slide.alt}
+                    width="2880"
+                    height="1350"
+                    className="w-full h-auto block object-cover md:object-contain select-none"
+                    style={{ aspectRatio: '2880 / 1350' }}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding={index === 0 ? 'sync' : 'async'}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    draggable={false}
+                  />
+                </picture>
               </a>
             </div>
           ))}

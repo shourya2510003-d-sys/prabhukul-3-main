@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Check, AlertCircle, Eye, EyeOff, Truck } from 'lucide-react';
+import { Save, Check, AlertCircle, Eye, EyeOff, Truck, Smartphone, UploadCloud, Radio } from 'lucide-react';
 import { getAdminSettings, saveAdminSettings } from '../../services/db';
+import { fetchCurrentCloudRelease, publishAppUpdate, CURRENT_APP_VERSION, CURRENT_APP_BUILD } from '../../services/appUpdateService';
 
 export default function Settings() {
   const [settings, setSettings] = useState(null);
@@ -9,9 +10,48 @@ export default function Settings() {
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
 
+  // App Auto-Update Broadcast State
+  const [appRelease, setAppRelease] = useState({
+    latestVersion: CURRENT_APP_VERSION,
+    latestBuildNumber: CURRENT_APP_BUILD + 1,
+    releaseNotes: 'Performance improvements, updated pricing and faster checkout.',
+    apkDownloadUrl: 'https://prabhukul.com/download/app.apk',
+    forceUpdate: false,
+  });
+  const [publishingUpdate, setPublishingUpdate] = useState(false);
+  const [updateSuccess, setUpdateSuccess] = useState('');
+
   useEffect(() => {
     setSettings(getAdminSettings());
+    fetchCurrentCloudRelease().then((rel) => {
+      if (rel) {
+        setAppRelease({
+          latestVersion: rel.latestVersion || CURRENT_APP_VERSION,
+          latestBuildNumber: rel.latestBuildNumber || (CURRENT_APP_BUILD + 1),
+          releaseNotes: rel.releaseNotes || 'Performance improvements and bug fixes.',
+          apkDownloadUrl: rel.apkDownloadUrl || 'https://prabhukul.com/download/app.apk',
+          forceUpdate: Boolean(rel.forceUpdate),
+        });
+      }
+    });
   }, []);
+
+  const handleBroadcastUpdate = async (e) => {
+    e.preventDefault();
+    setPublishingUpdate(true);
+    setUpdateSuccess('');
+    setError('');
+
+    try {
+      await publishAppUpdate(appRelease);
+      setUpdateSuccess(`Version ${appRelease.latestVersion} update broadcasted live! Sabhi installed apps mein popup dikhayi dega.`);
+      setTimeout(() => setUpdateSuccess(''), 5000);
+    } catch (err) {
+      setError('App update broadcast failed: ' + err.message);
+    } finally {
+      setPublishingUpdate(false);
+    }
+  };
 
   if (!settings) return <div className="text-gray-500">Loading global configurations...</div>;
 
@@ -237,6 +277,116 @@ export default function Settings() {
             >
               <Save className="w-4 h-4" />
               Save Configurations
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* ───────────────────────────────────────────────────────────── */}
+      {/* MOBILE APP AUTO-UPDATE BROADCAST CONTROL */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      <div className="bg-white border border-[#E8DDD0] shadow-sm rounded-sm p-6 sm:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#FAF6F0] gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#8D1B1C]/10 text-[#8D1B1C] flex items-center justify-center">
+              <Smartphone className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-serif text-lg font-bold text-[#2D0B0C]">Mobile App Auto-Update Broadcast</h3>
+                <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <Radio className="w-3 h-3 animate-pulse text-emerald-600" /> Live Push
+                </span>
+              </div>
+              <p className="font-sans text-[12px] text-[#5C534E] mt-0.5">
+                Yahan se aap jab bhi naya version release karenge, sabhi users aur admin ke phone mein instant **"Update Available"** popup show hoga. Baar-baar manually APK bhejni nahi padegi!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {updateSuccess && (
+          <div className="mt-4 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 text-[12px] flex items-center gap-2.5 rounded-sm">
+            <Check className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
+            <span>{updateSuccess}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleBroadcastUpdate} className="mt-6 space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-1">
+              <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Latest App Version</label>
+              <input
+                type="text"
+                placeholder="e.g. 1.0.2"
+                value={appRelease.latestVersion}
+                onChange={(e) => setAppRelease({ ...appRelease, latestVersion: e.target.value })}
+                required
+                className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+              />
+              <p className="text-[10px] text-gray-400">Current App Base Version: v{CURRENT_APP_VERSION} (Build {CURRENT_APP_BUILD})</p>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Build Number (Integer)</label>
+              <input
+                type="number"
+                placeholder="e.g. 102"
+                value={appRelease.latestBuildNumber}
+                onChange={(e) => setAppRelease({ ...appRelease, latestBuildNumber: e.target.value })}
+                required
+                className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+              />
+              <p className="text-[10px] text-gray-400">Higher build number triggers automatic update detection on client apps.</p>
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Direct APK Download / Install Link</label>
+            <input
+              type="url"
+              placeholder="https://prabhukul.com/app-latest.apk ya Google Drive / Cloud Link"
+              value={appRelease.apkDownloadUrl}
+              onChange={(e) => setAppRelease({ ...appRelease, apkDownloadUrl: e.target.value })}
+              required
+              className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+            />
+            <p className="text-[10px] text-gray-500">Jab user 'Install Update Now' dabayega, yeh link direct open ho kar APK download & install kar degi.</p>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Release Notes (Users ko kya naya dikhana hai)</label>
+            <textarea
+              rows={3}
+              placeholder="Naye offers, performance upgrades, naye masale add huye hain..."
+              value={appRelease.releaseNotes}
+              onChange={(e) => setAppRelease({ ...appRelease, releaseNotes: e.target.value })}
+              required
+              className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+            />
+          </div>
+
+          <div className="flex items-center gap-3 p-3 bg-[#FAF6F0] rounded-xl border border-[#E8DDD0]">
+            <input
+              type="checkbox"
+              id="forceUpdateToggle"
+              checked={appRelease.forceUpdate}
+              onChange={(e) => setAppRelease({ ...appRelease, forceUpdate: e.target.checked })}
+              className="w-4 h-4 text-[#8D1B1C] rounded focus:ring-0 cursor-pointer"
+            />
+            <label htmlFor="forceUpdateToggle" className="text-xs font-semibold text-[#2D0B0C] cursor-pointer">
+              Force Update (User tab tak app use nahi kar payega jab tak update na kare)
+            </label>
+          </div>
+
+          <div className="pt-3 flex items-center justify-end">
+            <button
+              type="submit"
+              disabled={publishingUpdate}
+              className="flex items-center gap-2 bg-[#8D1B1C] text-white text-[11px] font-bold tracking-widest uppercase px-8 py-3.5 hover:bg-[#701516] transition-colors rounded-sm shadow-md disabled:opacity-50"
+            >
+              <UploadCloud className="w-4 h-4 text-[#E6B747]" />
+              {publishingUpdate ? 'Broadcasting...' : 'Broadcast Update to All Apps'}
             </button>
           </div>
         </form>

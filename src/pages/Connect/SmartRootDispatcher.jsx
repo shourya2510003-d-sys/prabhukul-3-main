@@ -58,6 +58,10 @@ export default function SmartRootDispatcher() {
       ua.includes('fbav');
 
     // E. Touch-only direct standalone or empty referrer scan
+    // Note: If running inside native mobile application, do NOT treat as physical QR scan!
+    const isNativeApp = window.Capacitor?.isNativePlatform?.() || false;
+    if (isNativeApp) return false;
+
     // When someone scans printed QR code with phone camera, document.referrer is usually empty string ("")
     // and device is mobile touch screen.
     const isMobileDevice = /android|iphone|ipad|ipod/i.test(ua);

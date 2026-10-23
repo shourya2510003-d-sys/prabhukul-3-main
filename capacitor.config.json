@@ -4,8 +4,9 @@
   "webDir": "dist",
   "backgroundColor": "#FAF6F0",
   "server": {
-    "androidScheme": "https",
-    "cleartext": true
+    "url": "https://prabhukul.com",
+    "cleartext": true,
+    "androidScheme": "https"
   },
   "plugins": {
     "StatusBar": {
