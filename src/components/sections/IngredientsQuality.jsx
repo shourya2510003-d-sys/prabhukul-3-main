@@ -9,10 +9,20 @@ export default function IngredientsQuality() {
   const [teaserPoints, setTeaserPoints] = useState([]);
 
   useEffect(() => {
-    const blocks = getBlocks();
-    const data = getHomeData();
-    setConfig(blocks.ingredientsQuality || { enabled: true, heading: 'Ingredients & Quality', subtitle: 'Purity First' });
-    setTeaserPoints((data.qualityPoints || []).slice(0, 2));
+    const load = () => {
+      const blocks = getBlocks();
+      const data = getHomeData();
+      setConfig(blocks.ingredientsQuality || { enabled: true, heading: 'Ingredients & Quality', subtitle: 'Purity First' });
+      setTeaserPoints((data.qualityPoints || []).slice(0, 2));
+    };
+    load();
+    const handleUpdate = () => load();
+    window.addEventListener('pk_draft_updated', handleUpdate);
+    window.addEventListener('pk_data_updated', handleUpdate);
+    return () => {
+      window.removeEventListener('pk_draft_updated', handleUpdate);
+      window.removeEventListener('pk_data_updated', handleUpdate);
+    };
   }, []);
 
   if (!config || !config.enabled) return null;

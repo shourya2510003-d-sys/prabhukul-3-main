@@ -39,13 +39,27 @@ export default function Home() {
 
     // Listen to real-time draft updates from the Admin editor
     const handleDraftEvent = (e) => {
-      if (isPreviewDraft && e.detail?.blocks) {
-        setBlocks(e.detail.blocks);
+      if (isPreviewDraft) {
+        if (e.detail?.blocks) {
+          setBlocks(e.detail.blocks);
+        } else {
+          loadContent();
+        }
+      }
+    };
+
+    const handleDataEvent = () => {
+      if (!isPreviewDraft) {
+        loadContent();
       }
     };
 
     window.addEventListener('pk_draft_updated', handleDraftEvent);
-    return () => window.removeEventListener('pk_draft_updated', handleDraftEvent);
+    window.addEventListener('pk_data_updated', handleDataEvent);
+    return () => {
+      window.removeEventListener('pk_draft_updated', handleDraftEvent);
+      window.removeEventListener('pk_data_updated', handleDataEvent);
+    };
   }, [isPreviewDraft]);
 
   if (!blocks) return null;

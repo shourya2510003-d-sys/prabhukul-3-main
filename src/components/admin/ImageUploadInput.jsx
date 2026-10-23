@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Upload, Image as ImageIcon } from 'lucide-react';
 import { uploadMedia, getMedia } from '../../services/db';
-import { uploadFileToFirebase } from '../../services/firebase';
+import { uploadFileToFirebase, saveMediaAssetToFirestore } from '../../services/firebase';
 import { getAdminSettings } from '../../services/db';
 
 import { compressAndOptimizeImage } from '../../utils/mediaOptimizer';
@@ -44,26 +44,38 @@ export default function ImageUploadInput({ value, onChange }) {
         fr.readAsDataURL(file);
       }));
 
-      // Immediately set form value so user sees it right away with zero waiting!
+      // Immediately set form value with instantPreviewUrl so preview & draft update in < 1 second!
       if (instantPreviewUrl) {
         onChange(instantPreviewUrl);
       }
 
-      // 2. Upload to Cloud in background with a 6-second timeout limit
+      // 2. Persist media to Firestore media_store or Firebase Storage in background
+      // This ensures when published, the image is saved to Firestore cloud and accessible to everyone!
       let cloudUrl = null;
       try {
+        // First try Firebase Storage if available
         const uploadPromise = uploadFileToFirebase(file, 'images');
         const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Cloud upload timed out')), 6000)
+          setTimeout(() => reject(new Error('Storage timeout')), 2500)
         );
         cloudUrl = await Promise.race([uploadPromise, timeoutPromise]);
-      } catch (cloudErr) {
-        console.warn('Cloud storage sync skipped or timed out, keeping high-speed local WebP:', cloudErr.message);
+      } catch (storageErr) {
+        // Fallback: Save to Firestore media_store collection!
+        try {
+          const fbdRef = await saveMediaAssetToFirestore(instantPreviewUrl, file.name);
+          if (fbdRef) {
+            cloudUrl = fbdRef;
+          }
+        } catch (fbdErr) {
+          console.warn('Firestore media store save error:', fbdErr);
+        }
       }
 
-      // If cloud URL obtained, smoothly upgrade the URL
+      // If cloud/firestore asset URL is ready, upgrade onChange
       const finalUrl = cloudUrl || instantPreviewUrl;
-      onChange(finalUrl);
+      if (cloudUrl) {
+        onChange(cloudUrl);
+      }
 
       // Save to media library
       const sizeStr = Math.round(file.size / 1024) + ' KB';

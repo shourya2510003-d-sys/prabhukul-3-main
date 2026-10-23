@@ -1,4 +1,4 @@
-import { initFirebaseSync, pushToFirebase } from './firebase';
+import { initFirebaseSync, pushToFirebase, getMediaAssetFromFirestore } from './firebase';
 import { products as initialProducts } from '../data/catalog';
 import * as initialHomeData from '../data/homeData';
 import { galleryMedia } from '../data/galleryData';
@@ -17,7 +17,9 @@ const STORAGE_KEYS = {
 export function initImageInterceptor() {
   const resolveImage = (img) => {
     const src = img.getAttribute('src');
-    if (src && src.startsWith('idb://')) {
+    if (!src) return;
+
+    if (src.startsWith('idb://')) {
       const key = src.replace('idb://', '');
       const request = indexedDB.open('PrabhukulDB', 1);
       request.onsuccess = (e) => {
@@ -32,6 +34,13 @@ export function initImageInterceptor() {
           };
         }
       };
+    } else if (src.startsWith('fbd://')) {
+      const key = src.replace('fbd://', '');
+      getMediaAssetFromFirestore(key).then(dataUrl => {
+        if (dataUrl) {
+          img.src = dataUrl;
+        }
+      });
     }
   };
 
@@ -500,9 +509,17 @@ export function deleteProduct(id) {
 // ─────────────────────────────────────────────────────────────
 const HOMEPAGE_DRAFT_KEY = 'pk_homepage_draft';
 
+function isDraftModeRequested(previewDraft = false) {
+  if (previewDraft) return true;
+  if (typeof window !== 'undefined' && window.location) {
+    return window.location.search.includes('preview=draft');
+  }
+  return false;
+}
+
 export function getHomeData(previewDraft = false) {
   initDB();
-  if (previewDraft) {
+  if (isDraftModeRequested(previewDraft)) {
     const draft = getFromStorage(HOMEPAGE_DRAFT_KEY);
     if (draft && Object.keys(draft).length > 0) return draft;
   }

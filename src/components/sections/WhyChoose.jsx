@@ -14,7 +14,17 @@ export default function WhyChoose() {
   const [activeItemIndex, setActiveItemIndex] = useState(0);
 
   useEffect(() => {
-    setConfig(getBlocks().whyChoose || { enabled: true });
+    const load = () => {
+      setConfig(getBlocks().whyChoose || { enabled: true });
+    };
+    load();
+    const handleUpdate = () => load();
+    window.addEventListener('pk_draft_updated', handleUpdate);
+    window.addEventListener('pk_data_updated', handleUpdate);
+    return () => {
+      window.removeEventListener('pk_draft_updated', handleUpdate);
+      window.removeEventListener('pk_data_updated', handleUpdate);
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({

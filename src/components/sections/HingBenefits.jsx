@@ -8,7 +8,17 @@ import benefitsImg from '../../assets/images/uploaded-hing-compound-benefits.jpg
 export default function HingBenefits() {
   const [config, setConfig] = useState(null);
   useEffect(() => {
-    setConfig(getBlocks().hingBenefits || { enabled: true });
+    const load = () => {
+      setConfig(getBlocks().hingBenefits || { enabled: true });
+    };
+    load();
+    const handleUpdate = () => load();
+    window.addEventListener('pk_draft_updated', handleUpdate);
+    window.addEventListener('pk_data_updated', handleUpdate);
+    return () => {
+      window.removeEventListener('pk_draft_updated', handleUpdate);
+      window.removeEventListener('pk_data_updated', handleUpdate);
+    };
   }, []);
 
   if (!config || !config.enabled) return null;

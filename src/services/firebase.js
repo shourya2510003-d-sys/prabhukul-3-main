@@ -17,6 +17,35 @@ const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
 
+// Save media asset to dedicated Firestore collection 'media_store' to avoid 1MB document limit on homepage doc
+export async function saveMediaAssetToFirestore(base64DataUrl, name = "uploaded_media") {
+  try {
+    const id = "media_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
+    await setDoc(doc(db, "media_store", id), {
+      dataUrl: base64DataUrl,
+      name,
+      createdAt: Date.now()
+    });
+    return `fbd://${id}`;
+  } catch (err) {
+    console.warn("Failed saving media to media_store:", err);
+    return null;
+  }
+}
+
+// Fetch media asset from dedicated Firestore collection 'media_store'
+export async function getMediaAssetFromFirestore(id) {
+  try {
+    const snap = await getDoc(doc(db, "media_store", id));
+    if (snap.exists()) {
+      return snap.data().dataUrl;
+    }
+  } catch (err) {
+    console.warn("Failed fetching media from media_store:", err);
+  }
+  return null;
+}
+
 // Helper to upload files to Firebase Storage
 export async function uploadFileToFirebase(file, pathFolder = "uploads") {
   const fileName = `${pathFolder}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '')}`;

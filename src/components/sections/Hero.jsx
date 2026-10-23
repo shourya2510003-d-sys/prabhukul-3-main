@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { getBlocks } from '../../services/db';
 
 // Modern WebP & High-Definition Image Assets (Ultra Fast Loading & Razor Sharp)
 import banner1Webp from '../../assets/images/hero-banner-new-1.webp';
@@ -62,14 +63,46 @@ const AUTO_SLIDE_INTERVAL = 6000; // 6 seconds auto-sliding limit
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [heroConfig, setHeroConfig] = useState(null);
+
+  useEffect(() => {
+    const loadHeroConfig = () => {
+      const blocks = getBlocks();
+      setHeroConfig(blocks.hero || null);
+    };
+
+    loadHeroConfig();
+
+    const handleUpdate = () => loadHeroConfig();
+    window.addEventListener('pk_draft_updated', handleUpdate);
+    window.addEventListener('pk_data_updated', handleUpdate);
+    return () => {
+      window.removeEventListener('pk_draft_updated', handleUpdate);
+      window.removeEventListener('pk_data_updated', handleUpdate);
+    };
+  }, []);
+
+  const activeSlides = useMemo(() => {
+    if (heroConfig?.image && typeof heroConfig.image === 'string' && heroConfig.image.trim() !== '') {
+      const customSlide = {
+        id: 'custom-hero-banner',
+        isCustom: true,
+        src: heroConfig.image,
+        alt: heroConfig.heading || 'Prabhukul Special Offers & Premium Asafoetida',
+        link: heroConfig.ctaLink || '/shop'
+      };
+      return [customSlide, ...SLIDES];
+    }
+    return SLIDES;
+  }, [heroConfig]);
 
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
-  }, []);
+    setCurrentIndex((prev) => (prev + 1) % activeSlides.length);
+  }, [activeSlides.length]);
 
   const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-  }, []);
+    setCurrentIndex((prev) => (prev - 1 + activeSlides.length) % activeSlides.length);
+  }, [activeSlides.length]);
 
   // 6 seconds auto-slide effect
   useEffect(() => {
@@ -97,23 +130,16 @@ export default function Hero() {
           className="flex transition-transform duration-700 ease-in-out w-full"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
-          {SLIDES.map((slide, index) => (
+          {activeSlides.map((slide, index) => (
             <div key={slide.id} className="min-w-full w-full flex-shrink-0">
               <a
                 href={slide.link}
                 className="block w-full cursor-pointer focus:outline-none"
                 tabIndex={currentIndex === index ? 0 : -1}
               >
-                <picture className="block w-full">
-                  <source
-                    type="image/webp"
-                    srcSet={slide.webpSrcSet}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
-                  />
+                {slide.isCustom ? (
                   <img
-                    src={slide.fallbackSrc}
-                    srcSet={slide.fallbackSrcSet}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                    src={slide.src}
                     alt={slide.alt}
                     width="2880"
                     height="1350"
@@ -124,7 +150,29 @@ export default function Hero() {
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     draggable={false}
                   />
-                </picture>
+                ) : (
+                  <picture className="block w-full">
+                    <source
+                      type="image/webp"
+                      srcSet={slide.webpSrcSet}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                    />
+                    <img
+                      src={slide.fallbackSrc}
+                      srcSet={slide.fallbackSrcSet}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                      alt={slide.alt}
+                      width="2880"
+                      height="1350"
+                      className="w-full h-auto block object-contain select-none"
+                      style={{ aspectRatio: '2880 / 1350' }}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding={index === 0 ? 'sync' : 'async'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      draggable={false}
+                    />
+                  </picture>
+                )}
               </a>
             </div>
           ))}
@@ -157,7 +205,7 @@ export default function Hero() {
 
         {/* Indicators / Dots */}
         <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 sm:gap-2.5 z-20 bg-black/25 backdrop-blur-sm px-3 py-1.5 rounded-full">
-          {SLIDES.map((_, index) => (
+          {activeSlides.map((_, index) => (
             <button
               key={index}
               type="button"
