@@ -1,8 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Upload, Image as ImageIcon } from 'lucide-react';
 import { uploadMedia, getMedia } from '../../services/db';
-import { uploadFileToFirebase, saveMediaAssetToFirestore } from '../../services/firebase';
-import { getAdminSettings } from '../../services/db';
 
 import { compressAndOptimizeImage } from '../../utils/mediaOptimizer';
 
@@ -27,61 +25,34 @@ export default function ImageUploadInput({ value, onChange }) {
     setUploading(true);
     
     try {
-      // Automatic client-side compression to high-definition WebP (saves 80-90% space)
+      // Automatic ultra-fast client-side compression to lightweight WebP (~30KB-50KB)
+      // This guarantees instant responsiveness, high quality, and flawless cross-browser compatibility
       const file = await compressAndOptimizeImage(rawFile, {
-        maxWidth: 2048,
-        maxHeight: 2048,
-        quality: 0.88,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        quality: 0.82,
         targetType: 'image/webp'
       });
       setCompressing(false);
 
-      // 1. Get instant Base64 WebP URL so editor and preview update in < 1 second!
-      const instantPreviewUrl = file.dataUrl || (await new Promise((res) => {
+      // Instant high-performance Base64 WebP URL
+      const finalDataUrl = file.dataUrl || (await new Promise((res) => {
         const fr = new FileReader();
         fr.onload = () => res(fr.target.result);
         fr.onerror = () => res('');
         fr.readAsDataURL(file);
       }));
 
-      // Immediately set form value with instantPreviewUrl so preview & draft update in < 1 second!
-      if (instantPreviewUrl) {
-        onChange(instantPreviewUrl);
+      // Immediately set form value with instant Base64 WebP
+      if (finalDataUrl) {
+        onChange(finalDataUrl);
       }
 
-      // 2. Persist media to Firestore media_store or Firebase Storage in background
-      // This ensures when published, the image is saved to Firestore cloud and accessible to everyone!
-      let cloudUrl = null;
-      try {
-        // First try Firebase Storage if available
-        const uploadPromise = uploadFileToFirebase(file, 'images');
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Storage timeout')), 2500)
-        );
-        cloudUrl = await Promise.race([uploadPromise, timeoutPromise]);
-      } catch (storageErr) {
-        // Fallback: Save to Firestore media_store collection!
-        try {
-          const fbdRef = await saveMediaAssetToFirestore(instantPreviewUrl, file.name);
-          if (fbdRef) {
-            cloudUrl = fbdRef;
-          }
-        } catch (fbdErr) {
-          console.warn('Firestore media store save error:', fbdErr);
-        }
-      }
-
-      // If cloud/firestore asset URL is ready, upgrade onChange
-      const finalUrl = cloudUrl || instantPreviewUrl;
-      if (cloudUrl) {
-        onChange(cloudUrl);
-      }
-
-      // Save to media library
-      const sizeStr = Math.round(file.size / 1024) + ' KB';
+      // Save to media library for future re-use
+      const sizeStr = Math.round((file.size || finalDataUrl.length * 0.75) / 1024) + ' KB';
       const mediaItem = { 
         name: file.name, 
-        url: finalUrl, 
+        url: finalDataUrl, 
         type: file.type || 'image/webp', 
         size: sizeStr, 
         alt: file.name 

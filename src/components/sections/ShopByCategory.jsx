@@ -27,8 +27,18 @@ export default function ShopByCategory() {
   const [config, setConfig] = useState(null);
 
   useEffect(() => {
-    setCategories(getCategories());
-    setConfig(getBlocks().shopByCategory || { enabled: true, heading: 'Shop by Category', subtitle: 'Explore' });
+    const loadCategories = () => {
+      setCategories(getCategories());
+      setConfig(getBlocks().shopByCategory || { enabled: true, heading: 'Shop by Category', subtitle: 'Explore' });
+    };
+
+    loadCategories();
+    window.addEventListener('pk_data_updated', loadCategories);
+    window.addEventListener('pk_draft_updated', loadCategories);
+    return () => {
+      window.removeEventListener('pk_data_updated', loadCategories);
+      window.removeEventListener('pk_draft_updated', loadCategories);
+    };
   }, []);
 
   if (!config || !config.enabled) return null;

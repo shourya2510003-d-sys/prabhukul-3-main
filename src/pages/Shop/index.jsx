@@ -15,9 +15,15 @@ export default function Shop() {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
-    setProducts(getProducts().filter(p => p.visible !== false));
-    const dbCats = getCategories().map(c => c.name);
-    setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
+    const loadShopData = () => {
+      setProducts(getProducts().filter(p => p.visible !== false));
+      const dbCats = getCategories().map(c => c.name);
+      setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
+    };
+
+    loadShopData();
+    window.addEventListener('pk_data_updated', loadShopData);
+    return () => window.removeEventListener('pk_data_updated', loadShopData);
   }, []);
 
   // Prevent background scroll when mobile filter drawer is open

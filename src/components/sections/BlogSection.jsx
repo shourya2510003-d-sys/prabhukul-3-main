@@ -8,9 +8,19 @@ export default function BlogSection() {
   const [config, setConfig] = useState(null);
 
   useEffect(() => {
-    // Only show the first 3 blogs (since 3 columns fit desktop row)
-    setBlogs(getBlogs().filter(b => b.published !== false).slice(0, 3));
-    setConfig(getBlocks().blogs || { enabled: true });
+    const loadBlogs = () => {
+      // Only show the first 3 blogs (since 3 columns fit desktop row)
+      setBlogs(getBlogs().filter(b => b.published !== false).slice(0, 3));
+      setConfig(getBlocks().blogs || { enabled: true });
+    };
+
+    loadBlogs();
+    window.addEventListener('pk_data_updated', loadBlogs);
+    window.addEventListener('pk_draft_updated', loadBlogs);
+    return () => {
+      window.removeEventListener('pk_data_updated', loadBlogs);
+      window.removeEventListener('pk_draft_updated', loadBlogs);
+    };
   }, []);
 
   if (!config || !config.enabled) return null;

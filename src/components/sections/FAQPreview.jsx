@@ -9,8 +9,18 @@ export default function FAQPreview() {
   const [config, setConfig] = useState(null);
 
   useEffect(() => {
-    setVisible(getFAQs().slice(0, 3));
-    setConfig(getBlocks().faqs || { enabled: true, heading: 'Frequently Asked Questions', subtitle: 'Got Questions?' });
+    const loadFaqs = () => {
+      setVisible(getFAQs().slice(0, 3));
+      setConfig(getBlocks().faqs || { enabled: true, heading: 'Frequently Asked Questions', subtitle: 'Got Questions?' });
+    };
+
+    loadFaqs();
+    window.addEventListener('pk_data_updated', loadFaqs);
+    window.addEventListener('pk_draft_updated', loadFaqs);
+    return () => {
+      window.removeEventListener('pk_data_updated', loadFaqs);
+      window.removeEventListener('pk_draft_updated', loadFaqs);
+    };
   }, []);
 
   if (!config || !config.enabled) return null;

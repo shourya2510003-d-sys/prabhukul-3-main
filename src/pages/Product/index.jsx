@@ -105,10 +105,18 @@ export default function Product() {
   const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState('Description');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  
-  const allProducts = useMemo(() => {
+  const [allProducts, setAllProducts] = useState(() => {
     const dbProds = getProducts();
     return dbProds && dbProds.length > 0 ? dbProds : initialProducts;
+  });
+
+  useEffect(() => {
+    const handleUpdate = () => {
+      const dbProds = getProducts();
+      setAllProducts(dbProds && dbProds.length > 0 ? dbProds : initialProducts);
+    };
+    window.addEventListener('pk_data_updated', handleUpdate);
+    return () => window.removeEventListener('pk_data_updated', handleUpdate);
   }, []);
 
   useEffect(() => {

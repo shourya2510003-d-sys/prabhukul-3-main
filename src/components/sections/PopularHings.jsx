@@ -34,12 +34,18 @@ export default function PopularHings() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   useEffect(() => {
-    // Load products and categories from database
-    const dbProducts = getProducts().filter(p => p.visible !== false);
-    setProducts(dbProducts);
+    const loadData = () => {
+      // Load products and categories from database
+      const dbProducts = getProducts().filter(p => p.visible !== false);
+      setProducts(dbProducts);
 
-    const dbCats = getCategories().map(c => c.name);
-    setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
+      const dbCats = getCategories().map(c => c.name);
+      setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
+    };
+
+    loadData();
+    window.addEventListener('pk_data_updated', loadData);
+    return () => window.removeEventListener('pk_data_updated', loadData);
   }, []);
 
   // Group products by base name to show unique product types

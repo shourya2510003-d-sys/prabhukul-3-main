@@ -7,8 +7,18 @@ export default function Testimonials() {
   const [config, setConfig] = useState(null);
 
   useEffect(() => {
-    setTestimonials(getTestimonials());
-    setConfig(getBlocks().testimonials || { enabled: true, heading: 'Customer Reviews', subtitle: 'What Our Customers Say' });
+    const loadTestimonials = () => {
+      setTestimonials(getTestimonials());
+      setConfig(getBlocks().testimonials || { enabled: true, heading: 'Customer Reviews', subtitle: 'What Our Customers Say' });
+    };
+
+    loadTestimonials();
+    window.addEventListener('pk_data_updated', loadTestimonials);
+    window.addEventListener('pk_draft_updated', loadTestimonials);
+    return () => {
+      window.removeEventListener('pk_data_updated', loadTestimonials);
+      window.removeEventListener('pk_draft_updated', loadTestimonials);
+    };
   }, []);
 
   if (!config || !config.enabled) return null;

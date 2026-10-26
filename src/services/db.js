@@ -14,30 +14,46 @@ const STORAGE_KEYS = {
 // ─────────────────────────────────────────────────────────────
 // INDEXEDDB & STORAGE MIGRATION (Bypass 5MB Quota)
 // ─────────────────────────────────────────────────────────────
+const imageCache = new Map();
+
 export function initImageInterceptor() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
   const resolveImage = (img) => {
     const src = img.getAttribute('src');
     if (!src) return;
 
     if (src.startsWith('idb://')) {
       const key = src.replace('idb://', '');
-      const request = indexedDB.open('PrabhukulDB', 1);
-      request.onsuccess = (e) => {
-        const db = e.target.result;
-        if (db.objectStoreNames.contains('images')) {
-          const tx = db.transaction('images', 'readonly');
-          const getReq = tx.objectStore('images').get(key);
-          getReq.onsuccess = () => {
-            if (getReq.result) {
-              img.src = getReq.result;
-            }
-          };
-        }
-      };
+      if (imageCache.has(key)) {
+        img.src = imageCache.get(key);
+        return;
+      }
+      try {
+        const request = indexedDB.open('PrabhukulDB', 1);
+        request.onsuccess = (e) => {
+          const db = e.target.result;
+          if (db.objectStoreNames.contains('images')) {
+            const tx = db.transaction('images', 'readonly');
+            const getReq = tx.objectStore('images').get(key);
+            getReq.onsuccess = () => {
+              if (getReq.result) {
+                imageCache.set(key, getReq.result);
+                img.src = getReq.result;
+              }
+            };
+          }
+        };
+      } catch (e) {}
     } else if (src.startsWith('fbd://')) {
       const key = src.replace('fbd://', '');
+      if (imageCache.has(key)) {
+        img.src = imageCache.get(key);
+        return;
+      }
       getMediaAssetFromFirestore(key).then(dataUrl => {
         if (dataUrl) {
+          imageCache.set(key, dataUrl);
           img.src = dataUrl;
         }
       });
@@ -45,173 +61,35 @@ export function initImageInterceptor() {
   };
 
   const observer = new MutationObserver((mutations) => {
-    mutations.forEach(mutation => {
+    for (let i = 0; i < mutations.length; i++) {
+      const mutation = mutations[i];
       if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
         resolveImage(mutation.target);
       } else if (mutation.type === 'childList') {
-        mutation.addedNodes.forEach(node => {
+        for (let j = 0; j < mutation.addedNodes.length; j++) {
+          const node = mutation.addedNodes[j];
           if (node.tagName === 'IMG') resolveImage(node);
-          if (node.querySelectorAll) {
-            node.querySelectorAll('img').forEach(resolveImage);
+          else if (node.querySelectorAll) {
+            const nested = node.querySelectorAll('img');
+            for (let k = 0; k < nested.length; k++) resolveImage(nested[k]);
           }
-        });
+        }
       }
-    });
+    }
   });
+
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   document.querySelectorAll('img').forEach(resolveImage);
 }
 
-export async function migrateStorageToIDB() {
-  const request = indexedDB.open('PrabhukulDB', 1);
-  request.onupgradeneeded = e => {
-    if (!e.target.result.objectStoreNames.contains('images')) e.target.result.createObjectStore('images');
-    if (!e.target.result.objectStoreNames.contains('videos')) e.target.result.createObjectStore('videos');
-  };
-  
-  request.onsuccess = async (e) => {
-    const db = e.target.result;
-    
-    const saveToIDB = (base64) => new Promise(resolve => {
-      const key = 'img_' + Math.random().toString(36).substring(2, 10) + Date.now();
-      const tx = db.transaction('images', 'readwrite');
-      tx.objectStore('images').put(base64, key);
-      tx.oncomplete = () => resolve('idb://' + key);
-    });
-
-    const traverseAndMigrate = async (obj) => {
-      let mutated = false;
-      if (Array.isArray(obj)) {
-        for (let i = 0; i < obj.length; i++) {
-          if (typeof obj[i] === 'string' && obj[i].startsWith('data:image/') && obj[i].length > 1000) {
-            obj[i] = await saveToIDB(obj[i]);
-            mutated = true;
-          } else if (typeof obj[i] === 'object' && obj[i] !== null) {
-            if (await traverseAndMigrate(obj[i])) mutated = true;
-          }
-        }
-      } else if (typeof obj === 'object' && obj !== null) {
-        for (const key of Object.keys(obj)) {
-          if (typeof obj[key] === 'string' && obj[key].startsWith('data:image/') && obj[key].length > 1000) {
-            obj[key] = await saveToIDB(obj[key]);
-            mutated = true;
-          } else if (typeof obj[key] === 'object' && obj[key] !== null) {
-            if (await traverseAndMigrate(obj[key])) mutated = true;
-          }
-        }
-      }
-      return mutated;
-    };
-
-    const keysToMigrate = ['pk_products_v2', 'pk_media_v2', 'pk_homepage'];
-    for (const key of keysToMigrate) {
-      const raw = localStorage.getItem(key);
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          const changed = await traverseAndMigrate(parsed);
-          if (changed) {
-            localStorage.setItem(key, JSON.stringify(parsed));
-          }
-        } catch (err) {
-          // ignore parse errors
-        }
-      }
-    }
-  };
-}
-
 // Initialize localStorage with initial data if not already set
 let isInitialized = false;
-
-
-export async function shrinkLocalStorageImages() {
-  if (localStorage.getItem('pk_shrunk_v2')) return;
-  
-  const compressBase64 = (base64Str) => new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const MAX_SIZE = 400; // Aggressive compression
-      let width = img.width;
-      let height = img.height;
-      if (width > height && width > MAX_SIZE) {
-        height *= MAX_SIZE / width;
-        width = MAX_SIZE;
-      } else if (height > MAX_SIZE) {
-        width *= MAX_SIZE / height;
-        height = MAX_SIZE;
-      }
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-      resolve(canvas.toDataURL('image/jpeg', 0.5)); // Low quality for extreme space saving
-    };
-    img.onerror = () => resolve(base64Str);
-    img.src = base64Str;
-  });
-
-  const traverseAndShrink = async (obj) => {
-    let mutated = false;
-    if (Array.isArray(obj)) {
-      for (let i = 0; i < obj.length; i++) {
-        if (typeof obj[i] === 'string' && obj[i].startsWith('data:image/') && obj[i].length > 30000) {
-          obj[i] = await compressBase64(obj[i]);
-          mutated = true;
-        } else if (typeof obj[i] === 'object' && obj[i] !== null) {
-          if (await traverseAndShrink(obj[i])) mutated = true;
-        }
-      }
-    } else if (typeof obj === 'object' && obj !== null) {
-      for (const key of Object.keys(obj)) {
-        if (typeof obj[key] === 'string' && obj[key].startsWith('data:image/') && obj[key].length > 30000) {
-          obj[key] = await compressBase64(obj[key]);
-          mutated = true;
-        } else if (typeof obj[key] === 'object' && obj[key] !== null) {
-          if (await traverseAndShrink(obj[key])) mutated = true;
-        }
-      }
-    }
-    return mutated;
-  };
-
-  const keysToCheck = ['pk_products_v2', 'pk_homepage', 'pk_media_v2'];
-  for (const key of keysToCheck) {
-    const raw = localStorage.getItem(key);
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        const changed = await traverseAndShrink(parsed);
-        if (changed) {
-          // Temporarily remove to avoid quota limit while setting the new one
-          localStorage.removeItem(key);
-          localStorage.setItem(key, JSON.stringify(parsed));
-        }
-      } catch(e) {
-        console.error("Shrink err", e);
-      }
-    }
-  }
-  
-  localStorage.setItem('pk_shrunk_v2', 'true');
-  console.log("Local storage images successfully shrunk!");
-}
-
 
 export function initDB() {
   if (isInitialized) return;
   isInitialized = true;
   
   if (typeof window !== 'undefined') {
-    try {
-      localStorage.removeItem('pk_products');
-      localStorage.removeItem('pk_media');
-      localStorage.removeItem('pk_test');
-    } catch(e) {}
-    
-    shrinkLocalStorageImages();
-    migrateStorageToIDB();
     initImageInterceptor();
     initFirebaseSync();
   }
@@ -220,10 +98,10 @@ export function initDB() {
   let needsHomepageReset = false;
   
   // Only reset on version change, NEVER dynamically on length
-  if (localStorage.getItem('pk_data_version') !== 'v13') {
+  if (localStorage.getItem('pk_data_version') !== 'v14') {
     needsProductsReset = true;
     needsHomepageReset = true;
-    localStorage.setItem('pk_data_version', 'v13');
+    localStorage.setItem('pk_data_version', 'v14');
   }
   
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
@@ -463,12 +341,25 @@ function getFromStorage(key) {
 }
 
 function saveToStorage(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (storageErr) {
+    console.warn("localStorage quota exceeded, syncing directly to Cloud:", storageErr);
+  }
   // Auto-sync to Firebase to prevent data loss on reload
   if (typeof window !== 'undefined') {
-    if (key === 'pk_products_v2') pushToFirebase("prabhukul", "products", "items", data).catch(console.error);
-    if (key === 'pk_homepage') pushToFirebase("prabhukul", "homepage", "data", data).catch(console.error);
-    if (key === 'pk_media_v2') pushToFirebase("prabhukul", "media", "items", data).catch(console.error);
+    if (key === 'pk_products_v2') {
+      pushToFirebase("prabhukul", "products", "items", data).catch(console.error);
+      window.dispatchEvent(new Event('pk_data_updated'));
+    }
+    if (key === 'pk_homepage') {
+      pushToFirebase("prabhukul", "homepage", "data", data).catch(console.error);
+      window.dispatchEvent(new Event('pk_data_updated'));
+    }
+    if (key === 'pk_media_v2') {
+      pushToFirebase("prabhukul", "media", "items", data).catch(console.error);
+      window.dispatchEvent(new Event('pk_data_updated'));
+    }
   }
 }
 
