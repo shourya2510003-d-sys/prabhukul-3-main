@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Upload, Image as ImageIcon } from 'lucide-react';
-import { uploadMedia, getMedia } from '../../services/db';
+import { uploadMedia, getMedia, getAdminSettings } from '../../services/db';
 import { saveMediaAssetToFirestore } from '../../services/firebase';
 import { compressAndOptimizeImage } from '../../utils/mediaOptimizer';
 
@@ -31,9 +31,9 @@ export default function ImageUploadInput({ value, onChange }) {
 
       try {
         const optimized = await compressAndOptimizeImage(rawFile, {
-          maxWidth: 1024,
-          maxHeight: 1024,
-          quality: 0.82,
+          maxWidth: 1400,
+          maxHeight: 1400,
+          quality: 0.85,
           targetType: 'image/webp'
         });
         if (optimized) {
@@ -59,20 +59,53 @@ export default function ImageUploadInput({ value, onChange }) {
       setCompressing(false);
 
       if (finalDataUrl) {
-        // Upload image to dedicated Firestore collection 'media_store' to prevent 1MB document limit
-        let storageRefUrl = finalDataUrl;
+        let storageRefUrl = '';
+
+        // Priority 1: Direct Cloudinary Upload (permanent, high speed CDN, zero doc limits)
         try {
-          const fbdRef = await saveMediaAssetToFirestore(finalDataUrl, fileForMedia.name || rawFile.name);
-          if (fbdRef) {
-            storageRefUrl = fbdRef;
+          const settings = getAdminSettings();
+          const cloudName = settings?.cloudinaryCloudName || 'qdq7ult5';
+          const uploadPreset = settings?.cloudinaryUploadPreset || 'prabhukul_unsigned';
+
+          if (cloudName && uploadPreset) {
+            const formData = new FormData();
+            formData.append('file', finalDataUrl);
+            formData.append('upload_preset', uploadPreset);
+
+            const cldRes = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+              method: 'POST',
+              body: formData
+            });
+            const cldData = await cldRes.json();
+            if (cldData.secure_url) {
+              storageRefUrl = cldData.secure_url;
+              console.log('⚡ Uploaded directly to Cloudinary:', storageRefUrl);
+            }
           }
-        } catch (fbdErr) {
-          console.warn('Failed to upload to media_store, using dataUrl fallback:', fbdErr);
+        } catch (cldErr) {
+          console.warn('Cloudinary direct upload failed, falling back to Firestore media_store:', cldErr);
+        }
+
+        // Priority 2: Fallback to Firestore media_store
+        if (!storageRefUrl) {
+          try {
+            const fbdRef = await saveMediaAssetToFirestore(finalDataUrl, fileForMedia.name || rawFile.name);
+            if (fbdRef) {
+              storageRefUrl = fbdRef;
+            }
+          } catch (fbdErr) {
+            console.warn('Firestore media_store failed, falling back to dataUrl:', fbdErr);
+          }
+        }
+
+        // Final fallback: dataUrl
+        if (!storageRefUrl) {
+          storageRefUrl = finalDataUrl;
         }
 
         onChange(storageRefUrl);
 
-        // Also save to media library
+        // Also save to media library for instant re-use
         const sizeStr = Math.round((fileForMedia.size || finalDataUrl.length * 0.75) / 1024) + ' KB';
         const mediaItem = { 
           name: fileForMedia.name || rawFile.name || 'uploaded-image', 
