@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Upload, Image as ImageIcon } from 'lucide-react';
 import { uploadMedia, getMedia } from '../../services/db';
-
+import { saveMediaAssetToFirestore } from '../../services/firebase';
 import { compressAndOptimizeImage } from '../../utils/mediaOptimizer';
 
 export default function ImageUploadInput({ value, onChange }) {
@@ -59,17 +59,24 @@ export default function ImageUploadInput({ value, onChange }) {
       setCompressing(false);
 
       if (finalDataUrl) {
-        onChange(finalDataUrl);
-      } else {
-        alert('Failed to read image file. Please try another image.');
-      }
+        // Upload image to dedicated Firestore collection 'media_store' to prevent 1MB document limit
+        let storageRefUrl = finalDataUrl;
+        try {
+          const fbdRef = await saveMediaAssetToFirestore(finalDataUrl, fileForMedia.name || rawFile.name);
+          if (fbdRef) {
+            storageRefUrl = fbdRef;
+          }
+        } catch (fbdErr) {
+          console.warn('Failed to upload to media_store, using dataUrl fallback:', fbdErr);
+        }
 
-      // 3. Save to media library for future re-use
-      if (finalDataUrl) {
+        onChange(storageRefUrl);
+
+        // Also save to media library
         const sizeStr = Math.round((fileForMedia.size || finalDataUrl.length * 0.75) / 1024) + ' KB';
         const mediaItem = { 
           name: fileForMedia.name || rawFile.name || 'uploaded-image', 
-          url: finalDataUrl, 
+          url: storageRefUrl, 
           type: fileForMedia.type || rawFile.type || 'image/jpeg', 
           size: sizeStr, 
           alt: fileForMedia.name || rawFile.name || 'Uploaded Image' 
@@ -82,6 +89,8 @@ export default function ImageUploadInput({ value, onChange }) {
         }
 
         if (showLibrary) setLibraryMedia(getMedia());
+      } else {
+        alert('Failed to read image file. Please try another image.');
       }
 
       setUploading(false);
