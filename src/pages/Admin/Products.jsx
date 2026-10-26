@@ -88,6 +88,23 @@ export default function Products() {
     setIsFormOpen(true);
   };
 
+  const handleToggleActive = (p) => {
+    const isCurrentlyActive = p.visible !== false;
+    const updated = {
+      ...p,
+      visible: !isCurrentlyActive
+    };
+    try {
+      saveProduct(updated);
+      loadData();
+      setSuccess(`Product "${p.title}" marked as ${!isCurrentlyActive ? 'ACTIVE (Visible)' : 'INACTIVE (Hidden)'}.`);
+      setTimeout(() => setSuccess(''), 2500);
+    } catch (err) {
+      setError('Failed to update status: ' + err.message);
+      setTimeout(() => setError(''), 3000);
+    }
+  };
+
   const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       deleteProduct(id);
@@ -212,14 +229,15 @@ export default function Products() {
                   <th className="p-4">Category</th>
                   <th className="p-4">Price</th>
                   <th className="p-4">Stock</th>
+                  <th className="p-4">Status</th>
                   <th className="p-4">Badges</th>
-                  <th className="p-4 w-28 text-center">Actions</th>
+                  <th className="p-4 w-32 text-center">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8DDD0]">
                 {filteredItems.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="p-8 text-center text-gray-400">
+                    <td colSpan={8} className="p-8 text-center text-gray-400">
                       No products found matching filters.
                     </td>
                   </tr>
@@ -238,6 +256,21 @@ export default function Products() {
                         {p.originalPrice && <span className="text-[10px] text-gray-400 line-through font-normal ml-1.5">₹{p.originalPrice}.00</span>}
                       </td>
                       <td className="p-4 font-semibold">{p.stock !== undefined ? p.stock : 100}</td>
+                      <td className="p-4">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleActive(p)}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all shadow-xs cursor-pointer ${
+                            p.visible !== false
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                              : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
+                          }`}
+                          title={p.visible !== false ? 'Click to deactivate (hide from site)' : 'Click to activate (show on site)'}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${p.visible !== false ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                          {p.visible !== false ? 'Active' : 'Inactive'}
+                        </button>
+                      </td>
                       <td className="p-4 space-x-1.5">
                         {p.isBestSeller && (
                           <span className="inline-block px-1.5 py-0.5 text-[8px] font-bold text-white bg-[#3E0F12] tracking-wider uppercase rounded-sm">Bestseller</span>
@@ -245,19 +278,29 @@ export default function Products() {
                         {p.isFeatured && (
                           <span className="inline-block px-1.5 py-0.5 text-[8px] font-bold text-[#E6B747] bg-[#3E0F12] border border-[#E6B747]/30 tracking-wider uppercase rounded-sm">Featured</span>
                         )}
-                        {p.visible === false && (
-                          <span className="inline-block px-1.5 py-0.5 text-[8px] font-bold text-gray-500 bg-gray-100 tracking-wider uppercase rounded-sm">Hidden</span>
-                        )}
                       </td>
                       <td className="p-4 space-x-2 text-center">
                         <button
+                          onClick={() => handleToggleActive(p)}
+                          title={p.visible !== false ? 'Deactivate Product' : 'Activate Product'}
+                          className={`inline-flex items-center justify-center p-1.5 border rounded-sm transition-all ${
+                            p.visible !== false 
+                              ? 'border-emerald-200 text-emerald-600 hover:bg-emerald-50' 
+                              : 'border-rose-200 text-rose-500 hover:bg-rose-50'
+                          }`}
+                        >
+                          {p.visible !== false ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                        </button>
+                        <button
                           onClick={() => handleOpenEditForm(p)}
+                          title="Edit Product"
                           className="inline-flex items-center justify-center p-1.5 border border-[#E8DDD0] text-gray-600 hover:text-[#3E0F12] hover:bg-[#FAF6F0] rounded-sm transition-all"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(p.id)}
+                          title="Delete Product"
                           className="inline-flex items-center justify-center p-1.5 border border-red-100 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-sm transition-all"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
