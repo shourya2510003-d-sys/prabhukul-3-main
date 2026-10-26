@@ -494,8 +494,10 @@ export function uploadMedia(file) {
     alt: file.alt || file.name
   };
   items.push(newMedia);
-  saveToStorage(STORAGE_KEYS.MEDIA, items);
-  return items;
+  // Keep only the most recent 25 media items to strictly stay within Firestore 1MB limits
+  const trimmedItems = items.length > 25 ? items.slice(-25) : items;
+  saveToStorage(STORAGE_KEYS.MEDIA, trimmedItems);
+  return trimmedItems;
 }
 
 export function renameMedia(id, newName, newAlt) {

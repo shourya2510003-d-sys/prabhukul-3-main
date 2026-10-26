@@ -117,6 +117,7 @@ export default function Products() {
     if (editingProduct) {
       payload.id = editingProduct.id;
       payload.isImageManuallyEdited = true;
+      payload.image = formFields.image; // ensure primary image is updated directly
       payload.images = editingProduct.images; // preserve gallery
       if (formFields.image) {
         if (payload.images && payload.images.length > 0) {
@@ -128,17 +129,19 @@ export default function Products() {
     } else {
       if (formFields.image) {
         payload.isImageManuallyEdited = true;
+        payload.image = formFields.image;
         payload.images = [formFields.image];
       }
     }
 
     try {
       saveProduct(payload);
+      setSuccess(editingProduct ? 'Product updated successfully.' : 'Product created successfully.');
       loadData();
       setIsFormOpen(false);
-      setSuccess(editingProduct ? 'Product updated successfully.' : 'Product created successfully.');
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
+      console.error('Save product error:', err);
       setError('Failed to save product: ' + err.message);
     }
   };
