@@ -56,17 +56,18 @@ export default function BlogSection() {
           {blogs.map((blog) => (
             <div 
               key={blog.id} 
-              className="group flex flex-col justify-between bg-white border border-black/[0.05] hover:border-[#163728] hover:-translate-y-1 hover:shadow-md transition-all duration-[250ms] ease-in-out rounded-sm overflow-hidden h-full text-left"
+              className="group flex flex-col justify-between bg-white border border-black/[0.05] hover:border-[#163728] hover:shadow-md transition-shadow duration-200 rounded-sm overflow-hidden h-full text-left"
+              style={{ transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
             >
               <div className="flex flex-col">
                 {/* Article Image */}
                 <div className="w-full aspect-[16/10] overflow-hidden bg-[#FAF6F0] relative">
-                  <Link to="/blog">
+                  <Link to="/blog" className="block w-full h-full">
                     <img loading="lazy" decoding="async" 
                       src={blog.image} 
                       alt={blog.title} 
-                      className="w-full h-full object-cover transition-transform duration-[300ms] ease-in-out group-hover:scale-[1.02]" 
-                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" 
+                      style={{ backfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
                     />
                   </Link>
                 </div>

@@ -97,117 +97,14 @@ export function initDB() {
   let needsProductsReset = false;
   let needsHomepageReset = false;
   
-  // Only reset on version change, NEVER dynamically on length
-  if (localStorage.getItem('pk_data_version') !== 'v14') {
-    needsProductsReset = true;
-    needsHomepageReset = true;
-    localStorage.setItem('pk_data_version', 'v14');
-  }
-  
+  // Initialize defaults if storage is empty
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
   if (!currentProducts) {
-    needsProductsReset = true;
-  }
-  
-  if (needsProductsReset) {
-    if (currentProducts) {
-      try {
-        const parsedCurrent = JSON.parse(currentProducts);
-        const mergedProducts = initialProducts.map(initProd => {
-          const currProd = parsedCurrent.find(p => p.id === initProd.id);
-          if (currProd) {
-            return {
-              ...initProd,
-              image: currProd.isImageManuallyEdited ? currProd.image : initProd.image,
-              images: currProd.isImageManuallyEdited ? currProd.images : initProd.images,
-              isImageManuallyEdited: currProd.isImageManuallyEdited
-            };
-          }
-          return initProd;
-        });
-        const newManualProducts = parsedCurrent.filter(p => !initialProducts.some(ip => ip.id === p.id));
-        saveToStorage(STORAGE_KEYS.PRODUCTS, [...mergedProducts, ...newManualProducts]);
-      } catch(e) {
-        saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-      }
-    } else {
-      saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-    }
-  }
-  
-  
-  // One-time migration to force update local hing images (ids 5,6,7,8)
-  if (!localStorage.getItem('pk_migrated_localHing_images_v2')) {
-    const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-    if (currentProducts) {
-      try {
-        const parsedCurrent = JSON.parse(currentProducts);
-        let updated = false;
-        parsedCurrent.forEach(p => {
-          if ([5, 6, 7, 8].includes(p.id)) {
-            p.image = '/assets/images/local-hing-uploaded.jpg';
-            p.isImageManuallyEdited = false;
-            updated = true;
-          }
-        });
-        if (updated) {
-          saveToStorage(STORAGE_KEYS.PRODUCTS, parsedCurrent);
-        }
-      } catch (e) {}
-    }
-    localStorage.setItem('pk_migrated_localHing_images_v2', 'true');
+    saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
   }
 
-  // Force update bestSellers video to the permanent mp4
-  if (!localStorage.getItem('pk_migrated_permanent_video')) {
-    const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
-    if (currentHp) {
-      try {
-        const parsedHp = JSON.parse(currentHp);
-        if (!parsedHp.blocks) parsedHp.blocks = {};
-        if (!parsedHp.blocks.bestSellers) parsedHp.blocks.bestSellers = { enabled: true, heading: 'Best Sellers' };
-        parsedHp.blocks.bestSellers.videoUrl = '/assets/videos/brand-video.mp4';
-        saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
-      } catch(e) {}
-    }
-    localStorage.setItem('pk_migrated_permanent_video', 'true');
-  }
-
-  // Force update Instagram Links
-  if (!localStorage.getItem('pk_migrated_social_links')) {
-    const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
-    if (currentHp) {
-      try {
-        const parsedHp = JSON.parse(currentHp);
-        if (parsedHp.blocks && parsedHp.blocks.socialFeed) {
-          parsedHp.blocks.socialFeed.link1 = "https://www.instagram.com/reel/DdBr1BetsqC/?stkn=MWQ0MmllaW9wZmhzeA==";
-          parsedHp.blocks.socialFeed.link2 = "https://www.instagram.com/reel/DdRETySxZyO/?stkn=MXRrbzBzdjQybm0zMg==";
-          parsedHp.blocks.socialFeed.link3 = "https://www.instagram.com/reel/DdbcXejsuh8/?stkn=dmw2a3N1M3cyN2xo";
-          parsedHp.blocks.socialFeed.link4 = "https://www.instagram.com/reel/Ddq4SgvOKL8/?stkn=NGttdjVsNHhubGE2";
-          saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
-        }
-      } catch(e) {}
-    }
-    localStorage.setItem('pk_migrated_social_links', 'true');
-  }
-
-  // Force update Category Images & names to new studio packshots with All Products link
-  if (!localStorage.getItem('pk_migrated_category_all_products_v2')) {
-    const currentHp = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
-    if (currentHp) {
-      try {
-        const parsedHp = JSON.parse(currentHp);
-        parsedHp.categories = initialHomeData.categories || [];
-        saveToStorage(STORAGE_KEYS.HOMEPAGE, parsedHp);
-      } catch(e) {}
-    }
-    localStorage.setItem('pk_migrated_category_all_products_v2', 'true');
-  }
-
-  
-  if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE) || needsHomepageReset) {
-
-    let finalHomepage = {
+  if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
+    const finalHomepage = {
       categories: initialHomeData.categories || [],
       bestSellerIds: initialHomeData.bestSellerIds || [],
       promoBanners: initialHomeData.promoBanners || [],
@@ -289,32 +186,6 @@ export function initDB() {
         footer: { enabled: true }
       }
     };
-    const currentHomepage = localStorage.getItem(STORAGE_KEYS.HOMEPAGE);
-    
-    if (currentHomepage) {
-      try {
-        const parsedCurrent = JSON.parse(currentHomepage);
-        // Preserve video background
-        if (parsedCurrent.hero && parsedCurrent.hero.backgroundVideo) {
-          finalHomepage.hero.backgroundVideo = parsedCurrent.hero.backgroundVideo;
-        }
-        if (parsedCurrent.hero && parsedCurrent.hero.backgroundVideoMobile) {
-          finalHomepage.hero.backgroundVideoMobile = parsedCurrent.hero.backgroundVideoMobile;
-        }
-        // Preserve manual images
-        if (parsedCurrent.blocks) {
-          finalHomepage.blocks = parsedCurrent.blocks;
-        }
-        if (parsedCurrent.hero && parsedCurrent.hero.isImageManuallyEdited) {
-          finalHomepage.hero.image = parsedCurrent.hero.image;
-          finalHomepage.hero.isImageManuallyEdited = true;
-        }
-        if (parsedCurrent.hero && parsedCurrent.hero.mobileImage) {
-          finalHomepage.hero.mobileImage = parsedCurrent.hero.mobileImage;
-        }
-      } catch(e) {}
-    }
-    
     saveToStorage(STORAGE_KEYS.HOMEPAGE, finalHomepage);
   }
 

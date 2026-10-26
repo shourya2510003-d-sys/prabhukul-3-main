@@ -12,21 +12,13 @@ import { getCurrentCustomer } from '../services/customerAuth';
 import { isMobileApp } from '../utils/platform';
 
 export default function RootLayout() {
-  const [syncTick, setSyncTick] = useState(0);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const isNative = isMobileApp();
 
   useEffect(() => {
-    const handleSync = () => setSyncTick(t => t + 1);
     const handleAuth = () => setCustomer(getCurrentCustomer());
-
-    window.addEventListener('pk_data_updated', handleSync);
     window.addEventListener('pk_customer_auth_changed', handleAuth);
-
-    return () => {
-      window.removeEventListener('pk_data_updated', handleSync);
-      window.removeEventListener('pk_customer_auth_changed', handleAuth);
-    };
+    return () => window.removeEventListener('pk_customer_auth_changed', handleAuth);
   }, []);
 
   // ONLY for native mobile app: Require login/signup first before accessing full app!
@@ -51,11 +43,10 @@ export default function RootLayout() {
           backgroundImage: `url(${bgImg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-          backgroundRepeat: 'no-repeat',
+          backgroundRepeat: 'repeat-y',
         }}
       >
-        <Outlet key={syncTick} />
+        <Outlet />
       </main>
       <Footer />
       <MobileAppBottomBar />

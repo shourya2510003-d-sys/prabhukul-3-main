@@ -40,6 +40,9 @@ export default function Products() {
     if (searchParams.get('action') === 'add') {
       handleOpenAddForm();
     }
+    const handleSync = () => setProducts(getProducts());
+    window.addEventListener('pk_data_updated', handleSync);
+    return () => window.removeEventListener('pk_data_updated', handleSync);
   }, [searchParams]);
 
   const loadData = () => {
@@ -113,12 +116,9 @@ export default function Products() {
 
     if (editingProduct) {
       payload.id = editingProduct.id;
-      if (formFields.image !== editingProduct.image) {
-        payload.isImageManuallyEdited = true;
-      }
+      payload.isImageManuallyEdited = true;
       payload.images = editingProduct.images; // preserve gallery
-      if (formFields.image !== editingProduct.image) {
-        // if image changed, maybe update first image in gallery?
+      if (formFields.image) {
         if (payload.images && payload.images.length > 0) {
             payload.images = [formFields.image, ...payload.images.slice(1)];
         } else {
