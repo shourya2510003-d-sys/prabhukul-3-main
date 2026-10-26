@@ -18,60 +18,81 @@ export default function ImageUploadInput({ value, onChange }) {
   }, [showLibrary]);
 
   const handleFileChange = async (e) => {
-    const rawFile = e.target.files[0];
+    const rawFile = e.target?.files?.[0];
     if (!rawFile) return;
 
     setCompressing(true);
     setUploading(true);
     
     try {
-      // Automatic ultra-fast client-side compression to lightweight WebP (~30KB-50KB)
-      // This guarantees instant responsiveness, high quality, and flawless cross-browser compatibility
-      const file = await compressAndOptimizeImage(rawFile, {
-        maxWidth: 1024,
-        maxHeight: 1024,
-        quality: 0.82,
-        targetType: 'image/webp'
-      });
+      // 1. Try resilient compression to lightweight WebP/JPEG
+      let finalDataUrl = '';
+      let fileForMedia = rawFile;
+
+      try {
+        const optimized = await compressAndOptimizeImage(rawFile, {
+          maxWidth: 1024,
+          maxHeight: 1024,
+          quality: 0.82,
+          targetType: 'image/webp'
+        });
+        if (optimized) {
+          fileForMedia = optimized;
+          if (optimized.dataUrl) {
+            finalDataUrl = optimized.dataUrl;
+          }
+        }
+      } catch (optErr) {
+        console.warn('Optimizer exception, falling back directly to raw file reader:', optErr);
+      }
+
+      // 2. Direct fallback reader if dataUrl is not ready
+      if (!finalDataUrl) {
+        finalDataUrl = await new Promise((res) => {
+          const fr = new FileReader();
+          fr.onload = () => res(fr.target.result || '');
+          fr.onerror = () => res('');
+          fr.readAsDataURL(rawFile);
+        });
+      }
+
       setCompressing(false);
 
-      // Instant high-performance Base64 WebP URL
-      const finalDataUrl = file.dataUrl || (await new Promise((res) => {
-        const fr = new FileReader();
-        fr.onload = () => res(fr.target.result);
-        fr.onerror = () => res('');
-        fr.readAsDataURL(file);
-      }));
-
-      // Immediately set form value with instant Base64 WebP
       if (finalDataUrl) {
         onChange(finalDataUrl);
+      } else {
+        alert('Failed to read image file. Please try another image.');
       }
 
-      // Save to media library for future re-use
-      const sizeStr = Math.round((file.size || finalDataUrl.length * 0.75) / 1024) + ' KB';
-      const mediaItem = { 
-        name: file.name, 
-        url: finalDataUrl, 
-        type: file.type || 'image/webp', 
-        size: sizeStr, 
-        alt: file.name 
-      };
-      
-      try { 
-        uploadMedia(mediaItem); 
-      } catch(mediaErr) { 
-        console.warn('Media library warning:', mediaErr); 
+      // 3. Save to media library for future re-use
+      if (finalDataUrl) {
+        const sizeStr = Math.round((fileForMedia.size || finalDataUrl.length * 0.75) / 1024) + ' KB';
+        const mediaItem = { 
+          name: fileForMedia.name || rawFile.name || 'uploaded-image', 
+          url: finalDataUrl, 
+          type: fileForMedia.type || rawFile.type || 'image/jpeg', 
+          size: sizeStr, 
+          alt: fileForMedia.name || rawFile.name || 'Uploaded Image' 
+        };
+        
+        try { 
+          uploadMedia(mediaItem); 
+        } catch(mediaErr) { 
+          console.warn('Media library warning:', mediaErr); 
+        }
+
+        if (showLibrary) setLibraryMedia(getMedia());
       }
 
-      if (showLibrary) setLibraryMedia(getMedia());
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
       
     } catch(err) {
+      setCompressing(false);
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
       console.error('Upload error:', err);
+      alert('Error uploading image: ' + (err.message || 'Unknown error'));
     }
   };
 
@@ -112,7 +133,7 @@ export default function ImageUploadInput({ value, onChange }) {
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
-        accept="image/*"
+        accept="image/*,.jpg,.jpeg,.png,.webp,.svg,.avif,.jfif"
         className="hidden"
       />
 
