@@ -56,9 +56,9 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
       {/* Product Image Stage with Soft Radial Heritage Glow */}
       <Link 
         to={`/product/${product.id}`}
-        className="relative block w-full pt-4 px-4 bg-gradient-to-b from-[#FAF6F0] to-white rounded-t-2xl overflow-hidden"
+        className="relative block w-full pt-2 px-2 bg-gradient-to-b from-[#FAF6F0] to-white rounded-t-2xl overflow-hidden"
       >
-        <div className="relative aspect-square w-full flex items-center justify-center p-3">
+        <div className="relative aspect-square w-full flex items-center justify-center p-1 sm:p-2">
           {/* Subtle Golden Glow behind product */}
           <div className="absolute w-36 h-36 bg-[#E6B747]/15 rounded-full blur-2xl group-hover:bg-[#E6B747]/25 transition-all duration-500 pointer-events-none" />
 
@@ -67,7 +67,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
             alt={product.title}
             loading="lazy"
             decoding="async"
-            className="relative z-10 max-h-[175px] sm:max-h-[190px] w-auto max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(45,11,12,0.12)] group-hover:scale-108 transition-transform duration-500 ease-out"
+            className="relative z-10 w-full h-full max-h-[220px] sm:max-h-[240px] object-contain filter drop-shadow-[0_8px_16px_rgba(45,11,12,0.12)] group-hover:scale-105 transition-transform duration-500 ease-out"
           />
         </div>
       </Link>
