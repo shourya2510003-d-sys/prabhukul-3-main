@@ -23,6 +23,7 @@ export default function Products() {
     description: '',
     fullDescription: '',
     image: '',
+    images: [],
     rating: 5,
     isFeatured: false,
     isBestSeller: false,
@@ -60,6 +61,7 @@ export default function Products() {
       description: '',
       fullDescription: '',
       image: media.length > 0 ? media[0].url : '',
+      images: media.length > 0 ? [media[0].url] : [],
       rating: 5,
       isFeatured: false,
       isBestSeller: false,
@@ -71,6 +73,11 @@ export default function Products() {
 
   const handleOpenEditForm = (p) => {
     setEditingProduct(p);
+    const primaryImg = p.image || (p.images && p.images[0]) || '';
+    const galleryImgs = Array.isArray(p.images) && p.images.length > 0 
+      ? p.images 
+      : (primaryImg ? [primaryImg] : []);
+
     setFormFields({
       title: p.title || '',
       price: p.price || '',
@@ -78,7 +85,8 @@ export default function Products() {
       category: p.category || 'Hing',
       description: p.description || '',
       fullDescription: p.fullDescription || '',
-      image: p.image || '',
+      image: primaryImg,
+      images: galleryImgs,
       rating: p.rating || 5,
       isFeatured: !!p.isFeatured,
       isBestSeller: !!p.isBestSeller,
@@ -123,32 +131,33 @@ export default function Products() {
       return;
     }
 
+    const finalPrimaryImage = formFields.image || (formFields.images && formFields.images[0]) || '';
+    let finalGallery = Array.isArray(formFields.images) ? [...formFields.images] : [];
+    
+    // Ensure primary image is at index 0 of gallery if present
+    if (finalPrimaryImage) {
+      if (!finalGallery.includes(finalPrimaryImage)) {
+        finalGallery.unshift(finalPrimaryImage);
+      } else {
+        // Move to first position
+        finalGallery = [finalPrimaryImage, ...finalGallery.filter(img => img !== finalPrimaryImage)];
+      }
+    }
+
     const payload = {
       ...formFields,
+      image: finalPrimaryImage,
+      images: finalGallery,
+      isImageManuallyEdited: true,
       price: Number(formFields.price),
       originalPrice: formFields.originalPrice ? Number(formFields.originalPrice) : undefined,
       rating: Number(formFields.rating),
-      stock: Number(formFields.stock)
+      stock: Number(formFields.stock),
+      visible: Boolean(formFields.visible)
     };
 
     if (editingProduct) {
       payload.id = editingProduct.id;
-      payload.isImageManuallyEdited = true;
-      payload.image = formFields.image; // ensure primary image is updated directly
-      payload.images = editingProduct.images; // preserve gallery
-      if (formFields.image) {
-        if (payload.images && payload.images.length > 0) {
-            payload.images = [formFields.image, ...payload.images.slice(1)];
-        } else {
-            payload.images = [formFields.image];
-        }
-      }
-    } else {
-      if (formFields.image) {
-        payload.isImageManuallyEdited = true;
-        payload.image = formFields.image;
-        payload.images = [formFields.image];
-      }
     }
 
     try {
@@ -389,8 +398,78 @@ export default function Products() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Product Image *</label>
-                  <ImageUploadInput value={formFields.image} onChange={(val) => setFormFields({ ...formFields, image: val })} />
+                  <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Primary Product Image *</label>
+                  <ImageUploadInput 
+                    value={formFields.image} 
+                    onChange={(val) => {
+                      setFormFields(prev => {
+                        const newImages = [...(prev.images || [])];
+                        if (val && !newImages.includes(val)) {
+                          newImages.unshift(val);
+                        }
+                        return { ...prev, image: val, images: newImages };
+                      });
+                    }} 
+                  />
+                </div>
+
+                {/* Multi-Image Gallery Manager */}
+                <div className="space-y-2 pt-2 border-t border-[#E8DDD0]">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">
+                      Gallery Images ({formFields.images?.length || 0})
+                    </label>
+                    <span className="text-[10px] text-gray-400">Multiple images for product view</span>
+                  </div>
+
+                  {/* Thumbnail Previews with Remove button */}
+                  {formFields.images && formFields.images.length > 0 && (
+                    <div className="flex flex-wrap gap-2.5 p-2 bg-[#FAF6F0] rounded-sm border border-[#E8DDD0]">
+                      {formFields.images.map((imgUrl, idx) => (
+                        <div key={idx} className="relative group w-14 h-14 bg-white border border-[#E8DDD0] rounded-sm p-1 flex items-center justify-center">
+                          <img src={imgUrl} alt={`gallery-${idx}`} className="max-h-full max-w-full object-contain" />
+                          {idx === 0 && (
+                            <span className="absolute bottom-0 left-0 right-0 bg-[#3E0F12] text-[7px] text-white text-center font-bold uppercase tracking-tight py-0.5">
+                              Main
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updatedGallery = formFields.images.filter((_, i) => i !== idx);
+                              const newPrimary = updatedGallery[0] || '';
+                              setFormFields(prev => ({
+                                ...prev,
+                                images: updatedGallery,
+                                image: prev.image === imgUrl ? newPrimary : prev.image
+                              }));
+                            }}
+                            className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-rose-600 text-white rounded-full flex items-center justify-center text-[10px] shadow hover:bg-rose-700"
+                            title="Remove image"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Add New Gallery Image */}
+                  <div className="pt-1">
+                    <label className="text-[9px] uppercase tracking-wider text-[#8D1B1C] font-semibold mb-1 block">+ Add Image to Gallery</label>
+                    <ImageUploadInput 
+                      value="" 
+                      onChange={(newImgUrl) => {
+                        if (newImgUrl) {
+                          setFormFields(prev => ({
+                            ...prev,
+                            images: [...(prev.images || []), newImgUrl],
+                            image: prev.image || newImgUrl
+                          }));
+                        }
+                      }} 
+                    />
+                  </div>
                 </div>
               </div>
               

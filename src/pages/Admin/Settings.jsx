@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Save, Check, AlertCircle, Eye, EyeOff, Truck, Smartphone, UploadCloud, Radio } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Save, Check, AlertCircle, Eye, EyeOff, Truck, Smartphone, UploadCloud, Radio, Download, Database, RotateCcw, Clock, ShieldCheck } from 'lucide-react';
 import { getAdminSettings, saveAdminSettings } from '../../services/db';
 import { fetchCurrentCloudRelease, publishAppUpdate, CURRENT_APP_VERSION, CURRENT_APP_BUILD } from '../../services/appUpdateService';
+import { createFullBackup, downloadBackupFile, restoreFullBackup, fetchCloudBackups, restoreFromCloudSnapshot } from '../../services/backupService';
 
 export default function Settings() {
   const [settings, setSettings] = useState(null);
@@ -21,6 +22,13 @@ export default function Settings() {
   const [publishingUpdate, setPublishingUpdate] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState('');
 
+  // Backup & Restore State
+  const [backupLoading, setBackupLoading] = useState(false);
+  const [backupSuccess, setBackupSuccess] = useState('');
+  const [cloudBackups, setCloudBackups] = useState([]);
+  const [loadingBackups, setLoadingBackups] = useState(false);
+  const restoreFileInputRef = useRef(null);
+
   useEffect(() => {
     setSettings(getAdminSettings());
     fetchCurrentCloudRelease().then((rel) => {
@@ -34,7 +42,89 @@ export default function Settings() {
         });
       }
     });
+    loadCloudBackupsList();
   }, []);
+
+  const loadCloudBackupsList = async () => {
+    setLoadingBackups(true);
+    try {
+      const list = await fetchCloudBackups(6);
+      setCloudBackups(list);
+    } catch (e) {
+      console.warn(e);
+    } finally {
+      setLoadingBackups(false);
+    }
+  };
+
+  const handleCreateAndDownloadBackup = async () => {
+    setBackupLoading(true);
+    setBackupSuccess('');
+    setError('');
+    try {
+      const backup = await createFullBackup('Manual Admin Backup');
+      downloadBackupFile(backup);
+      setBackupSuccess('Complete backup snapshot generated, saved to Cloud & downloaded to your PC!');
+      await loadCloudBackupsList();
+      setTimeout(() => setBackupSuccess(''), 5000);
+    } catch (err) {
+      setError('Failed creating backup: ' + err.message);
+    } finally {
+      setBackupLoading(false);
+    }
+  };
+
+  const handleFileRestore = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!window.confirm(`Kya aap sach me "${file.name}" se website restore karna chahte hain? Sabhi products aur homepage settings replace ho jayenge.`)) {
+      if (restoreFileInputRef.current) restoreFileInputRef.current.value = '';
+      return;
+    }
+
+    setBackupLoading(true);
+    setBackupSuccess('');
+    setError('');
+
+    try {
+      const text = await file.text();
+      const json = JSON.parse(text);
+      await restoreFullBackup(json);
+      setBackupSuccess(`Website successfully restored from "${file.name}"! Saare products aur settings load ho gaye.`);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    } catch (err) {
+      setError('Restore failed: ' + err.message);
+    } finally {
+      setBackupLoading(false);
+      if (restoreFileInputRef.current) restoreFileInputRef.current.value = '';
+    }
+  };
+
+  const handleCloudRestore = async (snap) => {
+    const timeStr = new Date(snap.timestamp).toLocaleString();
+    if (!window.confirm(`Kya aap "${snap.label || 'Snapshot'}" (${timeStr}) se website restore karna chahte hain?`)) {
+      return;
+    }
+
+    setBackupLoading(true);
+    setBackupSuccess('');
+    setError('');
+
+    try {
+      await restoreFromCloudSnapshot(snap);
+      setBackupSuccess('Website successfully restored from Cloud snapshot!');
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    } catch (err) {
+      setError('Cloud restore failed: ' + err.message);
+    } finally {
+      setBackupLoading(false);
+    }
+  };
 
   const handleBroadcastUpdate = async (e) => {
     e.preventDefault();
@@ -390,6 +480,146 @@ export default function Settings() {
             </button>
           </div>
         </form>
+      </div>
+
+      {/* ───────────────────────────────────────────────────────────── */}
+      {/* 4. Complete Website Backup & Disaster Recovery                */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      <div className="bg-white border border-[#E8DDD0] shadow-sm rounded-sm p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#FAF6F0]">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <Database className="w-5 h-5 text-[#8D1B1C]" />
+              <h3 className="font-serif text-lg font-bold text-[#2D0B0C] uppercase tracking-wider">
+                Website Full Backup & Disaster Recovery
+              </h3>
+            </div>
+            <p className="font-sans text-[12px] text-[#5C534E] mt-1">
+              Save your entire store catalog, prices, images, homepage content, categories and settings. Restore anytime with 1 click if anything goes wrong.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 text-xs font-semibold self-start sm:self-auto">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <span>Zero Data Loss Protection</span>
+          </div>
+        </div>
+
+        {backupSuccess && (
+          <div className="flex items-center gap-2 text-emerald-800 bg-emerald-50 border border-emerald-200 px-4 py-3 text-[12px] rounded-sm">
+            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{backupSuccess}</span>
+          </div>
+        )}
+
+        {/* Action Controls */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Export / Download Snapshot */}
+          <div className="p-5 border border-[#D4A64A]/30 rounded-lg bg-[#FAF6F0]/40 flex flex-col justify-between space-y-4">
+            <div>
+              <div className="flex items-center gap-2 text-[#3E0F12] font-serif font-bold text-sm uppercase">
+                <Download className="w-4 h-4 text-[#8D1B1C]" />
+                <span>Create & Download New Backup</span>
+              </div>
+              <p className="text-[11px] text-gray-600 mt-2 leading-relaxed">
+                Generates a complete timestamped JSON snapshot of your current products, images, categories, and settings, and immediately saves a copy to your PC and the Cloud.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleCreateAndDownloadBackup}
+              disabled={backupLoading}
+              className="w-full flex items-center justify-center gap-2 bg-[#3E0F12] text-[#E6B747] text-[11px] font-bold tracking-widest uppercase px-5 py-3 hover:bg-[#2D0B0C] transition-all rounded-sm shadow-sm disabled:opacity-50"
+            >
+              <Download className="w-4 h-4" />
+              {backupLoading ? 'Creating Backup...' : 'Download Full Backup (.json)'}
+            </button>
+          </div>
+
+          {/* Import / Restore from File */}
+          <div className="p-5 border border-[#E8DDD0] rounded-lg bg-white flex flex-col justify-between space-y-4">
+            <div>
+              <div className="flex items-center gap-2 text-[#2D0B0C] font-serif font-bold text-sm uppercase">
+                <RotateCcw className="w-4 h-4 text-amber-600" />
+                <span>Restore From Backup File (.json)</span>
+              </div>
+              <p className="text-[11px] text-gray-600 mt-2 leading-relaxed">
+                Select any previously downloaded <code className="bg-gray-100 px-1 py-0.5 rounded text-[10px]">prabhukul_backup_*.json</code> file to restore your entire website state immediately.
+              </p>
+            </div>
+            <div>
+              <input
+                ref={restoreFileInputRef}
+                type="file"
+                accept=".json,application/json"
+                onChange={handleFileRestore}
+                disabled={backupLoading}
+                className="hidden"
+                id="restore-file-input"
+              />
+              <label
+                htmlFor="restore-file-input"
+                className={`w-full flex items-center justify-center gap-2 border-2 border-dashed border-[#8D1B1C]/40 bg-[#FAF6F0] text-[#8D1B1C] text-[11px] font-bold tracking-widest uppercase px-5 py-3 rounded-sm cursor-pointer hover:bg-[#8D1B1C]/5 transition-all ${
+                  backupLoading ? 'opacity-50 pointer-events-none' : ''
+                }`}
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Upload & Apply Backup File</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        {/* Cloud Snapshots List */}
+        <div className="pt-4 border-t border-[#FAF6F0] space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] uppercase tracking-wider text-[#5C534E] font-bold flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-amber-600" />
+              <span>Recent Cloud Snapshots (1-Click Restore)</span>
+            </span>
+            <button
+              type="button"
+              onClick={loadCloudBackupsList}
+              className="text-[10px] text-[#8D1B1C] hover:underline font-semibold"
+            >
+              Refresh Snapshots
+            </button>
+          </div>
+
+          {loadingBackups ? (
+            <p className="text-xs text-gray-400 py-2">Loading cloud snapshots...</p>
+          ) : cloudBackups.length === 0 ? (
+            <p className="text-xs text-gray-400 py-3 bg-[#FAF6F0] rounded p-3 text-center">
+              No cloud snapshots created yet. Click "Download Full Backup" above to create your first cloud recovery point.
+            </p>
+          ) : (
+            <div className="divide-y divide-gray-100 border border-[#E8DDD0] rounded-sm overflow-hidden bg-white">
+              {cloudBackups.map((snap) => (
+                <div key={snap.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF6F0]/50 transition-colors">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-xs text-[#2D0B0C]">{snap.label || 'Website Snapshot'}</span>
+                      <span className="text-[10px] bg-[#E8DDD0]/50 text-gray-600 px-2 py-0.5 rounded-full">
+                        {snap.products?.length || snap.itemCounts?.products || 0} products
+                      </span>
+                    </div>
+                    <p className="text-[10px] text-gray-400 mt-0.5">
+                      {new Date(snap.timestamp).toLocaleString()}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCloudRestore(snap)}
+                    disabled={backupLoading}
+                    className="self-start sm:self-auto flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider px-3.5 py-1.5 bg-amber-500/10 text-amber-900 border border-amber-300 rounded hover:bg-amber-500 hover:text-white transition-all disabled:opacity-50"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Apply This Backup</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
     </div>

@@ -1,693 +1,451 @@
-// Prabhukul Product Catalog with Accurate Cloudinary CDN Product Match
+// Prabhukul Product Catalog with Single Primary Image
 export const products = [
   {
     "isImageManuallyEdited": true,
-    "description": "Authentic hing goli.",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png",
     "id": 1,
-    "rating": 4.8,
-    "category": "Hing",
-    "title": "Premium Hing Goli (Pellets) 10 GM",
     "originalPrice": 20,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png",
-      "/assets/images/hing-goli/img-2.png",
-      "/assets/images/hing-goli/img-3.png",
-      "/assets/images/hing-goli/img-4.png",
-      "/assets/images/hing-goli/img-5.png",
-      "/assets/images/hing-goli/img-6.png",
-      "/assets/images/hing-goli/img-7.png",
-      "/assets/images/hing-goli/img-8.png",
-      "/assets/images/hing-goli/img-9.png",
-      "/assets/images/hing-goli/img-10.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png"
     ],
-    "price": 20
-  },
-  {
-    "title": "Premium Hing Goli (Pellets) 20 GM",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png",
-      "/assets/images/hing-goli/img-2.png",
-      "/assets/images/hing-goli/img-3.png",
-      "/assets/images/hing-goli/img-4.png",
-      "/assets/images/hing-goli/img-5.png",
-      "/assets/images/hing-goli/img-6.png",
-      "/assets/images/hing-goli/img-7.png",
-      "/assets/images/hing-goli/img-8.png",
-      "/assets/images/hing-goli/img-9.png",
-      "/assets/images/hing-goli/img-10.png"
-    ],
-    "category": "Hing",
-    "description": "Authentic hing goli.",
-    "id": 2,
-    "price": 35,
-    "originalPrice": 35,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png",
-    "rating": 4.8,
-    "isImageManuallyEdited": true
-  },
-  {
-    "id": 3,
-    "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png",
-      "/assets/images/hing-goli/img-2.png",
-      "/assets/images/hing-goli/img-3.png",
-      "/assets/images/hing-goli/img-4.png",
-      "/assets/images/hing-goli/img-5.png",
-      "/assets/images/hing-goli/img-6.png",
-      "/assets/images/hing-goli/img-7.png",
-      "/assets/images/hing-goli/img-8.png",
-      "/assets/images/hing-goli/img-9.png",
-      "/assets/images/hing-goli/img-10.png"
-    ],
-    "description": "Authentic hing goli.",
-    "isImageManuallyEdited": true,
-    "originalPrice": 85,
-    "title": "Premium Hing Goli (Pellets) 50 GM",
-    "rating": 4.8,
-    "price": 85
-  },
-  {
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png",
-    "originalPrice": 165,
-    "rating": 4.8,
-    "id": 4,
-    "title": "Premium Hing Goli (Pellets) 100 GM",
-    "isImageManuallyEdited": true,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png",
-      "/assets/images/hing-goli/img-2.png",
-      "/assets/images/hing-goli/img-3.png",
-      "/assets/images/hing-goli/img-4.png",
-      "/assets/images/hing-goli/img-5.png",
-      "/assets/images/hing-goli/img-6.png",
-      "/assets/images/hing-goli/img-7.png",
-      "/assets/images/hing-goli/img-8.png",
-      "/assets/images/hing-goli/img-9.png",
-      "/assets/images/hing-goli/img-10.png"
-    ],
-    "description": "Authentic hing goli.",
-    "price": 165,
-    "category": "Hing"
-  },
-  {
-    "description": "Local hing powder.",
-    "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png",
-    "originalPrice": 10,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png"
-    ],
-    "isImageManuallyEdited": true,
-    "title": "Local Hing (Granular / Powder) 5 GM",
-    "price": 10,
-    "id": 5,
-    "rating": 4.5
-  },
-  {
-    "id": 6,
-    "category": "Hing",
-    "title": "Local Hing (Granular / Powder) 10 GM",
-    "rating": 4.5,
-    "isImageManuallyEdited": true,
-    "description": "Local hing powder.",
     "price": 20,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png"
-    ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png",
-    "originalPrice": 20
-  },
-  {
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png"
-    ],
-    "price": 45,
+    "description": "Authentic hing goli.",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png",
     "category": "Hing",
-    "title": "Local Hing (Granular / Powder) 25 GM",
-    "id": 7,
-    "rating": 4.5,
-    "originalPrice": 45,
-    "isImageManuallyEdited": true,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png",
-    "description": "Local hing powder."
+    "rating": 4.8,
+    "title": "Premium Hing Goli (Pellets) 10 GM"
   },
   {
-    "id": 8,
-    "title": "Local Hing (Granular / Powder) 50 GM",
+    "description": "Authentic hing goli.",
+    "rating": 4.8,
+    "originalPrice": 35,
+    "price": 35,
+    "category": "Hing",
+    "id": 2,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png",
+    "isImageManuallyEdited": true,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png"
     ],
+    "title": "Premium Hing Goli (Pellets) 20 GM"
+  },
+  {
+    "isImageManuallyEdited": true,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png"
+    ],
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png",
+    "title": "Premium Hing Goli (Pellets) 50 GM",
+    "description": "Authentic hing goli.",
+    "id": 3,
     "originalPrice": 85,
     "category": "Hing",
     "price": 85,
-    "description": "Local hing powder.",
+    "rating": 4.8
+  },
+  {
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png",
+    "title": "Premium Hing Goli (Pellets) 100 GM",
+    "category": "Hing",
+    "id": 4,
+    "rating": 4.8,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png"
+    ],
     "isImageManuallyEdited": true,
+    "originalPrice": 165,
+    "description": "Authentic hing goli.",
+    "price": 165
+  },
+  {
     "rating": 4.5,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png"
+    "price": 10,
+    "id": 5,
+    "isImageManuallyEdited": true,
+    "originalPrice": 10,
+    "title": "Local Hing (Granular / Powder) 5 GM",
+    "category": "Hing",
+    "description": "Local hing powder.",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png"
+    ]
   },
   {
     "isImageManuallyEdited": true,
-    "originalPrice": 120,
+    "id": 6,
+    "title": "Local Hing (Granular / Powder) 10 GM",
+    "description": "Local hing powder.",
+    "rating": 4.5,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
-      "/assets/images/hing-download4/select/img-2.png",
-      "/assets/images/hing-download4/select/img-3.png",
-      "/assets/images/hing-download4/select/img-4.png",
-      "/assets/images/hing-download4/select/img-5.png",
-      "/assets/images/hing-download4/select/img-6.png",
-      "/assets/images/hing-download4/select/img-7.png",
-      "/assets/images/hing-download4/select/img-8.png",
-      "/assets/images/hing-download4/select/img-9.png",
-      "/assets/images/hing-download4/select/img-10.png",
-      "/assets/images/hing-download4/select/img-11.png",
-      "/assets/images/hing-download4/select/img-12.png",
-      "/assets/images/hing-download4/select/img-13.png",
-      "/assets/images/hing-download4/select/img-14.png",
-      "/assets/images/hing-download4/select/img-15.png",
-      "/assets/images/hing-download4/select/img-16.png",
-      "/assets/images/hing-download4/select/img-17.png",
-      "/assets/images/hing-download4/select/img-18.png",
-      "/assets/images/hing-download4/select/img-19.png",
-      "/assets/images/hing-download4/select/img-20.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png"
     ],
+    "price": 20,
+    "category": "Hing",
+    "originalPrice": 20
+  },
+  {
+    "title": "Local Hing (Granular / Powder) 25 GM",
+    "isImageManuallyEdited": true,
+    "id": 7,
+    "rating": 4.5,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png",
+    "category": "Hing",
+    "description": "Local hing powder.",
+    "originalPrice": 45,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png"
+    ],
+    "price": 45
+  },
+  {
+    "originalPrice": 85,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png"
+    ],
+    "price": 85,
+    "id": 8,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png",
+    "rating": 4.5,
+    "description": "Local hing powder.",
+    "title": "Local Hing (Granular / Powder) 50 GM",
+    "isImageManuallyEdited": true,
+    "category": "Hing"
+  },
+  {
+    "price": 120,
+    "rating": 4.9,
+    "id": 9,
+    "originalPrice": 120,
+    "isImageManuallyEdited": true,
     "title": "Select Hing (Granular / Powder) 25 GM",
     "category": "Hing",
-    "id": 9,
-    "price": 120,
     "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
-    "rating": 4.9,
-    "description": "Select premium hing."
-  },
-  {
     "description": "Select premium hing.",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
-      "/assets/images/hing-download4/select/img-2.png",
-      "/assets/images/hing-download4/select/img-3.png",
-      "/assets/images/hing-download4/select/img-4.png",
-      "/assets/images/hing-download4/select/img-5.png",
-      "/assets/images/hing-download4/select/img-6.png",
-      "/assets/images/hing-download4/select/img-7.png",
-      "/assets/images/hing-download4/select/img-8.png",
-      "/assets/images/hing-download4/select/img-9.png",
-      "/assets/images/hing-download4/select/img-10.png",
-      "/assets/images/hing-download4/select/img-11.png",
-      "/assets/images/hing-download4/select/img-12.png",
-      "/assets/images/hing-download4/select/img-13.png",
-      "/assets/images/hing-download4/select/img-14.png",
-      "/assets/images/hing-download4/select/img-15.png",
-      "/assets/images/hing-download4/select/img-16.png",
-      "/assets/images/hing-download4/select/img-17.png",
-      "/assets/images/hing-download4/select/img-18.png",
-      "/assets/images/hing-download4/select/img-19.png",
-      "/assets/images/hing-download4/select/img-20.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png"
+    ]
+  },
+  {
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png"
     ],
-    "isImageManuallyEdited": true,
     "id": 10,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
-    "price": 230,
-    "category": "Hing",
     "title": "Select Hing (Granular / Powder) 50 GM",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
+    "category": "Hing",
+    "isImageManuallyEdited": true,
+    "price": 230,
+    "description": "Select premium hing.",
     "rating": 4.9,
     "originalPrice": 230
   },
   {
-    "isImageManuallyEdited": true,
-    "price": 430,
-    "rating": 4.9,
-    "title": "Select Hing (Granular / Powder) 100 GM",
-    "id": 11,
     "description": "Select premium hing.",
+    "title": "Select Hing (Granular / Powder) 100 GM",
+    "rating": 4.9,
     "category": "Hing",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
+    "price": 430,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
-      "/assets/images/hing-download4/select/img-2.png",
-      "/assets/images/hing-download4/select/img-3.png",
-      "/assets/images/hing-download4/select/img-4.png",
-      "/assets/images/hing-download4/select/img-5.png",
-      "/assets/images/hing-download4/select/img-6.png",
-      "/assets/images/hing-download4/select/img-7.png",
-      "/assets/images/hing-download4/select/img-8.png",
-      "/assets/images/hing-download4/select/img-9.png",
-      "/assets/images/hing-download4/select/img-10.png",
-      "/assets/images/hing-download4/select/img-11.png",
-      "/assets/images/hing-download4/select/img-12.png",
-      "/assets/images/hing-download4/select/img-13.png",
-      "/assets/images/hing-download4/select/img-14.png",
-      "/assets/images/hing-download4/select/img-15.png",
-      "/assets/images/hing-download4/select/img-16.png",
-      "/assets/images/hing-download4/select/img-17.png",
-      "/assets/images/hing-download4/select/img-18.png",
-      "/assets/images/hing-download4/select/img-19.png",
-      "/assets/images/hing-download4/select/img-20.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png"
     ],
+    "isImageManuallyEdited": true,
     "originalPrice": 430,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png"
+    "id": 11
   },
   {
-    "price": 35,
+    "originalPrice": 35,
     "description": "Compound hing powder.",
+    "category": "Hing",
+    "isImageManuallyEdited": true,
+    "price": 35,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png"
+    ],
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png",
     "rating": 4.7,
     "title": "Compound Hing Powder 10 GM",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png",
-      "/assets/images/hing-special-jar/img-2.png",
-      "/assets/images/hing-special-jar/img-3.png",
-      "/assets/images/hing-special-jar/img-4.png",
-      "/assets/images/hing-special-jar/img-5.png",
-      "/assets/images/hing-special-jar/img-6.png",
-      "/assets/images/hing-special-jar/img-7.png",
-      "/assets/images/hing-special-jar/img-8.png",
-      "/assets/images/hing-special-jar/img-9.png",
-      "/assets/images/hing-special-jar/img-10.png",
-      "/assets/images/hing-special-jar/img-11.png",
-      "/assets/images/hing-special-jar/img-12.png",
-      "/assets/images/hing-special-jar/img-13.png",
-      "/assets/images/hing-special-jar/img-14.png",
-      "/assets/images/hing-special-jar/img-15.png",
-      "/assets/images/hing-special-jar/img-16.png",
-      "/assets/images/hing-special-jar/img-17.png",
-      "/assets/images/hing-special-jar/img-18.png",
-      "/assets/images/hing-special-jar/img-19.png",
-      "/assets/images/hing-special-jar/img-20.png",
-      "/assets/images/hing-special-jar/img-21.png",
-      "/assets/images/hing-special-jar/img-22.png"
-    ],
-    "isImageManuallyEdited": true,
-    "id": 12,
-    "originalPrice": 35,
-    "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png"
+    "id": 12
   },
   {
-    "price": 85,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png",
-      "/assets/images/hing-special-jar/img-2.png",
-      "/assets/images/hing-special-jar/img-3.png",
-      "/assets/images/hing-special-jar/img-4.png",
-      "/assets/images/hing-special-jar/img-5.png",
-      "/assets/images/hing-special-jar/img-6.png",
-      "/assets/images/hing-special-jar/img-7.png",
-      "/assets/images/hing-special-jar/img-8.png",
-      "/assets/images/hing-special-jar/img-9.png",
-      "/assets/images/hing-special-jar/img-10.png",
-      "/assets/images/hing-special-jar/img-11.png",
-      "/assets/images/hing-special-jar/img-12.png",
-      "/assets/images/hing-special-jar/img-13.png",
-      "/assets/images/hing-special-jar/img-14.png",
-      "/assets/images/hing-special-jar/img-15.png",
-      "/assets/images/hing-special-jar/img-16.png",
-      "/assets/images/hing-special-jar/img-17.png",
-      "/assets/images/hing-special-jar/img-18.png",
-      "/assets/images/hing-special-jar/img-19.png",
-      "/assets/images/hing-special-jar/img-20.png",
-      "/assets/images/hing-special-jar/img-21.png",
-      "/assets/images/hing-special-jar/img-22.png"
-    ],
-    "category": "Hing",
-    "description": "Compound hing powder.",
-    "title": "Compound Hing Powder 25 GM",
     "rating": 4.7,
-    "id": 13,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png",
+    "price": 85,
     "originalPrice": 85,
-    "isImageManuallyEdited": true
-  },
-  {
+    "id": 13,
     "isImageManuallyEdited": true,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png",
-    "description": "Super compound hing.",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png"
-    ],
-    "title": "Super Compound Hing Powder 10 GM",
-    "price": 72,
-    "rating": 4.9,
+    "title": "Compound Hing Powder 25 GM",
+    "description": "Compound hing powder.",
     "category": "Hing",
-    "originalPrice": 72,
-    "id": 14
-  },
-  {
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png",
-      "/assets/images/hing-special-jar/img-2.png",
-      "/assets/images/hing-special-jar/img-3.png",
-      "/assets/images/hing-special-jar/img-4.png",
-      "/assets/images/hing-special-jar/img-5.png",
-      "/assets/images/hing-special-jar/img-6.png",
-      "/assets/images/hing-special-jar/img-7.png",
-      "/assets/images/hing-special-jar/img-8.png",
-      "/assets/images/hing-special-jar/img-9.png",
-      "/assets/images/hing-special-jar/img-10.png",
-      "/assets/images/hing-special-jar/img-11.png",
-      "/assets/images/hing-special-jar/img-12.png",
-      "/assets/images/hing-special-jar/img-13.png",
-      "/assets/images/hing-special-jar/img-14.png",
-      "/assets/images/hing-special-jar/img-15.png",
-      "/assets/images/hing-special-jar/img-16.png",
-      "/assets/images/hing-special-jar/img-17.png",
-      "/assets/images/hing-special-jar/img-18.png",
-      "/assets/images/hing-special-jar/img-19.png",
-      "/assets/images/hing-special-jar/img-20.png",
-      "/assets/images/hing-special-jar/img-21.png",
-      "/assets/images/hing-special-jar/img-22.png"
-    ],
-    "title": "Special Compound Hing Powder 10 GM",
-    "id": 15,
-    "price": 152,
-    "originalPrice": 152,
-    "category": "Hing",
-    "description": "Special compound hing.",
-    "rating": 5,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png",
-    "isImageManuallyEdited": true
-  },
-  {
-    "id": 16,
-    "title": "Special Compound Hing Powder 25 GM",
-    "rating": 5,
-    "isImageManuallyEdited": true,
-    "description": "Special compound hing.",
-    "price": 370,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png",
-      "/assets/images/hing-special-jar/img-2.png",
-      "/assets/images/hing-special-jar/img-3.png",
-      "/assets/images/hing-special-jar/img-4.png",
-      "/assets/images/hing-special-jar/img-5.png",
-      "/assets/images/hing-special-jar/img-6.png",
-      "/assets/images/hing-special-jar/img-7.png",
-      "/assets/images/hing-special-jar/img-8.png",
-      "/assets/images/hing-special-jar/img-9.png",
-      "/assets/images/hing-special-jar/img-10.png",
-      "/assets/images/hing-special-jar/img-11.png",
-      "/assets/images/hing-special-jar/img-12.png",
-      "/assets/images/hing-special-jar/img-13.png",
-      "/assets/images/hing-special-jar/img-14.png",
-      "/assets/images/hing-special-jar/img-15.png",
-      "/assets/images/hing-special-jar/img-16.png",
-      "/assets/images/hing-special-jar/img-17.png",
-      "/assets/images/hing-special-jar/img-18.png",
-      "/assets/images/hing-special-jar/img-19.png",
-      "/assets/images/hing-special-jar/img-20.png",
-      "/assets/images/hing-special-jar/img-21.png",
-      "/assets/images/hing-special-jar/img-22.png"
-    ],
-    "category": "Hing",
-    "originalPrice": 370
-  },
-  {
-    "rating": 5,
-    "originalPrice": 40,
-    "price": 40,
-    "id": 17,
-    "title": "Pure Hing Dana 1 GM",
-    "isImageManuallyEdited": false,
-    "description": "Pure hing dana crystals.",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png",
-      "/assets/images/hing-dana/img-2.png",
-      "/assets/images/hing-dana/img-3.png",
-      "/assets/images/hing-dana/img-4.png",
-      "/assets/images/hing-dana/img-5.png",
-      "/assets/images/hing-dana/img-6.png",
-      "/assets/images/hing-dana/img-7.png",
-      "/assets/images/hing-dana/img-8.png",
-      "/assets/images/hing-dana/img-9.png",
-      "/assets/images/hing-dana/img-10.png",
-      "/assets/images/hing-dana/img-11.png",
-      "/assets/images/hing-dana/img-12.png"
-    ],
-    "image": "/assets/images/hing-dana/img-1.png",
-    "category": "Hing Dana"
-  },
-  {
-    "id": 18,
-    "originalPrice": 80,
-    "isImageManuallyEdited": false,
-    "description": "Pure hing dana crystals.",
-    "category": "Hing Dana",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png",
-      "/assets/images/hing-dana/img-2.png",
-      "/assets/images/hing-dana/img-3.png",
-      "/assets/images/hing-dana/img-4.png",
-      "/assets/images/hing-dana/img-5.png",
-      "/assets/images/hing-dana/img-6.png",
-      "/assets/images/hing-dana/img-7.png",
-      "/assets/images/hing-dana/img-8.png",
-      "/assets/images/hing-dana/img-9.png",
-      "/assets/images/hing-dana/img-10.png",
-      "/assets/images/hing-dana/img-11.png",
-      "/assets/images/hing-dana/img-12.png"
-    ],
-    "image": "/assets/images/hing-dana/img-1.png",
-    "price": 80,
-    "title": "Pure Hing Dana 2 GM",
-    "rating": 5
-  },
-  {
-    "category": "Hing Dana",
-    "originalPrice": 200,
-    "description": "Pure hing dana crystals.",
-    "id": 19,
-    "isImageManuallyEdited": false,
-    "rating": 5,
-    "image": "/assets/images/hing-dana/img-1.png",
-    "price": 200,
-    "title": "Pure Hing Dana 5 GM",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png",
-      "/assets/images/hing-dana/img-2.png",
-      "/assets/images/hing-dana/img-3.png",
-      "/assets/images/hing-dana/img-4.png",
-      "/assets/images/hing-dana/img-5.png",
-      "/assets/images/hing-dana/img-6.png",
-      "/assets/images/hing-dana/img-7.png",
-      "/assets/images/hing-dana/img-8.png",
-      "/assets/images/hing-dana/img-9.png",
-      "/assets/images/hing-dana/img-10.png",
-      "/assets/images/hing-dana/img-11.png",
-      "/assets/images/hing-dana/img-12.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png"
     ]
   },
   {
-    "price": 400,
-    "rating": 5,
-    "category": "Hing Dana",
-    "originalPrice": 400,
-    "title": "Pure Hing Dana 10 GM",
-    "id": 20,
-    "description": "Pure hing dana crystals.",
+    "price": 72,
+    "originalPrice": 72,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png",
-      "/assets/images/hing-dana/img-2.png",
-      "/assets/images/hing-dana/img-3.png",
-      "/assets/images/hing-dana/img-4.png",
-      "/assets/images/hing-dana/img-5.png",
-      "/assets/images/hing-dana/img-6.png",
-      "/assets/images/hing-dana/img-7.png",
-      "/assets/images/hing-dana/img-8.png",
-      "/assets/images/hing-dana/img-9.png",
-      "/assets/images/hing-dana/img-10.png",
-      "/assets/images/hing-dana/img-11.png",
-      "/assets/images/hing-dana/img-12.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png"
     ],
-    "isImageManuallyEdited": false,
-    "image": "/assets/images/hing-dana/img-1.png"
+    "rating": 4.9,
+    "category": "Hing",
+    "title": "Super Compound Hing Powder 10 GM",
+    "id": 14,
+    "description": "Super compound hing.",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png",
+    "isImageManuallyEdited": true
   },
   {
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png",
-      "/assets/images/digestives-download6/amlaCandy/img-2.png",
-      "/assets/images/digestives-download6/amlaCandy/img-3.png"
-    ],
-    "price": 100,
-    "category": "Digestive",
-    "id": 21,
     "isImageManuallyEdited": true,
+    "rating": 5,
+    "price": 152,
+    "description": "Special compound hing.",
+    "title": "Special Compound Hing Powder 10 GM",
+    "id": 15,
+    "category": "Hing",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png",
+    "originalPrice": 152,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png"
+    ]
+  },
+  {
+    "rating": 5,
+    "category": "Hing",
+    "price": 370,
+    "originalPrice": 370,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png"
+    ],
+    "isImageManuallyEdited": true,
+    "id": 16,
+    "description": "Special compound hing.",
+    "title": "Special Compound Hing Powder 25 GM"
+  },
+  {
+    "originalPrice": 40,
+    "id": 17,
+    "category": "Hing Dana",
+    "images": [
+      "/assets/images/hing-dana/img-1.png"
+    ],
+    "price": 40,
+    "image": "/assets/images/hing-dana/img-1.png",
+    "rating": 5,
+    "description": "Pure hing dana crystals.",
+    "isImageManuallyEdited": false,
+    "title": "Pure Hing Dana 1 GM"
+  },
+  {
+    "rating": 5,
+    "price": 80,
+    "category": "Hing Dana",
+    "originalPrice": 80,
+    "id": 18,
+    "image": "/assets/images/hing-dana/img-1.png",
+    "description": "Pure hing dana crystals.",
+    "title": "Pure Hing Dana 2 GM",
+    "images": [
+      "/assets/images/hing-dana/img-1.png"
+    ],
+    "isImageManuallyEdited": false
+  },
+  {
+    "price": 200,
+    "rating": 5,
+    "isImageManuallyEdited": false,
+    "title": "Pure Hing Dana 5 GM",
+    "id": 19,
+    "category": "Hing Dana",
+    "description": "Pure hing dana crystals.",
+    "originalPrice": 200,
+    "image": "/assets/images/hing-dana/img-1.png",
+    "images": [
+      "/assets/images/hing-dana/img-1.png"
+    ]
+  },
+  {
+    "originalPrice": 400,
+    "image": "/assets/images/hing-dana/img-1.png",
+    "title": "Pure Hing Dana 10 GM",
+    "id": 20,
+    "isImageManuallyEdited": false,
+    "rating": 5,
+    "category": "Hing Dana",
+    "images": [
+      "/assets/images/hing-dana/img-1.png"
+    ],
+    "description": "Pure hing dana crystals.",
+    "price": 400
+  },
+  {
+    "originalPrice": 100,
+    "price": 100,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png"
+    ],
+    "category": "Digestive",
     "rating": 4.6,
     "title": "Amla Candy 100 GM",
-    "originalPrice": 100,
+    "isImageManuallyEdited": true,
+    "id": 21,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png",
     "description": "Healthy and tasty amla candy."
   },
   {
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png"
+    ],
     "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png",
-    "isImageManuallyEdited": true,
-    "category": "Digestive",
-    "originalPrice": 100,
-    "rating": 4.7,
-    "id": 22,
     "title": "Masala Aam Papad 100 GM",
     "description": "Tangy masala aam papad.",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png",
-      "/assets/images/digestives-download5/aamPapad/img-2.png",
-      "/assets/images/digestives-download5/aamPapad/img-3.png",
-      "/assets/images/digestives-download5/aamPapad/img-4.png",
-      "/assets/images/digestives-download5/aamPapad/img-5.png",
-      "/assets/images/digestives-download5/aamPapad/img-6.png"
-    ],
-    "price": 100
+    "isImageManuallyEdited": true,
+    "id": 22,
+    "price": 100,
+    "originalPrice": 100,
+    "category": "Digestive",
+    "rating": 4.7
   },
   {
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
     "isImageManuallyEdited": true,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
-      "/assets/images/digestives-download5/hingPeda/img-2.png",
-      "/assets/images/digestives-download5/hingPeda/img-3.png",
-      "/assets/images/digestives-download5/hingPeda/img-4.png",
-      "/assets/images/digestives-download5/hingPeda/img-5.png",
-      "/assets/images/digestives-download5/hingPeda/img-6.png"
-    ],
-    "id": 23,
-    "title": "Premium Hing Peda 100 GM",
-    "description": "Digestive hing peda.",
     "originalPrice": 100,
+    "id": 23,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 100,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 100 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ]
+  },
+  {
     "price": 100,
     "category": "Digestive",
+    "rating": 4.7,
+    "isImageManuallyEdited": true,
+    "description": "Refreshing pudina wati.",
+    "title": "Special Pudina Wati 100 GM",
+    "id": 24,
+    "originalPrice": 100,
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png"
+    ],
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png"
+  },
+  {
+    "title": "Special Candy 100 GM",
+    "rating": 4.5,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png",
+    "originalPrice": 100,
+    "category": "Digestive",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png"
+    ],
+    "price": 100,
+    "id": 25,
+    "isImageManuallyEdited": true,
+    "description": "Special assorted candy."
+  },
+  {
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png"
+    ],
+    "category": "Digestive",
+    "title": "Special Pathar Hajam Churan 100 GM",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png",
+    "isImageManuallyEdited": true,
+    "originalPrice": 200,
+    "price": 200,
+    "rating": 4.9,
+    "id": 26,
+    "description": "Digestive churan for quick relief."
+  },
+  {
+    "originalPrice": 100,
+    "title": "Premium Anardana 100 GM",
+    "rating": 4.8,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png",
+    "id": 27,
+    "price": 100,
+    "description": "Tangy premium anardana.",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png"
+    ],
+    "category": "Digestive",
+    "isImageManuallyEdited": true
+  },
+  {
+    "id": 28,
+    "title": "Mouth Freshner 100 GM",
+    "images": [
+      "/assets/images/uploaded-digestives.jpg"
+    ],
+    "originalPrice": 100,
+    "description": "Refreshing mouth freshener.",
+    "image": "/assets/images/uploaded-digestives.jpg",
+    "isImageManuallyEdited": false,
+    "category": "Digestive",
+    "price": 100,
+    "rating": 4.6
+  },
+  {
+    "images": [
+      "/assets/images/uploaded-digestives.jpg"
+    ],
+    "image": "/assets/images/uploaded-digestives.jpg",
+    "title": "Jeera Wati 100 GM",
+    "category": "Digestive",
+    "description": "Digestive jeera wati.",
+    "isImageManuallyEdited": false,
+    "price": 100,
+    "id": 29,
+    "originalPrice": 100,
+    "rating": 4.7
+  },
+  {
+    "originalPrice": 100,
+    "title": "Shodhit Harad 100 GM",
+    "images": [
+      "/assets/images/uploaded-digestives.jpg"
+    ],
+    "id": 30,
+    "image": "/assets/images/uploaded-digestives.jpg",
+    "isImageManuallyEdited": false,
+    "category": "Digestive",
+    "description": "Healthy shodhit harad.",
+    "price": 100,
     "rating": 4.8
   },
   {
     "isImageManuallyEdited": true,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png",
-    "rating": 4.7,
-    "originalPrice": 100,
-    "price": 100,
-    "id": 24,
-    "category": "Digestive",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png",
-      "/assets/images/digestives-download5/pudinaWati/img-2.png",
-      "/assets/images/digestives-download5/pudinaWati/img-3.png",
-      "/assets/images/digestives-download5/pudinaWati/img-4.png"
-    ],
-    "title": "Special Pudina Wati 100 GM",
-    "description": "Refreshing pudina wati."
-  },
-  {
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png",
-    "id": 25,
-    "rating": 4.5,
-    "category": "Digestive",
-    "title": "Special Candy 100 GM",
-    "description": "Special assorted candy.",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png",
-      "/assets/images/digestives-download5/candy/img-2.png",
-      "/assets/images/digestives-download5/candy/img-3.png"
-    ],
-    "originalPrice": 100,
-    "price": 100,
-    "isImageManuallyEdited": true
-  },
-  {
-    "id": 26,
-    "rating": 4.9,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png",
-    "category": "Digestive",
-    "price": 200,
-    "description": "Digestive churan for quick relief.",
-    "originalPrice": 200,
-    "title": "Special Pathar Hajam Churan 100 GM",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png",
-      "/assets/images/digestives-download5/patharHajam/img-2.png",
-      "/assets/images/digestives-download5/patharHajam/img-3.png",
-      "/assets/images/digestives-download5/patharHajam/img-4.png"
-    ],
-    "isImageManuallyEdited": true
-  },
-  {
-    "title": "Premium Anardana 100 GM",
-    "category": "Digestive",
-    "description": "Tangy premium anardana.",
     "rating": 4.8,
-    "id": 27,
-    "price": 100,
-    "originalPrice": 100,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png",
-      "/assets/images/digestives-download5/anardana/img-2.png",
-      "/assets/images/digestives-download5/anardana/img-3.png",
-      "/assets/images/digestives-download5/anardana/img-4.png",
-      "/assets/images/digestives-download5/anardana/img-5.png"
-    ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png",
-    "isImageManuallyEdited": true
-  },
-  {
-    "image": "/assets/images/uploaded-digestives.jpg",
-    "id": 28,
-    "title": "Mouth Freshner 100 GM",
-    "originalPrice": 100,
-    "description": "Refreshing mouth freshener.",
-    "rating": 4.6,
-    "category": "Digestive",
-    "price": 100,
-    "isImageManuallyEdited": false
-  },
-  {
-    "price": 100,
-    "originalPrice": 100,
-    "category": "Digestive",
-    "id": 29,
-    "title": "Jeera Wati 100 GM",
-    "rating": 4.7,
-    "image": "/assets/images/uploaded-digestives.jpg",
-    "description": "Digestive jeera wati.",
-    "isImageManuallyEdited": false
-  },
-  {
-    "image": "/assets/images/uploaded-digestives.jpg",
-    "title": "Shodhit Harad 100 GM",
-    "category": "Digestive",
-    "originalPrice": 100,
-    "description": "Healthy shodhit harad.",
-    "id": 30,
-    "rating": 4.8,
-    "price": 100,
-    "isImageManuallyEdited": false
-  },
-  {
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052437/prabhukul/product_images/24.png",
-      "/assets/images/tea-premium-2.png",
-      "/assets/images/tea-premium-3.png"
-    ],
-    "title": "Premium Tea 250 GM",
     "id": 31,
     "description": "Premium quality tea leaves.",
     "price": 110,
-    "category": "Tea",
-    "rating": 4.8,
     "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052437/prabhukul/product_images/24.png",
-    "originalPrice": 110,
-    "isImageManuallyEdited": true
+    "category": "Tea",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052437/prabhukul/product_images/24.png"
+    ],
+    "title": "Premium Tea 250 GM",
+    "originalPrice": 110
   },
   {
-    "category": "Tea",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png",
     "description": "Premium Diamond tea leaves.",
-    "id": 32,
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png",
-      "/assets/images/tea-diamond-1.png",
-      "/assets/images/tea-diamond-2.png",
-      "/assets/images/tea-diamond-3.png",
-      "/assets/images/tea-diamond-5.png"
-    ],
-    "originalPrice": 120,
-    "price": 120,
     "rating": 4.9,
+    "id": 32,
+    "price": 120,
+    "originalPrice": 120,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png",
     "title": "Diamond Tea 250 GM",
+    "category": "Tea",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png"
+    ],
     "isImageManuallyEdited": true
   }
 ];

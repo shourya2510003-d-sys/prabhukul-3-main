@@ -250,18 +250,20 @@ export default function Product() {
                 />
               </div>
               
-              {/* Thumbnails */}
-              <div className="flex gap-4 overflow-x-auto pb-2">
-                {productImages.map((imgUrl, index) => (
-                  <div 
-                    key={index} 
-                    onClick={() => { setActiveImageIndex(index); setImageError(false); }}
-                    className={`w-20 h-20 md:w-24 md:h-24 border shrink-0 ${index === activeImageIndex ? 'border-[#8D1B1C]/40 ring-1 ring-[#8D1B1C]/10' : 'border-black/[0.04] opacity-70'} bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-all`}
-                  >
-                    <img loading="lazy" decoding="async" src={imgUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt={`Thumbnail ${index + 1}`} className="max-h-full object-contain" />
-                  </div>
-                ))}
-              </div>
+              {/* Thumbnails (only shown if more than 1 image is configured) */}
+              {productImages.length > 1 && (
+                <div className="flex gap-4 overflow-x-auto pb-2">
+                  {productImages.map((imgUrl, index) => (
+                    <div 
+                      key={index} 
+                      onClick={() => { setActiveImageIndex(index); setImageError(false); }}
+                      className={`w-20 h-20 md:w-24 md:h-24 border shrink-0 ${index === activeImageIndex ? 'border-[#8D1B1C]/40 ring-1 ring-[#8D1B1C]/10' : 'border-black/[0.04] opacity-70'} bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] p-2 flex items-center justify-center cursor-pointer hover:opacity-100 transition-all`}
+                    >
+                      <img loading="lazy" decoding="async" src={imgUrl} onError={(e) => { e.target.src = '/images/gallery/logo.png' }} alt={`Thumbnail ${index + 1}`} className="max-h-full object-contain" />
+                    </div>
+                  ))}
+                </div>
+              )}
               <p className="text-xs text-gray-400 mt-4 text-center italic">Disclaimer: The image is for representation purposes only. The packaging you receive might vary.</p>
             </div>
           </div>

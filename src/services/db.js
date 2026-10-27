@@ -3,11 +3,12 @@ import { products as initialProducts } from '../data/catalog';
 import * as initialHomeData from '../data/homeData';
 import { galleryMedia } from '../data/galleryData';
 
-const STORAGE_KEYS = {
+export const STORAGE_KEYS = {
   PRODUCTS: 'pk_products_v2',
   HOMEPAGE: 'pk_homepage',
   MEDIA: 'pk_media_v2',
-  AUTH: 'pk_auth_session'
+  AUTH: 'pk_auth_session',
+  CATEGORIES: 'pk_categories'
 };
 
 
@@ -211,7 +212,7 @@ function getFromStorage(key) {
   return JSON.parse(localStorage.getItem(key));
 }
 
-function saveToStorage(key, data) {
+export function saveToStorage(key, data) {
   try {
     localStorage.setItem(key, JSON.stringify(data));
   } catch (storageErr) {
@@ -244,16 +245,23 @@ export function getProducts() {
 
 export function saveProduct(product) {
   const items = getProducts();
+  const visibleVal = product.visible !== undefined ? Boolean(product.visible) : true;
+  const productPayload = {
+    ...product,
+    visible: visibleVal,
+    price: Number(product.price)
+  };
+
   if (product.id) {
     // Edit existing
     const idx = items.findIndex((p) => p.id === Number(product.id));
     if (idx !== -1) {
-      items[idx] = { ...items[idx], ...product, id: Number(product.id), price: Number(product.price) };
+      items[idx] = { ...items[idx], ...productPayload, id: Number(product.id) };
     }
   } else {
     // Add new
     const newId = items.length > 0 ? Math.max(...items.map(p => p.id)) + 1 : 1;
-    items.push({ ...product, id: newId, price: Number(product.price) });
+    items.push({ ...productPayload, id: newId });
   }
   saveToStorage(STORAGE_KEYS.PRODUCTS, items);
   return items;
