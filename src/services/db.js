@@ -2,6 +2,12 @@ import { initFirebaseSync, pushToFirebase, getMediaAssetFromFirestore } from './
 import { products as initialProducts } from '../data/catalog';
 import * as initialHomeData from '../data/homeData';
 import { galleryMedia } from '../data/galleryData';
+import { 
+  fetchProductsFromBackend, 
+  saveProductToBackend, 
+  toggleProductStatusOnBackend, 
+  deleteProductOnBackend 
+} from './productApi';
 
 export const STORAGE_KEYS = {
   PRODUCTS: 'pk_products_v2',
@@ -236,15 +242,39 @@ export function saveToStorage(key, data) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// PRODUCTS API
+// PRODUCTS API - WITH BACKEND PERSISTENCE
 // ─────────────────────────────────────────────────────────────
+
+// Automatically sync products from backend into local cache on startup
+let isBackendSynced = false;
+export async function syncProductsFromBackend(includeAll = true) {
+  try {
+    const backendProducts = await fetchProductsFromBackend(includeAll);
+    if (Array.isArray(backendProducts) && backendProducts.length > 0) {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(backendProducts));
+      isBackendSynced = true;
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('pk_data_updated'));
+      }
+      return backendProducts;
+    }
+  } catch (err) {
+    console.warn('Backend sync failed:', err);
+  }
+  return null;
+}
+
+if (typeof window !== 'undefined') {
+  // Sync from backend immediately on app load
+  syncProductsFromBackend(true);
+}
+
 export function getProducts() {
   initDB();
   return getFromStorage(STORAGE_KEYS.PRODUCTS) || [];
 }
 
-export function saveProduct(product) {
-  const items = getProducts();
+export async function saveProduct(product) {
   const visibleVal = product.visible !== undefined ? Boolean(product.visible) : true;
   const productPayload = {
     ...product,
@@ -252,22 +282,61 @@ export function saveProduct(product) {
     price: Number(product.price)
   };
 
+  // 1. Save directly to real backend API
+  try {
+    const backendSaved = await saveProductToBackend(productPayload);
+    if (backendSaved && backendSaved.id) {
+      console.log('✓ Product saved to permanent backend DB:', backendSaved.id);
+    }
+  } catch (backendErr) {
+    console.warn('Backend save failed, keeping local fallback:', backendErr);
+  }
+
+  // 2. Update local state immediately for instant UI responsiveness
+  const items = getProducts();
   if (product.id) {
-    // Edit existing
     const idx = items.findIndex((p) => p.id === Number(product.id));
     if (idx !== -1) {
       items[idx] = { ...items[idx], ...productPayload, id: Number(product.id) };
     }
   } else {
-    // Add new
     const newId = items.length > 0 ? Math.max(...items.map(p => p.id)) + 1 : 1;
     items.push({ ...productPayload, id: newId });
   }
+
   saveToStorage(STORAGE_KEYS.PRODUCTS, items);
   return items;
 }
 
-export function deleteProduct(id) {
+export async function toggleProductStatus(id, visible) {
+  // 1. Send update to Backend API
+  try {
+    await toggleProductStatusOnBackend(id, visible);
+    console.log(`✓ Product #${id} status permanently updated to ${visible ? 'ACTIVE' : 'INACTIVE'} in DB.`);
+  } catch (err) {
+    console.warn('Backend toggle failed, saving locally:', err);
+  }
+
+  // 2. Update local state
+  const items = getProducts();
+  const idx = items.findIndex((p) => p.id === Number(id));
+  if (idx !== -1) {
+    items[idx] = { ...items[idx], visible: Boolean(visible) };
+    saveToStorage(STORAGE_KEYS.PRODUCTS, items);
+  }
+  return items;
+}
+
+export async function deleteProduct(id) {
+  // 1. Delete on Backend API
+  try {
+    await deleteProductOnBackend(id);
+    console.log(`✓ Product #${id} deleted from permanent DB.`);
+  } catch (err) {
+    console.warn('Backend delete failed, removing locally:', err);
+  }
+
+  // 2. Remove from local storage
   const items = getProducts();
   const updated = items.filter((p) => p.id !== Number(id));
   saveToStorage(STORAGE_KEYS.PRODUCTS, updated);

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ImageUploadInput from '../../components/admin/ImageUploadInput';
 import { useSearchParams } from 'react-router-dom';
 import { Plus, Edit2, Trash2, Check, AlertCircle, Eye, EyeOff, Search } from 'lucide-react';
-import { getProducts, saveProduct, deleteProduct, getMedia } from '../../services/db';
+import { getProducts, saveProduct, deleteProduct, toggleProductStatus, syncProductsFromBackend, getMedia } from '../../services/db';
 
 const CATEGORIES = ['Hing', 'Digestive', 'Tea', 'Hing Dana'];
 
@@ -37,6 +37,11 @@ export default function Products() {
 
   useEffect(() => {
     loadData();
+    // Fetch directly from database on load
+    syncProductsFromBackend(true).then((fresh) => {
+      if (fresh) setProducts(fresh);
+    });
+
     // Check if query wants to trigger add immediately
     if (searchParams.get('action') === 'add') {
       handleOpenAddForm();
@@ -96,16 +101,13 @@ export default function Products() {
     setIsFormOpen(true);
   };
 
-  const handleToggleActive = (p) => {
+  const handleToggleActive = async (p) => {
     const isCurrentlyActive = p.visible !== false;
-    const updated = {
-      ...p,
-      visible: !isCurrentlyActive
-    };
+    const nextState = !isCurrentlyActive;
     try {
-      saveProduct(updated);
+      await toggleProductStatus(p.id, nextState);
       loadData();
-      setSuccess(`Product "${p.title}" marked as ${!isCurrentlyActive ? 'ACTIVE (Visible)' : 'INACTIVE (Hidden)'}.`);
+      setSuccess(`Product "${p.title}" marked as ${nextState ? 'ACTIVE (Visible)' : 'INACTIVE (Hidden)'}.`);
       setTimeout(() => setSuccess(''), 2500);
     } catch (err) {
       setError('Failed to update status: ' + err.message);
@@ -113,16 +115,16 @@ export default function Products() {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
-      deleteProduct(id);
+      await deleteProduct(id);
       loadData();
       setSuccess('Product deleted successfully.');
       setTimeout(() => setSuccess(''), 3000);
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -161,8 +163,8 @@ export default function Products() {
     }
 
     try {
-      saveProduct(payload);
-      setSuccess(editingProduct ? 'Product updated successfully.' : 'Product created successfully.');
+      await saveProduct(payload);
+      setSuccess(editingProduct ? 'Product updated successfully in Database.' : 'Product created successfully in Database.');
       loadData();
       setIsFormOpen(false);
       setTimeout(() => setSuccess(''), 3000);

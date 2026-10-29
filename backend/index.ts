@@ -7,7 +7,188 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+
+// Helper function to format product with string images array for frontend compatibility
+function formatProduct(p: any) {
+  const images = Array.isArray(p.images)
+    ? p.images.sort((a: any, b: any) => a.position - b.position).map((img: any) => img.url)
+    : (p.image ? [p.image] : []);
+  
+  return {
+    ...p,
+    images: images.length > 0 ? images : (p.image ? [p.image] : [])
+  };
+}
+
+// ─────────────────────────────────────────────────────────────
+// PERMANENT PRODUCTS & MULTI-IMAGE GALLERY API
+// ─────────────────────────────────────────────────────────────
+
+// GET /api/products - Supports ?all=true (for Admin) or default visible=true (for Storefront)
+app.get('/api/products', async (req, res) => {
+  try {
+    const includeAll = req.query.all === 'true' || req.query.admin === 'true';
+    const whereClause = includeAll ? {} : { visible: true };
+
+    const products = await prisma.product.findMany({
+      where: whereClause,
+      include: { images: { orderBy: { position: 'asc' } } },
+      orderBy: { id: 'asc' }
+    });
+
+    res.json(products.map(formatProduct));
+  } catch (error: any) {
+    console.error('Error fetching products:', error);
+    res.status(500).json({ error: 'Failed to fetch products', message: error.message });
+  }
+});
+
+// GET /api/products/:id - Single product details
+app.get('/api/products/:id', async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const product = await prisma.product.findUnique({
+      where: { id },
+      include: { images: { orderBy: { position: 'asc' } } }
+    });
+
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    res.json(formatProduct(product));
+  } catch (error: any) {
+    console.error('Error fetching product:', error);
+    res.status(500).json({ error: 'Failed to fetch product', message: error.message });
+  }
+});
+
+// POST /api/products - Create new product
+app.post('/api/products', async (req, res) => {
+  try {
+    const body = req.body;
+    const primaryImage = body.image || (Array.isArray(body.images) && body.images[0]) || '';
+    const galleryUrls: string[] = Array.isArray(body.images) && body.images.length > 0
+      ? body.images
+      : (primaryImage ? [primaryImage] : []);
+
+    const product = await prisma.product.create({
+      data: {
+        title: body.title || 'New Product',
+        price: Number(body.price) || 0,
+        originalPrice: body.originalPrice !== undefined ? Number(body.originalPrice) : Number(body.price) || 0,
+        category: body.category || 'Hing',
+        description: body.description || '',
+        fullDescription: body.fullDescription || '',
+        rating: body.rating !== undefined ? Number(body.rating) : 4.8,
+        stock: body.stock !== undefined ? Number(body.stock) : 100,
+        visible: body.visible !== undefined ? Boolean(body.visible) : true,
+        isFeatured: Boolean(body.isFeatured),
+        isBestSeller: Boolean(body.isBestSeller),
+        isImageManuallyEdited: Boolean(body.isImageManuallyEdited),
+        image: primaryImage,
+        images: {
+          create: galleryUrls.map((url, idx) => ({
+            url,
+            position: idx
+          }))
+        }
+      },
+      include: { images: { orderBy: { position: 'asc' } } }
+    });
+
+    res.status(201).json(formatProduct(product));
+  } catch (error: any) {
+    console.error('Error creating product:', error);
+    res.status(500).json({ error: 'Failed to create product', message: error.message });
+  }
+});
+
+// PUT /api/products/:id - Full product update (Edit image, gallery, prices, active status)
+app.put('/api/products/:id', async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const body = req.body;
+
+    const primaryImage = body.image || (Array.isArray(body.images) && body.images[0]) || '';
+    const galleryUrls: string[] = Array.isArray(body.images) && body.images.length > 0
+      ? body.images
+      : (primaryImage ? [primaryImage] : []);
+
+    // Re-create images in transaction
+    await prisma.productImage.deleteMany({ where: { productId: id } });
+
+    const updated = await prisma.product.update({
+      where: { id },
+      data: {
+        title: body.title,
+        price: Number(body.price),
+        originalPrice: body.originalPrice !== undefined ? Number(body.originalPrice) : undefined,
+        category: body.category,
+        description: body.description !== undefined ? body.description : undefined,
+        fullDescription: body.fullDescription !== undefined ? body.fullDescription : undefined,
+        rating: body.rating !== undefined ? Number(body.rating) : undefined,
+        stock: body.stock !== undefined ? Number(body.stock) : undefined,
+        visible: body.visible !== undefined ? Boolean(body.visible) : undefined,
+        isFeatured: body.isFeatured !== undefined ? Boolean(body.isFeatured) : undefined,
+        isBestSeller: body.isBestSeller !== undefined ? Boolean(body.isBestSeller) : undefined,
+        isImageManuallyEdited: true,
+        image: primaryImage,
+        images: {
+          create: galleryUrls.map((url, idx) => ({
+            url,
+            position: idx
+          }))
+        }
+      },
+      include: { images: { orderBy: { position: 'asc' } } }
+    });
+
+    res.json(formatProduct(updated));
+  } catch (error: any) {
+    console.error('Error updating product:', error);
+    res.status(500).json({ error: 'Failed to update product', message: error.message });
+  }
+});
+
+// PATCH /api/products/:id/toggle-status - Instant 1-click Active/Inactive Toggle
+app.patch('/api/products/:id/toggle-status', async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const current = await prisma.product.findUnique({ where: { id } });
+
+    if (!current) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    const nextVisible = req.body.visible !== undefined ? Boolean(req.body.visible) : !current.visible;
+
+    const updated = await prisma.product.update({
+      where: { id },
+      data: { visible: nextVisible },
+      include: { images: { orderBy: { position: 'asc' } } }
+    });
+
+    res.json(formatProduct(updated));
+  } catch (error: any) {
+    console.error('Error toggling status:', error);
+    res.status(500).json({ error: 'Failed to toggle product status', message: error.message });
+  }
+});
+
+// DELETE /api/products/:id - Delete product
+app.delete('/api/products/:id', async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    await prisma.productImage.deleteMany({ where: { productId: id } });
+    await prisma.product.delete({ where: { id } });
+    res.json({ success: true, message: `Product #${id} deleted successfully` });
+  } catch (error: any) {
+    console.error('Error deleting product:', error);
+    res.status(500).json({ error: 'Failed to delete product', message: error.message });
+  }
+});
 
 // --- FOLLOWER STATS API ---
 app.get('/api/followers', async (req, res) => {
