@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /customer/
+
+# Host & Sitemaps
+Sitemap: https://prabhukul.in/sitemap.xml
+Host: https://prabhukul.in

@@ -1,0 +1,76 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { products } from '../src/data/catalog.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const BASE_URL = 'https://prabhukul.in';
+const TODAY = new Date().toISOString().split('T')[0];
+
+// Core pages
+const staticRoutes = [
+  { url: '/', priority: '1.0', changefreq: 'daily' },
+  { url: '/shop', priority: '0.9', changefreq: 'daily' },
+  { url: '/our-collection', priority: '0.8', changefreq: 'weekly' },
+  { url: '/best-sellers', priority: '0.8', changefreq: 'weekly' },
+  { url: '/about', priority: '0.7', changefreq: 'monthly' },
+  { url: '/our-story', priority: '0.7', changefreq: 'monthly' },
+  { url: '/ingredients-quality', priority: '0.7', changefreq: 'monthly' },
+  { url: '/why-choose-us', priority: '0.7', changefreq: 'monthly' },
+  { url: '/recipes', priority: '0.6', changefreq: 'weekly' },
+  { url: '/blog', priority: '0.6', changefreq: 'weekly' },
+  { url: '/faq', priority: '0.5', changefreq: 'monthly' },
+  { url: '/contact', priority: '0.6', changefreq: 'monthly' },
+  { url: '/bulk-enquiry', priority: '0.7', changefreq: 'monthly' }
+];
+
+// Product pages
+const productRoutes = products.map((p) => ({
+  url: `/product/${p.id}`,
+  priority: '0.85',
+  changefreq: 'weekly',
+  images: [p.image || (p.images && p.images[0])].filter(Boolean),
+  title: p.title
+}));
+
+// Build XML
+let xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+`;
+
+for (const route of staticRoutes) {
+  xml += `  <url>
+    <loc>${BASE_URL}${route.url}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority}</priority>
+  </url>\n`;
+}
+
+for (const p of productRoutes) {
+  xml += `  <url>
+    <loc>${BASE_URL}${p.url}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>`;
+  if (p.images.length > 0) {
+    for (const img of p.images) {
+      const fullImg = img.startsWith('http') ? img : `${BASE_URL}${img}`;
+      xml += `\n    <image:image>
+      <image:loc>${fullImg}</image:loc>
+      <image:title>${p.title.replace(/[&<>"']/g, '')}</image:title>
+    </image:image>`;
+    }
+  }
+  xml += `\n  </url>\n`;
+}
+
+xml += `</urlset>`;
+
+// Write to public/sitemap.xml
+const targetPath = path.resolve(__dirname, '../public/sitemap.xml');
+fs.writeFileSync(targetPath, xml, 'utf8');
+console.log(`✅ sitemap.xml generated with ${staticRoutes.length + productRoutes.length} URLs at ${targetPath}`);

@@ -5,7 +5,8 @@ import { products as initialProducts } from '../../data/catalog';
 import seoData from '../../data/seoData.json';
 import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
-import { Heart, Plus, Minus, Star, Package, Check } from 'lucide-react';
+import { Heart, Plus, Minus, Star, Package, Check, MessageCircle } from 'lucide-react';
+import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -227,7 +228,10 @@ export default function Product() {
     <div className="bg-[#FAF6F0] min-h-screen pt-8 pb-24">
       <SEO 
         title={seoInfo?.seoTitle?.split('\n')[0] || `${product?.title || 'Product'} - Prabhukul`}
-        description={seoInfo?.metaDesc?.split('\n')[0] || shortDesc} 
+        description={seoInfo?.metaDesc?.split('\n')[0] || shortDesc}
+        image={mainImageUrl}
+        type="product"
+        productData={product}
       />
       
       {safeJsonLd && (
@@ -370,17 +374,29 @@ export default function Product() {
               </button>
             </div>
 
-            {/* Buy Now & Bulk Buttons */}
+            {/* Buy Now, WhatsApp Instant Order & Bulk Buttons */}
             <div className="flex flex-col gap-3 mb-10">
               <button 
                 onClick={handleBuyNow}
-                className="w-full h-12 bg-[#C79C47] hover:bg-[#B38B3E] text-white transition-all text-sm font-bold tracking-widest uppercase shadow-sm"
+                className="w-full h-12 bg-[#C79C47] hover:bg-[#B38B3E] text-white transition-all text-sm font-bold tracking-widest uppercase shadow-sm cursor-pointer"
               >
                 BUY NOW
               </button>
+
+              {/* 1-Click Order on WhatsApp for Immediate Organic Sales */}
+              <a 
+                href={getProductWhatsAppOrderUrl(product, quantity)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-12 bg-[#25D366] hover:bg-[#1EBE5D] text-white transition-all text-sm font-bold tracking-wider flex items-center justify-center gap-2 shadow-sm rounded-sm cursor-pointer"
+              >
+                <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
+                <span>ORDER ON WHATSAPP (INSTANT CHECKOUT)</span>
+              </a>
+
               <button 
                 onClick={() => navigate('/bulk-enquiry')}
-                className="w-full h-12 bg-white border border-black/[0.04] text-[#8D1B1C] hover:bg-[#FAF6F0] transition-all text-xs font-bold tracking-widest uppercase shadow-sm"
+                className="w-full h-12 bg-white border border-black/[0.04] text-[#8D1B1C] hover:bg-[#FAF6F0] transition-all text-xs font-bold tracking-widest uppercase shadow-sm cursor-pointer"
               >
                 REQUEST BULK QUOTE
               </button>

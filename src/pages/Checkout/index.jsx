@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check } from 'lucide-react';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle } from 'lucide-react';
 import { getCart, clearCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { getCurrentCustomer, recordCustomerPurchase } from '../../services/customerAuth';
 import { getAdminSettings } from '../../services/db';
+import { getCartWhatsAppOrderUrl } from '../../services/whatsappService';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -311,12 +312,30 @@ export default function Checkout() {
             <button 
               type="submit" 
               disabled={loading}
-              className="w-full bg-[#8D1B1C] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6c1415] transition-all shadow-md mt-6 flex items-center justify-center gap-2 disabled:opacity-70"
+              className="w-full bg-[#8D1B1C] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6c1415] transition-all shadow-md mt-6 flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
             >
               {loading ? 'Processing...' : `Pay ₹${totalAmount.toLocaleString('en-IN')}`}
             </button>
+
+            {/* Direct WhatsApp Instant Checkout Option */}
+            <div className="relative flex py-2 items-center">
+              <div className="flex-grow border-t border-gray-200"></div>
+              <span className="flex-shrink mx-4 text-xs font-bold text-gray-400 uppercase tracking-widest">OR</span>
+              <div className="flex-grow border-t border-gray-200"></div>
+            </div>
+
+            <a
+              href={getCartWhatsAppOrderUrl(cartItems, totalAmount, formData)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white py-3.5 rounded-xl font-bold text-base transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
+              <span>Complete Order via WhatsApp</span>
+            </a>
+
             <div className="flex items-center justify-center gap-2 text-xs text-gray-500 mt-4">
-              <Shield className="w-4 h-4 text-green-600" /> 100% Secure Payment via Razorpay
+              <Shield className="w-4 h-4 text-green-600" /> 100% Secure Payment via Razorpay or Direct WhatsApp Verification
             </div>
           </form>
         </div>
