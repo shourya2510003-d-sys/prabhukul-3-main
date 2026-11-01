@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Award, ShieldCheck, Users, Truck, Sparkles } from 'lucide-react';
 
 export default function TrustStatsStrip() {
@@ -42,19 +41,14 @@ export default function TrustStatsStrip() {
           {stats.map((item, index) => {
             const Icon = item.icon;
             return (
-              <motion.div 
+              <div 
                 key={item.label} 
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                whileHover={{ scale: 1.05 }}
-                className={`flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-3 px-2 sm:px-3 cursor-default transition-transform ${
+                className={`flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-3 px-2 sm:px-3 ${
                   index >= 2 ? 'pt-2 md:pt-0' : ''
                 } ${index === 1 ? 'pt-2 sm:pt-0' : ''}`}
               >
-                {/* Gold Circle Icon Container with 3D shadow */}
-                <div className="w-11 h-11 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-white shadow-[0_4px_12px_rgba(200,146,42,0.18)] shrink-0 transition-transform group-hover:rotate-6">
+                {/* Gold Circle Icon Container */}
+                <div className="w-11 h-11 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-white shadow-sm shrink-0">
                   <Icon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={1.8} />
                 </div>
                 
@@ -67,7 +61,7 @@ export default function TrustStatsStrip() {
                     {item.label}
                   </span>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

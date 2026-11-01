@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getBlocks } from '../../services/db';
-import GoldenParticles from '../common/GoldenParticles';
 
 // Modern WebP & High-Definition Image Assets (Ultra Fast Loading & Razor Sharp)
 import banner1Webp from '../../assets/images/hero-banner-new-1.webp';
@@ -125,9 +124,6 @@ export default function Hero() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Ambient Golden Spice Aroma Particles */}
-      <GoldenParticles count={14} />
-
       <div className="relative w-full overflow-hidden">
         {/* Slides Track */}
         <div
