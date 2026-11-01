@@ -262,8 +262,27 @@ export default function Settings() {
 
             {/* Admin Notifications & WhatsApp Alert Config */}
             <div className="space-y-4">
-              <h3 className="font-serif text-md font-bold text-[#2D0B0C] border-b border-[#FAF6F0] pb-2">Admin Alerts & Notifications</h3>
+              <h3 className="font-serif text-md font-bold text-[#2D0B0C] border-b border-[#FAF6F0] pb-2">WhatsApp Orders & Admin Alerts</h3>
               
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Client / Business WhatsApp Number (For 1-Click Orders & Direct Buy) *</label>
+                <input
+                  type="tel"
+                  placeholder="e.g. 919876543210 (with 91 country code)"
+                  value={settings.whatsappNumber || ''}
+                  onChange={(e) => {
+                    handleFieldChange('whatsappNumber', e.target.value);
+                    if (!settings.adminAlertPhone) {
+                      handleFieldChange('adminAlertPhone', e.target.value);
+                    }
+                  }}
+                  className="w-full border-2 border-emerald-600/60 px-3 py-2.5 text-[12px] font-semibold text-emerald-900 focus:outline-none focus:border-emerald-700 rounded-sm bg-emerald-50/20"
+                />
+                <p className="text-[11px] text-emerald-700 mt-1 leading-normal font-medium">
+                  Website ke sabhi product pages par "ORDER ON WHATSAPP" aur Checkout page ke direct WhatsApp order isi number par aayenge.
+                </p>
+              </div>
+
               <div className="space-y-1">
                 <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Admin Notification WhatsApp / Mobile No. *</label>
                 <input
