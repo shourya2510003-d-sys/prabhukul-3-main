@@ -89,25 +89,25 @@ export default function Home() {
 
         switch (blockKey) {
           case 'hero': return <Hero key={blockKey} />;
-          case 'trustStatsStrip': return <ScrollReveal key={blockKey} delay={0.2}><TrustStatsStrip /></ScrollReveal>;
+          case 'trustStatsStrip': return <ScrollReveal key={blockKey} variant="scale-up" delay={0.1}><TrustStatsStrip /></ScrollReveal>;
 
-          case 'shopByCategory': return <ScrollReveal key={blockKey}><ShopByCategory /></ScrollReveal>;
-          case 'popularHings': return <div key={blockKey} className="overflow-hidden"><ScrollReveal><PopularHings /></ScrollReveal></div>;
-          case 'bestSellers': return <div key={blockKey} className="overflow-hidden"><ScrollReveal><BestSellers /></ScrollReveal></div>;
-          case 'brandStory': return <ScrollReveal key={blockKey}><BrandStory /></ScrollReveal>;
-          case 'whyChoose': return <ScrollReveal key={blockKey}><WhyChoose /></ScrollReveal>;
-          case 'productReviews': return <div key={blockKey} className="overflow-hidden"><ScrollReveal><ProductReviews /></ScrollReveal></div>;
-          case 'hingBenefits': return <ScrollReveal key={blockKey}><HingBenefits /></ScrollReveal>;
-          case 'ingredientsQuality': return <ScrollReveal key={blockKey}><IngredientsQuality /></ScrollReveal>;
-          case 'manufacturingProcess': return <ScrollReveal key={blockKey}><ManufacturingProcess /></ScrollReveal>;
-          case 'testimonials': return <ScrollReveal key={blockKey}><Testimonials /></ScrollReveal>;
-          case 'certifications': return <ScrollReveal key={blockKey}><Certifications /></ScrollReveal>;
-          case 'faqs': return <ScrollReveal key={blockKey}><FAQPreview /></ScrollReveal>;
-          case 'blogs': return <ScrollReveal key={blockKey}><BlogSection /></ScrollReveal>;
-          case 'finalCTA': return <ScrollReveal key={blockKey}><FinalCTA /></ScrollReveal>;
-          case 'contactPreview': return <ScrollReveal key={blockKey}><ContactPreview /></ScrollReveal>;
-          case 'socialFeed': return <ScrollReveal key={blockKey}><SocialFeed /></ScrollReveal>;
-          case 'newsletter': return <ScrollReveal key={blockKey}><Newsletter /></ScrollReveal>;
+          case 'shopByCategory': return <ScrollReveal key={blockKey} variant="fade-up"><ShopByCategory /></ScrollReveal>;
+          case 'popularHings': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><PopularHings /></ScrollReveal></div>;
+          case 'bestSellers': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><BestSellers /></ScrollReveal></div>;
+          case 'brandStory': return <ScrollReveal key={blockKey} variant="slide-right"><BrandStory /></ScrollReveal>;
+          case 'whyChoose': return <ScrollReveal key={blockKey} variant="fade-up"><WhyChoose /></ScrollReveal>;
+          case 'productReviews': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ProductReviews /></ScrollReveal></div>;
+          case 'hingBenefits': return <ScrollReveal key={blockKey} variant="slide-left"><HingBenefits /></ScrollReveal>;
+          case 'ingredientsQuality': return <ScrollReveal key={blockKey} variant="fade-up"><IngredientsQuality /></ScrollReveal>;
+          case 'manufacturingProcess': return <ScrollReveal key={blockKey} variant="fade-up"><ManufacturingProcess /></ScrollReveal>;
+          case 'testimonials': return <ScrollReveal key={blockKey} variant="scale-up"><Testimonials /></ScrollReveal>;
+          case 'certifications': return <ScrollReveal key={blockKey} variant="stamp-pop"><Certifications /></ScrollReveal>;
+          case 'faqs': return <ScrollReveal key={blockKey} variant="fade-up"><FAQPreview /></ScrollReveal>;
+          case 'blogs': return <ScrollReveal key={blockKey} variant="fade-up"><BlogSection /></ScrollReveal>;
+          case 'finalCTA': return <ScrollReveal key={blockKey} variant="scale-up"><FinalCTA /></ScrollReveal>;
+          case 'contactPreview': return <ScrollReveal key={blockKey} variant="fade-up"><ContactPreview /></ScrollReveal>;
+          case 'socialFeed': return <ScrollReveal key={blockKey} variant="fade-up"><SocialFeed /></ScrollReveal>;
+          case 'newsletter': return <ScrollReveal key={blockKey} variant="fade-up"><Newsletter /></ScrollReveal>;
           default: return null;
         }
       })}
