@@ -7,6 +7,7 @@ import GlobalAudioPlayer from '../components/common/GlobalAudioPlayer';
 import MobileAppBottomBar from '../components/layout/MobileAppBottomBar';
 import AppUpdateNotifier from '../components/common/AppUpdateNotifier';
 import MobileAppAuthGate from '../components/common/MobileAppAuthGate';
+import SmoothScrollProvider from '../components/common/SmoothScrollProvider';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { getCurrentCustomer } from '../services/customerAuth';
 import { isMobileApp } from '../utils/platform';
@@ -33,24 +34,26 @@ export default function RootLayout() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800 pb-16 lg:pb-0">
-      <ScrollToTop />
-      <GlobalAudioPlayer />
-      <Navbar />
-      <main
-        className="flex-grow"
-        style={{
-          backgroundImage: `url(${bgImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'repeat-y',
-        }}
-      >
-        <Outlet />
-      </main>
-      <Footer />
-      <MobileAppBottomBar />
-      <AppUpdateNotifier />
-    </div>
+    <SmoothScrollProvider>
+      <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800 pb-16 lg:pb-0">
+        <ScrollToTop />
+        <GlobalAudioPlayer />
+        <Navbar />
+        <main
+          className="flex-grow"
+          style={{
+            backgroundImage: `url(${bgImg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'repeat-y',
+          }}
+        >
+          <Outlet />
+        </main>
+        <Footer />
+        <MobileAppBottomBar />
+        <AppUpdateNotifier />
+      </div>
+    </SmoothScrollProvider>
   );
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf, ShieldCheck, Wind, Users } from 'lucide-react';
 import productImg from '../../assets/images/about-hing-2.jpg';
 import { getBlocks, getAboutContent } from '../../services/db';
+import ScrollReveal from '../common/ScrollReveal';
 
 const trustPillars = [
   { icon: Leaf,        label: '100% Pure',        sub: 'No Additives' },
@@ -38,7 +39,7 @@ export default function BrandStory() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
           {/* Left Text Block */}
-          <div className="space-y-6 order-1 lg:order-2">
+          <ScrollReveal delay={0.1} className="space-y-6 order-1 lg:order-2">
             <div className="flex items-center gap-2">
               <span className="text-[#C8922A] text-sm">✦</span>
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#C8922A] font-semibold">{config.subtitle || 'About Prabhukul'}</p>
@@ -68,9 +69,9 @@ export default function BrandStory() {
             </p>
 
             {/* Trust pillars strip (20-30% preview helper) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-3 bg-white border border-black/[0.05] px-4 py-4 rounded-sm shadow-sm">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-3 bg-white border border-black/[0.05] px-4 py-4 rounded-xl shadow-[0_4px_16px_rgba(45,11,12,0.04)]">
               {trustPillars.map(({ icon: Icon, label, sub }) => (
-                <div key={label} className="flex flex-col items-center text-center gap-1.5">
+                <div key={label} className="flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-105">
                   <div className="w-8 h-8 rounded-full bg-[#163728]/8 border border-[#163728]/15 flex items-center justify-center">
                     <Icon className="w-3.5 h-3.5 text-[#163728]" strokeWidth={1.6} />
                   </div>
@@ -83,21 +84,22 @@ export default function BrandStory() {
             <div className="pt-2">
               <Link
                 to="/about-us"
-                className="inline-flex items-center gap-2 border border-[#3E0F12] text-[#3E0F12] text-[11px] font-semibold tracking-widest uppercase px-6 py-3 hover:bg-[#3E0F12] hover:text-white transition-all"
+                className="inline-flex items-center gap-2 border border-[#3E0F12] text-[#3E0F12] text-[11px] font-semibold tracking-widest uppercase px-6 py-3 rounded-md hover:bg-[#3E0F12] hover:text-white transition-all shadow-sm active:scale-95"
               >
                 Read More <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* Right image */}
-          <div className="relative flex justify-center w-full h-[300px] md:h-[420px] rounded-xl overflow-hidden shadow-lg border border-black/5 order-2 lg:order-1 mt-6 lg:mt-0">
+          {/* Right image with Soft Depth */}
+          <ScrollReveal delay={0.2} className="relative flex justify-center w-full h-[300px] md:h-[420px] rounded-2xl overflow-hidden shadow-[0_12px_36px_rgba(45,11,12,0.12)] border border-[#D4A64A]/30 order-2 lg:order-1 mt-6 lg:mt-0 group">
             <img loading="lazy" decoding="async"
               src={config.image || productImg}
               alt="Prabhukul Hing Products"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-          </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+          </ScrollReveal>
 
         </div>
       </div>
