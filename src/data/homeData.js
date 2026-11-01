@@ -239,7 +239,7 @@ export const finalCTA = {
 // 16. Contact Preview
 export const contactInfo = {
   address: 'Prabhukul Hing, Hathras, Uttar Pradesh – 204101, India',
-  phone: '+91 98765 43210',
+  phone: '+91 70172 16683',
   email: 'info@prabhukul.com',
   mapUrl: 'https://maps.google.com/?q=Hathras,Uttar+Pradesh,India',
 };

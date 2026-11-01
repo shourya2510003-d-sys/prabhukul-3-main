@@ -139,7 +139,7 @@ export default function BulkEnquiry() {
                 <div className="space-y-3 pt-4 border-t border-[#D4A64A]/20">
                   <div className="flex items-center gap-3">
                     <Phone className="w-4 h-4 text-[#3E0F12]" />
-                    <span className="text-[12px] font-semibold text-[#2D0B0C]">+91 98765 43210</span>
+                    <span className="text-[12px] font-semibold text-[#2D0B0C]">+91 70172 16683</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-[#3E0F12]" />

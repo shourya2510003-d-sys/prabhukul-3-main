@@ -1693,7 +1693,7 @@ export default function ConnectPage() {
                       Done / Back to Categories
                     </button>
                     <a
-                      href={`https://wa.me/919876543210?text=${encodeURIComponent(`Namaste, I submitted enquiry ref: ${successData.enquiryId} for ${successData.category}.`)}`}
+                      href={`https://wa.me/917017216683?text=${encodeURIComponent(`Namaste, I submitted enquiry ref: ${successData.enquiryId} for ${successData.category}.`)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-1.5"

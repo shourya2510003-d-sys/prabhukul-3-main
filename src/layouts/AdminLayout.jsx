@@ -206,7 +206,7 @@ export default function AdminLayout() {
 
   // Admin Notification Phone Settings
   const adminSettings = getAdminSettings() || {};
-  const alertPhone = adminSettings.adminAlertPhone || '919876543210';
+  const alertPhone = adminSettings.adminAlertPhone || '917017216683';
 
   const Sidebar = ({ onClose }) => (
     <div className="flex flex-col h-full bg-gradient-to-b from-[#111111] via-[#141414] to-[#0d0d0d] relative overflow-hidden">

@@ -169,7 +169,8 @@ export function initDB() {
         enableRazorpay: false,
         razorpayKey: '',
         enableWhatsAppOrders: true,
-        whatsappNumber: '+919999999999',
+        whatsappNumber: '+91 70172 16683',
+        adminAlertPhone: '917017216683',
         themeColor: '#3E0F12',
         siteName: 'Prabhukul'
       },
@@ -658,7 +659,8 @@ export function getAdminSettings() {
       adminUsername: 'admin',
       adminPassword: 'prabhukul1985',
       siteTitle: 'Prabhukul – Indian Heritage Food Brand',
-      adminAlertPhone: '919876543210'
+      whatsappNumber: '+91 70172 16683',
+      adminAlertPhone: '917017216683'
     }
   );
 }
