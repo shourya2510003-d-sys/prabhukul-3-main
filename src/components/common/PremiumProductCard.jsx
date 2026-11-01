@@ -53,21 +53,21 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
         />
       </button>
 
-      {/* Product Image Stage with Soft Radial Heritage Glow */}
+      {/* Product Image Stage with Rich Golden Aroma Flare Glow */}
       <Link 
         to={`/product/${product.id}`}
         className="relative block w-full pt-2 px-2 bg-gradient-to-b from-[#FAF6F0] to-white rounded-t-2xl overflow-hidden"
       >
         <div className="relative aspect-square w-full flex items-center justify-center p-1 sm:p-2">
-          {/* Subtle Golden Glow behind product */}
-          <div className="absolute w-36 h-36 bg-[#E6B747]/15 rounded-full blur-2xl group-hover:bg-[#E6B747]/25 transition-all duration-500 pointer-events-none" />
+          {/* Scent & Aroma Golden Flare Pulse Glow */}
+          <div className="absolute w-40 h-40 bg-gradient-to-tr from-[#E6B747]/20 via-[#FCE49E]/30 to-transparent rounded-full blur-2xl opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out pointer-events-none" />
 
           <img
             src={product.image}
             alt={product.title}
             loading="lazy"
             decoding="async"
-            className="relative z-10 w-full h-full max-h-[220px] sm:max-h-[240px] object-contain filter drop-shadow-[0_8px_16px_rgba(45,11,12,0.12)] group-hover:scale-105 transition-transform duration-500 ease-out"
+            className="relative z-10 w-full h-full max-h-[220px] sm:max-h-[240px] object-contain filter drop-shadow-[0_8px_18px_rgba(45,11,12,0.14)] group-hover:scale-108 group-hover:-translate-y-1.5 transition-all duration-500 ease-out"
           />
         </div>
       </Link>

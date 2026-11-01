@@ -1,5 +1,58 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Award, ShieldCheck, Users, Truck, Sparkles } from 'lucide-react';
+
+function AnimatedCounter({ targetValue, suffix = '' }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  // Extract number from string, e.g. "40+" -> 40, "5000+" -> 5000, "100%" -> 100
+  const numericMatch = targetValue.match(/\d+/);
+  const numericTarget = numericMatch ? parseInt(numericMatch[0], 10) : 0;
+  const extractedSuffix = targetValue.replace(/\d+/, '') || suffix;
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+          const duration = 1200; // 1.2s smooth count
+          const startTime = performance.now();
+
+          const animate = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out quad
+            const easeOutProgress = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.floor(easeOutProgress * numericTarget));
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              setCount(numericTarget);
+            }
+          };
+
+          requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [hasAnimated, numericTarget]);
+
+  if (!numericMatch) {
+    return <span>{targetValue}</span>;
+  }
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {hasAnimated ? count : 0}{extractedSuffix}
+    </span>
+  );
+}
 
 export default function TrustStatsStrip() {
   const stats = [
@@ -48,14 +101,14 @@ export default function TrustStatsStrip() {
                 } ${index === 1 ? 'pt-2 sm:pt-0' : ''}`}
               >
                 {/* Gold Circle Icon Container */}
-                <div className="w-11 h-11 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-white shadow-sm shrink-0">
+                <div className="w-11 h-11 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-white shadow-sm shrink-0 transition-transform duration-300 hover:scale-110 hover:shadow-md">
                   <Icon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={1.8} />
                 </div>
                 
-                {/* Stats Info */}
+                {/* Stats Info with Animated Rolling Counter */}
                 <div className="flex flex-col">
                   <span className="font-serif text-base sm:text-lg md:text-xl font-bold text-[#0D3B2E] tracking-tight leading-tight">
-                    {item.value}
+                    <AnimatedCounter targetValue={item.value} />
                   </span>
                   <span className="font-sans text-[9px] md:text-[11px] uppercase tracking-wider text-[#6B5E51] font-semibold leading-tight mt-0.5">
                     {item.label}
