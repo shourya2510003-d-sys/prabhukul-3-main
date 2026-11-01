@@ -7,6 +7,7 @@ import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
 import { Heart, Plus, Minus, Star, Package, Check, MessageCircle } from 'lucide-react';
 import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
+import TiltCard3D from '../../components/common/TiltCard3D';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -245,14 +246,18 @@ export default function Product() {
           {/* Left Column - Images */}
           <div className="lg:w-1/2">
             <div className="sticky top-24">
-              <div className="bg-white rounded-sm border border-black/[0.04] shadow-[0_4px_20px_rgba(0,0,0,0.02)] p-4 md:p-6 flex items-center justify-center mb-4 aspect-square">
-                <img loading="lazy" decoding="async" 
-                  src={mainImageUrl} 
-                  onError={() => setImageError(true)}
-                  alt={product?.title || 'Product Image'} 
-                  className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
-                />
-              </div>
+              <TiltCard3D maxTilt={6} scaleOnHover={1.01} className="w-full">
+                <div className="bg-white rounded-2xl border border-[#E6B747]/30 shadow-[0_10px_35px_rgba(200,146,42,0.12)] p-4 md:p-6 flex items-center justify-center mb-4 aspect-square relative overflow-hidden group">
+                  {/* Subtle golden glow behind image */}
+                  <div className="absolute w-64 h-64 bg-[#E6B747]/10 rounded-full blur-3xl group-hover:bg-[#E6B747]/20 transition-all duration-700 pointer-events-none" />
+                  <img loading="lazy" decoding="async" 
+                    src={mainImageUrl} 
+                    onError={() => setImageError(true)}
+                    alt={product?.title || 'Product Image'} 
+                    className="relative z-10 w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(45,11,12,0.15)] group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              </TiltCard3D>
               
               {/* Thumbnails (only shown if more than 1 image is configured) */}
               {productImages.length > 1 && (
