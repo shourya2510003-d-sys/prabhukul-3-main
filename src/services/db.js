@@ -429,10 +429,13 @@ export function getBlocks(previewDraft = false) {
     'manufacturingProcess', 'testimonials', 'certifications',
     'socialFeed', 'faqs', 'blogs', 'finalCTA', 'contactPreview', 'newsletter'
   ];
-  
-  if (!blocks.popularHings) blocks.popularHings = { enabled: true };
-  if (!blocks.productReviews) blocks.productReviews = { enabled: true };
-  if (!blocks.finalCTA) blocks.finalCTA = { enabled: true };
+
+  // Ensure default blocks are enabled when not explicitly defined in storage
+  defaultOrder.forEach(key => {
+    if (!blocks[key]) {
+      blocks[key] = { enabled: true };
+    }
+  });
 
   if (!blocks.layoutOrder) {
     blocks.layoutOrder = defaultOrder;

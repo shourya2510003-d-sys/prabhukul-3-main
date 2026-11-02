@@ -26,8 +26,8 @@ import { getBlocks, getAdminSettings, getHomeData, syncProductsFromBackend } fro
 export default function Home() {
   const [searchParams] = useSearchParams();
   const isPreviewDraft = searchParams.get('preview') === 'draft';
-  const [blocks, setBlocks] = useState(null);
-  const [settings, setSettings] = useState(null);
+  const [blocks, setBlocks] = useState(() => getBlocks(isPreviewDraft));
+  const [settings, setSettings] = useState(() => getAdminSettings());
 
   useEffect(() => {
     // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh

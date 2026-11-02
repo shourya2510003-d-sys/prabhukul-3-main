@@ -48,9 +48,8 @@ export default function ScrollReveal({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount }}
-      transition={{ delay: Math.min(delay, 0.3) }}
-      className={className}
-      style={{ willChange: 'transform, opacity' }}
+      transition={{ delay: Math.min(delay, 0.25) }}
+      className={`content-auto ${className}`}
     >
       {children}
     </motion.div>

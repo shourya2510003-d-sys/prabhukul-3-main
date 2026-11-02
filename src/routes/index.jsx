@@ -1,6 +1,8 @@
 import React, { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
+import Home from '../pages/Home';
+import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
 
 // Fallback Error Boundary Component for Graceful Chunk/Network Error Recovery
 const RouteErrorBoundary = () => {
@@ -70,8 +72,6 @@ const withSuspense = (Component) => (props) => (
 );
 
 // High-Priority Public Pages
-const Home = withSuspense(lazyWithRetry(() => import('../pages/Home')));
-const SmartRootDispatcher = withSuspense(lazyWithRetry(() => import('../pages/Connect/SmartRootDispatcher.jsx')));
 const ConnectPage = withSuspense(lazyWithRetry(() => import('../pages/Connect')));
 const Shop = withSuspense(lazyWithRetry(() => import('../pages/Shop')));
 const About = withSuspense(lazyWithRetry(() => import('../pages/About')));
