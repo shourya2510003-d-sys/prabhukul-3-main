@@ -109,7 +109,9 @@ export function initFirebaseSync() {
     });
   };
 
-  syncDoc("prabhukul", "products", "pk_products_v2", "items");
+  // Note: Products are now managed authoritatively by PostgreSQL / Neon DB with backend persistence.
+  // We do NOT sync products from Firestore to prevent stale snapshots from overwriting Postgres updates.
+  // syncDoc("prabhukul", "products", "pk_products_v2", "items");
   syncDoc("prabhukul", "homepage", "pk_homepage", "data");
   syncDoc("prabhukul", "media", "pk_media_v2", "items");
 }
