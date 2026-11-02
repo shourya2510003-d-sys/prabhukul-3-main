@@ -75,6 +75,8 @@ export default function SocialFeed() {
 function VideoCard({ item, index }) {
   const videoRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadIframe, setShouldLoadIframe] = useState(false);
+  const cardRef = useRef(null);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -95,9 +97,13 @@ function VideoCard({ item, index }) {
 
   return (
     <motion.div 
+      ref={cardRef}
       initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      whileInView={() => {
+        setShouldLoadIframe(true);
+        return { opacity: 1, y: 0 };
+      }}
+      viewport={{ once: true, margin: "200px" }}
       transition={{ delay: index * 0.1 }}
       className="group relative rounded-2xl overflow-hidden bg-black aspect-[9/16] shadow-2xl border border-white/10 flex items-center justify-center cursor-pointer"
     >
@@ -116,6 +122,7 @@ function VideoCard({ item, index }) {
             loop
             muted
             playsInline
+            preload="none"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
@@ -128,14 +135,24 @@ function VideoCard({ item, index }) {
             </span>
           </div>
         </a>
-      ) : (
+      ) : shouldLoadIframe ? (
         <iframe
           src={embedUrl}
           className="absolute inset-0 w-full h-full border-0"
           scrolling="no"
+          loading="lazy"
           allowTransparency="true"
           allow="encrypted-media"
         />
+      ) : (
+        /* Zero-Cost Lightweight Interactive Facade until scrolled into view */
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#2D0B0C] to-black p-4 text-center">
+          <div className="w-12 h-12 rounded-full bg-white/15 border border-[#E6B747]/40 flex items-center justify-center text-white mb-3">
+            <InstagramIcon />
+          </div>
+          <span className="text-white/80 text-xs font-semibold tracking-wider uppercase">Instagram Reel</span>
+          <span className="text-[#E6B747] text-[10px] mt-1">Shree Prabhukul Heritage</span>
+        </div>
       )}
     </motion.div>
   );

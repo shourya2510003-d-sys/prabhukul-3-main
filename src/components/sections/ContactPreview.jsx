@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
 import { contactInfo } from '../../data/homeData';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 
 export default function ContactPreview() {
+  const [loadMap, setLoadMap] = useState(false);
+
   return (
     <section className="w-full py-14 border-t border-[#D4A64A]/25" id="contact-preview" style={{ backgroundImage: `url(${bgImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -61,16 +63,29 @@ export default function ContactPreview() {
             </div>
           </div>
 
-          {/* Map preview */}
-          <div className="border border-[#D4A64A]/30 overflow-hidden bg-white shadow-xl">
+          {/* Map preview with zero-cost facade */}
+          <div className="border border-[#D4A64A]/30 overflow-hidden bg-white shadow-xl rounded-xl">
             <div className="aspect-video relative w-full h-full">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113426.69747353982!2d77.96229472620712!3d27.595907409241946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3974a78cc3ec1623%3A0x6e6955a909673a0e!2sHathras%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1709210000000!5m2!1sen!2sin" 
-                className="absolute inset-0 w-full h-full border-0" 
-                allowFullScreen="" 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade">
-              </iframe>
+              {loadMap ? (
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113426.69747353982!2d77.96229472620712!3d27.595907409241946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3974a78cc3ec1623%3A0x6e6955a909673a0e!2sHathras%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1709210000000!5m2!1sen!2sin" 
+                  className="absolute inset-0 w-full h-full border-0" 
+                  allowFullScreen="" 
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade">
+                </iframe>
+              ) : (
+                <div 
+                  onClick={() => setLoadMap(true)}
+                  className="absolute inset-0 flex flex-col items-center justify-center bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer p-4 text-center group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-[#8D1B1C]/10 text-[#8D1B1C] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                    <MapPin className="w-6 h-6" />
+                  </div>
+                  <span className="font-serif font-bold text-base text-[#2D0B0C]">Prabhukul Hathras Location</span>
+                  <span className="text-xs text-stone-600 mt-1">Click to interact with Google Map</span>
+                </div>
+              )}
             </div>
           </div>
         </div>

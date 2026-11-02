@@ -46,18 +46,9 @@ export default function GlobalAudioPlayer() {
   }, []);
 
   useEffect(() => {
+    // Only attempt playback on explicit user action to adhere to strict browser media policy
     if (audioRef.current) {
       audioRef.current.muted = isMuted;
-      if (!isMuted) {
-        // Try to play if unmuted
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(error => {
-            console.log("Autoplay prevented:", error);
-            setIsMuted(true); // Revert to muted if browser blocks
-          });
-        }
-      }
     }
   }, [isMuted, videoUrl]);
 

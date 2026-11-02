@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { MapPin, BadgeCheck, Wind, Heart, Truck, Headphones, Sparkles, CheckCircle2 } from 'lucide-react';
 import { whyChoose } from '../../data/homeData';
 import { getBlocks } from '../../services/db';
@@ -27,15 +27,6 @@ export default function WhyChoose() {
     };
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-
-  // Elegant subtle float effect without flipping or rotating upside down
-  const floatY = useTransform(scrollYProgress, [0, 1], [-10, 15]);
-  const subtleScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.98, 1.02, 0.99]);
-
   if (!config || !config.enabled) return null;
 
   return (
@@ -44,9 +35,15 @@ export default function WhyChoose() {
       className="relative bg-gradient-to-b from-[#F8F3EA] via-[#FAF6F0] to-[#F8F3EA] w-full py-16 md:py-24 overflow-hidden" 
       id="why-choose"
     >
-      {/* Background ambient gold/maroon glow */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#C8922A]/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#8D1B1C]/5 rounded-full blur-[120px] pointer-events-none" />
+      {/* Zero-Cost Pre-rendered Radial Gradients (Replaces GPU heavy blur-[100px] circles) */}
+      <div 
+        className="absolute top-1/4 left-1/4 w-[450px] h-[450px] pointer-events-none opacity-40" 
+        style={{ background: 'radial-gradient(circle, rgba(200, 146, 42, 0.15) 0%, transparent 70%)' }}
+      />
+      <div 
+        className="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] pointer-events-none opacity-30" 
+        style={{ background: 'radial-gradient(circle, rgba(141, 27, 28, 0.1) 0%, transparent 70%)' }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -77,10 +74,10 @@ export default function WhyChoose() {
                 <div
                   key={item.title}
                   onMouseEnter={() => setActiveItemIndex(index)}
-                  className={`group relative p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer border ${
+                  className={`group relative p-4 sm:p-5 rounded-2xl transition-all duration-200 cursor-pointer border ${
                     isActive 
-                      ? 'bg-white/80 backdrop-blur-md border-[#C8922A]/60 shadow-[0_10px_30px_rgba(200,146,42,0.15)] translate-x-1.5'
-                      : 'bg-white/40 backdrop-blur-sm border-[#E8DDD0]/70 hover:bg-white/60 hover:border-[#C8922A]/30'
+                      ? 'bg-white border-[#C8922A]/60 shadow-[0_8px_24px_rgba(200,146,42,0.12)] translate-x-1'
+                      : 'bg-white/70 border-[#E8DDD0]/80 hover:bg-white hover:border-[#C8922A]/40'
                   }`}
                 >
                   <div className="flex items-start sm:items-center gap-4">
@@ -122,12 +119,11 @@ export default function WhyChoose() {
             <div className="absolute w-72 h-72 sm:w-84 sm:h-84 rounded-full border border-[#C8922A]/25 bg-gradient-to-tr from-[#8D1B1C]/10 via-[#C8922A]/15 to-transparent blur-md pointer-events-none" />
 
             {/* Glass Podium Card */}
-            <div className="relative p-4 sm:p-5 rounded-3xl bg-white/60 backdrop-blur-md border border-[#E8DDD0] shadow-[0_20px_50px_rgba(45,11,12,0.08)] flex flex-col items-center max-w-[420px] w-full text-center">
+            <div className="relative p-4 sm:p-5 rounded-3xl bg-white border border-[#E8DDD0] shadow-[0_16px_40px_rgba(45,11,12,0.06)] flex flex-col items-center max-w-[420px] w-full text-center">
               
-              {/* Upright Floating Showcase Image */}
-              <motion.div 
-                style={{ y: floatY, scale: subtleScale }} 
-                className="relative w-full aspect-square flex items-center justify-center overflow-hidden rounded-2xl shadow-inner bg-[#F8F3EA]"
+              {/* Upright Showcase Image with smooth CSS transition */}
+              <div 
+                className="relative w-full aspect-square flex items-center justify-center overflow-hidden rounded-2xl shadow-inner bg-[#F8F3EA] transition-transform duration-500 hover:scale-[1.02]"
               >
                 <img 
                   loading="lazy" 
@@ -136,7 +132,7 @@ export default function WhyChoose() {
                   alt="Why Choose Prabhukul - 100% Hathras Raw Asafoetida Handcrafted"
                   className="w-full h-full object-cover rounded-2xl"
                 />
-              </motion.div>
+              </div>
 
               {/* Quality Seal Tag */}
               <div className="mt-3.5 pt-3 border-t border-[#E8DDD0]/80 w-full flex items-center justify-center gap-2 text-xs font-serif font-bold text-[#2D0B0C]">
