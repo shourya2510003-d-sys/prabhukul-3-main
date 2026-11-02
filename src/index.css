@@ -69,35 +69,17 @@ section:not(#hero-section):not(#trust-stats-strip) {
   }
 }
 
-/* Lenis Smooth Momentum Scroll CSS */
-html.lenis, html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
+/* Shop Banner Styles */
+.shop-banner {
+  width: 100%;
+  background-color: #FAF6F0;
   overflow: hidden;
 }
 
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Subtle Shimmer Sheen effect for luxury elements */
-@keyframes goldShimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.gold-shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(230,183,71,0.25) 50%, transparent 100%);
-  background-size: 200% 100%;
-  animation: goldShimmer 3.5s infinite linear;
+.shop-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
 }

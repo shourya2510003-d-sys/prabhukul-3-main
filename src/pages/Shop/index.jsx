@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import SEO from '../../components/common/SEO';
-import { getProducts, getCategories } from '../../services/db';
+import { getProducts, getCategories, syncProductsFromBackend } from '../../services/db';
 import { Star, Heart, ShoppingCart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import shopBannerImg from '../../assets/images/shop-banner-new.png';
@@ -15,6 +15,9 @@ export default function Shop() {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
+    // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh
+    syncProductsFromBackend(true);
+
     const loadShopData = () => {
       setProducts(getProducts().filter(p => p.visible !== false));
       const dbCats = getCategories().map(c => c.name);

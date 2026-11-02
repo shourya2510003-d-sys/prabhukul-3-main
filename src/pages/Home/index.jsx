@@ -21,13 +21,18 @@ import ContactPreview from '../../components/sections/ContactPreview';
 import Newsletter from '../../components/sections/Newsletter';
 import SocialFeed from '../../components/sections/SocialFeed';
 import { useSearchParams } from 'react-router-dom';
-import { getBlocks, getAdminSettings, getHomeData } from '../../services/db';
+import { getBlocks, getAdminSettings, getHomeData, syncProductsFromBackend } from '../../services/db';
 
 export default function Home() {
   const [searchParams] = useSearchParams();
   const isPreviewDraft = searchParams.get('preview') === 'draft';
   const [blocks, setBlocks] = useState(null);
   const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh
+    syncProductsFromBackend(true);
+  }, []);
 
   useEffect(() => {
     const loadContent = () => {
