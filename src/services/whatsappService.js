@@ -5,7 +5,7 @@ import { getAdminSettings } from './db';
  */
 export function getWhatsAppNumber() {
   const settings = getAdminSettings();
-  let rawPhone = settings?.whatsappNumber || settings?.adminAlertPhone || settings?.contactInfo?.phone || '+91 70172 16683';
+  let rawPhone = settings?.whatsappNumber || settings?.adminAlertPhone || settings?.contactInfo?.phone || '+91 70172 68682';
   // Strip non-digits
   const digits = rawPhone.replace(/\D/g, '');
   // Ensure country code 91 if 10 digits

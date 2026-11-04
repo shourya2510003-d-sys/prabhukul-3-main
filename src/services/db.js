@@ -169,8 +169,8 @@ export function initDB() {
         enableRazorpay: false,
         razorpayKey: '',
         enableWhatsAppOrders: true,
-        whatsappNumber: '+91 70172 16683',
-        adminAlertPhone: '917017216683',
+        whatsappNumber: '+91 70172 68682',
+        adminAlertPhone: '917017268682',
         themeColor: '#3E0F12',
         siteName: 'Prabhukul'
       },
@@ -657,15 +657,18 @@ export function logout() {
 
 export function getAdminSettings() {
   const data = getHomeData();
-  return (
-    data.settings || {
-      adminUsername: 'admin',
-      adminPassword: 'prabhukul1985',
-      siteTitle: 'Prabhukul – Indian Heritage Food Brand',
-      whatsappNumber: '+91 70172 16683',
-      adminAlertPhone: '917017216683'
-    }
-  );
+  const settings = data.settings || {};
+  return {
+    adminUsername: settings.adminUsername || 'admin',
+    adminPassword: settings.adminPassword || 'prabhukul1985',
+    siteTitle: settings.siteTitle || 'Prabhukul – Indian Heritage Food Brand',
+    whatsappNumber: '+91 70172 68682',
+    adminAlertPhone: '917017268682',
+    ...settings,
+    // Always enforce the latest business WhatsApp number
+    whatsappNumber: '+91 70172 68682',
+    adminAlertPhone: '917017268682'
+  };
 }
 
 export function saveAdminSettings(settings) {

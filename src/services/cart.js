@@ -19,6 +19,20 @@ export function addToCart(product, quantity = 1) {
   window.dispatchEvent(new Event('cartUpdated'));
 }
 
+export function updateQuantity(productId, quantity) {
+  const cart = getCart();
+  if (quantity <= 0) {
+    return removeFromCart(productId);
+  }
+  const item = cart.find(i => i.id === productId);
+  if (item) {
+    item.quantity = quantity;
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    window.dispatchEvent(new Event('cartUpdated'));
+  }
+  return cart;
+}
+
 export function removeFromCart(productId) {
   const cart = getCart();
   const updated = cart.filter(item => item.id !== productId);

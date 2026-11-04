@@ -48,7 +48,7 @@ export default function TermsOfService() {
               <h2 className="font-serif text-xl font-bold text-[#2D0B0C] mt-8 mb-4 border-b border-gray-100 pb-2">5. Cancellation</h2>
               <p>Order cancellation may be possible only before the order has been processed or dispatched.</p>
               <p>Once an order has been dispatched, cancellation may not be possible.</p>
-              <p>Customers should contact us at <strong>7017216683</strong> as soon as possible if they wish to request a cancellation.</p>
+              <p>Customers should contact us at <strong>7017268682</strong> as soon as possible if they wish to request a cancellation.</p>
 
               <h2 className="font-serif text-xl font-bold text-[#2D0B0C] mt-8 mb-4 border-b border-gray-100 pb-2">6. Returns and Refunds</h2>
               <p>Returns and refunds are governed by our Return & Refund Policy.</p>
@@ -75,7 +75,7 @@ export default function TermsOfService() {
               <p>For questions regarding these Terms, please contact:</p>
               <div className="bg-[#FAF6F0] p-6 rounded-xl mt-4 border border-[#E6B747]/20">
                 <p className="mb-1"><strong>Shree Prabhukul Hing</strong></p>
-                <p className="mb-1"><strong>Phone/WhatsApp:</strong> 7017216683</p>
+                <p className="mb-1"><strong>Phone/WhatsApp:</strong> 7017268682</p>
                 <p><strong>Website:</strong> prabhukul.com</p>
               </div>
             </div>

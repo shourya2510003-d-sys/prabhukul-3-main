@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle } from 'lucide-react';
-import { getCart, clearCart } from '../../services/cart';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2 } from 'lucide-react';
+import { getCart, clearCart, updateQuantity, removeFromCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { getCurrentCustomer, recordCustomerPurchase } from '../../services/customerAuth';
@@ -27,9 +27,25 @@ export default function Checkout() {
   });
 
   useEffect(() => {
-    const items = getCart();
-    setCartItems(items);
+    const refreshCart = () => setCartItems(getCart());
+    refreshCart();
+    window.addEventListener('cartUpdated', refreshCart);
+    return () => window.removeEventListener('cartUpdated', refreshCart);
   }, []);
+
+  const handleUpdateQty = (productId, newQty) => {
+    if (newQty <= 0) {
+      removeFromCart(productId);
+    } else {
+      updateQuantity(productId, newQty);
+    }
+    setCartItems(getCart());
+  };
+
+  const handleRemoveItem = (productId) => {
+    removeFromCart(productId);
+    setCartItems(getCart());
+  };
 
   const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
 
@@ -343,22 +359,82 @@ export default function Checkout() {
         {/* Order Summary */}
         <div>
           <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF] sticky top-24">
-            <h3 className="font-bold text-[#8D1B1C] border-b pb-4 mb-6">Order Summary</h3>
+            <h3 className="font-bold text-[#8D1B1C] border-b pb-4 mb-6 flex items-center justify-between">
+              <span>Order Summary</span>
+              <span className="text-xs font-normal text-gray-500">
+                {cartItems.reduce((acc, i) => acc + i.quantity, 0)} {cartItems.reduce((acc, i) => acc + i.quantity, 0) === 1 ? 'item' : 'items'}
+              </span>
+            </h3>
             <div className="space-y-4 mb-6 border-b pb-6">
-              {cartItems.map((item, i) => (
-                <div key={i} className="flex justify-between items-center">
-                  <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center">
-                       {item.image ? <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="w-full h-full object-cover" /> : <Package className="text-gray-400" />}
+              {cartItems.length === 0 ? (
+                <div className="text-center py-8">
+                  <Package className="w-10 h-10 text-gray-300 mx-auto mb-2" />
+                  <p className="text-sm text-gray-500 mb-3">Your cart is empty.</p>
+                  <Link to="/shop" className="inline-block px-4 py-2 bg-[#8D1B1C] text-white text-xs font-bold rounded-lg hover:bg-[#6c1415] transition-all">
+                    Continue Shopping
+                  </Link>
+                </div>
+              ) : (
+                cartItems.map((item, i) => (
+                  <div key={item.id || i} className="flex justify-between items-center gap-3 p-2 rounded-xl hover:bg-[#FAF6F0]/60 transition-colors">
+                    <div className="flex items-center gap-3.5 flex-1 min-w-0">
+                      <div className="w-14 h-14 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center shrink-0 border border-[#E8DDD0]">
+                        {item.image ? (
+                          <img loading="lazy" decoding="async" src={item.image} alt={item.name || item.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <Package className="text-gray-400" />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold text-xs sm:text-sm text-[#2D0B0C] truncate leading-tight">
+                          {item.name || item.title}
+                        </p>
+                        <p className="text-[11px] text-gray-500 mt-0.5">₹{item.price} each</p>
+
+                        {/* Interactive Quantity Stepper (+ / - / delete) */}
+                        <div className="flex items-center gap-2 mt-2">
+                          <div className="inline-flex items-center border border-[#D4A64A]/50 rounded-lg bg-white shadow-xs overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() => handleUpdateQty(item.id, item.quantity - 1)}
+                              title="Decrease quantity"
+                              className="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] transition-colors cursor-pointer"
+                            >
+                              <Minus className="w-3 h-3" />
+                            </button>
+                            <span className="w-8 text-center text-xs font-bold text-[#2D0B0C] select-none">
+                              {item.quantity}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleUpdateQty(item.id, item.quantity + 1)}
+                              title="Increase quantity"
+                              className="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] transition-colors cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" />
+                            </button>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveItem(item.id)}
+                            title="Remove item"
+                            className="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-semibold text-[#2D0B0C]">{item.name}</p>
-                      <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+
+                    <div className="text-right shrink-0">
+                      <p className="font-bold text-sm sm:text-base text-[#8D1B1C]">
+                        ₹{(item.price * item.quantity).toLocaleString('en-IN')}
+                      </p>
                     </div>
                   </div>
-                  <p className="font-bold text-[#8D1B1C]">₹{(item.price * item.quantity).toLocaleString('en-IN')}</p>
-                </div>
-              ))}
+                ))
+              )}
             </div>
 
             {/* Loyalty Gold Coins Redemption Section */}

@@ -44,7 +44,7 @@ export default function ShippingPolicy() {
               <p>Where tracking is available, the tracking details will be shared with the customer after the order has been dispatched.</p>
 
               <h2 className="font-serif text-xl font-bold text-[#2D0B0C] mt-8 mb-4 border-b border-gray-100 pb-2">6. Delayed or Lost Shipments</h2>
-              <p>If your order is delayed beyond the expected delivery period, please contact us at <strong>7017216683</strong>.</p>
+              <p>If your order is delayed beyond the expected delivery period, please contact us at <strong>7017268682</strong>.</p>
               <p>We will coordinate with the applicable courier service to investigate the shipment.</p>
               <p>Shree Prabhukul Hing is not responsible for delays caused by circumstances beyond our reasonable control, including natural disasters, strikes, customs delays, incorrect address information, courier disruptions or other unforeseen circumstances.</p>
 
@@ -56,7 +56,7 @@ export default function ShippingPolicy() {
               <p>For shipping-related questions or assistance, please contact us:</p>
               <div className="bg-[#FAF6F0] p-6 rounded-xl mt-4 border border-[#E6B747]/20">
                 <p className="mb-1"><strong>Shree Prabhukul Hing</strong></p>
-                <p className="mb-1"><strong>Phone/WhatsApp:</strong> 7017216683</p>
+                <p className="mb-1"><strong>Phone/WhatsApp:</strong> 7017268682</p>
                 <p><strong>Website:</strong> prabhukul.com</p>
               </div>
             </div>

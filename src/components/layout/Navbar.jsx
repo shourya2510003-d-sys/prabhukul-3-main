@@ -34,7 +34,7 @@ export default function Navbar() {
 
   // Load basic data
   const data = getHomeData();
-  const contactInfo = data.contactInfo || { phone: '+91 70172 16683' };
+  const contactInfo = data.contactInfo || { phone: '+91 70172 68682' };
   
   // Setup cart listener
   useEffect(() => {

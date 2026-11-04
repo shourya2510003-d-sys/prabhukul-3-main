@@ -33,7 +33,7 @@ export default function ReturnRefundPolicy() {
 
               <h2 className="font-serif text-xl font-bold text-[#2D0B0C] mt-8 mb-4 border-b border-gray-100 pb-2">3. Damaged or Wrong Product</h2>
               <p>If you receive a damaged, defective or incorrect product, please contact us within 7 days of delivery at:</p>
-              <p><strong>Phone/WhatsApp:</strong> 7017216683</p>
+              <p><strong>Phone/WhatsApp:</strong> 7017268682</p>
               <p>Please provide:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Order number</li>
@@ -72,7 +72,7 @@ export default function ReturnRefundPolicy() {
               <p>For return, replacement or refund requests, please contact:</p>
               <div className="bg-[#FAF6F0] p-6 rounded-xl mt-4 border border-[#E6B747]/20">
                 <p className="mb-1"><strong>Shree Prabhukul Hing</strong></p>
-                <p className="mb-1"><strong>Phone/WhatsApp:</strong> 7017216683</p>
+                <p className="mb-1"><strong>Phone/WhatsApp:</strong> 7017268682</p>
                 <p><strong>Website:</strong> prabhukul.com</p>
               </div>
             </div>
