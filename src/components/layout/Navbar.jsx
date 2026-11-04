@@ -12,8 +12,17 @@ export default function Navbar() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [customer, setCustomer] = useState(getCurrentCustomer());
+  const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
+      setIsOpen(false);
+    }
+  };
 
   const isAdmin = checkAuth();
 
@@ -99,13 +108,13 @@ export default function Navbar() {
             )}
             
             {/* Secondary navigation on desktop */}
-            <div className="hidden lg:flex items-center space-x-4 xl:space-x-6">
+            <div className="hidden lg:flex items-center space-x-3 xl:space-x-5">
               {secondaryNavigation.map((item) => (
                 <NavLink
                   key={item.name}
                   to={item.href}
                   className={({ isActive }) =>
-                    `text-[10px] tracking-widest uppercase hover:text-[#E6B747] transition-colors ${
+                    `text-[9.5px] xl:text-[10px] tracking-wider xl:tracking-widest uppercase hover:text-[#E6B747] transition-colors whitespace-nowrap ${
                       isActive ? 'text-[#E6B747] border-b border-[#E6B747]' : 'text-gray-300'
                     }`
                   }
@@ -126,39 +135,39 @@ export default function Navbar() {
 
       {/* 2. Header (Navbar) */}
       <header className="w-full bg-white border-b border-[#D4A64A]/30 sticky top-0 z-40">
-        <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-6">
-          <div className="flex justify-between items-center h-20">
+        <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 xl:px-6">
+          <div className="flex justify-between items-center h-16 sm:h-18 lg:h-20 gap-2 sm:gap-3">
             
             {/* Prabhukul Logo Block */}
-            <Link to="/home" className="flex items-center space-x-2 sm:space-x-2.5 focus:outline-none shrink-0 py-1" id="prabhukul-logo-container">
+            <Link to="/home" className="flex items-center space-x-1.5 sm:space-x-2 xl:space-x-2.5 focus:outline-none shrink-0 py-1" id="prabhukul-logo-container">
               <img 
                 loading="eager" 
                 decoding="async" 
                 src={logoImg} 
                 alt="Prabhukul Logo" 
-                className="h-10 w-10 sm:h-12 sm:w-12 lg:h-13 lg:w-13 object-contain select-none transition-transform hover:scale-105" 
+                className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 xl:h-12 xl:w-12 object-contain select-none transition-transform hover:scale-105" 
               />
               <div className="flex flex-col text-left justify-center">
                 <div className="flex items-baseline">
-                  <span className="font-serif text-lg sm:text-xl lg:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
+                  <span className="font-serif text-base sm:text-lg md:text-xl xl:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
                     PRABHUKUL
                   </span>
-                  <span className="text-[#8D1B1C] text-[8px] sm:text-[9px] font-bold leading-none ml-0.5">®</span>
+                  <span className="text-[#8D1B1C] text-[7px] sm:text-[8px] xl:text-[9px] font-bold leading-none ml-0.5">®</span>
                 </div>
-                <span className="font-sans text-[7px] sm:text-[8px] lg:text-[9px] font-extrabold tracking-[0.22em] text-[#8D1B1C] mt-1 leading-none">
+                <span className="font-sans text-[6.5px] sm:text-[7.5px] xl:text-[8.5px] font-extrabold tracking-[0.2em] sm:tracking-[0.22em] text-[#8D1B1C] mt-0.5 sm:mt-1 leading-none whitespace-nowrap">
                   HATHRAS (U.P.) INDIA
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-2 xl:gap-4">
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-3 2xl:gap-4 shrink min-w-0">
               {primaryNavigation.map((item) => (
                 <NavLink
                   key={item.name}
                   to={item.href}
                   className={({ isActive }) =>
-                    `text-[11px] xl:text-[12px] tracking-widest uppercase font-semibold transition-colors duration-200 py-2 border-b-2 hover:text-[#8D1B1C] ${
+                    `text-[10px] xl:text-[11.5px] 2xl:text-[12px] tracking-wider xl:tracking-widest uppercase font-semibold transition-colors duration-200 py-1.5 xl:py-2 px-1 xl:px-1.5 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
                       isActive
                         ? 'border-[#8D1B1C] text-[#8D1B1C]'
                         : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
@@ -171,21 +180,25 @@ export default function Navbar() {
             </nav>
 
             {/* Search Input and Icons */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-4">
-              <div className="relative">
+            <div className="hidden lg:flex items-center gap-1.5 sm:gap-2 xl:gap-3 shrink-0">
+              <form onSubmit={handleSearchSubmit} className="relative">
                 <input
                   type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="bg-gray-50 border border-gray-200 text-[11px] rounded-full px-3 py-1.5 pr-8 w-24 xl:w-40 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
+                  className="bg-gray-50 border border-gray-200 text-[10.5px] xl:text-[11px] rounded-full px-2.5 xl:px-3 py-1.5 pr-7 xl:pr-8 w-20 md:w-24 xl:w-36 2xl:w-44 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
                 />
-                <Search className="absolute right-2.5 top-2 w-3.5 h-3.5 text-gray-400" />
-              </div>
+                <button type="submit" aria-label="Search" className="absolute right-2 top-2 text-gray-400 hover:text-[#8D1B1C]">
+                  <Search className="w-3.5 h-3.5" />
+                </button>
+              </form>
 
               {/* Gold Coins Badge / Login Promo Pill */}
               {customer ? (
                 <Link
                   to="/customer/profile"
-                  className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500/10 via-[#E6B747]/20 to-amber-500/10 border border-[#E6B747]/50 rounded-full text-[11px] font-bold text-[#8D1B1C] hover:scale-105 transition-all shadow-sm"
+                  className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-amber-500/10 via-[#E6B747]/20 to-amber-500/10 border border-[#E6B747]/50 rounded-full text-[10.5px] font-bold text-[#8D1B1C] hover:scale-105 transition-all shadow-sm whitespace-nowrap"
                   title="Prabhukul Loyalty Wallet"
                 >
                   <Coins className="w-3.5 h-3.5 text-amber-500 fill-[#E6B747]" />
@@ -194,9 +207,9 @@ export default function Navbar() {
               ) : (
                 <Link
                   to="/customer/login"
-                  className="hidden xl:flex items-center gap-1.5 px-3 py-1 bg-[#8D1B1C]/5 hover:bg-[#8D1B1C] text-[#8D1B1C] hover:text-white border border-[#8D1B1C]/20 rounded-full text-[10px] font-bold transition-all shadow-sm group"
+                  className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 bg-[#8D1B1C]/5 hover:bg-[#8D1B1C] text-[#8D1B1C] hover:text-white border border-[#8D1B1C]/20 rounded-full text-[9.5px] font-bold transition-all shadow-sm group whitespace-nowrap"
                 >
-                  <Gift className="w-3.5 h-3.5 text-[#E6B747] group-hover:animate-bounce" />
+                  <Gift className="w-3 h-3 text-[#E6B747] group-hover:animate-bounce" />
                   <span>Get 2,000 Coins</span>
                 </Link>
               )}
@@ -209,9 +222,9 @@ export default function Navbar() {
                   className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 flex items-center gap-1.5 group"
                 >
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${customer ? 'bg-[#8D1B1C] text-[#E6B747] font-bold text-xs shadow-sm' : 'bg-gray-100 text-gray-700 group-hover:bg-[#8D1B1C]/10'}`}>
-                    {customer ? customer.name?.charAt(0).toUpperCase() || 'C' : <User className="w-4 h-4" strokeWidth={1.75} />}
+                    {customer ? customer.name?.charAt(0).toUpperCase() || 'C' : <User className="w-3.5 h-3.5 xl:w-4 xl:h-4" strokeWidth={1.75} />}
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider hidden xl:inline">
+                  <span className="text-[9.5px] xl:text-[10px] font-semibold uppercase tracking-wider hidden 2xl:inline">
                     {customer ? customer.name?.split(' ')[0] : 'Account'}
                   </span>
                 </button>
@@ -332,14 +345,18 @@ export default function Navbar() {
         {isOpen && (
           <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0 z-30 py-4 transition-all duration-300">
             <div className="px-4 space-y-1 max-h-[80vh] overflow-y-auto">
-              <div className="relative mb-4">
+              <form onSubmit={handleSearchSubmit} className="relative mb-4">
                 <input
                   type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search for products..."
-                  className="bg-gray-50 border border-gray-200 text-xs rounded-full px-4 py-2.5 pr-10 w-full focus:outline-none"
+                  className="bg-gray-50 border border-gray-200 text-xs rounded-full px-4 py-2.5 pr-10 w-full focus:outline-none focus:ring-1 focus:ring-[#8D1B1C]"
                 />
-                <Search className="absolute right-3.5 top-3 w-4 h-4 text-gray-400" />
-              </div>
+                <button type="submit" aria-label="Search" className="absolute right-3.5 top-3 text-gray-400 hover:text-[#8D1B1C]">
+                  <Search className="w-4 h-4" />
+                </button>
+              </form>
 
               {allNavigation.map((item) => (
                 <NavLink

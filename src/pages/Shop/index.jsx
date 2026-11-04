@@ -2,17 +2,25 @@ import React, { useState, useEffect } from 'react';
 import SEO from '../../components/common/SEO';
 import { getProducts, getCategories, syncProductsFromBackend } from '../../services/db';
 import { Star, Heart, ShoppingCart, Search, SlidersHorizontal, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import shopBannerImg from '../../assets/images/shop-banner-new.png';
 import PremiumProductCard from '../../components/common/PremiumProductCard';
 
 export default function Shop() {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState(['All']);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [sortBy, setSortBy] = useState('default');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+
+  useEffect(() => {
+    const queryParam = searchParams.get('q');
+    if (queryParam !== null) {
+      setSearchQuery(queryParam);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh
