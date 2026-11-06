@@ -90,10 +90,16 @@ export default function PromoBannerGrid() {
   const [config, setConfig] = useState(null);
 
   useEffect(() => {
-    const products = getProducts();
-    const loaded = collectionIds.map((id) => products.find((p) => p.id === Number(id))).filter(Boolean);
-    setCollectionProducts(loaded.filter(p => p.visible !== false));
-    setConfig(getBlocks().ourCollection || { enabled: true, heading: 'Our Collection', subtitle: 'Explore Our Finest' });
+    const loadPromoData = () => {
+      const products = getProducts();
+      const loaded = collectionIds.map((id) => products.find((p) => p.id === Number(id))).filter(Boolean);
+      setCollectionProducts(loaded.filter(p => p.visible !== false));
+      setConfig(getBlocks().ourCollection || { enabled: true, heading: 'Our Collection', subtitle: 'Explore Our Finest' });
+    };
+
+    loadPromoData();
+    window.addEventListener('pk_data_updated', loadPromoData);
+    return () => window.removeEventListener('pk_data_updated', loadPromoData);
   }, []);
 
   const scrollCat = (dir) => catRef.current?.scrollBy({ left: dir * 200, behavior: 'smooth' });

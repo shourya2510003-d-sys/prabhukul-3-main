@@ -51,8 +51,25 @@ export default function Footer() {
 
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="h-24 lg:h-32 w-auto object-contain" />
+            <Link to="/" className="inline-flex items-center gap-3 group focus:outline-none" aria-label="Prabhukul Home">
+              <img 
+                loading="lazy" 
+                decoding="async" 
+                src={logoImg} 
+                alt="Prabhukul Logo" 
+                className="h-16 lg:h-20 w-auto object-contain select-none transition-transform duration-200 group-hover:scale-105 shrink-0" 
+              />
+              <div className="flex flex-col text-left justify-center">
+                <div className="flex items-baseline">
+                  <span className="font-serif text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-wider text-[#FAF6F0] leading-none group-hover:text-[#E6B747] transition-colors">
+                    PRABHUKUL
+                  </span>
+                  <span className="text-[#E6B747] text-[9px] font-bold leading-none ml-0.5">®</span>
+                </div>
+                <span className="font-sans text-[7.5px] sm:text-[8.5px] font-bold tracking-[0.22em] text-[#E6B747]/90 mt-1 uppercase leading-none whitespace-nowrap">
+                  HATHRAS (U.P.) INDIA
+                </span>
+              </div>
             </Link>
             <p className="font-sans text-[12px] text-gray-400 leading-relaxed">
               {footerData.description}

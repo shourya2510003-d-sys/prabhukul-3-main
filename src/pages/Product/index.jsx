@@ -129,7 +129,7 @@ export default function Product() {
       setImageError(false);
       setActiveImageIndex(0);
       const baseName = getBaseName(found.title);
-      const matchedVariants = allProducts.filter(p => getBaseName(p.title) === baseName);
+      const matchedVariants = allProducts.filter(p => p.visible !== false && getBaseName(p.title) === baseName);
       matchedVariants.sort((a, b) => {
         const wa = parseInt(a.title.match(/\d+/) || '0');
         const wb = parseInt(b.title.match(/\d+/) || '0');
@@ -218,9 +218,9 @@ export default function Product() {
   if (parsedBenefits.length > 0) availableTabs.push('Key Benefits');
   if (parsedFaqs.length > 0) availableTabs.push('FAQs');
 
-  // Generate Related Products (4 products from same category, excluding self)
+  // Generate Related Products (4 active products from same category, excluding self)
   const relatedProducts = allProducts
-    .filter(p => p.category === product.category && p.id !== product.id)
+    .filter(p => p.visible !== false && p.category === product.category && p.id !== product.id)
     .filter((v, i, a) => a.findIndex(t => getBaseName(t.title) === getBaseName(v.title)) === i) // unique by base name
     .slice(0, 4);
 

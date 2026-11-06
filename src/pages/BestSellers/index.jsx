@@ -10,10 +10,16 @@ export default function BestSellersPage() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    const products = getProducts();
-    const ids = getBestSellerIds();
-    const loaded = ids.map((id) => products.find((p) => p.id === Number(id))).filter(Boolean);
-    setItems(loaded.filter(p => p.visible !== false));
+    const loadItems = () => {
+      const products = getProducts();
+      const ids = getBestSellerIds();
+      const loaded = ids.map((id) => products.find((p) => p.id === Number(id))).filter(Boolean);
+      setItems(loaded.filter(p => p.visible !== false));
+    };
+
+    loadItems();
+    window.addEventListener('pk_data_updated', loadItems);
+    return () => window.removeEventListener('pk_data_updated', loadItems);
   }, []);
 
   return (
