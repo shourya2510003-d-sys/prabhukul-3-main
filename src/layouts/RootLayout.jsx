@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import ScrollToTop from '../components/common/ScrollToTop';
@@ -11,10 +11,17 @@ import FloatingWhatsAppDock from '../components/common/FloatingWhatsAppDock';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { getCurrentCustomer } from '../services/customerAuth';
 import { isMobileApp } from '../utils/platform';
+import { trackPageView } from '../services/trafficTracker';
 
 export default function RootLayout() {
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const isNative = isMobileApp();
+  const location = useLocation();
+
+  // Track real-time page views on route changes
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleAuth = () => setCustomer(getCurrentCustomer());
