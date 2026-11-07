@@ -7,10 +7,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Playfair Display"', 'Marcellus', '"Cormorant Garamond"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        heading: ['"Playfair Display"', 'Marcellus', '"Cormorant Garamond"', 'serif'],
-        body: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        serif: ['Arimo', '"Playfair Display"', 'Marcellus', 'sans-serif'],
+        sans: ['Arimo', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        heading: ['Arimo', '"Playfair Display"', 'Marcellus', 'sans-serif'],
+        body: ['Arimo', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        arimo: ['Arimo', 'sans-serif'],
       },
       colors: {
         primary: {
