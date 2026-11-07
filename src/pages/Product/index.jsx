@@ -317,31 +317,18 @@ export default function Product() {
               <span className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
             </div>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-10 pb-6 border-b border-black/[0.04]">
+            <p className="text-sm text-gray-600 leading-relaxed mb-6">
               {shortDesc}
             </p>
 
-            {/* Quick Facts Section */}
-            {parsedQuickFacts.length > 0 && (
-              <div className="mb-10">
-                <div className="flex items-center gap-3 mb-6">
-                  <h3 className="text-xs font-bold tracking-widest text-[#D4A64A] uppercase">Quick Facts</h3>
-                  <div className="h-px flex-1 bg-[#E5DFD5]"></div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                  {parsedQuickFacts.map((fact, idx) => (
-                    <ExpandableFact key={idx} title={fact.title} value={fact.value} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Variants Selector */}
+            {/* Variants / Size Selector - Immediately Visible */}
             {variants.length > 1 && (
-              <div className="mb-8 pt-6 border-t border-black/[0.04]">
-                <div className="text-xs font-bold text-[#2D0B0C] mb-3">SELECT SIZE</div>
-                <div className="flex gap-3 flex-wrap">
+              <div className="mb-6 pt-4 border-t border-black/[0.04]">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xs font-bold text-[#2D0B0C] tracking-wider uppercase">Select Size / Pack</span>
+                  <span className="text-[11px] text-[#8D1B1C] font-semibold">{currentWeight} selected</span>
+                </div>
+                <div className="flex gap-2.5 flex-wrap">
                   {variants.map(v => {
                     const vWeight = getWeight(v.title);
                     const isSelected = v.id === product.id;
@@ -349,10 +336,10 @@ export default function Product() {
                       <button
                         key={v.id}
                         onClick={() => navigate('/product/' + v.id)}
-                        className={`min-w-[60px] py-1.5 px-3 text-xs tracking-wider uppercase border transition-colors ${
+                        className={`min-w-[70px] py-2 px-3.5 text-xs tracking-wider uppercase rounded-sm border transition-all ${
                           isSelected 
-                            ? 'border-[#8D1B1C] text-[#8D1B1C] font-semibold bg-white shadow-sm' 
-                            : 'border-black/[0.04] bg-white text-gray-500 hover:border-gray-400 font-medium'
+                            ? 'border-[#8D1B1C] bg-[#8D1B1C] text-white font-bold shadow-sm' 
+                            : 'border-stone-300 bg-white text-stone-700 hover:border-[#8D1B1C] hover:text-[#8D1B1C] font-semibold'
                         }`}
                       >
                         {vWeight}
@@ -363,75 +350,109 @@ export default function Product() {
               </div>
             )}
 
-            {/* Action Row */}
-            <div className="flex gap-4 mb-4 h-12">
-              <div className="flex items-center border border-gray-300 bg-white shadow-sm">
-                <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 text-gray-500 hover:text-[#8D1B1C] transition-colors">-</button>
-                <span className="w-8 text-center text-sm font-medium text-[#2D0B0C]">{quantity}</span>
-                <button onClick={() => setQuantity(quantity + 1)} className="px-4 text-gray-500 hover:text-[#8D1B1C] transition-colors">+</button>
+            {/* Action Row: Quantity + Add to Bag + Wishlist */}
+            <div className="flex gap-3 mb-3 h-12">
+              <div className="flex items-center border border-stone-300 bg-white rounded-sm shadow-xs">
+                <button 
+                  onClick={() => setQuantity(Math.max(1, quantity - 1))} 
+                  className="px-3.5 h-full text-stone-600 hover:text-[#8D1B1C] hover:bg-stone-50 font-bold transition-colors"
+                  aria-label="Decrease quantity"
+                >
+                  -
+                </button>
+                <span className="w-8 text-center text-sm font-bold text-[#2D0B0C]">{quantity}</span>
+                <button 
+                  onClick={() => setQuantity(quantity + 1)} 
+                  className="px-3.5 h-full text-stone-600 hover:text-[#8D1B1C] hover:bg-stone-50 font-bold transition-colors"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
               </div>
               
               <button 
                 onClick={handleAddToCart}
-                className="flex-1 bg-white border border-[#2D0B0C] text-[#2D0B0C] hover:bg-[#FAF6F0] transition-all text-sm font-bold tracking-widest uppercase shadow-sm"
+                className="flex-1 bg-white border-2 border-[#8D1B1C] text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white transition-all text-xs sm:text-sm font-bold tracking-widest uppercase rounded-sm shadow-sm flex items-center justify-center gap-2 cursor-pointer"
               >
-                ADD TO BAG
+                <span>ADD TO BAG</span>
               </button>
-              <button className="w-12 border border-gray-300 bg-white shadow-sm flex items-center justify-center text-gray-500 hover:text-[#8D1B1C] transition-colors">
+              
+              <button 
+                className="w-12 border border-stone-300 bg-white rounded-sm shadow-xs flex items-center justify-center text-stone-500 hover:text-[#8D1B1C] hover:border-[#8D1B1C] transition-colors"
+                aria-label="Save to Wishlist"
+              >
                 <Heart className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Buy Now, WhatsApp Instant Order & Bulk Buttons */}
-            <div className="flex flex-col gap-3 mb-10">
-              <button 
-                onClick={handleBuyNow}
-                className="w-full h-12 bg-[#C79C47] hover:bg-[#B38B3E] text-white transition-all text-sm font-bold tracking-widest uppercase shadow-sm cursor-pointer"
-              >
-                BUY NOW
-              </button>
+            {/* Primary Buy Now (Royal Maroon Heritage) */}
+            <button 
+              onClick={handleBuyNow}
+              className="w-full h-12 mb-3 bg-[#8D1B1C] hover:bg-[#721516] text-[#FAF6F0] border border-[#721516] transition-all text-sm font-bold tracking-widest uppercase shadow-md hover:shadow-lg rounded-sm cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>BUY NOW • FAST DISPATCH</span>
+            </button>
 
-              {/* 1-Click Order on WhatsApp for Immediate Organic Sales */}
+            {/* Premium WhatsApp & Bulk Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
+              {/* Refined WhatsApp Instant Checkout */}
               <a 
                 href={getProductWhatsAppOrderUrl(product, quantity)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full h-12 bg-[#25D366] hover:bg-[#1EBE5D] text-white transition-all text-sm font-bold tracking-wider flex items-center justify-center gap-2 shadow-sm rounded-sm cursor-pointer"
+                className="h-11 bg-white border border-[#25D366] text-[#0f5132] hover:bg-[#25D366]/10 transition-all text-xs font-bold tracking-wider flex items-center justify-center gap-2 shadow-xs rounded-sm cursor-pointer px-3"
               >
-                <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-                <span>ORDER ON WHATSAPP (INSTANT CHECKOUT)</span>
+                <MessageCircle className="w-4 h-4 text-[#25D366] fill-[#25D366]" />
+                <span>ORDER ON WHATSAPP</span>
               </a>
 
+              {/* Bulk Quote */}
               <button 
                 onClick={() => navigate('/bulk-enquiry')}
-                className="w-full h-12 bg-white border border-black/[0.04] text-[#8D1B1C] hover:bg-[#FAF6F0] transition-all text-xs font-bold tracking-widest uppercase shadow-sm cursor-pointer"
+                className="h-11 bg-white border border-stone-300 text-stone-700 hover:border-[#8D1B1C] hover:text-[#8D1B1C] transition-all text-xs font-bold tracking-wider uppercase shadow-xs rounded-sm cursor-pointer"
               >
                 REQUEST BULK QUOTE
               </button>
             </div>
 
-            {/* Delivery Options */}
-            <div className="mb-10">
-              <h4 className="text-[1.1rem] font-bold text-[#2D0B0C] mb-4" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>Delivery Options</h4>
-              <div className="flex items-center gap-6">
-                <div className="flex border border-gray-300 bg-white h-10 shadow-sm">
+            {/* Delivery Pincode Check */}
+            <div className="mb-8 p-4 bg-white/70 border border-stone-200/80 rounded-sm">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D0B0C] mb-3">Check Delivery Availability</h4>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="flex border border-stone-300 bg-white h-10 rounded-sm overflow-hidden flex-1 max-w-xs shadow-xs">
                   <input 
                     type="text" 
                     placeholder="ENTER PIN CODE"
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value)}
-                    className="w-36 px-4 py-2 text-xs tracking-wider outline-none"
+                    className="w-full px-3 text-xs tracking-wider outline-none text-[#2D0B0C]"
+                    maxLength={6}
                   />
-                  <button className="px-4 text-[10px] font-bold tracking-wider text-[#8D1B1C] hover:bg-gray-50 border-l border-gray-300">
+                  <button className="px-4 text-[11px] font-bold tracking-wider text-[#8D1B1C] hover:bg-stone-50 border-l border-stone-200 transition-colors">
                     CHECK
                   </button>
                 </div>
-                <div className="text-[11px] text-gray-500 leading-relaxed font-medium">
-                  Delivery outside India?<br/>
-                  Guaranteed dispatch within 48 Hrs.
+                <div className="text-[11px] text-stone-500 leading-tight">
+                  <span className="font-semibold text-stone-700">Pan-India Delivery</span> • Dispatched within 24-48 hrs
                 </div>
               </div>
             </div>
+
+            {/* Quick Facts Section (Refined & Compacted) */}
+            {parsedQuickFacts.length > 0 && (
+              <div className="mb-8 pt-4 border-t border-black/[0.06]">
+                <div className="flex items-center gap-3 mb-5">
+                  <h3 className="text-xs font-bold tracking-widest text-[#8D1B1C] uppercase">Authentic Heritage & Quick Facts</h3>
+                  <div className="h-px flex-1 bg-stone-300"></div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                  {parsedQuickFacts.map((fact, idx) => (
+                    <ExpandableFact key={idx} title={fact.title} value={fact.value} />
+                  ))}
+                </div>
+              </div>
+            )}
 
           </div>
         </div>
