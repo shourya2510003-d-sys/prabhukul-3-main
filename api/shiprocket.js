@@ -97,7 +97,7 @@ export default async function handler(req, res) {
         tax: 0,
         hsn: ""
       }],
-      payment_method: "Prepaid",
+      payment_method: (orderData.paymentMethod === 'COD' || orderData.paymentMethod === 'Cash on Delivery') ? "COD" : "Prepaid",
       shipping_charges: Number(orderData.deliveryFee || 0),
       giftwrap_charges: 0,
       transaction_charges: 0,

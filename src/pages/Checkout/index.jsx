@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2 } from 'lucide-react';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, CreditCard, Banknote } from 'lucide-react';
 import { getCart, clearCart, updateQuantity, removeFromCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -16,6 +16,7 @@ export default function Checkout() {
   const [cartItems, setCartItems] = useState([]);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [applyCoins, setApplyCoins] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState('ONLINE'); // 'ONLINE' or 'COD'
   
   const [formData, setFormData] = useState({
     name: customer?.name || '',
@@ -79,12 +80,119 @@ export default function Checkout() {
     return () => { document.body.removeChild(script); };
   }, []);
 
-  const handlePayment = async (e) => {
+  // Common finalize order helper (used for both Online & COD)
+  const finalizeOrderPlacement = async ({ paymentId, method, paymentStatus }) => {
+    const orderRefId = paymentId || ('ORD-' + Date.now());
+    let savedFirebaseOrderDoc = null;
+
+    try {
+      savedFirebaseOrderDoc = await addDoc(collection(db, 'orders'), {
+        customer: {
+          ...formData,
+          customerId: customer?.customerId || null
+        },
+        items: cartItems,
+        subtotal,
+        discountAmount,
+        deliveryFee,
+        totalAmount,
+        coinsRedeemed: discountAmount > 0 ? 2000 : 0,
+        coinsEarned: coinsEarnedOnOrder,
+        paymentMethod: method,
+        paymentStatus: paymentStatus,
+        shippingStatus: 'PENDING',
+        razorpayPaymentId: paymentId || null,
+        createdAt: serverTimestamp()
+      });
+    } catch(firebaseErr) {
+      console.error("Firebase order save failed:", firebaseErr);
+    }
+
+    // AUTOMATIC SHIPROCKET SYNC: Dispatch order directly to Shiprocket
+    const newOrderId = savedFirebaseOrderDoc?.id || orderRefId;
+    try {
+      syncOrderToShiprocket({
+        id: newOrderId,
+        customer: formData,
+        items: cartItems,
+        subtotal,
+        discountAmount,
+        deliveryFee,
+        totalAmount,
+        paymentMethod: method,
+        razorpayPaymentId: paymentId || 'COD'
+      }).then(srResult => {
+        if (srResult.success) {
+          console.log("Shiprocket Order auto-created:", srResult);
+        } else {
+          console.warn("Shiprocket Auto-Sync Notice:", srResult.error);
+        }
+      }).catch(srErr => {
+        console.warn("Shiprocket Auto-Sync network catch:", srErr);
+      });
+    } catch (autoSrErr) {
+      console.warn("Shiprocket sync trigger failed:", autoSrErr);
+    }
+
+    // Sync with Customer Profile & Wallet Ledger
+    try {
+      await recordCustomerPurchase({
+        orderId: newOrderId,
+        amount: totalAmount,
+        coinsRedeemed: discountAmount > 0 ? 2000 : 0,
+        items: cartItems
+      });
+    } catch(recordErr) {
+      console.warn("Failed recording customer purchase:", recordErr);
+    }
+
+    // Dispatch admin notification alert
+    const settings = getAdminSettings() || {};
+    fetch('/api/enquiry-notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'NEW_ORDER',
+        enquiryId: newOrderId,
+        categoryTitle: `New Order Received (${method}: ₹${totalAmount})`,
+        leadPriority: 'HOT',
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        city: formData.city,
+        details: {
+          amount: totalAmount,
+          itemsCount: cartItems.length,
+          address: `${formData.address}, ${formData.city}, ${formData.pincode}`,
+          paymentStatus: paymentStatus,
+          paymentMethod: method
+        },
+        adminAlertPhone: settings.adminAlertPhone || ''
+      })
+    }).catch(err => console.log('Order notification dispatch error:', err));
+
+    clearCart();
+    setSuccess(true);
+    setLoading(false);
+    window.scrollTo(0, 0);
+  };
+
+  const handleCheckoutSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
+    // If COD selected (Temporary Testing Mode)
+    if (paymentMethod === 'COD') {
+      await finalizeOrderPlacement({
+        paymentId: 'COD-' + Date.now(),
+        method: 'COD',
+        paymentStatus: 'COD_PENDING'
+      });
+      return;
+    }
+
+    // ONLINE (Razorpay flow)
     try {
-      // 1. Create order on backend
       let orderData;
       try {
         const orderRes = await fetch('http://localhost:4000/api/payment/create-order', {
@@ -97,143 +205,35 @@ export default function Checkout() {
           })
         });
         
-        if (!orderRes.ok) {
-          throw new Error('Backend responded with an error');
+        if (orderRes.ok) {
+          orderData = await orderRes.json();
         }
-        orderData = await orderRes.json();
       } catch (err) {
-        console.error("Backend connection failed:", err);
-        alert("Backend not reachable at localhost:4000. Please ensure your Node server is running. Proceeding with mock payment for testing.");
-        
-        // MOCK FALLBACK IF BACKEND IS DOWN (so they can still test UI)
+        console.warn("Backend local port offline, fallback to frontend checkout");
+      }
+
+      if (!orderData) {
         orderData = {
-          orderId: 'mock_order_' + Date.now(),
+          orderId: 'ORD_' + Date.now(),
           amount: totalAmount * 100,
-          currency: 'INR',
-          dbOrderId: 'db_mock_' + Date.now()
+          currency: 'INR'
         };
       }
 
-      if (!orderData.orderId && !orderData.amount) throw new Error('Failed to create order');
-
-      // 2. Initialize Razorpay
+      // Initialize Razorpay
       const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_1DP5mmOlF5G5ag', 
         amount: orderData.amount, 
         currency: orderData.currency || 'INR',
         name: 'Prabhukul Heritage',
-        description: 'Payment for your spices',
-        order_id: orderData.razorpayOrderId, // Works if passed from backend
+        description: 'Payment for your pure spices',
+        order_id: orderData.razorpayOrderId,
         handler: async function (response) {
-          try {
-            // Verify on backend
-            // Try backend first
-            try {
-              await fetch('http://localhost:4000/api/payment/verify', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  razorpay_payment_id: response.razorpay_payment_id || 'mock_payment_id',
-                  razorpay_order_id: response.razorpay_order_id || orderData.orderId,
-                  razorpay_signature: response.razorpay_signature || 'mock_signature',
-                  dbOrderId: orderData.dbOrderId
-                })
-              });
-            } catch(e) {
-              console.warn("Backend unavailable, saving order directly to Firebase");
-            }
-            
-            // ALWAYS save to Firebase so admin can see it on production
-            let savedFirebaseOrderDoc = null;
-            try {
-              savedFirebaseOrderDoc = await addDoc(collection(db, 'orders'), {
-                customer: {
-                  ...formData,
-                  customerId: customer?.customerId || null
-                },
-                items: cartItems,
-                subtotal,
-                discountAmount,
-                deliveryFee,
-                totalAmount,
-                coinsRedeemed: discountAmount > 0 ? 2000 : 0,
-                coinsEarned: coinsEarnedOnOrder,
-                paymentStatus: 'SUCCESS',
-                shippingStatus: 'PENDING',
-                razorpayPaymentId: response.razorpay_payment_id || 'mock_payment_id',
-                createdAt: serverTimestamp()
-              });
-            } catch(firebaseErr) {
-              console.error("Firebase order save failed:", firebaseErr);
-            }
-
-            // AUTOMATIC SHIPROCKET SYNC: Dispatch order directly to Shiprocket
-            const newOrderId = savedFirebaseOrderDoc?.id || ('ORD-' + Date.now());
-            try {
-              syncOrderToShiprocket({
-                id: newOrderId,
-                customer: formData,
-                items: cartItems,
-                subtotal,
-                discountAmount,
-                deliveryFee,
-                totalAmount,
-                razorpayPaymentId: response.razorpay_payment_id || 'mock_payment_id'
-              }).then(srResult => {
-                if (srResult.success) {
-                  console.log("Shiprocket Order auto-created:", srResult);
-                } else {
-                  console.warn("Shiprocket Auto-Sync Notice:", srResult.error);
-                }
-              }).catch(srErr => {
-                console.warn("Shiprocket Auto-Sync network catch:", srErr);
-              });
-            } catch (autoSrErr) {
-              console.warn("Shiprocket sync trigger failed:", autoSrErr);
-            }
-
-            // Sync with Customer Profile & Wallet Ledger
-            const orderRefId = response.razorpay_payment_id || orderData.orderId || ('ORD-' + Date.now());
-            try {
-              await recordCustomerPurchase({
-                orderId: orderRefId,
-                amount: totalAmount,
-                coinsRedeemed: discountAmount > 0 ? 2000 : 0,
-                items: cartItems
-              });
-            } catch(recordErr) {
-              console.warn("Failed recording customer purchase:", recordErr);
-            }
-
-            // Dispatch admin notification alert for new paid order
-            const settings = getAdminSettings() || {};
-            fetch('/api/enquiry-notify', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                type: 'NEW_ORDER',
-                enquiryId: orderRefId,
-                categoryTitle: `New Order Received (₹${totalAmount})`,
-                leadPriority: 'HOT',
-                name: formData.name,
-                phone: formData.phone,
-                email: formData.email,
-                city: formData.city,
-                details: {
-                  amount: totalAmount,
-                  itemsCount: cartItems.length,
-                  address: `${formData.address}, ${formData.city}, ${formData.pincode}`,
-                  paymentStatus: 'PAID'
-                },
-                adminAlertPhone: settings.adminAlertPhone || ''
-              })
-            }).catch(err => console.log('Order notification dispatch error:', err));
-          } catch (err) {
-            console.log("Verify backend offline, proceeding on frontend");
-          }
-          clearCart();
-          setSuccess(true);
-          window.scrollTo(0,0);
+          await finalizeOrderPlacement({
+            paymentId: response.razorpay_payment_id || 'mock_payment_id',
+            method: 'ONLINE',
+            paymentStatus: 'SUCCESS'
+          });
         },
         prefill: {
           name: formData.name,
@@ -245,7 +245,7 @@ export default function Checkout() {
 
       const rzp = new window.Razorpay(options);
       rzp.on('payment.failed', function (response){
-         alert(response.error.description);
+         alert(response.error?.description || "Payment failed");
          setLoading(false);
       });
       rzp.open();
@@ -263,7 +263,11 @@ export default function Checkout() {
           <CheckCircle className="w-12 h-12 text-green-600" />
         </div>
         <h1 className="text-4xl font-serif font-bold text-[#2D0B0C] mb-3">Order Confirmed!</h1>
-        <p className="text-gray-600 mb-4 max-w-md">Your payment was successful and your pure Hathras spices are being prepared for dispatch.</p>
+        <p className="text-gray-600 mb-4 max-w-md">
+          {paymentMethod === 'COD' 
+            ? 'Aapka Cash on Delivery (COD) order accept ho gaya hai aur Shiprocket par dispatch ke liye queue ho gaya hai.'
+            : 'Your payment was successful and your pure Hathras spices are being prepared for dispatch.'}
+        </p>
         
         {customer && (
           <div className="mb-6 p-4 bg-gradient-to-r from-amber-50 to-amber-100 border border-[#E6B747]/60 rounded-2xl max-w-md text-left flex items-center gap-3">
@@ -276,13 +280,11 @@ export default function Checkout() {
         )}
 
         <div className="flex gap-4">
-          {customer && (
-            <button onClick={() => navigate('/customer/profile')} className="border border-[#8D1B1C] text-[#8D1B1C] px-6 py-3 rounded-full font-bold hover:bg-[#FAF6F0] transition-colors">
-              View Loyalty Wallet
-            </button>
-          )}
-          <button onClick={() => navigate('/')} className="bg-[#8D1B1C] text-white px-8 py-3 rounded-full font-bold hover:bg-[#6c1415] transition-colors shadow-md">
-            Return to Home
+          <button 
+            onClick={() => navigate('/home')} 
+            className="bg-[#8D1B1C] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#6c1415] transition-all cursor-pointer shadow-md"
+          >
+            Continue Shopping
           </button>
         </div>
       </div>
@@ -292,11 +294,11 @@ export default function Checkout() {
   if (cartItems.length === 0) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
-        <ShoppingCart className="w-16 h-16 text-gray-300 mb-6" />
-        <h1 className="text-3xl font-bold text-[#2D0B0C] mb-4">Your Cart is Empty</h1>
-        <p className="text-gray-600 mb-8 max-w-md">Looks like you haven't added anything to your cart yet.</p>
-        <button onClick={() => navigate('/shop')} className="bg-[#8D1B1C] text-white px-8 py-3 rounded-full font-bold hover:bg-[#6c1415] transition-colors">
-          Browse Products
+        <ShoppingCart className="w-16 h-16 text-gray-400 mb-4" />
+        <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-2">Your Cart is Empty</h2>
+        <p className="text-gray-600 mb-6">Looks like you haven't added any premium spices yet.</p>
+        <button onClick={() => navigate('/shop')} className="bg-[#8D1B1C] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#6c1415] transition-all cursor-pointer">
+          Explore Products
         </button>
       </div>
     );
@@ -339,7 +341,7 @@ export default function Checkout() {
             </div>
           )}
 
-          <form onSubmit={handlePayment} className="space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF]">
+          <form onSubmit={handleCheckoutSubmit} className="space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF]">
             <h3 className="font-bold text-[#8D1B1C] border-b pb-2">Shipping Details</h3>
             
             <div className="grid grid-cols-2 gap-4">
@@ -352,12 +354,80 @@ export default function Checkout() {
               <input required value={formData.pincode} placeholder="PIN Code" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, pincode: e.target.value})} />
             </div>
 
+            {/* PAYMENT METHOD SELECTION */}
+            <div className="pt-2">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="font-bold text-[#8D1B1C]">Choose Payment Option</h3>
+                <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">
+                  Testing Mode Active
+                </span>
+              </div>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Online Payment */}
+                <label 
+                  onClick={() => setPaymentMethod('ONLINE')}
+                  className={`p-3.5 border-2 rounded-xl flex items-center gap-3 cursor-pointer transition-all ${
+                    paymentMethod === 'ONLINE' 
+                      ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 shadow-xs' 
+                      : 'border-gray-200 hover:border-gray-300 bg-white'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="ONLINE"
+                    checked={paymentMethod === 'ONLINE'}
+                    onChange={() => setPaymentMethod('ONLINE')}
+                    className="accent-[#8D1B1C] w-4 h-4"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <CreditCard className="w-4 h-4 text-[#8D1B1C]" />
+                      <span className="font-bold text-xs text-[#2D0B0C]">Online Payment</span>
+                    </div>
+                    <p className="text-[10px] text-gray-500 mt-0.5">UPI, GPay, Cards, NetBanking</p>
+                  </div>
+                </label>
+
+                {/* Cash on Delivery (COD) */}
+                <label 
+                  onClick={() => setPaymentMethod('COD')}
+                  className={`p-3.5 border-2 rounded-xl flex items-center gap-3 cursor-pointer transition-all ${
+                    paymentMethod === 'COD' 
+                      ? 'border-[#8D1B1C] bg-emerald-50/50 shadow-xs' 
+                      : 'border-gray-200 hover:border-gray-300 bg-white'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="COD"
+                    checked={paymentMethod === 'COD'}
+                    onChange={() => setPaymentMethod('COD')}
+                    className="accent-[#8D1B1C] w-4 h-4"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <Banknote className="w-4 h-4 text-emerald-600" />
+                      <span className="font-bold text-xs text-[#2D0B0C]">Cash on Delivery</span>
+                    </div>
+                    <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">Pay upon delivery (Testing)</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
             <button 
               type="submit" 
               disabled={loading}
               className="w-full bg-[#8D1B1C] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6c1415] transition-all shadow-md mt-6 flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
             >
-              {loading ? 'Processing...' : `Pay ₹${totalAmount.toLocaleString('en-IN')}`}
+              {loading ? 'Processing...' : (
+                paymentMethod === 'COD'
+                  ? `Place COD Order (₹${totalAmount.toLocaleString('en-IN')})`
+                  : `Pay ₹${totalAmount.toLocaleString('en-IN')} via Razorpay`
+              )}
             </button>
 
             {/* Direct WhatsApp Instant Checkout Option */}
@@ -373,37 +443,26 @@ export default function Checkout() {
               rel="noopener noreferrer"
               className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white py-3.5 rounded-xl font-bold text-base transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
-              <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-              <span>Complete Order via WhatsApp</span>
+              <MessageCircle className="w-5 h-5 fill-white" /> Order Directly on WhatsApp
             </a>
 
-            <div className="flex items-center justify-center gap-2 text-xs text-gray-500 mt-4">
-              <Shield className="w-4 h-4 text-green-600" /> 100% Secure Payment via Razorpay or Direct WhatsApp Verification
+            <div className="flex items-center justify-center gap-2 text-xs text-gray-400 mt-2">
+              <Shield className="w-4 h-4" /> 100% Safe & Secure Checkout
             </div>
           </form>
         </div>
 
         {/* Order Summary */}
         <div>
-          <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF] sticky top-24">
-            <h3 className="font-bold text-[#8D1B1C] border-b pb-4 mb-6 flex items-center justify-between">
-              <span>Order Summary</span>
-              <span className="text-xs font-normal text-gray-500">
-                {cartItems.reduce((acc, i) => acc + i.quantity, 0)} {cartItems.reduce((acc, i) => acc + i.quantity, 0) === 1 ? 'item' : 'items'}
-              </span>
-            </h3>
-            <div className="space-y-4 mb-6 border-b pb-6">
+          <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF] sticky top-28">
+            <h3 className="text-xl font-serif font-bold text-[#2D0B0C] mb-6">Order Summary</h3>
+            
+            <div className="divide-y mb-6 max-h-96 overflow-y-auto pr-1">
               {cartItems.length === 0 ? (
-                <div className="text-center py-8">
-                  <Package className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-                  <p className="text-sm text-gray-500 mb-3">Your cart is empty.</p>
-                  <Link to="/shop" className="inline-block px-4 py-2 bg-[#8D1B1C] text-white text-xs font-bold rounded-lg hover:bg-[#6c1415] transition-all">
-                    Continue Shopping
-                  </Link>
-                </div>
+                <p className="text-gray-400 text-sm py-4">No items in cart</p>
               ) : (
-                cartItems.map((item, i) => (
-                  <div key={item.id || i} className="flex justify-between items-center gap-3 p-2 rounded-xl hover:bg-[#FAF6F0]/60 transition-colors">
+                cartItems.map(item => (
+                  <div key={item.id} className="py-3.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5 flex-1 min-w-0">
                       <div className="w-14 h-14 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center shrink-0 border border-[#E8DDD0]">
                         {item.image ? (
@@ -541,7 +600,7 @@ export default function Checkout() {
             <div className="mt-6 bg-gray-50 p-4 rounded-xl flex items-start gap-3">
                <Truck className="w-5 h-5 text-[#8D1B1C] shrink-0 mt-0.5" />
                <p className="text-xs text-gray-600 leading-relaxed">
-                 We ship all orders via **Shadowfax Logistics**. You will receive an AWB tracking number once the payment is verified and the package is dispatched.
+                 We ship all orders via **Shiprocket Logistics**. You will receive an AWB tracking number once the order is verified and dispatched.
                </p>
             </div>
           </div>
