@@ -7,6 +7,7 @@ import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
 import { Heart, Plus, Minus, Star, Package, Check, MessageCircle } from 'lucide-react';
 import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
+import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -106,6 +107,7 @@ export default function Product() {
   const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState('Description');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isWishlisted, setIsWishlisted] = useState(false);
   const [allProducts, setAllProducts] = useState(() => {
     const dbProds = getProducts();
     return dbProds && dbProds.length > 0 ? dbProds : initialProducts;
@@ -128,6 +130,7 @@ export default function Product() {
       setProduct(found);
       setImageError(false);
       setActiveImageIndex(0);
+      setIsWishlisted(isProductInWishlist(found.id));
       const baseName = getBaseName(found.title);
       const matchedVariants = allProducts.filter(p => p.visible !== false && getBaseName(p.title) === baseName);
       matchedVariants.sort((a, b) => {
@@ -378,10 +381,18 @@ export default function Product() {
               </button>
               
               <button 
-                className="w-12 border border-stone-300 bg-white rounded-sm shadow-xs flex items-center justify-center text-stone-500 hover:text-[#8D1B1C] hover:border-[#8D1B1C] transition-colors"
-                aria-label="Save to Wishlist"
+                onClick={async () => {
+                  if (!product) return;
+                  const res = await toggleWishlist(product);
+                  setIsWishlisted(res.wishlisted);
+                }}
+                className={`w-12 border bg-white rounded-sm shadow-xs flex items-center justify-center transition-all cursor-pointer ${
+                  isWishlisted ? 'border-[#8D1B1C] text-[#8D1B1C]' : 'border-stone-300 text-stone-500 hover:text-[#8D1B1C] hover:border-[#8D1B1C]'
+                }`}
+                aria-label={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
+                title={isWishlisted ? "Saved to Wishlist" : "Add to Wishlist"}
               >
-                <Heart className="w-5 h-5" />
+                <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-[#8D1B1C] text-[#8D1B1C]' : ''}`} />
               </button>
             </div>
 

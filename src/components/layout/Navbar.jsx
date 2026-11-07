@@ -5,12 +5,16 @@ import logoImg from '../../assets/images/logo.png';
 import { getHomeData, checkAuth, logout, getBlocks } from '../../services/db';
 import { getCart } from '../../services/cart';
 import { getCurrentCustomer, customerLogout, trackCustomerHeartbeat } from '../../services/customerAuth';
+import { getWishlist } from '../../services/wishlistService';
+import WishlistModal from '../common/WishlistModal';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [wishlistCount, setWishlistCount] = useState(0);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef(null);
@@ -45,7 +49,7 @@ export default function Navbar() {
   const data = getHomeData();
   const contactInfo = data.contactInfo || { phone: '+91 70172 68682' };
   
-  // Setup cart listener
+  // Setup cart & wishlist listeners
   useEffect(() => {
     const updateCartCount = () => {
       const cart = getCart();
@@ -53,9 +57,21 @@ export default function Navbar() {
       setCartCount(count);
     };
     
-    updateCartCount(); // initial load
+    const updateWishlistCount = () => {
+      const list = getWishlist();
+      setWishlistCount(list.length);
+    };
+
+    updateCartCount();
+    updateWishlistCount();
+
     window.addEventListener('cartUpdated', updateCartCount);
-    return () => window.removeEventListener('cartUpdated', updateCartCount);
+    window.addEventListener('pk_wishlist_updated', updateWishlistCount);
+
+    return () => {
+      window.removeEventListener('cartUpdated', updateCartCount);
+      window.removeEventListener('pk_wishlist_updated', updateWishlistCount);
+    };
   }, []);
 
   const primaryNavigation = [
@@ -310,8 +326,18 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
-              <button aria-label="Wishlist" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1">
-                <Heart className="w-4.5 h-4.5" strokeWidth={1.75} />
+              <button 
+                onClick={() => setWishlistOpen(true)}
+                aria-label="Wishlist" 
+                className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 relative cursor-pointer"
+                title="View My Wishlist"
+              >
+                <Heart className={`w-4.5 h-4.5 ${wishlistCount > 0 ? 'text-[#8D1B1C] fill-[#8D1B1C]/20' : ''}`} strokeWidth={1.75} />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold">
+                    {wishlistCount}
+                  </span>
+                )}
               </button>
               <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 relative">
                 <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.5} />
@@ -435,6 +461,9 @@ export default function Navbar() {
           </div>
         )}
       </header>
+
+      {/* Interactive Customer Wishlist Modal with 2-day reminder */}
+      <WishlistModal isOpen={wishlistOpen} onClose={() => setWishlistOpen(false)} />
     </div>
   );
 }

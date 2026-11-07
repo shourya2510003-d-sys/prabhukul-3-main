@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Heart, ShoppingCart, Sparkles, Check } from 'lucide-react';
 import { addToCart } from '../../services/cart';
+import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 
 export default function PremiumProductCard({ product, onQuickAdd }) {
   const [added, setAdded] = useState(false);
@@ -9,6 +10,25 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
   const stars = Math.round(product.rating || 5);
   const baseTitle = product.title.replace(/\s*\d+\s*[gG]m?.*/i, '').trim();
   const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard Pack';
+
+  useEffect(() => {
+    setIsWishlisted(isProductInWishlist(product.id));
+
+    const handleWishlistUpdate = (e) => {
+      if (e.detail?.productId === product.id) {
+        setIsWishlisted(e.detail.wishlisted);
+      }
+    };
+    window.addEventListener('pk_wishlist_updated', handleWishlistUpdate);
+    return () => window.removeEventListener('pk_wishlist_updated', handleWishlistUpdate);
+  }, [product.id]);
+
+  const handleToggleWishlist = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const res = await toggleWishlist(product);
+    setIsWishlisted(res.wishlisted);
+  };
 
   const handleAddToCart = (e) => {
     e.preventDefault();
@@ -38,13 +58,9 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
       {/* Floating Wishlist Button */}
       <button
         type="button"
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setIsWishlisted(!isWishlisted);
-        }}
-        aria-label="Add to wishlist"
-        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-[#E8DDD0] flex items-center justify-center hover:border-[#8D1B1C] transition-all z-20 shadow-sm hover:scale-110 active:scale-95"
+        onClick={handleToggleWishlist}
+        aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-[#E8DDD0] flex items-center justify-center hover:border-[#8D1B1C] transition-all z-20 shadow-sm hover:scale-110 active:scale-95 cursor-pointer"
       >
         <Heart 
           className={`w-3.5 h-3.5 transition-colors ${

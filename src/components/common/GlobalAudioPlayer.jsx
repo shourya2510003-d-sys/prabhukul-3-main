@@ -1,80 +1,91 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, Music } from 'lucide-react';
 import { getBlocks } from '../../services/db';
 
 export default function GlobalAudioPlayer() {
-  const [videoUrl, setVideoUrl] = useState('');
-  const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const audioRef = useRef(null);
 
-  const loadVideo = () => {
-    const data = getBlocks().bestSellers;
-    if (data && data.videoUrl) {
-      if (data.videoUrl.startsWith('idb://')) {
-        const key = data.videoUrl.replace('idb://', '');
-        const request = indexedDB.open('PrabhukulDB', 1);
-        request.onsuccess = (e) => {
-          const db = e.target.result;
-          if (db.objectStoreNames.contains('videos')) {
-            const tx = db.transaction('videos', 'readonly');
-            const store = tx.objectStore('videos');
-            const getReq = store.get(key);
-            getReq.onsuccess = () => {
-              if (getReq.result) setVideoUrl(getReq.result);
-            };
-          }
-        };
-      } else {
-        setVideoUrl(data.videoUrl);
+  // Audio source: Local authentic ambient flute & tanpura melody (with fallback)
+  const audioSrc = '/heritage_bg.wav';
+
+  useEffect(() => {
+    // Check saved preference
+    const savedMuted = localStorage.getItem('pk_global_audio_muted') === 'true';
+
+    const tryPlayAudio = () => {
+      if (audioRef.current && !savedMuted && !hasInteracted) {
+        audioRef.current.volume = 0.4; // Pleasant ambient volume
+        audioRef.current.play()
+          .then(() => {
+            setIsPlaying(true);
+            setHasInteracted(true);
+          })
+          .catch(() => {
+            // Browser autoplay policy requires user gesture
+            setIsPlaying(false);
+          });
       }
+    };
+
+    // Listen for any initial interaction (click or scroll) to start playback if not muted
+    const onFirstUserAction = () => {
+      tryPlayAudio();
+      window.removeEventListener('click', onFirstUserAction);
+      window.removeEventListener('touchstart', onFirstUserAction);
+    };
+
+    window.addEventListener('click', onFirstUserAction, { once: true });
+    window.addEventListener('touchstart', onFirstUserAction, { once: true });
+
+    return () => {
+      window.removeEventListener('click', onFirstUserAction);
+      window.removeEventListener('touchstart', onFirstUserAction);
+    };
+  }, [hasInteracted]);
+
+  const togglePlay = (e) => {
+    e.stopPropagation();
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+      localStorage.setItem('pk_global_audio_muted', 'true');
     } else {
-      setVideoUrl('');
+      audioRef.current.volume = 0.4;
+      audioRef.current.play()
+        .then(() => {
+          setIsPlaying(true);
+          localStorage.setItem('pk_global_audio_muted', 'false');
+        })
+        .catch(err => console.debug('Audio play failed:', err));
     }
   };
-
-  useEffect(() => {
-    const savedState = localStorage.getItem('pk_global_audio_muted');
-    if (savedState === 'true') {
-      setIsMuted(true);
-    } else {
-      setIsMuted(false);
-    }
-    
-    loadVideo();
-    window.addEventListener('pk_data_updated', loadVideo);
-    return () => window.removeEventListener('pk_data_updated', loadVideo);
-  }, []);
-
-  useEffect(() => {
-    // Only attempt playback on explicit user action to adhere to strict browser media policy
-    if (audioRef.current) {
-      audioRef.current.muted = isMuted;
-    }
-  }, [isMuted, videoUrl]);
-
-  const toggleMute = () => {
-    const newState = !isMuted;
-    setIsMuted(newState);
-    localStorage.setItem('pk_global_audio_muted', newState.toString());
-  };
-
-  if (!videoUrl) return null;
 
   return (
     <>
       <audio 
         ref={audioRef}
-        src={videoUrl}
-        autoPlay
+        src={audioSrc}
         loop
-        muted={isMuted}
+        preload="auto"
       />
       <button 
-        onClick={toggleMute}
-        className="fixed bottom-6 left-6 z-50 bg-[#3E0F12] text-[#E6B747] p-3 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:scale-110 hover:bg-[#2D0B0C] transition-all border border-[#E6B747]/30"
-        aria-label="Toggle Background Music"
+        onClick={togglePlay}
+        className="fixed bottom-6 left-6 z-50 bg-[#3E0F12] text-[#E6B747] p-3 rounded-full shadow-[0_4px_25px_rgba(0,0,0,0.35)] hover:scale-110 hover:bg-[#2D0B0C] transition-all border border-[#E6B747]/40 flex items-center justify-center group cursor-pointer"
+        aria-label="Toggle Heritage Music"
+        title={isPlaying ? "Mute Heritage Music" : "Play Heritage Music"}
       >
-        {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+        {isPlaying ? (
+          <div className="relative">
+            <Volume2 className="w-5 h-5 text-[#E6B747]" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          </div>
+        ) : (
+          <VolumeX className="w-5 h-5 text-gray-300" />
+        )}
       </button>
     </>
   );

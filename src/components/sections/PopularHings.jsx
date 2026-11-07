@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Star, Heart, ShoppingCart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getProducts, getCategories } from '../../services/db';
+import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 
 // Animation configurations
 const containerVariants = {
@@ -179,9 +180,29 @@ export default function PopularHings() {
 }
 
 function ProductCard({ product }) {
+  const [isWishlisted, setIsWishlisted] = useState(false);
   const stars = Math.round(product.rating || 5);
   const baseTitle = product.title.replace(/\s*\d+\s*[gG]m?.*/i, '').trim();
   const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard';
+
+  useEffect(() => {
+    setIsWishlisted(isProductInWishlist(product.id));
+
+    const handleWishlistUpdate = (e) => {
+      if (e.detail?.productId === product.id) {
+        setIsWishlisted(e.detail.wishlisted);
+      }
+    };
+    window.addEventListener('pk_wishlist_updated', handleWishlistUpdate);
+    return () => window.removeEventListener('pk_wishlist_updated', handleWishlistUpdate);
+  }, [product.id]);
+
+  const handleToggleWishlist = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const res = await toggleWishlist(product);
+    setIsWishlisted(res.wishlisted);
+  };
 
   return (
     <div 
@@ -203,10 +224,11 @@ function ProductCard({ product }) {
 
       {/* Wishlist Button */}
       <button
-        aria-label={`Add ${product.title} to wishlist`}
-        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-black/[0.05] hover:border-[#163728]/60 flex items-center justify-center transition-all z-10 shadow-sm hover:scale-105 active:scale-95"
+        onClick={handleToggleWishlist}
+        aria-label={isWishlisted ? "Remove from wishlist" : `Add ${product.title} to wishlist`}
+        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-black/[0.05] hover:border-[#163728]/60 flex items-center justify-center transition-all z-10 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
       >
-        <Heart className="w-3.5 h-3.5 text-[#5C534E] hover:text-[#3E0F12]" />
+        <Heart className={`w-3.5 h-3.5 transition-colors ${isWishlisted ? 'text-[#8D1B1C] fill-[#8D1B1C]' : 'text-[#5C534E] hover:text-[#3E0F12]'}`} />
       </button>
 
       {/* Image container/panel with soft cream background */}
