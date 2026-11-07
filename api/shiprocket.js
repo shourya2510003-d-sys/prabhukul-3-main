@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   const srEmail = email || process.env.SHIPROCKET_EMAIL || "shreeprabhukul@gmail.com";
   const srPassword = password || process.env.SHIPROCKET_PASSWORD || "F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH";
   const srPickup = pickup_location || process.env.SHIPROCKET_PICKUP_LOCATION || "Primary";
-  const srChannelId = channel_id || process.env.SHIPROCKET_CHANNEL_ID || "";
+  const srChannelId = (channel_id && String(channel_id).length <= 8) ? channel_id : (process.env.SHIPROCKET_CHANNEL_ID || "8495085");
 
   if (!orderData) {
     return res.status(400).json({ error: 'Missing order data' });

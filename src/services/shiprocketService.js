@@ -16,7 +16,7 @@ export async function syncOrderToShiprocket(orderData) {
   const srEmail = settings.shiprocketEmail || "shreeprabhukul@gmail.com";
   const srPassword = settings.shiprocketPassword || "F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH";
   const srPickup = settings.shiprocketPickupLocation || "Primary";
-  const srChannelId = settings.shiprocketChannelId || "";
+  const srChannelId = (settings.shiprocketChannelId && settings.shiprocketChannelId.length <= 8) ? settings.shiprocketChannelId : "8495085";
 
   try {
     const res = await fetch('/api/shiprocket', {

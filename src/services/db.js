@@ -669,7 +669,7 @@ export function getAdminSettings() {
     shiprocketEmail: (settings.shiprocketEmail && !settings.shiprocketEmail.includes('prabhukulhathras')) ? settings.shiprocketEmail : 'shreeprabhukul@gmail.com',
     shiprocketPassword: settings.shiprocketPassword || 'F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH',
     shiprocketPickupLocation: settings.shiprocketPickupLocation || 'Primary',
-    shiprocketChannelId: settings.shiprocketChannelId || '38748393874839'
+    shiprocketChannelId: (settings.shiprocketChannelId && settings.shiprocketChannelId.length <= 8) ? settings.shiprocketChannelId : '8495085'
   };
 }
 
