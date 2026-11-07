@@ -662,16 +662,14 @@ export function getAdminSettings() {
     adminUsername: settings.adminUsername || 'admin',
     adminPassword: settings.adminPassword || 'prabhukul1985',
     siteTitle: settings.siteTitle || 'Prabhukul – Indian Heritage Food Brand',
+    ...settings,
+    // Always enforce the latest business WhatsApp number and Shiprocket credentials
     whatsappNumber: '+91 70172 68682',
     adminAlertPhone: '917017268682',
-    shiprocketEmail: settings.shiprocketEmail || 'shreeprabhukul@gmail.com',
+    shiprocketEmail: (settings.shiprocketEmail && !settings.shiprocketEmail.includes('prabhukulhathras')) ? settings.shiprocketEmail : 'shreeprabhukul@gmail.com',
     shiprocketPassword: settings.shiprocketPassword || 'F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH',
     shiprocketPickupLocation: settings.shiprocketPickupLocation || 'Primary',
-    shiprocketChannelId: settings.shiprocketChannelId || '38748393874839',
-    ...settings,
-    // Always enforce the latest business WhatsApp number
-    whatsappNumber: '+91 70172 68682',
-    adminAlertPhone: '917017268682'
+    shiprocketChannelId: settings.shiprocketChannelId || '38748393874839'
   };
 }
 
