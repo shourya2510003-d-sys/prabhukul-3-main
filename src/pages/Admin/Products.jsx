@@ -264,7 +264,9 @@ export default function Products() {
                       <td className="p-4 text-gray-600">{p.category}</td>
                       <td className="p-4 font-bold text-[#3E0F12]">
                         ₹{p.price}.00 
-                        {p.originalPrice && <span className="text-[10px] text-gray-400 line-through font-normal ml-1.5">₹{p.originalPrice}.00</span>}
+                        {Boolean(p.originalPrice && Number(p.originalPrice) > Number(p.price)) && (
+                          <span className="text-[10px] text-gray-400 line-through font-normal ml-1.5">₹{p.originalPrice}.00</span>
+                        )}
                       </td>
                       <td className="p-4 font-semibold">{p.stock !== undefined ? p.stock : 100}</td>
                       <td className="p-4">

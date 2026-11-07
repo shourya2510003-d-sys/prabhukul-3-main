@@ -194,7 +194,7 @@ function ProductCard({ product }) {
             Featured
           </span>
         )}
-        {product.originalPrice && (
+        {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
           <span className="bg-[#3E0F12] text-[#E6B747] text-[8px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-[4px] border border-[#E6B747]/25 shadow-sm">
             Sale
           </span>
@@ -254,7 +254,7 @@ function ProductCard({ product }) {
             <span className="font-sans text-[15px] font-bold text-[#163728]">
               From ₹{product.price}
             </span>
-            {product.originalPrice && (
+            {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
               <span className="font-sans text-[11px] text-[#9E9087] line-through">
                 ₹{product.originalPrice}.00
               </span>

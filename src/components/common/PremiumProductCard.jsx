@@ -28,9 +28,9 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
         <span className="inline-flex items-center gap-1 bg-gradient-to-r from-[#8D1B1C] to-[#5C1112] text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-md border border-[#E6B747]/40">
           <Sparkles className="w-2.5 h-2.5 text-[#E6B747]" /> Best Seller
         </span>
-        {product.originalPrice && (
+        {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
           <span className="bg-[#FAF6F0] text-[#8D1B1C] text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full border border-[#8D1B1C]/20 shadow-xs">
-            Save ₹{product.originalPrice - product.price}
+            Save ₹{Number(product.originalPrice) - Number(product.price)}
           </span>
         )}
       </div>
@@ -107,7 +107,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
               <span className="font-serif text-lg sm:text-xl font-extrabold text-[#2D0B0C]">
                 ₹{product.price}
               </span>
-              {product.originalPrice && (
+              {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
                 <span className="text-[11px] text-gray-400 line-through">
                   ₹{product.originalPrice}
                 </span>

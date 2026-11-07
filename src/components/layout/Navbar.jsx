@@ -108,7 +108,7 @@ export default function Navbar() {
             )}
             
             {/* Secondary navigation on desktop */}
-            <div className="hidden lg:flex items-center space-x-3 xl:space-x-5">
+            <div className="hidden xl:flex items-center space-x-3 xl:space-x-5">
               {secondaryNavigation.map((item) => (
                 <NavLink
                   key={item.name}
@@ -124,8 +124,8 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Mobile secondary indicator */}
-            <div className="flex lg:hidden items-center justify-center space-x-2 pb-0.5">
+            {/* Mobile / Tablet secondary indicator */}
+            <div className="flex xl:hidden items-center justify-center space-x-2 pb-0.5">
               <Sparkles className="w-3 h-3 text-[#E6B747]" />
               <span className="text-gray-300 text-[8.5px] uppercase tracking-wider">Premium Quality Guaranteed</span>
             </div>
@@ -161,13 +161,13 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-3 2xl:gap-4 shrink min-w-0">
+            <nav className="hidden xl:flex items-center gap-1.5 xl:gap-2.5 2xl:gap-4 shrink min-w-0">
               {primaryNavigation.map((item) => (
                 <NavLink
                   key={item.name}
                   to={item.href}
                   className={({ isActive }) =>
-                    `text-[10px] xl:text-[11.5px] 2xl:text-[12px] tracking-wider xl:tracking-widest uppercase font-semibold transition-colors duration-200 py-1.5 xl:py-2 px-1 xl:px-1.5 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
+                    `text-[10.5px] xl:text-[11px] 2xl:text-[12px] tracking-wider xl:tracking-widest uppercase font-semibold transition-colors duration-200 py-1.5 xl:py-2 px-1 xl:px-1.5 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
                       isActive
                         ? 'border-[#8D1B1C] text-[#8D1B1C]'
                         : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
@@ -180,14 +180,14 @@ export default function Navbar() {
             </nav>
 
             {/* Search Input and Icons */}
-            <div className="hidden lg:flex items-center gap-1.5 sm:gap-2 xl:gap-3 shrink-0">
+            <div className="hidden xl:flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 2xl:gap-3 shrink-0">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="bg-gray-50 border border-gray-200 text-[10.5px] xl:text-[11px] rounded-full px-2.5 xl:px-3 py-1.5 pr-7 xl:pr-8 w-20 md:w-24 xl:w-36 2xl:w-44 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
+                  className="bg-gray-50 border border-gray-200 text-[10.5px] xl:text-[11px] rounded-full px-2.5 xl:px-3 py-1.5 pr-7 xl:pr-8 w-24 xl:w-28 2xl:w-44 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
                 />
                 <button type="submit" aria-label="Search" className="absolute right-2 top-2 text-gray-400 hover:text-[#8D1B1C]">
                   <Search className="w-3.5 h-3.5" />
@@ -321,8 +321,8 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile Hamburger and Cart Menu */}
-            <div className="flex lg:hidden items-center space-x-3">
+            {/* Mobile / Tablet Hamburger and Cart Menu */}
+            <div className="flex xl:hidden items-center space-x-3">
               <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative">
                 <ShoppingBag className="w-5 h-5" />
                 <span className="absolute top-0 right-0 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center font-bold">
@@ -341,9 +341,9 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile / Tablet Navigation Drawer */}
         {isOpen && (
-          <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0 z-30 py-4 transition-all duration-300">
+          <div className="xl:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0 z-30 py-4 transition-all duration-300">
             <div className="px-4 space-y-1 max-h-[80vh] overflow-y-auto">
               <form onSubmit={handleSearchSubmit} className="relative mb-4">
                 <input

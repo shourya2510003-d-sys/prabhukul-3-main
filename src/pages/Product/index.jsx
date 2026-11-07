@@ -304,8 +304,16 @@ export default function Product() {
               <span className="text-xs text-gray-500">({product?.rating || '5.0'}) \ {Math.floor(Math.random() * 10) + 2} Questions \ {Math.floor(Math.random() * 15) + 5} Answers</span>
             </div>
 
-            <div className="flex items-baseline gap-2 mb-6">
+            <div className="flex items-baseline gap-2.5 mb-6">
               <span className="text-2xl font-bold text-[#2D0B0C]" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>₹{product?.price || 0}.00</span>
+              {Boolean(product?.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
+                <>
+                  <span className="text-sm font-semibold text-gray-400 line-through">₹{product.originalPrice}.00</span>
+                  <span className="bg-[#FAF6F0] text-[#8D1B1C] text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full border border-[#8D1B1C]/20">
+                    Save ₹{Number(product.originalPrice) - Number(product.price)}
+                  </span>
+                </>
+              )}
               <span className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
             </div>
 
@@ -494,7 +502,12 @@ export default function Product() {
                   </div>
                   <h3 className="text-sm font-semibold text-[#2D0B0C] mb-1 group-hover:text-[#8D1B1C] transition-colors line-clamp-1">{getBaseName(rp.title)}</h3>
                   <p className="text-[11px] text-gray-500 mb-2 uppercase font-medium tracking-wider">{getWeight(rp.title)}</p>
-                  <p className="text-[#C79C47] font-bold">₹{rp.price}.00</p>
+                  <div className="flex items-baseline gap-1.5">
+                    <p className="text-[#C79C47] font-bold">₹{rp.price}.00</p>
+                    {Boolean(rp.originalPrice && Number(rp.originalPrice) > Number(rp.price)) && (
+                      <span className="text-[11px] text-gray-400 line-through">₹{rp.originalPrice}.00</span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

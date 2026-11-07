@@ -232,7 +232,7 @@ function CollectionCard({ product, _badge }) {
         {/* Price */}
         <div className="flex items-center gap-2 mt-1">
           <span className="text-[16px] font-bold text-[#1A1A1A]">₹{product.price}.00</span>
-          {product.originalPrice && (
+          {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
             <span className="text-[11px] text-[#9E9087] line-through">₹{product.originalPrice}.00</span>
           )}
         </div>
