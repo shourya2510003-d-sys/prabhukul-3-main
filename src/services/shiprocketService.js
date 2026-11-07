@@ -13,7 +13,7 @@ export async function syncOrderToShiprocket(orderData) {
   }
 
   const settings = getAdminSettings() || {};
-  const srEmail = settings.shiprocketEmail || "prabhukulhathras@gmail.com";
+  const srEmail = settings.shiprocketEmail || "shreeprabhukul@gmail.com";
   const srPassword = settings.shiprocketPassword || "F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH";
   const srPickup = settings.shiprocketPickupLocation || "Primary";
   const srChannelId = settings.shiprocketChannelId || "";

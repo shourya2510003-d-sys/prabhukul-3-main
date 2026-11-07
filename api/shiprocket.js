@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
   const { email, password, pickup_location, channel_id, orderData } = req.body;
 
-  const srEmail = email || process.env.SHIPROCKET_EMAIL || "prabhukulhathras@gmail.com";
+  const srEmail = email || process.env.SHIPROCKET_EMAIL || "shreeprabhukul@gmail.com";
   const srPassword = password || process.env.SHIPROCKET_PASSWORD || "F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH";
   const srPickup = pickup_location || process.env.SHIPROCKET_PICKUP_LOCATION || "Primary";
   const srChannelId = channel_id || process.env.SHIPROCKET_CHANNEL_ID || "";
