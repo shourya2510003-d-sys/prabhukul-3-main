@@ -665,7 +665,7 @@ export function getAdminSettings() {
     whatsappNumber: '+91 70172 68682',
     adminAlertPhone: '917017268682',
     shiprocketEmail: settings.shiprocketEmail || 'prabhukulhathras@gmail.com',
-    shiprocketPassword: settings.shiprocketPassword || 'nakul@18###',
+    shiprocketPassword: settings.shiprocketPassword || 'F@OR%Y175pMzbtCLx&Wcx&8#$tSxG6iH',
     shiprocketPickupLocation: settings.shiprocketPickupLocation || 'Primary',
     shiprocketChannelId: settings.shiprocketChannelId || '38748393874839',
     ...settings,
