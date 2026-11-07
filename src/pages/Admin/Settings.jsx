@@ -346,6 +346,53 @@ export default function Settings() {
               </div>
             </div>
 
+            {/* Shiprocket Logistics Integration */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 border-b border-[#FAF6F0] pb-2">
+                <Truck className="w-4 h-4 text-[#8D1B1C]" />
+                <h3 className="font-serif text-md font-bold text-[#2D0B0C]">Shiprocket Logistics Setup</h3>
+              </div>
+              
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Shiprocket Email (API User / Account) *</label>
+                <input
+                  type="email"
+                  placeholder="e.g. prabhukulhathras@gmail.com"
+                  value={settings.shiprocketEmail || ''}
+                  onChange={(e) => handleFieldChange('shiprocketEmail', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Shiprocket Password *</label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={settings.shiprocketPassword || ''}
+                  onChange={(e) => handleFieldChange('shiprocketPassword', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+                <p className="text-[10px] text-gray-500 mt-0.5">
+                  Agar login par 403 Forbidden aaye, to Shiprocket Dashboard me jakar <span className="font-semibold text-gray-700">Settings &gt; API &gt; Add New API User</span> banayein aur uska email/password yaha dalein.
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Pickup Location Name</label>
+                <input
+                  type="text"
+                  placeholder="Primary"
+                  value={settings.shiprocketPickupLocation || ''}
+                  onChange={(e) => handleFieldChange('shiprocketPickupLocation', e.target.value)}
+                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+                />
+                <p className="text-[10px] text-gray-500 mt-0.5">
+                  Shiprocket dashboard me configured warehouse pickup address ka title (default: <span className="font-mono">Primary</span>).
+                </p>
+              </div>
+            </div>
+
             {/* Global Meta Info */}
             <div className="space-y-4">
               <h3 className="font-serif text-md font-bold text-[#2D0B0C] border-b border-[#FAF6F0] pb-2">Site Configuration</h3>

@@ -664,6 +664,10 @@ export function getAdminSettings() {
     siteTitle: settings.siteTitle || 'Prabhukul – Indian Heritage Food Brand',
     whatsappNumber: '+91 70172 68682',
     adminAlertPhone: '917017268682',
+    shiprocketEmail: settings.shiprocketEmail || 'prabhukulhathras@gmail.com',
+    shiprocketPassword: settings.shiprocketPassword || 'nakul@18###',
+    shiprocketPickupLocation: settings.shiprocketPickupLocation || 'Primary',
+    shiprocketChannelId: settings.shiprocketChannelId || '38748393874839',
     ...settings,
     // Always enforce the latest business WhatsApp number
     whatsappNumber: '+91 70172 68682',

@@ -7,6 +7,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { getCurrentCustomer, recordCustomerPurchase } from '../../services/customerAuth';
 import { getAdminSettings } from '../../services/db';
 import { getCartWhatsAppOrderUrl } from '../../services/whatsappService';
+import { syncOrderToShiprocket } from '../../services/shiprocketService';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -143,8 +144,9 @@ export default function Checkout() {
             }
             
             // ALWAYS save to Firebase so admin can see it on production
+            let savedFirebaseOrderDoc = null;
             try {
-              await addDoc(collection(db, 'orders'), {
+              savedFirebaseOrderDoc = await addDoc(collection(db, 'orders'), {
                 customer: {
                   ...formData,
                   customerId: customer?.customerId || null
@@ -163,6 +165,31 @@ export default function Checkout() {
               });
             } catch(firebaseErr) {
               console.error("Firebase order save failed:", firebaseErr);
+            }
+
+            // AUTOMATIC SHIPROCKET SYNC: Dispatch order directly to Shiprocket
+            const newOrderId = savedFirebaseOrderDoc?.id || ('ORD-' + Date.now());
+            try {
+              syncOrderToShiprocket({
+                id: newOrderId,
+                customer: formData,
+                items: cartItems,
+                subtotal,
+                discountAmount,
+                deliveryFee,
+                totalAmount,
+                razorpayPaymentId: response.razorpay_payment_id || 'mock_payment_id'
+              }).then(srResult => {
+                if (srResult.success) {
+                  console.log("Shiprocket Order auto-created:", srResult);
+                } else {
+                  console.warn("Shiprocket Auto-Sync Notice:", srResult.error);
+                }
+              }).catch(srErr => {
+                console.warn("Shiprocket Auto-Sync network catch:", srErr);
+              });
+            } catch (autoSrErr) {
+              console.warn("Shiprocket sync trigger failed:", autoSrErr);
             }
 
             // Sync with Customer Profile & Wallet Ledger

@@ -14,75 +14,103 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { email, password, orderData } = req.body;
+  const { email, password, pickup_location, channel_id, orderData } = req.body;
 
-  if (!email || !password || !orderData) {
-    return res.status(400).json({ error: 'Missing Shiprocket credentials or order data' });
+  const srEmail = email || process.env.SHIPROCKET_EMAIL || "prabhukulhathras@gmail.com";
+  const srPassword = password || process.env.SHIPROCKET_PASSWORD || "nakul@18###";
+  const srPickup = pickup_location || process.env.SHIPROCKET_PICKUP_LOCATION || "Primary";
+  const srChannelId = channel_id || process.env.SHIPROCKET_CHANNEL_ID || "";
+
+  if (!orderData) {
+    return res.status(400).json({ error: 'Missing order data' });
   }
 
   try {
-    // 1. Authenticate with Shiprocket
-    const authRes = await fetch('https://apiv2.shiprocket.in/v1/auth/login', {
+    // 1. Authenticate with Shiprocket (Standard external endpoint)
+    const authRes = await fetch('https://apiv2.shiprocket.in/v1/external/auth/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ email: srEmail, password: srPassword })
     });
 
     const authData = await authRes.json();
     if (!authRes.ok || !authData.token) {
-      throw new Error(authData.message || 'Shiprocket authentication failed');
+      const errMsg = authData.message || (authRes.status === 403 
+        ? 'Access forbidden (403). Note: Shiprocket requires creating a dedicated API User under Shiprocket Dashboard > Settings > API > Add New API User.' 
+        : 'Shiprocket authentication failed');
+      return res.status(authRes.status || 400).json({ 
+        success: false, 
+        error: errMsg,
+        status_code: authRes.status 
+      });
     }
 
     const token = authData.token;
 
-    // 2. Create Custom Order Payload for Shiprocket
+    // Calculate total weight based on items (default 0.25kg per unit, minimum 0.5kg)
+    const totalUnits = (orderData.items || []).reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+    const calculatedWeight = Math.max(0.5, totalUnits * 0.25);
+
+    // 2. Prepare adhoc order payload for Shiprocket
+    const customerName = (orderData.customer?.name || "Customer").trim();
+    const nameParts = customerName.split(/\s+/);
+    const firstName = nameParts[0] || "Customer";
+    const lastName = nameParts.slice(1).join(' ') || "";
+
+    const cleanOrderNumber = String(orderData.id || Date.now()).replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+    const formattedDate = new Date().toISOString().substring(0, 10);
+
     const shiprocketOrder = {
-      order_id: orderData.id,
-      order_date: new Date().toISOString().substring(0, 10),
-      pickup_location: "Primary",
-      channel_id: "",
-      comment: "Prabhukul Order",
-      billing_customer_name: orderData.customer?.name?.split(' ')[0] || "Customer",
-      billing_last_name: orderData.customer?.name?.split(' ').slice(1).join(' ') || "",
+      order_id: cleanOrderNumber,
+      order_date: formattedDate,
+      pickup_location: srPickup,
+      channel_id: srChannelId,
+      comment: "Prabhukul Pure Spices Hathras Order",
+      billing_customer_name: firstName,
+      billing_last_name: lastName,
       billing_address: orderData.customer?.address || "Address",
-      billing_city: orderData.customer?.city || "City",
-      billing_pincode: orderData.customer?.pincode || "110001",
-      billing_state: orderData.customer?.state || "State",
+      billing_address_2: "",
+      billing_city: orderData.customer?.city || "Hathras",
+      billing_pincode: String(orderData.customer?.pincode || "204101"),
+      billing_state: orderData.customer?.state || "Uttar Pradesh",
       billing_country: "India",
-      billing_email: orderData.customer?.email || "test@test.com",
-      billing_phone: orderData.customer?.phone || "9999999999",
+      billing_email: orderData.customer?.email || "prabhukulhathras@gmail.com",
+      billing_phone: String(orderData.customer?.phone || "7017268682").replace(/[^0-9]/g, '').slice(-10),
       shipping_is_billing: true,
-      order_items: orderData.items?.map(item => ({
-        name: item.name,
-        sku: item.id.toString(),
-        units: item.quantity,
-        selling_price: item.price,
+      order_items: (orderData.items && orderData.items.length > 0) ? orderData.items.map((item, idx) => ({
+        name: String(item.name || item.title || 'Prabhukul Product').substring(0, 100),
+        sku: String(item.id || item.productId || `PRB-${idx + 1}`),
+        units: Number(item.quantity) || 1,
+        selling_price: Number(item.price) || 0,
         discount: 0,
         tax: 0,
         hsn: ""
-      })) || [{
-        name: "Prabhukul Products",
+      })) : [{
+        name: "Prabhukul Special Spices",
         sku: "PRB-01",
         units: 1,
-        selling_price: orderData.totalAmount,
+        selling_price: Number(orderData.totalAmount) || 0,
         discount: 0,
         tax: 0,
         hsn: ""
       }],
       payment_method: "Prepaid",
-      shipping_charges: 0,
+      shipping_charges: Number(orderData.deliveryFee || 0),
       giftwrap_charges: 0,
       transaction_charges: 0,
-      total_discount: 0,
-      sub_total: orderData.totalAmount,
-      length: 10,
+      total_discount: Number(orderData.discountAmount || 0),
+      sub_total: Number(orderData.totalAmount || 0),
+      length: 12,
       breadth: 10,
-      height: 10,
-      weight: 0.5
+      height: 8,
+      weight: calculatedWeight
     };
 
-    // 3. Create Order in Shiprocket
-    const orderRes = await fetch('https://apiv2.shiprocket.in/v1/orders/create/adhoc', {
+    // 3. Create Adhoc Order in Shiprocket
+    const orderRes = await fetch('https://apiv2.shiprocket.in/v1/external/orders/create/adhoc', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -94,13 +122,23 @@ export default async function handler(req, res) {
     const orderResult = await orderRes.json();
 
     if (!orderRes.ok) {
-      throw new Error(orderResult.message || 'Failed to create order on Shiprocket');
+      return res.status(orderRes.status || 400).json({
+        success: false,
+        error: orderResult.message || 'Failed to create order on Shiprocket',
+        details: orderResult
+      });
     }
 
-    return res.status(200).json({ success: true, shiprocket_response: orderResult });
+    return res.status(200).json({ 
+      success: true, 
+      shiprocket_response: orderResult,
+      shiprocketOrderId: orderResult.order_id,
+      shipmentId: orderResult.shipment_id,
+      awbCode: orderResult.awb_code || orderResult.shipment_id
+    });
 
   } catch (error) {
-    console.error('Shiprocket Error:', error);
-    return res.status(500).json({ error: error.message });
+    console.error('Shiprocket API Error:', error);
+    return res.status(500).json({ success: false, error: error.message });
   }
 }
