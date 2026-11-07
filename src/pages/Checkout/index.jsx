@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, CreditCard, Banknote } from 'lucide-react';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2 } from 'lucide-react';
 import { getCart, clearCart, updateQuantity, removeFromCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -16,7 +16,6 @@ export default function Checkout() {
   const [cartItems, setCartItems] = useState([]);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [applyCoins, setApplyCoins] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState('ONLINE'); // 'ONLINE' or 'COD'
   
   const [formData, setFormData] = useState({
     name: customer?.name || '',
@@ -181,16 +180,6 @@ export default function Checkout() {
     e.preventDefault();
     setLoading(true);
 
-    // If COD selected (Temporary Testing Mode)
-    if (paymentMethod === 'COD') {
-      await finalizeOrderPlacement({
-        paymentId: 'COD-' + Date.now(),
-        method: 'COD',
-        paymentStatus: 'COD_PENDING'
-      });
-      return;
-    }
-
     // ONLINE (Razorpay flow)
     try {
       let orderData;
@@ -263,11 +252,7 @@ export default function Checkout() {
           <CheckCircle className="w-12 h-12 text-green-600" />
         </div>
         <h1 className="text-4xl font-serif font-bold text-[#2D0B0C] mb-3">Order Confirmed!</h1>
-        <p className="text-gray-600 mb-4 max-w-md">
-          {paymentMethod === 'COD' 
-            ? 'Aapka Cash on Delivery (COD) order accept ho gaya hai aur Shiprocket par dispatch ke liye queue ho gaya hai.'
-            : 'Your payment was successful and your pure Hathras spices are being prepared for dispatch.'}
-        </p>
+        <p className="text-gray-600 mb-4 max-w-md">Your payment was successful and your pure Hathras spices are being prepared for dispatch.</p>
         
         {customer && (
           <div className="mb-6 p-4 bg-gradient-to-r from-amber-50 to-amber-100 border border-[#E6B747]/60 rounded-2xl max-w-md text-left flex items-center gap-3">
@@ -354,80 +339,12 @@ export default function Checkout() {
               <input required value={formData.pincode} placeholder="PIN Code" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, pincode: e.target.value})} />
             </div>
 
-            {/* PAYMENT METHOD SELECTION */}
-            <div className="pt-2">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="font-bold text-[#8D1B1C]">Choose Payment Option</h3>
-                <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">
-                  Testing Mode Active
-                </span>
-              </div>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* Online Payment */}
-                <label 
-                  onClick={() => setPaymentMethod('ONLINE')}
-                  className={`p-3.5 border-2 rounded-xl flex items-center gap-3 cursor-pointer transition-all ${
-                    paymentMethod === 'ONLINE' 
-                      ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 shadow-xs' 
-                      : 'border-gray-200 hover:border-gray-300 bg-white'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="ONLINE"
-                    checked={paymentMethod === 'ONLINE'}
-                    onChange={() => setPaymentMethod('ONLINE')}
-                    className="accent-[#8D1B1C] w-4 h-4"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <CreditCard className="w-4 h-4 text-[#8D1B1C]" />
-                      <span className="font-bold text-xs text-[#2D0B0C]">Online Payment</span>
-                    </div>
-                    <p className="text-[10px] text-gray-500 mt-0.5">UPI, GPay, Cards, NetBanking</p>
-                  </div>
-                </label>
-
-                {/* Cash on Delivery (COD) */}
-                <label 
-                  onClick={() => setPaymentMethod('COD')}
-                  className={`p-3.5 border-2 rounded-xl flex items-center gap-3 cursor-pointer transition-all ${
-                    paymentMethod === 'COD' 
-                      ? 'border-[#8D1B1C] bg-emerald-50/50 shadow-xs' 
-                      : 'border-gray-200 hover:border-gray-300 bg-white'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="COD"
-                    checked={paymentMethod === 'COD'}
-                    onChange={() => setPaymentMethod('COD')}
-                    className="accent-[#8D1B1C] w-4 h-4"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <Banknote className="w-4 h-4 text-emerald-600" />
-                      <span className="font-bold text-xs text-[#2D0B0C]">Cash on Delivery</span>
-                    </div>
-                    <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">Pay upon delivery (Testing)</p>
-                  </div>
-                </label>
-              </div>
-            </div>
-
             <button 
               type="submit" 
               disabled={loading}
               className="w-full bg-[#8D1B1C] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6c1415] transition-all shadow-md mt-6 flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
             >
-              {loading ? 'Processing...' : (
-                paymentMethod === 'COD'
-                  ? `Place COD Order (₹${totalAmount.toLocaleString('en-IN')})`
-                  : `Pay ₹${totalAmount.toLocaleString('en-IN')} via Razorpay`
-              )}
+              {loading ? 'Processing...' : `Pay ₹${totalAmount.toLocaleString('en-IN')}`}
             </button>
 
             {/* Direct WhatsApp Instant Checkout Option */}

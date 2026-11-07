@@ -161,13 +161,13 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2.5 2xl:gap-4 shrink min-w-0">
+            <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 2xl:gap-3.5 shrink min-w-0">
               {primaryNavigation.map((item) => (
                 <NavLink
                   key={item.name}
                   to={item.href}
                   className={({ isActive }) =>
-                    `text-[10px] xl:text-[11px] 2xl:text-[12px] tracking-wider xl:tracking-widest uppercase font-semibold transition-colors duration-200 py-1.5 xl:py-2 px-1 xl:px-1.5 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
+                    `text-[10px] xl:text-[11px] 2xl:text-[11.5px] tracking-wider xl:tracking-widest uppercase font-semibold transition-colors duration-200 py-1.5 xl:py-2 px-1 xl:px-1.5 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
                       isActive
                         ? 'border-[#8D1B1C] text-[#8D1B1C]'
                         : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
@@ -180,16 +180,16 @@ export default function Navbar() {
             </nav>
 
             {/* Search Input and Icons */}
-            <div className="hidden lg:flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 2xl:gap-3 shrink-0">
+            <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="bg-gray-50 border border-gray-200 text-[10.5px] xl:text-[11px] rounded-full px-2.5 xl:px-3 py-1.5 pr-7 xl:pr-8 w-24 xl:w-28 2xl:w-44 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
+                  className="bg-gray-50 border border-gray-200 text-[10.5px] xl:text-[11px] rounded-full px-3 py-1.5 pr-8 w-28 xl:w-36 2xl:w-44 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
                 />
-                <button type="submit" aria-label="Search" className="absolute right-2 top-2 text-gray-400 hover:text-[#8D1B1C]">
+                <button type="submit" aria-label="Search" className="absolute right-2.5 top-2 text-gray-400 hover:text-[#8D1B1C] cursor-pointer">
                   <Search className="w-3.5 h-3.5" />
                 </button>
               </form>
@@ -198,7 +198,7 @@ export default function Navbar() {
               {customer ? (
                 <Link
                   to="/customer/profile"
-                  className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-amber-500/10 via-[#E6B747]/20 to-amber-500/10 border border-[#E6B747]/50 rounded-full text-[10.5px] font-bold text-[#8D1B1C] hover:scale-105 transition-all shadow-sm whitespace-nowrap"
+                  className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-amber-500/10 via-[#E6B747]/20 to-amber-500/10 border border-[#E6B747]/50 rounded-full text-[10.5px] font-bold text-[#8D1B1C] hover:scale-105 transition-all shadow-sm whitespace-nowrap"
                   title="Prabhukul Loyalty Wallet"
                 >
                   <Coins className="w-3.5 h-3.5 text-amber-500 fill-[#E6B747]" />
@@ -207,7 +207,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   to="/customer/login"
-                  className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 bg-[#8D1B1C]/5 hover:bg-[#8D1B1C] text-[#8D1B1C] hover:text-white border border-[#8D1B1C]/20 rounded-full text-[9.5px] font-bold transition-all shadow-sm group whitespace-nowrap"
+                  className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 bg-[#8D1B1C]/5 hover:bg-[#8D1B1C] text-[#8D1B1C] hover:text-white border border-[#8D1B1C]/20 rounded-full text-[9.5px] font-bold transition-all shadow-sm group whitespace-nowrap"
                 >
                   <Gift className="w-3 h-3 text-[#E6B747] group-hover:animate-bounce" />
                   <span>Get 2,000 Coins</span>
@@ -219,7 +219,7 @@ export default function Navbar() {
                 <button
                   aria-label="Account"
                   onClick={() => setAccountOpen(prev => !prev)}
-                  className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 flex items-center gap-1.5 group"
+                  className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 flex items-center gap-1.5 group cursor-pointer"
                 >
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${customer ? 'bg-[#8D1B1C] text-[#E6B747] font-bold text-xs shadow-sm' : 'bg-gray-100 text-gray-700 group-hover:bg-[#8D1B1C]/10'}`}>
                     {customer ? customer.name?.charAt(0).toUpperCase() || 'C' : <User className="w-3.5 h-3.5 xl:w-4 xl:h-4" strokeWidth={1.75} />}
