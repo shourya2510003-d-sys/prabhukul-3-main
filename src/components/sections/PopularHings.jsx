@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Heart, ShoppingCart } from 'lucide-react';
+import { Star, Heart, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getProducts, getCategories } from '../../services/db';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
@@ -73,6 +73,24 @@ export default function PopularHings() {
 
   // Show up to 4 popular products per category
   const displayedProducts = filteredProducts.slice(0, 4);
+  const [activeMobileIdx, setActiveMobileIdx] = useState(0);
+
+  // Reset active index when category changes
+  useEffect(() => {
+    setActiveMobileIdx(0);
+  }, [selectedCategory]);
+
+  const handleMobilePrev = () => {
+    if (displayedProducts.length === 0) return;
+    setActiveMobileIdx(prev => (prev - 1 + displayedProducts.length) % displayedProducts.length);
+  };
+
+  const handleMobileNext = () => {
+    if (displayedProducts.length === 0) return;
+    setActiveMobileIdx(prev => (prev + 1) % displayedProducts.length);
+  };
+
+  const currentMobileProduct = displayedProducts[activeMobileIdx] || null;
 
   return (
     <section 
@@ -152,7 +170,7 @@ export default function PopularHings() {
             </div>
           </div>
 
-          {/* Right Product Grid / Mobile Slider */}
+          {/* Right Product Grid / Mobile Focused Card */}
           <div className="w-full lg:w-[76%] flex-1">
             {displayedProducts.length === 0 ? (
               <div className="bg-white border border-black/[0.05] rounded-[14px] p-12 text-center text-xs text-[#5C534E]">
@@ -160,14 +178,51 @@ export default function PopularHings() {
               </div>
             ) : (
               <>
-                {/* Mobile Comfortable Horizontal Sliding Carousel (<sm) */}
-                <div className="sm:hidden w-full overflow-x-auto scrollbar-none -mx-4 px-4 flex gap-3.5 snap-x snap-mandatory pb-3">
-                  {displayedProducts.map((product) => (
-                    <div key={product.id} className="snap-start shrink-0 w-[220px]">
-                      <ProductCard product={product} />
+                {/* Mobile: Clean 1-Card Centered Slider with Left/Right Controls (<sm) */}
+                {currentMobileProduct && (
+                  <div className="sm:hidden relative max-w-[280px] mx-auto pb-2">
+                    <div className="relative">
+                      <ProductCard product={currentMobileProduct} />
+
+                      {/* Navigation buttons */}
+                      {displayedProducts.length > 1 && (
+                        <>
+                          <button
+                            onClick={handleMobilePrev}
+                            aria-label="Previous Product"
+                            className="absolute -left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#2D0B0C] active:scale-90 transition-transform z-20 cursor-pointer"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+
+                          <button
+                            onClick={handleMobileNext}
+                            aria-label="Next Product"
+                            className="absolute -right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#2D0B0C] active:scale-90 transition-transform z-20 cursor-pointer"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
                     </div>
-                  ))}
-                </div>
+
+                    {/* Dots indicator */}
+                    {displayedProducts.length > 1 && (
+                      <div className="flex items-center justify-center gap-1.5 mt-3">
+                        {displayedProducts.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setActiveMobileIdx(i)}
+                            aria-label={`Go to product ${i + 1}`}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                              i === activeMobileIdx ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#C8922A]/40'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Tablet & Desktop Grid (>=sm) */}
                 <div 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Award, ShieldCheck, Truck, Users, Sparkles } from 'lucide-react';
+import { Award, ShieldCheck, Truck, Users, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getBlocks } from '../../services/db';
 
 const AnimatedCounter = ({ targetValue, duration = 1500 }) => {
@@ -45,6 +45,8 @@ export default function TrustStatsStrip() {
     return blocks.trustStatsStrip || {};
   });
 
+  const [activeIndex, setActiveIndex] = useState(0);
+
   useEffect(() => {
     const handleUpdate = () => {
       const blocks = getBlocks();
@@ -82,34 +84,69 @@ export default function TrustStatsStrip() {
     }
   ];
 
+  // Auto-slide on mobile every 3.5s
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex(prev => (prev + 1) % stats.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [stats.length]);
+
+  const currentStat = stats[activeIndex];
+  const CurrentIcon = currentStat.icon;
+
   return (
-    <section className="w-full bg-[#FAF5EE] text-[#2D0B0C] py-4 sm:py-6 border-y border-[#E6B747]/40 shadow-xs relative overflow-hidden" id="trust-stats-strip">
+    <section className="w-full bg-[#FAF5EE] text-[#2D0B0C] py-3.5 sm:py-6 border-y border-[#E6B747]/40 shadow-xs relative overflow-hidden" id="trust-stats-strip">
       <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/60 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/60 to-transparent" />
 
-      {/* MOBILE SLIDING HORIZONTAL CAROUSEL (<md) */}
-      <div className="md:hidden w-full overflow-x-auto scrollbar-none px-4 flex items-center gap-3 snap-x snap-mandatory">
-        {stats.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div 
-              key={item.label}
-              className="shrink-0 snap-center min-w-[140px] bg-white/90 border border-[#E6B747]/30 rounded-xl p-2.5 flex items-center gap-2.5 shadow-2xs"
-            >
-              <div className="w-8 h-8 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-white shadow-2xs shrink-0">
-                <Icon className="w-4 h-4 text-[#8D1B1C]" strokeWidth={1.8} />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-serif text-sm font-bold text-[#0D3B2E] tracking-tight leading-none truncate">
-                  <AnimatedCounter targetValue={item.value} />
-                </span>
-                <span className="font-sans text-[8.5px] uppercase tracking-wider text-[#6B5E51] font-semibold leading-tight mt-1 truncate">
-                  {item.label}
-                </span>
-              </div>
+      {/* MOBILE VIEW: Single Centered Card with Slide Indicators (<md) */}
+      <div className="md:hidden px-4">
+        <div className="relative max-w-sm mx-auto bg-white rounded-2xl border border-[#E6B747]/40 p-3.5 shadow-sm flex items-center justify-between gap-3">
+          <button 
+            onClick={() => setActiveIndex(prev => (prev - 1 + stats.length) % stats.length)}
+            aria-label="Previous stat"
+            className="w-7 h-7 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-600 active:scale-90 transition-transform cursor-pointer shrink-0"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div className="flex items-center justify-center gap-3 flex-1 min-w-0">
+            <div className="w-10 h-10 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-[#FAF5EE] shadow-2xs shrink-0">
+              <CurrentIcon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={1.8} />
             </div>
-          );
-        })}
+            <div className="flex flex-col text-left">
+              <span className="font-serif text-lg font-bold text-[#0D3B2E] tracking-tight leading-none">
+                <AnimatedCounter targetValue={currentStat.value} />
+              </span>
+              <span className="font-sans text-[10px] uppercase tracking-wider text-[#6B5E51] font-bold leading-tight mt-1 truncate">
+                {currentStat.label}
+              </span>
+            </div>
+          </div>
+
+          <button 
+            onClick={() => setActiveIndex(prev => (prev + 1) % stats.length)}
+            aria-label="Next stat"
+            className="w-7 h-7 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-600 active:scale-90 transition-transform cursor-pointer shrink-0"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Dots Pagination */}
+        <div className="flex items-center justify-center gap-1.5 mt-2">
+          {stats.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === activeIndex ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#C8922A]/40'
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
       {/* DESKTOP GRID (>=md) */}
