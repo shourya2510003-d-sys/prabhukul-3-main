@@ -1,78 +1,87 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { getCategories, getBlocks } from '../../services/db';
+import { Link } from 'react-router-dom';
+import { getCategories } from '../../services/db';
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-    },
-  },
+      staggerChildren: 0.08,
+      delayChildren: 0.1
+    }
+  }
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 15 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: 'easeOut' },
-  },
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 1, 0.5, 1]
+    }
+  }
 };
 
 export default function ShopByCategory() {
   const [categories, setCategories] = useState([]);
-  const [config, setConfig] = useState(null);
 
   useEffect(() => {
     const loadCategories = () => {
-      setCategories(getCategories());
-      setConfig(getBlocks().shopByCategory || { enabled: true, heading: 'Shop by Category', subtitle: 'Explore' });
+      const dbCategories = getCategories();
+      const validCategories = dbCategories
+        .filter(c => c.name !== 'All Products')
+        .map(c => ({
+          id: c.id,
+          name: c.name,
+          image: c.image || '/images/gallery/category-default.jpg',
+          slug: `/shop?category=${encodeURIComponent(c.name)}`
+        }));
+      setCategories(validCategories);
     };
 
     loadCategories();
     window.addEventListener('pk_data_updated', loadCategories);
-    window.addEventListener('pk_draft_updated', loadCategories);
-    return () => {
-      window.removeEventListener('pk_data_updated', loadCategories);
-      window.removeEventListener('pk_draft_updated', loadCategories);
-    };
+    return () => window.removeEventListener('pk_data_updated', loadCategories);
   }, []);
 
-  if (!config || !config.enabled) return null;
-
   return (
-    <section className="w-full bg-[#F8F3EA] py-10 md:py-[60px] lg:py-20" id="shop-by-category">
+    <section className="py-10 sm:py-16 bg-[#FAF6F0] relative overflow-hidden" id="shop-by-category">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          className="text-center mb-10"
-        >
+        {/* Section Header */}
+        <div className="text-center mb-6 sm:mb-12">
           <span className="text-[10px] font-sans uppercase tracking-[0.3em] text-[#C8922A] font-semibold block mb-1.5">
-            ✦ {config.subtitle || 'Explore'} ✦
+            Artisanal Selection
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D0B0C] tracking-wide uppercase">
-            {config.heading || 'Shop by Category'}
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2D0B0C] tracking-wide uppercase">
+            Shop by Category
           </h2>
-          <div className="w-12 h-[2px] bg-[#D4A64A] mx-auto mt-3 mb-3" />
-        </motion.div>
+          <div className="w-12 h-0.5 bg-[#C8922A] mx-auto mt-3"></div>
+        </div>
 
-        {/* Categories Grid */}
+        {/* MOBILE SLIDING SWIPER (<sm) */}
+        <div className="sm:hidden w-full overflow-x-auto scrollbar-none -mx-4 px-4 flex gap-3.5 snap-x snap-mandatory pb-3">
+          {categories.map((cat) => (
+            <div key={cat.id} className="snap-start shrink-0 w-[155px]">
+              <CategoryCard cat={cat} isMobile />
+            </div>
+          ))}
+        </div>
+
+        {/* DESKTOP & TABLET GRID (>=sm) */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-8 max-w-6xl mx-auto"
+          className="hidden sm:flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto"
         >
           {categories.map((cat) => (
-            <div key={cat.id} className="w-\[calc(50%-0.375rem)\] sm:w-[calc(50%-1.5rem)] md:w-[calc(33.333%-1.5rem)] lg:w-[220px] xl:w-[240px]">
+            <div key={cat.id} className="w-[calc(50%-1rem)] md:w-[calc(33.333%-1.2rem)] lg:w-[220px] xl:w-[240px]">
               <CategoryCard cat={cat} />
             </div>
           ))}
@@ -83,30 +92,30 @@ export default function ShopByCategory() {
   );
 }
 
-function CategoryCard({ cat }) {
+function CategoryCard({ cat, isMobile = false }) {
   return (
-    <motion.div variants={cardVariants}>
-      <Link
-        to={cat.slug}
-        className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 ease-out hover:-translate-y-2 h-full"
-      >
-        {/* Full-fit image container */}
-        <div className="w-full aspect-square overflow-hidden relative bg-[#FAF6F0]">
-          <img loading="lazy" decoding="async"
-            src={cat.image}
-            alt={cat.name}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
-        </div>
-        
-        {/* Text Area */}
-        <div className="bg-white py-5 text-center flex-grow flex items-center justify-center">
-          <span className="font-serif text-[14px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors duration-300 uppercase tracking-widest block">
-            {cat.name}
-          </span>
-        </div>
-      </Link>
-    </motion.div>
+    <Link
+      to={cat.slug}
+      className={`group flex flex-col bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 h-full border border-stone-200/70 ${isMobile ? 'active:scale-95' : ''}`}
+    >
+      {/* Category Image */}
+      <div className="w-full aspect-square overflow-hidden relative bg-[#FAF6F0] p-2 flex items-center justify-center">
+        <img 
+          loading="lazy" 
+          decoding="async"
+          src={cat.image}
+          alt={cat.name}
+          className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300" />
+      </div>
+      
+      {/* Category Title */}
+      <div className="bg-white py-3 sm:py-4 px-2 text-center flex-grow flex items-center justify-center border-t border-stone-100">
+        <span className="font-serif text-xs sm:text-[13px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors uppercase tracking-wider block truncate">
+          {cat.name}
+        </span>
+      </div>
+    </Link>
   );
 }

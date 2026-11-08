@@ -152,23 +152,35 @@ export default function PopularHings() {
             </div>
           </div>
 
-          {/* Right Product Grid */}
+          {/* Right Product Grid / Mobile Slider */}
           <div className="w-full lg:w-[76%] flex-1">
             {displayedProducts.length === 0 ? (
               <div className="bg-white border border-black/[0.05] rounded-[14px] p-12 text-center text-xs text-[#5C534E]">
                 No products available in this category.
               </div>
             ) : (
-              <div 
-                className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-                variants={containerVariants}
-              >
-                {displayedProducts.map((product) => (
-                  <div key={product.id} className="animate-fade-in">
-                    <ProductCard product={product} />
-                  </div>
-                ))}
-              </div>
+              <>
+                {/* Mobile Comfortable Horizontal Sliding Carousel (<sm) */}
+                <div className="sm:hidden w-full overflow-x-auto scrollbar-none -mx-4 px-4 flex gap-3.5 snap-x snap-mandatory pb-3">
+                  {displayedProducts.map((product) => (
+                    <div key={product.id} className="snap-start shrink-0 w-[220px]">
+                      <ProductCard product={product} />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tablet & Desktop Grid (>=sm) */}
+                <div 
+                  className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                  variants={containerVariants}
+                >
+                  {displayedProducts.map((product) => (
+                    <div key={product.id} className="animate-fade-in">
+                      <ProductCard product={product} />
+                    </div>
+                  ))}
+                </div>
+              </>
             )}
           </div>
 
