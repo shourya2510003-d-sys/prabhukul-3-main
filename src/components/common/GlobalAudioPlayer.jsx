@@ -19,17 +19,14 @@ export default function GlobalAudioPlayer() {
               setIsPlaying(true);
             })
             .catch(() => {
-              // Wait for next interaction
               setIsPlaying(false);
             });
         }
       }
     };
 
-    // Attempt immediately (works in browsers that allow autoplay or on active tabs)
     startPlayback();
 
-    // Also trigger on first gesture (click, scroll, touch, keydown)
     const onUserGesture = () => {
       startPlayback();
       cleanupListeners();
@@ -81,21 +78,21 @@ export default function GlobalAudioPlayer() {
         <source src="/heritage_bg.wav" type="audio/wav" />
       </audio>
 
-      {/* Luxury Golden Ambient Sound Controller */}
+      {/* Luxury Golden Ambient Sound Controller: Lifted on mobile (bottom-20) to never overlap mobile bottom bar */}
       <button 
         onClick={togglePlay}
-        className="fixed bottom-6 left-6 z-50 bg-gradient-to-r from-[#3E0F12] to-[#6E1415] text-[#E6B747] p-3 rounded-full shadow-[0_6px_25px_rgba(62,15,18,0.45)] hover:scale-110 hover:shadow-[0_8px_30px_rgba(230,183,71,0.35)] transition-all duration-300 border border-[#E6B747]/50 flex items-center justify-center group cursor-pointer"
+        className="fixed bottom-20 lg:bottom-6 left-4 sm:left-6 z-40 bg-gradient-to-r from-[#3E0F12] to-[#6E1415] text-[#E6B747] p-2.5 sm:p-3 rounded-full shadow-[0_6px_25px_rgba(62,15,18,0.45)] hover:scale-110 active:scale-95 transition-all duration-300 border border-[#E6B747]/50 flex items-center justify-center group cursor-pointer"
         aria-label="Toggle Indian Heritage Flute Music"
-        title={isPlaying ? "Mute Indian Classical Flute Music" : "Play Indian Classical Flute Music"}
+        title={isPlaying ? "Mute Background Music" : "Play Background Music"}
       >
         {isPlaying ? (
           <div className="relative flex items-center justify-center">
-            <Volume2 className="w-5 h-5 text-[#FFD700] animate-pulse" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white animate-ping"></span>
+            <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFD700] animate-pulse" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-400 border border-white animate-ping"></span>
           </div>
         ) : (
           <div className="relative flex items-center justify-center">
-            <VolumeX className="w-5 h-5 text-gray-300 group-hover:text-[#E6B747] transition-colors" />
+            <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300 group-hover:text-[#E6B747] transition-colors" />
           </div>
         )}
       </button>
