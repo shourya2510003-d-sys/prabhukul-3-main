@@ -7,6 +7,7 @@ import { getCart } from '../../services/cart';
 import { getCurrentCustomer, customerLogout, trackCustomerHeartbeat } from '../../services/customerAuth';
 import { getWishlist } from '../../services/wishlistService';
 import WishlistModal from '../common/WishlistModal';
+import DiwaliDhamakaBanner from '../common/DiwaliDhamakaBanner';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -112,6 +113,9 @@ export default function Navbar() {
 
   return (
     <div className="w-full flex flex-col z-50 bg-white">
+      {/* Diwali Dhamaka Bumper Sale Bar */}
+      <DiwaliDhamakaBanner />
+
       {/* 1. Top Mini Bar (Secondary Nav + Trust Indicators) */}
       <div className="w-full bg-[#3E0F12] text-[#FAF6F0] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 text-[10px] tracking-widest font-semibold border-b border-[#D4A64A]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
