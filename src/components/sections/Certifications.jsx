@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, Award, Star, CheckCircle, Sparkles, MapPin, ExternalLink, FileCheck, Check } from 'lucide-react';
+import { X, ShieldCheck, Award, Star, CheckCircle, Sparkles, MapPin, FileCheck, Check } from 'lucide-react';
 import { certifications } from '../../data/homeData';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 
@@ -8,12 +8,12 @@ export default function Certifications() {
 
   const getIcon = (title) => {
     const t = title.toLowerCase();
-    if (t.includes('gi tag')) return <Sparkles className="w-7 h-7 text-[#E6B747]" strokeWidth={1.75} />;
-    if (t.includes('odop')) return <MapPin className="w-7 h-7 text-[#E6B747]" strokeWidth={1.75} />;
-    if (t.includes('iso')) return <Award className="w-7 h-7 text-[#E6B747]" strokeWidth={1.75} />;
-    if (t.includes('fssai')) return <ShieldCheck className="w-7 h-7 text-[#E6B747]" strokeWidth={1.75} />;
-    if (t.includes('india')) return <Star className="w-7 h-7 text-[#E6B747]" strokeWidth={1.75} />;
-    return <CheckCircle className="w-7 h-7 text-[#E6B747]" strokeWidth={1.75} />;
+    if (t.includes('gi tag')) return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-[#E6B747]" strokeWidth={1.75} />;
+    if (t.includes('odop')) return <MapPin className="w-6 h-6 sm:w-7 sm:h-7 text-[#E6B747]" strokeWidth={1.75} />;
+    if (t.includes('iso')) return <Award className="w-6 h-6 sm:w-7 sm:h-7 text-[#E6B747]" strokeWidth={1.75} />;
+    if (t.includes('fssai')) return <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 text-[#E6B747]" strokeWidth={1.75} />;
+    if (t.includes('india')) return <Star className="w-6 h-6 sm:w-7 sm:h-7 text-[#E6B747]" strokeWidth={1.75} />;
+    return <CheckCircle className="w-6 h-6 sm:w-7 sm:h-7 text-[#E6B747]" strokeWidth={1.75} />;
   };
 
   return (
@@ -29,20 +29,6 @@ export default function Certifications() {
     >
       {/* Refined gradient overlay for readability and heritage feel */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/95 via-[#FAF6F0]/85 to-[#FAF6F0]/95 pointer-events-none" />
-      
-      {/* Decorative Royal Corner Frames */}
-      <div className="absolute top-6 left-6 w-24 h-24 border-l-2 border-t-2 border-[#D4A64A]/40 pointer-events-none hidden sm:block">
-        <div className="absolute top-1 left-1 w-2 h-2 bg-[#8D1B1C]/50 rounded-full" />
-      </div>
-      <div className="absolute top-6 right-6 w-24 h-24 border-r-2 border-t-2 border-[#D4A64A]/40 pointer-events-none hidden sm:block">
-        <div className="absolute top-1 right-1 w-2 h-2 bg-[#8D1B1C]/50 rounded-full" />
-      </div>
-      <div className="absolute bottom-6 left-6 w-24 h-24 border-l-2 border-b-2 border-[#D4A64A]/40 pointer-events-none hidden sm:block">
-        <div className="absolute bottom-1 left-1 w-2 h-2 bg-[#8D1B1C]/50 rounded-full" />
-      </div>
-      <div className="absolute bottom-6 right-6 w-24 h-24 border-r-2 border-b-2 border-[#D4A64A]/40 pointer-events-none hidden sm:block">
-        <div className="absolute bottom-1 right-1 w-2 h-2 bg-[#8D1B1C]/50 rounded-full" />
-      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -70,7 +56,7 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* 4 Cards Grid - Premium Card Structure */}
+        {/* 4 Cards Grid - Clean, Professional Spacing & No Overlapping */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 max-w-6xl mx-auto">
           {certifications.map((cert) => (
             <div
@@ -79,50 +65,50 @@ export default function Certifications() {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setLightbox(cert); }}
-              className="group relative flex flex-col justify-between p-7 sm:p-8 bg-white/90 backdrop-blur-md border border-[#E8DDD0] rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:border-[#D4A64A] hover:shadow-xl hover:shadow-[#8D1B1C]/10 text-center cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-7 bg-white/95 backdrop-blur-md border border-[#E8DDD0] rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:border-[#D4A64A] hover:shadow-xl hover:shadow-[#8D1B1C]/10 text-center cursor-pointer overflow-hidden"
             >
-              {/* Subtle gold top border strip */}
+              {/* Subtle top gold accent strip */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4A64A] to-transparent opacity-60 group-hover:opacity-100 group-hover:via-[#8D1B1C] transition-all duration-300" />
               
-              {/* Background ambient radial highlight */}
-              <div className="absolute -top-12 -right-12 w-28 h-28 bg-[#E6B747]/10 rounded-full blur-xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
+              {/* Ambient radial glow */}
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#E6B747]/10 rounded-full blur-xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
 
-              {/* Card Upper Section */}
+              {/* Card Upper Content */}
               <div className="flex flex-col items-center">
                 
                 {/* Badge Pill */}
                 {cert.badge && (
-                  <span className="inline-block text-[9.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FAF4EB] text-[#8D1B1C] border border-[#E2CEB1] group-hover:bg-[#8D1B1C] group-hover:text-[#FAF6F0] group-hover:border-[#8D1B1C] transition-all duration-300 shadow-2xs">
-                    {cert.badge}
-                  </span>
+                  <div className="mb-4">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#FAF4EB] text-[#8D1B1C] border border-[#E2CEB1] group-hover:bg-[#8D1B1C] group-hover:text-[#FAF6F0] group-hover:border-[#8D1B1C] transition-all duration-300 shadow-2xs">
+                      {cert.badge}
+                    </span>
+                  </div>
                 )}
 
-                {/* Royal Crest / Medal Icon */}
-                <div className="relative mt-5 mb-5">
-                  {/* Subtle outer decorative ring */}
-                  <div className="w-18 h-18 rounded-full border border-dashed border-[#D4A64A]/60 flex items-center justify-center transition-all duration-500 group-hover:rotate-45 group-hover:border-[#8D1B1C]/60" />
-                  
-                  {/* Deep Maroon & Gold Seal */}
-                  <div className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-gradient-to-br from-[#8D1B1C] via-[#6B1415] to-[#3E0F12] shadow-md flex items-center justify-center text-[#E6B747] border border-[#E6B747]/40 group-hover:scale-105 transition-transform duration-300">
-                    {getIcon(cert.title)}
+                {/* Non-overlapping Royal Seal Icon */}
+                <div className="my-3 flex items-center justify-center">
+                  <div className="relative p-1 rounded-full border border-dashed border-[#D4A64A]/70 group-hover:border-[#8D1B1C] transition-colors duration-300">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#8D1B1C] via-[#6B1415] to-[#3E0F12] shadow-md flex items-center justify-center text-[#E6B747] border border-[#E6B747]/40 group-hover:scale-105 transition-transform duration-300">
+                      {getIcon(cert.title)}
+                    </div>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-serif text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors leading-snug">
+                <h3 className="font-serif text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors leading-snug mt-2">
                   {cert.title}
                 </h3>
 
-                {/* Golden separator */}
+                {/* Golden Divider */}
                 <div className="w-8 h-[1.5px] bg-[#D4A64A]/60 my-2.5 group-hover:w-14 group-hover:bg-[#8D1B1C] transition-all duration-300" />
 
                 {/* Description */}
-                <p className="text-[12px] text-[#5C534E] leading-relaxed font-sans min-h-[48px] flex items-center justify-center">
+                <p className="text-[12px] text-[#5C534E] leading-relaxed font-sans min-h-[44px] flex items-center justify-center">
                   {cert.desc}
                 </p>
               </div>
 
-              {/* Card Footer / View Action */}
+              {/* Card Footer / View Details */}
               <div className="mt-6 pt-3.5 border-t border-[#F0E6D8] w-full flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8D1B1C] group-hover:text-[#3E0F12] transition-colors">
                 <FileCheck className="w-3.5 h-3.5 text-[#D4A64A] group-hover:text-[#8D1B1C]" />
                 <span className="border-b border-transparent group-hover:border-[#8D1B1C] pb-0.5">
