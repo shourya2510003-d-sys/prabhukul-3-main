@@ -52,20 +52,20 @@ export default function WelcomeLoginPopup() {
     setLoading(true); setError(''); setSuccess('');
     try {
       if (isLogin) {
-        if (!form.email.trim()) throw new Error('Email daaliye');
-        if (!form.password) throw new Error('Password daaliye');
+        if (!form.email.trim()) throw new Error('Please enter your email address');
+        if (!form.password) throw new Error('Please enter your password');
         await customerLogin({ emailOrPhone: form.email.trim().toLowerCase(), password: form.password });
-        setSuccess('Welcome back! Aapka swagat hai');
+        setSuccess('Welcome back! You have signed in successfully.');
         setTimeout(() => setShow(false), 900);
       } else {
-        if (!form.name.trim()) throw new Error('Apna pura naam daaliye');
-        if (!form.email.trim() || !form.email.includes('@')) throw new Error('Valid email daaliye');
-        if (!form.password || form.password.length < 4) throw new Error('Password kam se kam 4 characters ka hona chahiye');
+        if (!form.name.trim()) throw new Error('Please enter your full name');
+        if (!form.email.trim() || !form.email.includes('@')) throw new Error('Please enter a valid email address');
+        if (!form.password || form.password.length < 4) throw new Error('Password must be at least 4 characters long');
         await customerSignup({ name: form.name.trim(), email: form.email.trim().toLowerCase(), phone: form.phone.trim() || '', password: form.password });
-        setSuccess('Account bana diya! 2000 Gold Coins mile aapko');
+        setSuccess('Account created! You have received 2,000 Gold Coins.');
         setTimeout(() => setShow(false), 1400);
       }
-    } catch (err) { setError(err.message || 'Kuch problem aayi. Dobara try karein.');
+    } catch (err) { setError(err.message || 'Something went wrong. Please try again.');
     } finally { setLoading(false); }
   };
 
@@ -147,7 +147,7 @@ export default function WelcomeLoginPopup() {
 
           <div>
             <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">Email Address *</label>
-            <div className="relative"><Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" /><input type="email" name="email" required placeholder="aapka@email.com" value={form.email} onChange={handleChange} className="w-full bg-white border border-stone-200 rounded-xl pl-8 pr-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#8D1B1C] focus:ring-1 focus:ring-[#8D1B1C]/20 transition-all" /></div>
+            <div className="relative"><Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" /><input type="email" name="email" required placeholder="your@email.com" value={form.email} onChange={handleChange} className="w-full bg-white border border-stone-200 rounded-xl pl-8 pr-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#8D1B1C] focus:ring-1 focus:ring-[#8D1B1C]/20 transition-all" /></div>
           </div>
 
           {!isLogin && (
@@ -161,7 +161,7 @@ export default function WelcomeLoginPopup() {
             <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">Password *</label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
-              <input type={showPass ? 'text' : 'password'} name="password" required placeholder="Apna password daaliye" value={form.password} onChange={handleChange} className="w-full bg-white border border-stone-200 rounded-xl pl-8 pr-9 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#8D1B1C] focus:ring-1 focus:ring-[#8D1B1C]/20 transition-all" />
+              <input type={showPass ? 'text' : 'password'} name="password" required placeholder="Enter your password" value={form.password} onChange={handleChange} className="w-full bg-white border border-stone-200 rounded-xl pl-8 pr-9 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#8D1B1C] focus:ring-1 focus:ring-[#8D1B1C]/20 transition-all" />
               <button type="button" onClick={() => setShowPass(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer" tabIndex={-1}>{showPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}</button>
             </div>
           </div>

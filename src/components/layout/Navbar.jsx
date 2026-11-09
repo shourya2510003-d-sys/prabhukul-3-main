@@ -156,7 +156,7 @@ export default function Navbar() {
       {/* 2. Header (Navbar) */}
       <header className="w-full bg-white border-b border-[#D4A64A]/30 sticky top-0 z-40">
         <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 xl:px-6">
-          <div className="flex justify-between items-center h-16 sm:h-18 lg:h-20 gap-2 sm:gap-3">
+          <div className="flex justify-between items-center h-14 sm:h-16 lg:h-16 xl:h-18 gap-1.5 sm:gap-2 lg:gap-2">
             
             {/* Prabhukul Logo Block */}
             <Link to="/home" className="flex items-center space-x-1.5 sm:space-x-2 xl:space-x-2.5 focus:outline-none shrink-0 py-1" id="prabhukul-logo-container">
@@ -165,14 +165,14 @@ export default function Navbar() {
                 decoding="async" 
                 src={logoImg} 
                 alt="Prabhukul Logo" 
-                className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 xl:h-12 xl:w-12 object-contain select-none transition-transform hover:scale-105" 
+                className="h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 xl:h-11 xl:w-11 object-contain select-none transition-transform hover:scale-105" 
               />
               <div className="flex flex-col text-left justify-center">
                 <div className="flex items-baseline">
-                  <span className="font-serif text-base sm:text-lg md:text-xl xl:text-2xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
+                  <span className="font-serif text-sm sm:text-base md:text-lg xl:text-xl font-extrabold tracking-wider text-[#8D1B1C] leading-none">
                     PRABHUKUL
                   </span>
-                  <span className="text-[#8D1B1C] text-[7px] sm:text-[8px] xl:text-[9px] font-bold leading-none ml-0.5">®</span>
+                  <span className="text-[#8D1B1C] text-[7px] sm:text-[8px] font-bold leading-none ml-0.5">®</span>
                 </div>
                 <div className="flex items-center gap-1.5 mt-0.5 sm:mt-1">
                   <span className="font-sans text-[6.5px] sm:text-[7.5px] xl:text-[8.5px] font-extrabold tracking-[0.2em] sm:tracking-[0.22em] text-[#8D1B1C] leading-none whitespace-nowrap">
@@ -186,13 +186,13 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 2xl:gap-3.5 shrink min-w-0">
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 2xl:gap-2.5 shrink min-w-0">
               {primaryNavigation.map((item) => (
                 <NavLink
                   key={item.name}
                   to={item.href}
                   className={({ isActive }) =>
-                    `text-[10px] xl:text-[11px] 2xl:text-[11.5px] tracking-wider xl:tracking-widest uppercase font-semibold transition-colors duration-200 py-1.5 xl:py-2 px-1 xl:px-1.5 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
+                    `text-[9.5px] xl:text-[10.5px] tracking-wide uppercase font-semibold transition-colors duration-200 py-1 px-0.5 xl:px-1 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
                       isActive
                         ? 'border-[#8D1B1C] text-[#8D1B1C]'
                         : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
@@ -204,20 +204,18 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* Search Input and Icons */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
-              <form onSubmit={handleSearchSubmit} className="relative">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search..."
-                  className="bg-gray-50 border border-gray-200 text-[10.5px] xl:text-[11px] rounded-full px-3 py-1.5 pr-8 w-28 xl:w-36 2xl:w-44 focus:outline-none focus:ring-1 focus:ring-[#8D1B1C] focus:bg-white transition-all"
-                />
-                <button type="submit" aria-label="Search" className="absolute right-2.5 top-2 text-gray-400 hover:text-[#8D1B1C] cursor-pointer">
-                  <Search className="w-3.5 h-3.5" />
-                </button>
-              </form>
+            {/* Search Icon + Action Icons */}
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2 shrink-0">
+              {/* Search Icon Only */}
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={handleSearchSubmit}
+                className="text-gray-500 hover:text-[#8D1B1C] transition-colors p-1.5 rounded-full hover:bg-[#8D1B1C]/8 cursor-pointer"
+                title="Search products"
+              >
+                <Search className="w-4 h-4 xl:w-[18px] xl:h-[18px]" strokeWidth={1.75} />
+              </button>
 
               {/* Gold Coins Badge / Login Promo Pill */}
               {customer ? (

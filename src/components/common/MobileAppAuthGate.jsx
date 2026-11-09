@@ -28,16 +28,16 @@ export default function MobileAppAuthGate({ onAuthenticated }) {
 
     try {
       if (isLogin) {
-        if (!formData.phone.trim()) throw new Error('Mobile number daaliye');
-        if (!formData.password) throw new Error('Password daaliye');
+        if (!formData.phone.trim()) throw new Error('Please enter your mobile number');
+        if (!formData.password) throw new Error('Please enter your password');
         await customerLogin({
           emailOrPhone: formData.phone,
           password: formData.password,
         });
       } else {
-        if (!formData.name.trim()) throw new Error('Apna pura naam daaliye');
-        if (!formData.phone.trim() || formData.phone.length < 10) throw new Error('Valid 10-digit mobile number daaliye');
-        if (!formData.password || formData.password.length < 4) throw new Error('Password kam se kam 4 aksharon ka hona chahiye');
+        if (!formData.name.trim()) throw new Error('Please enter your full name');
+        if (!formData.phone.trim() || formData.phone.length < 10) throw new Error('Please enter a valid 10-digit mobile number');
+        if (!formData.password || formData.password.length < 4) throw new Error('Password must be at least 4 characters long');
 
         await customerSignup({
           name: formData.name,
@@ -164,7 +164,7 @@ export default function MobileAppAuthGate({ onAuthenticated }) {
             {!isLogin && (
               <div>
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">
-                  Pura Naam (Full Name) *
+                  Full Name *
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
@@ -228,7 +228,7 @@ export default function MobileAppAuthGate({ onAuthenticated }) {
                   type="password"
                   name="password"
                   required
-                  placeholder="Apna password daaliye"
+                  placeholder="Enter your password"
                   value={formData.password}
                   onChange={handleChange}
                   className="w-full bg-[#FAF6F0] border border-[#E8DDD0] rounded-xl pl-9 pr-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#8D1B1C] focus:bg-white"
@@ -241,7 +241,7 @@ export default function MobileAppAuthGate({ onAuthenticated }) {
               disabled={loading}
               className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-[#8D1B1C] to-[#601112] text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#8D1B1C]/25 active:scale-98 transition-all disabled:opacity-75"
             >
-              <span>{loading ? 'Kripya Prateeksha Karein...' : (isLogin ? 'Sign In & Enter App' : 'Create Account & Enter App')}</span>
+              <span>{loading ? 'Please wait...' : (isLogin ? 'Sign In & Enter App' : 'Create Account & Enter App')}</span>
               <ArrowRight className="w-4 h-4 text-[#E6B747]" />
             </button>
           </form>
