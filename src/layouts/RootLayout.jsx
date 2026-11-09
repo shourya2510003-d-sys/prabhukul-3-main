@@ -8,6 +8,7 @@ import MobileAppBottomBar from '../components/layout/MobileAppBottomBar';
 import AppUpdateNotifier from '../components/common/AppUpdateNotifier';
 import MobileAppAuthGate from '../components/common/MobileAppAuthGate';
 import FloatingWhatsAppDock from '../components/common/FloatingWhatsAppDock';
+import WelcomeLoginPopup from '../components/common/WelcomeLoginPopup';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { getCurrentCustomer } from '../services/customerAuth';
 import { isMobileApp } from '../utils/platform';
@@ -60,6 +61,7 @@ export default function RootLayout() {
       <MobileAppBottomBar />
       <FloatingWhatsAppDock />
       <AppUpdateNotifier />
+      <WelcomeLoginPopup />
     </div>
   );
 }
