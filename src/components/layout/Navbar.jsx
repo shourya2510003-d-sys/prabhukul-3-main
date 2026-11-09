@@ -147,7 +147,7 @@ export default function Navbar() {
             {/* Mobile / Tablet secondary indicator */}
             <div className="flex lg:hidden items-center justify-center space-x-2 pb-0.5">
               <Sparkles className="w-3 h-3 text-[#E6B747]" />
-              <span className="text-gray-300 text-[8.5px] uppercase tracking-wider">Premium Quality Guaranteed</span>
+              <span className="text-gray-200 text-[8.5px] uppercase tracking-wider font-bold">GI Tagged • ODOP Hathras Hing</span>
             </div>
           </div>
         </div>
@@ -174,9 +174,14 @@ export default function Navbar() {
                   </span>
                   <span className="text-[#8D1B1C] text-[7px] sm:text-[8px] xl:text-[9px] font-bold leading-none ml-0.5">®</span>
                 </div>
-                <span className="font-sans text-[6.5px] sm:text-[7.5px] xl:text-[8.5px] font-extrabold tracking-[0.2em] sm:tracking-[0.22em] text-[#8D1B1C] mt-0.5 sm:mt-1 leading-none whitespace-nowrap">
-                  HATHRAS (U.P.) INDIA
-                </span>
+                <div className="flex items-center gap-1.5 mt-0.5 sm:mt-1">
+                  <span className="font-sans text-[6.5px] sm:text-[7.5px] xl:text-[8.5px] font-extrabold tracking-[0.2em] sm:tracking-[0.22em] text-[#8D1B1C] leading-none whitespace-nowrap">
+                    HATHRAS (U.P.) INDIA
+                  </span>
+                  <span className="hidden sm:inline-block px-1.5 py-0.2 rounded-xs bg-[#8D1B1C]/10 text-[#8D1B1C] font-extrabold text-[7px] tracking-wider uppercase border border-[#8D1B1C]/20 leading-tight">
+                    GI • ODOP
+                  </span>
+                </div>
               </div>
             </Link>
 

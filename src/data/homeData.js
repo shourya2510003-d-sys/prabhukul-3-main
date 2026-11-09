@@ -170,11 +170,40 @@ export const testimonials = [
   },
 ];
 
-// 12. Certifications – no local images, using placeholder descriptions
+// 12. Certifications & Authenticity
 export const certifications = [
-  { id: 1, title: 'ISO 9001:2015',       desc: 'Quality Management System Certification', placeholder: true },
-  { id: 2, title: 'FSSAI Registered',    desc: 'Food Safety & Standards Authority of India', placeholder: true },
-  { id: 3, title: 'Made in India',        desc: 'Proudly manufactured in Hathras, UP', placeholder: true },
+  { 
+    id: 1, 
+    title: 'GI Tag Certified', 
+    badge: 'GI Tagged',
+    desc: 'Officially certified under Geographical Indication (GI Tag) for authentic Hathras Hing heritage.', 
+    subtext: 'Govt. of India Certified Geographical Indication',
+    placeholder: true 
+  },
+  { 
+    id: 2, 
+    title: 'ODOP Recognized', 
+    badge: 'ODOP UP',
+    desc: 'Official One District One Product (ODOP) brand of Hathras, Uttar Pradesh.', 
+    subtext: 'UP Govt ODOP Scheme for Authentic Hathras Hing',
+    placeholder: true 
+  },
+  { 
+    id: 3, 
+    title: 'ISO 9001:2015', 
+    badge: 'ISO Quality',
+    desc: 'Standardized Quality Management System certification for supreme purity.', 
+    subtext: 'International Quality & Safety Standard Compliant',
+    placeholder: true 
+  },
+  { 
+    id: 4, 
+    title: 'FSSAI Certified', 
+    badge: '100% Food Safe',
+    desc: 'Registered with Food Safety and Standards Authority of India (FSSAI).', 
+    subtext: 'Licensed and strictly tested for 100% edible food grade purity',
+    placeholder: true 
+  },
 ];
 
 // 13. FAQs

@@ -288,11 +288,23 @@ export default function Product() {
             </div>
 
             <h1 
-               className="text-3xl lg:text-[2.6rem] text-[#2D0B0C] leading-snug mb-4 font-bold"
+               className="text-3xl lg:text-[2.6rem] text-[#2D0B0C] leading-snug mb-3 font-bold"
                style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
             >
               {getBaseName(product.title)}
             </h1>
+
+            {/* Official Hathras GI Tag & ODOP Trust Seals */}
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#8D1B1C]/8 border border-[#8D1B1C]/25 text-[#8D1B1C] text-[10px] font-extrabold tracking-wider uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8D1B1C]"></span>
+                GI Tag Certified (Hathras Hing)
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#C8922A]/10 border border-[#C8922A]/35 text-[#8D1B1C] text-[10px] font-extrabold tracking-wider uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8922A]"></span>
+                ODOP Hathras (UP Govt)
+              </span>
+            </div>
 
             <div className="text-[11px] font-bold tracking-wider text-gray-500 mb-5 uppercase" style={{ fontFamily: "'Inter', sans-serif" }}>
               SIZE : {currentWeight}
@@ -455,6 +467,16 @@ export default function Product() {
                 <div className="flex items-center gap-3 mb-5">
                   <h3 className="text-xs font-bold tracking-widest text-[#8D1B1C] uppercase">Authentic Heritage & Quick Facts</h3>
                   <div className="h-px flex-1 bg-stone-300"></div>
+                </div>
+
+                {/* ODOP & GI Tag highlight card */}
+                <div className="mb-4 p-3 bg-gradient-to-r from-[#FAF6F0] via-white to-[#FAF6F0] border border-[#E6B747]/40 rounded-sm flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#8D1B1C] text-[#FAF6F0] flex items-center justify-center shrink-0 text-xs font-bold font-serif">
+                    GI
+                  </div>
+                  <div className="text-[11.5px] text-stone-700 leading-snug">
+                    <span className="font-bold text-[#8D1B1C]">Authentic Hathras Geographical Indication (GI) & ODOP Heritage:</span> Blended in Hathras, UP using age-old traditional craftsmanship officially acknowledged by the Government of India and UP ODOP Mission.
+                  </div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">

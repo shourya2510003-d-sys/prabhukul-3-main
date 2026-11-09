@@ -58,29 +58,34 @@ export default function TrustStatsStrip() {
 
   const stats = [
     {
-      value: statsData.stat1_value || '40+',
-      label: statsData.stat1_label || 'Years of Legacy',
-      icon: Award
-    },
-    {
-      value: statsData.stat2_value || '100%',
-      label: statsData.stat2_label || 'Pure & Natural',
+      value: statsData.stat1_value || 'GI Tag',
+      label: statsData.stat1_label || 'Hathras Certified',
       icon: Sparkles
     },
     {
-      value: statsData.stat3_value || '5000+',
-      label: statsData.stat3_label || 'Satisfied Customers',
+      value: statsData.stat2_value || 'ODOP UP',
+      label: statsData.stat2_label || 'Hathras Special',
+      icon: Award
+    },
+    {
+      value: statsData.stat3_value || '40+',
+      label: statsData.stat3_label || 'Years of Legacy',
+      icon: Award
+    },
+    {
+      value: statsData.stat4_value || '100%',
+      label: statsData.stat4_label || 'Pure & Natural',
+      icon: ShieldCheck
+    },
+    {
+      value: statsData.stat5_value || '5000+',
+      label: statsData.stat5_label || 'Satisfied Customers',
       icon: Users
     },
     {
-      value: statsData.stat4_value || 'Pan India',
-      label: statsData.stat4_label || 'Express Delivery',
+      value: statsData.stat6_value || 'Pan India',
+      label: statsData.stat6_label || 'Express Delivery',
       icon: Truck
-    },
-    {
-      value: statsData.stat5_value || '9001:ISO',
-      label: statsData.stat5_label || 'Certified Quality',
-      icon: ShieldCheck
     }
   ];
 
@@ -151,7 +156,7 @@ export default function TrustStatsStrip() {
 
       {/* DESKTOP GRID (>=md) */}
       <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-5 gap-4 divide-x divide-[#E6B747]/30">
+        <div className="grid grid-cols-3 lg:grid-cols-6 gap-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E6B747]/30">
           {stats.map((item) => {
             const Icon = item.icon;
             return (
