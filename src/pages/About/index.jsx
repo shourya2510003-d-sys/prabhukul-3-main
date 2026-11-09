@@ -14,6 +14,7 @@ import InteractiveSpiceGlobe from '../../components/three/InteractiveSpiceGlobe'
 
 // Images
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
+import parchmentBg from '../../assets/images/parchment-bg.png';
 import brandStoryImg from '../../assets/images/about-hing-2.jpg';
 import ingredientsImg from '../../assets/images/uploaded-ingredients-composite.png';
 
@@ -91,15 +92,33 @@ export default function About() {
         style={{ fontFamily: "'Arimo', sans-serif" }}
       >
         
-        {/* Ambient Subtle Parchment Background */}
+        {/* Natural Parchment Paper Texture Layer */}
         <div 
-          className="fixed inset-0 opacity-20 pointer-events-none z-0"
+          className="fixed inset-0 opacity-45 pointer-events-none z-0 mix-blend-multiply"
+          style={{ 
+            backgroundImage: `url(${parchmentBg})`, 
+            backgroundRepeat: 'repeat',
+            backgroundSize: '450px auto'
+          }} 
+        />
+
+        {/* Ambient Hathras Heritage Depth Glow Layer */}
+        <div 
+          className="fixed inset-0 opacity-15 pointer-events-none z-0"
           style={{ 
             backgroundImage: `url(${bgImg})`, 
             backgroundSize: 'cover', 
             backgroundPosition: 'center', 
             backgroundAttachment: 'fixed' 
           }} 
+        />
+
+        {/* Subtle Organic Warm Vignette & Grain Filter */}
+        <div 
+          className="fixed inset-0 pointer-events-none z-0"
+          style={{
+            background: 'radial-gradient(circle at 50% 20%, rgba(250, 246, 240, 0.4) 0%, rgba(243, 233, 220, 0.7) 70%, rgba(230, 215, 195, 0.9) 100%)'
+          }}
         />
 
         {/* ─────────────────────────────────────────────────────────────
