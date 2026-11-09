@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { Volume2, VolumeX, Play } from 'lucide-react';
 import { getBlocks } from '../../services/db';
 
 const InstagramIcon = ({ className = "w-6 h-6", strokeWidth = 2 }) => (
@@ -14,28 +14,28 @@ export default function SocialFeed() {
   const blocks = getBlocks();
   const config = blocks.socialFeed || {};
 
-  // 4 items with high quality poster images and direct instagram links
+  // 4 items with local MP4 reel videos and posters for guaranteed instant autoplay on hover
   const items = [
     {
-      video: config.video1 || "",
+      video: config.video1 || "/assets/instagram/reel_1.mp4",
       image: "/assets/instagram/reel_1.jpg",
       link: config.link1 || "https://www.instagram.com/reel/DdRETySxZyO/",
       title: "1 चुटकी हींग के 5 फायदे"
     },
     {
-      video: config.video2 || "",
+      video: config.video2 || "/assets/instagram/reel_2.mp4",
       image: "/assets/instagram/reel_2.jpg",
       link: config.link2 || "https://www.instagram.com/reel/DdbcXejsuh8/",
       title: "Achar mein Hing kyun daalte hain"
     },
     {
-      video: config.video3 || "",
+      video: config.video3 || "/assets/instagram/reel_3.mp4",
       image: "/assets/instagram/reel_3.jpg",
       link: config.link3 || "https://www.instagram.com/reel/DdBr1BetsqC/",
       title: "Hing Kahan Se Aati Hai"
     },
     {
-      video: config.video4 || "",
+      video: config.video4 || "/assets/instagram/reel_4.mp4",
       image: "/assets/instagram/reel_4.jpg",
       link: config.link4 || "https://www.instagram.com/reel/Ddq4SgvOKL8/",
       title: "Prabhukul Nukra - Raw Form"
@@ -46,7 +46,7 @@ export default function SocialFeed() {
     <section className="py-16 lg:py-24 bg-white text-[#2D0B0C] overflow-hidden relative" id="social-feed">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header - Clean Centered Layout matching Kruxnut Reference */}
+        {/* Header - Clean Centered Community Layout */}
         <div className="flex flex-col items-center justify-center text-center mb-10 sm:mb-12">
           
           {/* Centered Instagram App Icon Badge */}
@@ -63,7 +63,7 @@ export default function SocialFeed() {
             <InstagramIcon className="w-6 h-6 text-white" strokeWidth={2} />
           </a>
 
-          {/* Heading - Clean Serif Uppercase */}
+          {/* Heading */}
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-[0.12em] text-[#1A1A1A] mb-3">
             {config.heading && config.heading !== "As Seen on Social" ? config.heading : "JOIN THE COMMUNITY"}
           </h2>
@@ -83,10 +83,10 @@ export default function SocialFeed() {
           </a>
         </div>
 
-        {/* 4 Cards Grid - Clean 9:16 Cards with rounded-2xl & speaker/mute button at bottom-right */}
+        {/* 4 Cards Grid - Responsive 9:16 Cards with Instant Hover Autoplay */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 max-w-6xl mx-auto">
           {items.map((item, index) => (
-            <CleanReelCard key={index} item={item} index={index} />
+            <CleanReelCard key={index} item={item} />
           ))}
         </div>
 
@@ -100,22 +100,35 @@ function CleanReelCard({ item }) {
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // Synchronize muted state with video DOM node
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = isMuted;
+    }
+  }, [isMuted]);
+
   const toggleMute = (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    } else {
-      setIsMuted(!isMuted);
+      const nextMuted = !isMuted;
+      videoRef.current.muted = nextMuted;
+      setIsMuted(nextMuted);
     }
   };
 
   const handleMouseEnter = () => {
     if (videoRef.current) {
-      videoRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch(() => {});
+      // Ensure video is muted for browser autoplay policy compliance
+      videoRef.current.muted = isMuted;
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch((err) => {
+            console.log("Hover autoplay prevented:", err);
+          });
+      }
     }
   };
 
@@ -135,60 +148,58 @@ function CleanReelCard({ item }) {
       onMouseLeave={handleMouseLeave}
       className="group relative rounded-2xl overflow-hidden aspect-[9/16] bg-stone-900 shadow-md hover:shadow-2xl transition-all duration-300 block cursor-pointer select-none"
     >
-      {/* Background Media */}
-      {item.video ? (
-        <video
-          ref={videoRef}
-          src={item.video}
-          poster={item.image}
-          loop
-          muted={isMuted}
-          playsInline
-          preload="metadata"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      ) : (
-        <img
-          src={item.image}
-          alt={item.title || "Instagram reel"}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      )}
+      {/* Background MP4 Reel Video */}
+      <video
+        ref={videoRef}
+        src={item.video}
+        poster={item.image}
+        loop
+        muted={isMuted}
+        playsInline
+        preload="auto"
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
 
       {/* Subtle overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-60 group-hover:opacity-40 transition-opacity pointer-events-none" />
+      <div className={`absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 transition-opacity duration-300 pointer-events-none ${isPlaying ? 'opacity-35' : 'opacity-65'}`} />
 
-      {/* Title / Caption Pill at top (if present) */}
+      {/* Play Icon Indicator when not hovered */}
+      <div className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-all duration-300 ${isPlaying ? 'opacity-0 scale-75' : 'opacity-85 scale-100'}`}>
+        <div className="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-white border border-white/30 shadow-lg">
+          <Play className="w-5 h-5 fill-white ml-0.5" />
+        </div>
+      </div>
+
+      {/* Title / Caption Pill at top */}
       {item.title && (
-        <div className="absolute top-3 left-3 right-3 pointer-events-none">
-          <span className="inline-block text-[10px] sm:text-[11px] font-bold text-white bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md line-clamp-1 border border-white/15">
+        <div className="absolute top-3 left-3 right-3 pointer-events-none z-10">
+          <span className="inline-block text-[10.5px] font-bold text-white bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-md line-clamp-1 border border-white/20 shadow-xs">
             {item.title}
           </span>
         </div>
       )}
 
-      {/* Mute / Audio Button at Bottom-Right - Exactly like Reference Image */}
+      {/* Mute / Audio Toggle at Bottom-Right */}
       <button
         type="button"
         onClick={toggleMute}
-        aria-label={isMuted ? "Unmute" : "Mute"}
-        className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center border border-white/20 transition-all duration-200 z-10 cursor-pointer shadow-sm hover:scale-110"
+        aria-label={isMuted ? "Unmute Audio" : "Mute Audio"}
+        className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md text-white flex items-center justify-center border border-white/25 transition-all duration-200 z-20 cursor-pointer shadow-sm hover:scale-110"
       >
         {isMuted ? (
-          <VolumeX className="w-4 h-4 text-white" strokeWidth={2} />
+          <VolumeX className="w-4 h-4 text-white/90" strokeWidth={2} />
         ) : (
-          <Volume2 className="w-4 h-4 text-[#E6B747]" strokeWidth={2} />
+          <Volume2 className="w-4 h-4 text-[#E6B747]" strokeWidth={2.2} />
         )}
       </button>
 
       {/* Instagram logo badge at bottom-left */}
-      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none">
-        <div className="w-5 h-5 rounded-md flex items-center justify-center text-white bg-black/40 backdrop-blur-xs">
+      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 opacity-85 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+        <div className="w-5 h-5 rounded-md flex items-center justify-center text-white bg-black/40 backdrop-blur-xs border border-white/10">
           <InstagramIcon className="w-3.5 h-3.5 text-white" />
         </div>
-        <span className="text-[10px] text-white/90 font-medium tracking-wide">
-          Reel
+        <span className="text-[10px] text-white/95 font-semibold tracking-wide">
+          Watch Reel
         </span>
       </div>
     </a>
