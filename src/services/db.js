@@ -104,10 +104,12 @@ export function initDB() {
   let needsProductsReset = false;
   let needsHomepageReset = false;
   
-  // Initialize defaults if storage is empty
+  // Initialize defaults if storage is empty or apply Diwali Dhamaka discounts
   const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-  if (!currentProducts) {
+  const diwaliDiscountApplied = localStorage.getItem('pk_diwali_offer_applied_v1');
+  if (!currentProducts || !diwaliDiscountApplied) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
+    localStorage.setItem('pk_diwali_offer_applied_v1', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {

@@ -29,12 +29,12 @@ export default function DiwaliDhamakaBanner() {
       <div className="sm:hidden px-2.5 py-1.5 flex items-center justify-between gap-1.5">
         <div className="flex items-center gap-1.5 min-w-0 flex-1">
           <span className="text-sm shrink-0">🪔</span>
-          <div className="flex items-center gap-1 min-w-0 flex-wrap">
+          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
             <span className="bg-gradient-to-r from-[#FFD700] to-[#E69500] text-[#2A0508] font-black text-[9px] px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 shadow-xs">
-              DIWALI 30% OFF
+              DIWALI DHAMAKA
             </span>
-            <span className="text-[10px] font-semibold text-amber-100 truncate">
-              + Free Sample ₹599+
+            <span className="text-[10px] font-bold text-amber-100 truncate">
+              18% OFF Tea & Digestives • 10% OFF Hing
             </span>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function DiwaliDhamakaBanner() {
         </div>
 
         {/* Center: Hero Announcement with Golden Shimmer Ribbon */}
-        <div className="flex-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 text-center">
+        <div className="flex-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
           
           <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#FFD700] via-[#F5B027] to-[#E69500] text-[#2A0508] font-black text-[10.5px] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-xs border border-[#FFF3B0] shrink-0">
             <Flame className="w-3.5 h-3.5 fill-[#8D1B1C] text-[#8D1B1C] animate-pulse" />
@@ -93,12 +93,14 @@ export default function DiwaliDhamakaBanner() {
           </div>
 
           <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-amber-50">
-            <span>
-              Flat <strong className="text-[#FFD700] font-black text-sm tracking-tight bg-black/25 px-2 py-0.5 rounded border border-[#FFD700]/30 shadow-xs">30% OFF</strong>
+            <span className="inline-flex items-center gap-1">
+              <strong className="text-[#FFD700] font-black text-sm tracking-tight bg-black/30 px-2 py-0.5 rounded border border-[#FFD700]/30 shadow-xs">18% OFF</strong>
+              <span className="text-amber-100 font-bold">Digestive & Tea</span>
             </span>
             <span className="text-amber-200/60">•</span>
-            <span className="text-amber-100 text-xs">
-              + Free Pure Hing Sampler on ₹599+
+            <span className="inline-flex items-center gap-1">
+              <strong className="text-[#FFD700] font-black text-sm tracking-tight bg-black/30 px-2 py-0.5 rounded border border-[#FFD700]/30 shadow-xs">10% OFF</strong>
+              <span className="text-amber-100 font-bold">Hathras Pure Hing</span>
             </span>
           </div>
 
