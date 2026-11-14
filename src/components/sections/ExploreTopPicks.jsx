@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ShoppingBag, Eye, Sparkles } from 'lucide-re
 import { getProducts, getCategories } from '../../services/db';
 import { addToCart } from '../../services/cart';
 import { bestSellerIds } from '../../data/homeData';
+import { getProductUrl } from '../../utils/slugify';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -160,7 +161,7 @@ export default function ExploreTopPicks() {
                       </span>
                     )}
 
-                    <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center">
+                    <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center">
                       <img
                         src={product.image}
                         alt={product.title}
@@ -173,7 +174,7 @@ export default function ExploreTopPicks() {
                   {/* Product Details */}
                   <div className="p-5 pt-3 flex flex-col flex-1 justify-between text-left">
                     <div>
-                      <Link to={`/product/${product.id}`}>
+                      <Link to={getProductUrl(product)}>
                         <h3 className="font-serif text-base sm:text-[17px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors line-clamp-1">
                           {baseTitle}
                         </h3>
@@ -198,7 +199,7 @@ export default function ExploreTopPicks() {
                     {/* Actions: View Product & Add to Cart Drawer */}
                     <div className="mt-5 pt-3.5 border-t border-[#E8DDD0]/70 flex items-center gap-2.5">
                       <Link
-                        to={`/product/${product.id}`}
+                        to={getProductUrl(product)}
                         className="flex-1 py-2.5 px-3 rounded-full bg-[#8D1B1C] hover:bg-[#6E1415] text-white text-xs font-bold text-center tracking-wider uppercase transition-all shadow-sm active:scale-98"
                       >
                         View Product

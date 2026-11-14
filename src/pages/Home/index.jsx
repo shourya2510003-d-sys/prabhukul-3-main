@@ -74,8 +74,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title={settings?.siteTitle || "Pure Taste, Timeless Tradition"}
-        description="Experience premium and authentic asafoetida and spices from Prabhukul — rooted in Hathras, trusted across India."
+        title="Pure Hathras Hing & Wellness | Buy 100% Pure Hing Online"
+        description="Buy authentic 100% pure Hathras Hing (Asafoetida), Ayurvedic digestives, Hing Goli and natural wellness spices online from Prabhukul. Generational purity and unmatched aroma."
       />
 
       {isPreviewDraft && (

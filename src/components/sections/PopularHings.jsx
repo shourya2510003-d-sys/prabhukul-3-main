@@ -4,6 +4,7 @@ import { Star, Heart, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-rea
 import { motion } from 'framer-motion';
 import { getProducts, getCategories } from '../../services/db';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
+import { getProductUrl } from '../../utils/slugify';
 
 // Animation configurations
 const containerVariants = {
@@ -300,7 +301,7 @@ function ProductCard({ product }) {
 
       {/* Image container/panel with soft cream background */}
       <div className="w-[calc(100%-16px)] aspect-square bg-[#FAF6F0] rounded-[10px] overflow-hidden relative flex items-center justify-center mt-2 mx-2 shrink-0">
-        <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center p-1.5 sm:p-2">
+        <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center p-1.5 sm:p-2">
           <img
             src={product.image}
             alt={product.title}
@@ -313,7 +314,7 @@ function ProductCard({ product }) {
       {/* Card Info area */}
       <div className="bg-white p-5 flex flex-col flex-grow justify-between text-left gap-3">
         <div className="space-y-2">
-          <Link to={`/product/${product.id}`}>
+          <Link to={getProductUrl(product)}>
             <h3 className="font-serif text-[15px] font-bold text-[#2D0B0C] leading-snug group-hover:text-[#163728] transition-colors duration-[220ms] ease-in-out line-clamp-2 min-h-[44px]">
             {baseTitle}
           </h3>
@@ -351,7 +352,7 @@ function ProductCard({ product }) {
           </div>
 
           <Link 
-            to={`/product/${product.id}`}
+            to={getProductUrl(product)}
             className="w-8.5 h-8.5 bg-[#163728] hover:bg-[#0C1C12] text-white rounded-full flex items-center justify-center transition-all duration-[220ms] ease-in-out hover:scale-105 active:scale-95 shadow-sm shrink-0" 
             title="Select Options"
             aria-label="Select Options"

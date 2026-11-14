@@ -4,6 +4,7 @@ import { Star, Heart, ShoppingCart, Sparkles, Check } from 'lucide-react';
 import { addToCart } from '../../services/cart';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 import { bestSellerIds } from '../../data/homeData';
+import { getProductUrl } from '../../utils/slugify';
 
 export default function PremiumProductCard({ product, onQuickAdd }) {
   const [added, setAdded] = useState(false);
@@ -79,7 +80,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
 
       {/* Product Image Stage with Rich Golden Aroma Flare Glow */}
       <Link 
-        to={`/product/${product.id}`}
+        to={getProductUrl(product)}
         className="relative block w-full pt-2 px-2 bg-gradient-to-b from-[#FAF6F0] to-white rounded-t-2xl overflow-hidden"
       >
         <div className="relative aspect-square w-full flex items-center justify-center p-1 sm:p-2">
@@ -112,7 +113,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
           </div>
 
           {/* Title */}
-          <Link to={`/product/${product.id}`} className="block group-hover:text-[#8D1B1C] transition-colors">
+          <Link to={getProductUrl(product)} className="block group-hover:text-[#8D1B1C] transition-colors">
             <h3 className="font-serif text-[15px] sm:text-[16px] font-bold text-[#2D0B0C] leading-snug line-clamp-2 min-h-[42px]">
               {baseTitle}
             </h3>

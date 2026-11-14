@@ -9,10 +9,27 @@ const __dirname = path.dirname(__filename);
 const BASE_URL = 'https://prabhukul.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
+function slugify(text) {
+  if (!text) return '';
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/&/g, '-and-')
+    .replace(/[^\w\-]+/g, '')
+    .replace(/\-\-+/g, '-')
+    .replace(/^-+/, '')
+    .replace(/-+$/, '');
+}
+
 // Core pages
 const staticRoutes = [
   { url: '/', priority: '1.0', changefreq: 'daily' },
   { url: '/shop', priority: '0.9', changefreq: 'daily' },
+  { url: '/shop?category=Hing', priority: '0.9', changefreq: 'daily' },
+  { url: '/shop?category=Digestive', priority: '0.85', changefreq: 'weekly' },
+  { url: '/shop?category=Tea', priority: '0.8', changefreq: 'weekly' },
   { url: '/our-collection', priority: '0.8', changefreq: 'weekly' },
   { url: '/best-sellers', priority: '0.8', changefreq: 'weekly' },
   { url: '/about', priority: '0.7', changefreq: 'monthly' },
@@ -26,14 +43,17 @@ const staticRoutes = [
   { url: '/bulk-enquiry', priority: '0.7', changefreq: 'monthly' }
 ];
 
-// Product pages
-const productRoutes = products.map((p) => ({
-  url: `/product/${p.id}`,
-  priority: '0.85',
-  changefreq: 'weekly',
-  images: [p.image || (p.images && p.images[0])].filter(Boolean),
-  title: p.title
-}));
+// Product pages (SEO Slug URLs)
+const productRoutes = products.map((p) => {
+  const slug = p.slug || slugify(p.title) || p.id;
+  return {
+    url: `/product/${slug}`,
+    priority: '0.95',
+    changefreq: 'weekly',
+    images: [p.image || (p.images && p.images[0])].filter(Boolean),
+    title: p.title
+  };
+});
 
 // Build XML
 let xml = `<?xml version="1.0" encoding="UTF-8"?>

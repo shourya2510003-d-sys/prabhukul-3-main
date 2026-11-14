@@ -14,6 +14,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://prabhukul.in/shop?category=Hing</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://prabhukul.in/shop?category=Digestive</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://prabhukul.in/shop?category=Tea</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://prabhukul.in/our-collection</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -80,320 +98,320 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/1</loc>
+    <loc>https://prabhukul.in/product/premium-hing-goli-pellets-10-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png</image:loc>
       <image:title>Premium Hing Goli (Pellets) 10 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/2</loc>
+    <loc>https://prabhukul.in/product/premium-hing-goli-pellets-20-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png</image:loc>
       <image:title>Premium Hing Goli (Pellets) 20 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/3</loc>
+    <loc>https://prabhukul.in/product/premium-hing-goli-pellets-50-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png</image:loc>
       <image:title>Premium Hing Goli (Pellets) 50 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/4</loc>
+    <loc>https://prabhukul.in/product/premium-hing-goli-pellets-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png</image:loc>
       <image:title>Premium Hing Goli (Pellets) 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/5</loc>
+    <loc>https://prabhukul.in/product/local-hing-granular-powder-5-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png</image:loc>
       <image:title>Local Hing (Granular / Powder) 5 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/6</loc>
+    <loc>https://prabhukul.in/product/local-hing-granular-powder-10-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png</image:loc>
       <image:title>Local Hing (Granular / Powder) 10 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/7</loc>
+    <loc>https://prabhukul.in/product/local-hing-granular-powder-25-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png</image:loc>
       <image:title>Local Hing (Granular / Powder) 25 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/8</loc>
+    <loc>https://prabhukul.in/product/local-hing-granular-powder-50-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png</image:loc>
       <image:title>Local Hing (Granular / Powder) 50 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/9</loc>
+    <loc>https://prabhukul.in/product/select-hing-granular-powder-25-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png</image:loc>
       <image:title>Select Hing (Granular / Powder) 25 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/10</loc>
+    <loc>https://prabhukul.in/product/select-hing-granular-powder-50-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png</image:loc>
       <image:title>Select Hing (Granular / Powder) 50 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/11</loc>
+    <loc>https://prabhukul.in/product/select-hing-granular-powder-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png</image:loc>
       <image:title>Select Hing (Granular / Powder) 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/12</loc>
+    <loc>https://prabhukul.in/product/compound-hing-powder-10-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png</image:loc>
       <image:title>Compound Hing Powder 10 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/13</loc>
+    <loc>https://prabhukul.in/product/compound-hing-powder-25-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png</image:loc>
       <image:title>Compound Hing Powder 25 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/14</loc>
+    <loc>https://prabhukul.in/product/super-compound-hing-powder-10-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png</image:loc>
       <image:title>Super Compound Hing Powder 10 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/15</loc>
+    <loc>https://prabhukul.in/product/special-compound-hing-powder-10-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png</image:loc>
       <image:title>Special Compound Hing Powder 10 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/16</loc>
+    <loc>https://prabhukul.in/product/special-compound-hing-powder-25-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png</image:loc>
       <image:title>Special Compound Hing Powder 25 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/17</loc>
+    <loc>https://prabhukul.in/product/pure-hing-dana-1-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/hing-dana/img-1.png</image:loc>
       <image:title>Pure Hing Dana 1 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/18</loc>
+    <loc>https://prabhukul.in/product/pure-hing-dana-2-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/hing-dana/img-1.png</image:loc>
       <image:title>Pure Hing Dana 2 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/19</loc>
+    <loc>https://prabhukul.in/product/pure-hing-dana-5-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/hing-dana/img-1.png</image:loc>
       <image:title>Pure Hing Dana 5 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/20</loc>
+    <loc>https://prabhukul.in/product/pure-hing-dana-10-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/hing-dana/img-1.png</image:loc>
       <image:title>Pure Hing Dana 10 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/21</loc>
+    <loc>https://prabhukul.in/product/amla-candy-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png</image:loc>
       <image:title>Amla Candy 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/22</loc>
+    <loc>https://prabhukul.in/product/masala-aam-papad-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png</image:loc>
       <image:title>Masala Aam Papad 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/23</loc>
+    <loc>https://prabhukul.in/product/premium-hing-peda-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png</image:loc>
       <image:title>Premium Hing Peda 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/24</loc>
+    <loc>https://prabhukul.in/product/special-pudina-wati-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png</image:loc>
       <image:title>Special Pudina Wati 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/25</loc>
+    <loc>https://prabhukul.in/product/special-candy-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png</image:loc>
       <image:title>Special Candy 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/26</loc>
+    <loc>https://prabhukul.in/product/special-pathar-hajam-churan-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png</image:loc>
       <image:title>Special Pathar Hajam Churan 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/27</loc>
+    <loc>https://prabhukul.in/product/premium-anardana-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png</image:loc>
       <image:title>Premium Anardana 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/28</loc>
+    <loc>https://prabhukul.in/product/mouth-freshner-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/uploaded-digestives.jpg</image:loc>
       <image:title>Mouth Freshner 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/29</loc>
+    <loc>https://prabhukul.in/product/jeera-wati-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/uploaded-digestives.jpg</image:loc>
       <image:title>Jeera Wati 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/30</loc>
+    <loc>https://prabhukul.in/product/shodhit-harad-100-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://prabhukul.in/assets/images/uploaded-digestives.jpg</image:loc>
       <image:title>Shodhit Harad 100 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/31</loc>
+    <loc>https://prabhukul.in/product/premium-tea-250-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052437/prabhukul/product_images/24.png</image:loc>
       <image:title>Premium Tea 250 GM</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://prabhukul.in/product/32</loc>
+    <loc>https://prabhukul.in/product/diamond-tea-250-gm</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png</image:loc>
       <image:title>Diamond Tea 250 GM</image:title>

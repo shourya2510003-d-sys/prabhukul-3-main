@@ -39,14 +39,20 @@ export default function SEO({
     };
 
     // Standard Meta
-    const finalDesc = description || 'Experience authentic Hathras Hing, traditional Ayurvedic digestives, and premium spices handcrafted by Prabhukul with generational purity.';
+    const finalDesc = description || 'Buy 100% pure authentic Hathras Hing (Asafoetida) online from Prabhukul. Traditional Ayurvedic digestives, Hing goli, and royal spices with generational aroma and clinical purity.';
     setMetaTag('name', 'description', finalDesc);
-    setMetaTag('name', 'keywords', 'Hathras Hing, Pure Hing, Hing Dana, Asafoetida Online, Digestive Churan, Prabhukul, Indian Spices, Best Hing in India');
+    setMetaTag('name', 'keywords', 'Hing, Hathras Hing, Pure Hing, Asafoetida, Buy Hing Online, Hing Dana, Hing Goli, Best Hing in India, Hathras Asafoetida, Compounded Hing, Ayurvedic Digestives, Shree Prabhukul, Prabhukul');
     setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
-    // OpenGraph (WhatsApp & Facebook Previews)
-    const finalImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png';
-    const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : siteUrl);
+    // Canonical link tag
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement('link');
+      canonicalTag.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalTag);
+    }
+    const currentUrl = url || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : siteUrl);
+    canonicalTag.setAttribute('href', currentUrl);
     
     setMetaTag('property', 'og:title', finalTitle);
     setMetaTag('property', 'og:description', finalDesc);
@@ -109,19 +115,62 @@ export default function SEO({
         }
       };
     } else {
-      // Default Organization / WebSite Schema
-      jsonLdContent = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Prabhukul",
-        "url": siteUrl,
-        "logo": `${siteUrl}/assets/images/logo.png`,
-        "description": "Authentic Hathras Hing, traditional Ayurvedic digestives, and premium spices.",
-        "sameAs": [
-          "https://instagram.com/prabhukul",
-          "https://facebook.com/prabhukul"
-        ]
-      };
+      // Default Organization / WebSite Schema + BreadcrumbList + Top-Ranked Hing FAQ Schema
+      jsonLdContent = [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Prabhukul - Pure Hathras Hing & Wellness",
+          "url": siteUrl,
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": `${siteUrl}/shop?q={search_term_string}`,
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Prabhukul",
+          "url": siteUrl,
+          "logo": `${siteUrl}/assets/images/logo.png`,
+          "description": "India's premier brand for 100% pure authentic Hathras Hing (Asafoetida), traditional Ayurvedic digestives, and generational wellness spices.",
+          "sameAs": [
+            "https://instagram.com/prabhukul",
+            "https://facebook.com/prabhukul"
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why is Hathras Hing considered the best Hing in India?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Hathras in Uttar Pradesh is India's historic capital for artisanal Hing processing. Raw asafoetida resin is cured with generational techniques that preserve intense culinary aroma and potent Ayurvedic digestive enzymes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where can I buy 100% pure Hathras Hing online?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can order genuine, lab-tested Hathras Hing directly from Prabhukul at prabhukul.in with fast nationwide doorstep delivery and cash on delivery."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the health benefits of pure Hing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pure Hing acts as a powerful natural digestive carminative, relieving gas, bloating, and indigestion while adding unmatched umami flavor to Indian dals and curries."
+              }
+            }
+          ]
+        }
+      ];
     }
 
     if (jsonLdContent) {

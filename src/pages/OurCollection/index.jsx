@@ -4,6 +4,7 @@ import { products } from '../../data/catalog';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { Star, Heart, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getProductUrl } from '../../utils/slugify';
 
 const collectionGroups = [
   {
@@ -77,7 +78,7 @@ export default function OurCollection() {
                     return (
                       <div key={product.id} className="group flex flex-col bg-white border border-[#E8DDD0] hover:shadow-lg transition-all duration-300">
                         <div className="relative overflow-hidden bg-[#FAF6F0] aspect-[4/5] flex items-center justify-center p-6">
-                          <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center">
+                          <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center">
                             <img
                               src={product.image}
                               alt={product.title}
@@ -92,7 +93,7 @@ export default function OurCollection() {
                           </button>
                         </div>
                         <div className="flex flex-col flex-1 p-4 gap-2 text-left">
-                          <Link to={`/product/${product.id}`}>
+                          <Link to={getProductUrl(product)}>
                             <p className="font-sans text-[13px] font-semibold text-[#2D0B0C] leading-snug line-clamp-2 hover:text-[#3E0F12] transition-colors">
                               {product.title}
                             </p>

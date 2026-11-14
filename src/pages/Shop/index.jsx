@@ -5,22 +5,36 @@ import { Star, Heart, ShoppingCart, Search, SlidersHorizontal, X } from 'lucide-
 import { Link, useSearchParams } from 'react-router-dom';
 import shopBannerImg from '../../assets/images/shop-banner-new.png';
 import PremiumProductCard from '../../components/common/PremiumProductCard';
+import { slugify, getCategoryUrl } from '../../utils/slugify';
 
 export default function Shop() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState(['All']);
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    const cat = searchParams.get('category');
+    return cat ? cat : 'All';
+  });
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [sortBy, setSortBy] = useState('default');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
+    const catParam = searchParams.get('category');
+    if (catParam) {
+      // Find matching category case-insensitively or by slug
+      const found = categories.find(c => c.toLowerCase() === catParam.toLowerCase() || slugify(c) === slugify(catParam));
+      if (found) {
+        setSelectedCategory(found);
+      } else {
+        setSelectedCategory(catParam);
+      }
+    }
     const queryParam = searchParams.get('q');
     if (queryParam !== null) {
       setSearchQuery(queryParam);
     }
-  }, [searchParams]);
+  }, [searchParams, categories]);
 
   useEffect(() => {
     // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh
@@ -200,6 +214,12 @@ export default function Shop() {
                             onClick={() => {
                               setSelectedCategory(cat);
                               setShowMobileFilters(false);
+                              if (cat === 'All') {
+                                searchParams.delete('category');
+                              } else {
+                                searchParams.set('category', cat);
+                              }
+                              setSearchParams(searchParams);
                             }}
                             className={`w-full text-left px-3 py-2.5 text-xs uppercase font-semibold tracking-wider rounded-[8px] transition-all border ${
                               isSelected
@@ -240,7 +260,15 @@ export default function Shop() {
                 return (
                   <button
                     key={cat}
-                    onClick={() => setSelectedCategory(cat)}
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      if (cat === 'All') {
+                        searchParams.delete('category');
+                      } else {
+                        searchParams.set('category', cat);
+                      }
+                      setSearchParams(searchParams);
+                    }}
                     className={`w-full text-left px-5 py-3.5 text-xs uppercase font-bold tracking-wider rounded-[8px] transition-all duration-[200ms] relative ${
                       isSelected
                         ? 'bg-[#163728] text-white shadow-sm'

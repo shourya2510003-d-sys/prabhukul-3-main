@@ -8,6 +8,7 @@ import SEO from '../../components/common/SEO';
 import { Heart, Plus, Minus, Star, Package, Check, MessageCircle } from 'lucide-react';
 import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
+import { slugify, getProductUrl, getProductSlug } from '../../utils/slugify';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -125,7 +126,14 @@ export default function Product() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const found = allProducts.find(p => p.id.toString() === id);
+    // Support lookup by either numeric ID, product.slug, or slugified title
+    const cleanId = (id || '').toString().toLowerCase().trim();
+    const found = allProducts.find(p => {
+      if (p.id.toString() === cleanId) return true;
+      if (p.slug && p.slug.toLowerCase() === cleanId) return true;
+      if (slugify(p.title) === cleanId) return true;
+      return false;
+    });
     
     if (found) {
       setProduct(found);
@@ -143,6 +151,12 @@ export default function Product() {
       setSeoInfo(matchSeo(found.title));
       setQuantity(1);
       setActiveTab('Description'); 
+
+      // Canonical redirect: If accessed via numeric ID, cleanly update browser address bar to canonical SEO slug without full page reload
+      const canonicalSlug = getProductSlug(found);
+      if (canonicalSlug && cleanId !== canonicalSlug && window.history?.replaceState) {
+        window.history.replaceState(null, '', `/product/${canonicalSlug}`);
+      }
     }
   }, [id, allProducts]);
 
@@ -353,7 +367,7 @@ export default function Product() {
                     return (
                       <button
                         key={v.id}
-                        onClick={() => navigate('/product/' + v.id)}
+                        onClick={() => navigate(getProductUrl(v))}
                         className={`min-w-[70px] py-2 px-3.5 text-xs tracking-wider uppercase rounded-sm border transition-all ${
                           isSelected 
                             ? 'border-[#8D1B1C] bg-[#8D1B1C] text-white font-bold shadow-sm' 
@@ -553,7 +567,7 @@ export default function Product() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map(rp => (
-                <div key={rp.id} onClick={() => navigate('/product/' + rp.id)} className="cursor-pointer group">
+                <div key={rp.id} onClick={() => navigate(getProductUrl(rp))} className="cursor-pointer group">
                   <div className="bg-white border border-black/[0.04] shadow-[0_4px_15px_rgba(0,0,0,0.02)] p-6 aspect-square flex items-center justify-center mb-4 relative overflow-hidden">
                     <img loading="lazy" decoding="async" src={rp.image} onError={(e)=>{e.target.src='/images/gallery/logo.png'}} alt={rp.title} className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500" />
                   </div>
