@@ -274,7 +274,22 @@ if (typeof window !== 'undefined') {
 
 export function getProducts() {
   initDB();
-  return getFromStorage(STORAGE_KEYS.PRODUCTS) || [];
+  const stored = getFromStorage(STORAGE_KEYS.PRODUCTS);
+  if (!stored || !Array.isArray(stored) || stored.length === 0) {
+    return initialProducts;
+  }
+  // Enforce consistent static Cloudinary images from initialProducts so images never revert or change randomly
+  return stored.map((p) => {
+    const canonical = initialProducts.find((ip) => Number(ip.id) === Number(p.id));
+    if (canonical && canonical.image) {
+      return {
+        ...p,
+        image: canonical.image,
+        images: canonical.images && canonical.images.length > 0 ? canonical.images : [canonical.image]
+      };
+    }
+    return p;
+  });
 }
 
 export async function saveProduct(product) {
@@ -424,58 +439,52 @@ export function getBlocks(previewDraft = false) {
     };
   }
 
-  // Define default order
+  // Curated, High-Converting Strategic Default Layout Order (Clean & Focused)
   const defaultOrder = [
-    'hero', 'trustStatsStrip', 'exploreTopPicks', 'shopBestsellersCarousel', 'shopByCategory', 'popularHings', 'bestSellers', 
-    'brandStory', 'whyChoose', 'productReviews', 'hingBenefits', 'ingredientsQuality',
-    'manufacturingProcess', 'testimonials', 'certifications',
-    'socialFeed', 'faqs', 'blogs', 'finalCTA', 'contactPreview', 'newsletter'
+    'hero',
+    'trustStatsStrip',
+    'exploreTopPicks',
+    'shopBestsellersCarousel',
+    'brandStory',
+    'whyChoose',
+    'testimonials',
+    'certifications',
+    'socialFeed',
+    'newsletter'
   ];
 
-  // Ensure default blocks are enabled when not explicitly defined in storage
+  // Secondary/Detailed sections (available for separate landing pages or opt-in)
+  const secondaryBlocks = [
+    'shopByCategory', 'popularHings', 'bestSellers', 'productReviews',
+    'hingBenefits', 'ingredientsQuality', 'manufacturingProcess',
+    'faqs', 'blogs', 'finalCTA', 'contactPreview'
+  ];
+
+  // Ensure default blocks are enabled
   defaultOrder.forEach(key => {
     if (!blocks[key]) {
       blocks[key] = { enabled: true };
     }
   });
 
-  if (!blocks.layoutOrder) {
-    blocks.layoutOrder = defaultOrder;
-  } else {
-    // Add any missing items to layoutOrder right after trustStatsStrip if it's exploreTopPicks or shopBestsellersCarousel
-    if (!blocks.layoutOrder.includes('exploreTopPicks')) {
-      const idx = blocks.layoutOrder.indexOf('trustStatsStrip');
-      if (idx !== -1) {
-        blocks.layoutOrder.splice(idx + 1, 0, 'exploreTopPicks');
-      } else {
-        blocks.layoutOrder.push('exploreTopPicks');
-      }
+  // Keep secondary blocks disabled on homepage by default to prevent clutter
+  secondaryBlocks.forEach(key => {
+    if (blocks[key] === undefined) {
+      blocks[key] = { enabled: false };
     }
-    if (!blocks.layoutOrder.includes('shopBestsellersCarousel')) {
-      const idx = blocks.layoutOrder.indexOf('exploreTopPicks');
-      if (idx !== -1) {
-        blocks.layoutOrder.splice(idx + 1, 0, 'shopBestsellersCarousel');
-      } else {
-        blocks.layoutOrder.push('shopBestsellersCarousel');
-      }
-    }
+  });
 
-    defaultOrder.forEach(key => {
-      if (!blocks.layoutOrder.includes(key)) {
-        blocks.layoutOrder.push(key);
-      }
+  // Force-apply streamlined strategic order for existing visits as well
+  if (!localStorage.getItem('pk_layout_streamlined_v3')) {
+    blocks.layoutOrder = defaultOrder;
+    // Set secondary duplicate blocks to false
+    secondaryBlocks.forEach(key => {
+      if (blocks[key]) blocks[key].enabled = false;
     });
-    // One-time migration: force socialFeed immediately after certifications
-    if (!localStorage.getItem('pk_migrated_socialFeed')) {
-      const idxCert = blocks.layoutOrder.indexOf('certifications');
-      const idxSoc = blocks.layoutOrder.indexOf('socialFeed');
-      if (idxCert !== -1 && idxSoc !== -1) {
-        blocks.layoutOrder.splice(idxSoc, 1);
-        const newIdxCert = blocks.layoutOrder.indexOf('certifications');
-        blocks.layoutOrder.splice(newIdxCert + 1, 0, 'socialFeed');
-      }
-      localStorage.setItem('pk_migrated_socialFeed', 'true');
-    }
+    localStorage.setItem('pk_layout_streamlined_v3', 'true');
+    saveHomeData({ ...getHomeData(previewDraft), blocks });
+  } else if (!blocks.layoutOrder) {
+    blocks.layoutOrder = defaultOrder;
   }
   
   return blocks;

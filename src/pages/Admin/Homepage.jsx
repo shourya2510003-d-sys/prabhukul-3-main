@@ -108,6 +108,8 @@ export default function Homepage() {
     { key: 'announcementBar', name: 'Announcement Bar', fields: [{ name: 'text', label: 'Announcement Banner Text', type: 'text' }] },
     { key: 'hero', name: 'Hero Slides Banner', fields: [{ name: 'heading', label: 'Slide Heading Title', type: 'textarea' }, { name: 'subtitle', label: 'Slide Subtitle description', type: 'textarea' }, { name: 'image', label: 'Custom Banner Image (PC Upload / Library)', type: 'image' }, { name: 'ctaText', label: 'Button Text', type: 'text' }, { name: 'ctaLink', label: 'Button Link', type: 'text' }] },
     { key: 'trustStatsStrip', name: 'Trust Statistics Strip', fields: [] },
+    { key: 'exploreTopPicks', name: "Explore Top Picks (Prabhuji Style)", fields: [] },
+    { key: 'shopBestsellersCarousel', name: 'Bestselling Carousel (Prabhuji Style)', fields: [] },
     { key: 'shopByCategory', name: 'Shop by Category Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtitle', type: 'text' }] },
     { key: 'popularHings', name: 'Popular Hings Section', fields: [] },
     { key: 'bestSellers', name: 'Best Sellers Carousel', fields: [{ name: 'heading', label: 'Header Title', type: 'text' }, { name: 'subtitle', label: 'Header Subtext', type: 'text' }, { name: 'videoUrl', label: 'Video Upload (.mp4 or YouTube link)', type: 'video' }] },
