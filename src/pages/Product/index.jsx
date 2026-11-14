@@ -236,6 +236,7 @@ export default function Product() {
   const availableTabs = [];
   if (longDesc) availableTabs.push('Description');
   if (parsedBenefits.length > 0) availableTabs.push('Key Benefits');
+  if (parsedQuickFacts.length > 0) availableTabs.push('Heritage & Specifications');
   if (parsedFaqs.length > 0) availableTabs.push('FAQs');
 
   // Generate Related Products (4 active products from same category, excluding self)
@@ -531,47 +532,21 @@ export default function Product() {
               </div>
             </div>
 
-            {/* Quick Facts Section (Refined & Compacted) */}
-            {parsedQuickFacts.length > 0 && (
-              <div className="mb-8 pt-4 border-t border-black/[0.06]">
-                <div className="flex items-center gap-3 mb-5">
-                  <h3 className="text-xs font-bold tracking-widest text-[#8D1B1C] uppercase">Authentic Heritage & Quick Facts</h3>
-                  <div className="h-px flex-1 bg-stone-300"></div>
-                </div>
-
-                {/* ODOP & GI Tag highlight card */}
-                <div className="mb-4 p-3 bg-gradient-to-r from-[#FAF6F0] via-white to-[#FAF6F0] border border-[#E6B747]/40 rounded-sm flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#8D1B1C] text-[#FAF6F0] flex items-center justify-center shrink-0 text-xs font-bold font-serif">
-                    GI
-                  </div>
-                  <div className="text-[11.5px] text-stone-700 leading-snug">
-                    <span className="font-bold text-[#8D1B1C]">Authentic Hathras Geographical Indication (GI) & ODOP Heritage:</span> Blended in Hathras, UP using age-old traditional craftsmanship officially acknowledged by the Government of India and UP ODOP Mission.
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
-                  {parsedQuickFacts.map((fact, idx) => (
-                    <ExpandableFact key={idx} title={fact.title} value={fact.value} />
-                  ))}
-                </div>
-              </div>
-            )}
-
           </div>
         </div>
 
         {/* Horizontal Full-Width Tabs Section */}
         {availableTabs.length > 0 && (
-          <div className="mt-8 w-full border-t border-black/[0.04] pt-12">
+          <div className="mt-4 w-full border-t border-black/[0.06] pt-10">
             
             {/* Tab Headers */}
-            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-black/[0.04] pb-2 mb-12 overflow-x-auto px-4 font-sans">
+            <div className="flex justify-center items-center gap-6 sm:gap-12 md:gap-16 border-b border-black/[0.06] pb-2 mb-10 overflow-x-auto px-4 font-sans">
               {availableTabs.map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`text-[1.05rem] md:text-[1.15rem] font-bold whitespace-nowrap transition-colors relative pb-3
-                    ${activeTab === tab ? 'text-[#8D1B1C]' : 'text-[#2D0B0C] hover:text-[#8D1B1C]'}`}
+                  className={`text-sm sm:text-[1.05rem] md:text-[1.12rem] font-bold whitespace-nowrap transition-colors relative pb-3 cursor-pointer
+                    ${activeTab === tab ? 'text-[#8D1B1C]' : 'text-[#2D0B0C]/70 hover:text-[#8D1B1C]'}`}
                 >
                   {tab}
                   {/* Underline for active tab */}
@@ -596,6 +571,26 @@ export default function Product() {
                        <li key={idx} className="text-gray-700">{benefit}</li>
                      ))}
                    </ul>
+                </div>
+              )}
+
+              {activeTab === 'Heritage & Specifications' && (
+                <div className="space-y-6">
+                  {/* ODOP & GI Tag highlight card */}
+                  <div className="p-4 bg-gradient-to-r from-[#FAF6F0] via-white to-[#FAF6F0] border border-[#E6B747]/40 rounded-xl flex items-start gap-3 shadow-xs">
+                    <div className="w-10 h-10 rounded-full bg-[#8D1B1C] text-[#FAF6F0] flex items-center justify-center shrink-0 text-xs font-bold font-serif">
+                      GI
+                    </div>
+                    <div className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                      <span className="font-bold text-[#8D1B1C]">Authentic Hathras Geographical Indication (GI) & ODOP Heritage:</span> Handcrafted & compounded in Hathras, UP using age-old traditional craftsmanship officially acknowledged by the Government of India and UP ODOP Mission.
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 pt-2">
+                    {parsedQuickFacts.map((fact, idx) => (
+                      <ExpandableFact key={idx} title={fact.title} value={fact.value} />
+                    ))}
+                  </div>
                 </div>
               )}
 
