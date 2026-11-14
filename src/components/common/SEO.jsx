@@ -86,7 +86,7 @@ export default function SEO({
     if (schema) {
       jsonLdContent = schema;
     } else if (productData) {
-      // Automatic Google Product Schema with Rating, InStock, Currency
+      // Automatic Google Product & Merchant Listings Schema with Rating, InStock, Currency, Returns & Shipping
       jsonLdContent = {
         "@context": "https://schema.org/",
         "@type": "Product",
@@ -94,6 +94,7 @@ export default function SEO({
         "image": [finalImage],
         "description": finalDesc,
         "sku": `PK-${productData.id}`,
+        "mpn": `PK-MPN-${productData.id}`,
         "brand": {
           "@type": "Brand",
           "name": "Prabhukul"
@@ -111,6 +112,41 @@ export default function SEO({
           "seller": {
             "@type": "Organization",
             "name": "Prabhukul"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "INR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "IN"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 2,
+                "unitCode": "d"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 2,
+                "maxValue": 5,
+                "unitCode": "d"
+              }
+            }
           }
         },
         "aggregateRating": {
