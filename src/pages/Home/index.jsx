@@ -31,10 +31,7 @@ export default function Home() {
   const [blocks, setBlocks] = useState(() => getBlocks(isPreviewDraft));
   const [settings, setSettings] = useState(() => getAdminSettings());
 
-  useEffect(() => {
-    // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh
-    syncProductsFromBackend(true);
-  }, []);
+  // Proactive sync is handled during browser idle time in db.js
 
   useEffect(() => {
     const loadContent = () => {

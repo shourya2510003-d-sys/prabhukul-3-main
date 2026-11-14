@@ -270,8 +270,13 @@ export async function syncProductsFromBackend(includeAll = true) {
 }
 
 if (typeof window !== 'undefined') {
-  // Sync from backend immediately on app load
-  syncProductsFromBackend(true);
+  // Defer backend sync to idle time so initial FCP, LCP and TBT load instantly
+  const deferSync = () => syncProductsFromBackend(true);
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(deferSync, { timeout: 3000 });
+  } else {
+    setTimeout(deferSync, 2000);
+  }
 }
 
 export function getProducts() {
