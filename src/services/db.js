@@ -105,10 +105,10 @@ export function initDB() {
   let needsHomepageReset = false;
   
   // Enforce fresh synchronization with accurate canonical catalog product images
-  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v2');
+  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v3');
   if (!canonicalImagesEnforced) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-    localStorage.setItem('pk_canonical_images_locked_v2', 'true');
+    localStorage.setItem('pk_canonical_images_locked_v3', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {

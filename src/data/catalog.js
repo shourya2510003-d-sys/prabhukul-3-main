@@ -3,11 +3,11 @@ export const products = [
     "isImageManuallyEdited": true,
     "id": 1,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png"
     ],
     "price": 18,
     "description": "Authentic hing goli.",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png",
     "category": "Hing",
     "rating": 4.8,
     "title": "Premium Hing Goli (Pellets) 10 GM",
@@ -20,10 +20,10 @@ export const products = [
     "price": 32,
     "category": "Hing",
     "id": 2,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png",
     "isImageManuallyEdited": true,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png"
     ],
     "title": "Premium Hing Goli (Pellets) 20 GM",
     "visible": true,
@@ -32,9 +32,9 @@ export const products = [
   {
     "isImageManuallyEdited": true,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png"
     ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png",
     "title": "Premium Hing Goli (Pellets) 50 GM",
     "description": "Authentic hing goli.",
     "id": 3,
@@ -45,13 +45,13 @@ export const products = [
     "originalPrice": 85
   },
   {
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png",
     "title": "Premium Hing Goli (Pellets) 100 GM",
     "category": "Hing",
     "id": 4,
     "rating": 4.8,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png"
     ],
     "isImageManuallyEdited": true,
     "description": "Authentic hing goli.",

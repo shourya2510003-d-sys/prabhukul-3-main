@@ -108,6 +108,7 @@ export default function Product() {
   const [activeTab, setActiveTab] = useState('Description');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [showAddedBanner, setShowAddedBanner] = useState(false);
   const [allProducts, setAllProducts] = useState(() => {
     const dbProds = getProducts();
     return dbProds && dbProds.length > 0 ? dbProds : initialProducts;
@@ -153,8 +154,6 @@ export default function Product() {
       </div>
     );
   }
-
-  const [showAddedBanner, setShowAddedBanner] = useState(false);
 
   const handleAddToCart = (e) => {
     e.preventDefault();
