@@ -1,14 +1,36 @@
 import React, { lazy, Suspense } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, useRouteError } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
 import Home from '../pages/Home';
 import Product from '../pages/Product';
 import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
 
-// Fallback Error Boundary Component for Graceful Chunk/Network Error Recovery
+// Fallback Error Boundary Component for Real Errors Only
 const RouteErrorBoundary = () => {
+  const error = useRouteError();
+  console.error("Route error boundary caught error:", error);
+
+  // If it's a dynamic chunk error from a newly published deploy, reload once
+  const msg = error?.message || error?.toString() || '';
+  const isChunkError =
+    msg.includes('dynamically imported module') ||
+    msg.includes('Loading chunk') ||
+    msg.includes('Failed to fetch') ||
+    msg.includes('script failed');
+
+  if (isChunkError) {
+    const reloadKey = 'pk_err_reload_' + window.location.pathname;
+    const reloaded = sessionStorage.getItem(reloadKey);
+    if (!reloaded) {
+      sessionStorage.setItem(reloadKey, 'true');
+      window.location.reload();
+      return null;
+    }
+  }
+
   const handleReload = () => {
-    window.location.reload();
+    sessionStorage.clear();
+    window.location.href = window.location.pathname;
   };
 
   return (
@@ -19,15 +41,15 @@ const RouteErrorBoundary = () => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </div>
-        <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-2">New Update Available</h2>
+        <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-2">Something went wrong</h2>
         <p className="text-stone-600 text-sm mb-6 leading-relaxed">
-          A fresh version of Prabhukul has been published. Please refresh to load the latest high-speed experience.
+          {error?.statusText || error?.message || "We could not load this section. Please reload to try again."}
         </p>
         <button
           onClick={handleReload}
           className="w-full py-3.5 px-6 rounded-xl font-bold bg-gradient-to-r from-[#8D1B1C] to-[#5c1112] text-white shadow-lg hover:shadow-xl hover:brightness-105 transition-all cursor-pointer"
         >
-          Refresh Page Now
+          Reload Page
         </button>
       </div>
     </div>

@@ -104,12 +104,11 @@ export function initDB() {
   let needsProductsReset = false;
   let needsHomepageReset = false;
   
-  // Initialize defaults if storage is empty or apply Diwali Dhamaka discounts
-  const currentProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-  const diwaliDiscountApplied = localStorage.getItem('pk_diwali_offer_applied_v1');
-  if (!currentProducts || !diwaliDiscountApplied) {
+  // Enforce fresh synchronization with accurate canonical catalog product images
+  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v2');
+  if (!canonicalImagesEnforced) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-    localStorage.setItem('pk_diwali_offer_applied_v1', 'true');
+    localStorage.setItem('pk_canonical_images_locked_v2', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
