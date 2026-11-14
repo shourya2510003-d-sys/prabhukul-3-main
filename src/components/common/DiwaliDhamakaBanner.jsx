@@ -43,24 +43,24 @@ export default function DiwaliDhamakaBanner() {
           <button
             onClick={fireDiwaliCrackers}
             title="Burst Crackers!"
-            className="text-xs p-1 hover:scale-110 active:scale-90 transition-transform cursor-pointer"
+            className="text-sm min-w-[44px] min-h-[44px] flex items-center justify-center hover:scale-110 active:scale-90 transition-transform cursor-pointer"
             aria-label="Burst Diwali Crackers"
           >
             🎉
           </button>
           <Link
             to="/shop"
-            className="bg-gradient-to-r from-[#FFD700] to-[#E5A823] text-[#2A0508] font-black text-[9.5px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-xs shrink-0 flex items-center gap-0.5"
+            className="bg-gradient-to-r from-[#FFD700] to-[#E5A823] text-[#2A0508] font-black text-[10px] min-h-[44px] px-3 rounded-full uppercase tracking-wider shadow-xs shrink-0 flex items-center gap-1"
           >
             <span>CLAIM</span>
-            <ArrowRight className="w-2.5 h-2.5" />
+            <ArrowRight className="w-3 h-3" />
           </Link>
           <button
             onClick={() => setIsVisible(false)}
             aria-label="Close Diwali Banner"
-            className="text-amber-200/60 hover:text-white p-0.5 ml-0.5"
+            className="text-amber-200 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
       </div>

@@ -111,9 +111,9 @@ export default function TrustStatsStrip() {
           <button 
             onClick={() => setActiveIndex(prev => (prev - 1 + stats.length) % stats.length)}
             aria-label="Previous stat"
-            className="w-7 h-7 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-600 active:scale-90 transition-transform cursor-pointer shrink-0"
+            className="w-11 h-11 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-700 active:scale-90 transition-transform cursor-pointer shrink-0"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
 
           <div className="flex items-center justify-center gap-3 flex-1 min-w-0">
@@ -133,9 +133,9 @@ export default function TrustStatsStrip() {
           <button 
             onClick={() => setActiveIndex(prev => (prev + 1) % stats.length)}
             aria-label="Next stat"
-            className="w-7 h-7 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-600 active:scale-90 transition-transform cursor-pointer shrink-0"
+            className="w-11 h-11 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-700 active:scale-90 transition-transform cursor-pointer shrink-0"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-5 h-5" />
           </button>
         </div>
 

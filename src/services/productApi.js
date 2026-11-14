@@ -6,16 +6,19 @@ const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || '';
  * @param {boolean} includeAll If true, returns all products including inactive (for Admin)
  */
 export async function fetchProductsFromBackend(includeAll = false) {
+  if (!API_BASE_URL) {
+    return null;
+  }
   try {
     const url = `${API_BASE_URL}/api/products${includeAll ? '?all=true' : ''}`;
     const res = await fetch(url);
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}: Failed to fetch products from backend`);
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return null;
     }
     const data = await res.json();
     return data;
-  } catch (err) {
-    console.warn('Backend API unavailable, using cached storage fallback:', err.message);
+  } catch {
     return null;
   }
 }

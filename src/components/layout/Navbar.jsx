@@ -366,20 +366,20 @@ export default function Navbar() {
             </div>
 
             {/* Mobile / Tablet Hamburger and Cart Menu */}
-            <div className="flex lg:hidden items-center space-x-3">
+            <div className="flex lg:hidden items-center space-x-1 sm:space-x-2">
               <button 
                 onClick={() => setCartDrawerOpen(true)} 
                 aria-label="Cart" 
-                className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative cursor-pointer"
+                className="text-gray-800 hover:text-[#8D1B1C] min-w-[44px] min-h-[44px] flex items-center justify-center relative cursor-pointer"
               >
                 <ShoppingBag className="w-5 h-5" />
-                <span className="absolute top-0 right-0 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center font-bold">
+                <span className="absolute top-1.5 right-1.5 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center font-bold">
                   {cartCount}
                 </span>
               </button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-gray-700 hover:text-[#8D1B1C] p-1.5 focus:outline-none"
+                className="text-gray-800 hover:text-[#8D1B1C] min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none cursor-pointer"
                 aria-label="Toggle Menu"
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

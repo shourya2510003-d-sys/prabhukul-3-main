@@ -100,7 +100,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerData.quickLinks.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">
+                  <Link to={link.href} className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -114,7 +114,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerData.categories.map((cat) => (
                 <li key={cat.label}>
-                  <Link to={cat.href} className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">
+                  <Link to={cat.href} className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors">
                     {cat.label}
                   </Link>
                 </li>
@@ -123,16 +123,16 @@ export default function Footer() {
             <h4 className="text-white text-[11px] font-bold tracking-widest uppercase mt-6 mb-4">Support</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/faq" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">FAQs</Link>
+                <Link to="/faq" className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors">FAQs</Link>
               </li>
               <li>
-                <Link to="/shipping-policy" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">Shipping Policy</Link>
+                <Link to="/shipping-policy" className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors">Shipping Policy</Link>
               </li>
               <li>
-                <Link to="/terms-of-service" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">Terms of Service</Link>
+                <Link to="/terms-of-service" className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors">Terms of Service</Link>
               </li>
               <li>
-                <Link to="/return-and-refund-policy" className="text-[12px] text-gray-400 hover:text-[#E6B747] transition-colors">Return & Refund Policy</Link>
+                <Link to="/return-and-refund-policy" className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors">Return & Refund Policy</Link>
               </li>
             </ul>
           </div>
@@ -141,15 +141,15 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-[11px] font-bold tracking-widest uppercase mb-4">Contact</h4>
             <ul className="space-y-3">
-              <li className="flex gap-2 text-[12px] text-gray-400">
+              <li className="flex gap-2 text-[12px] text-gray-300">
                 <MapPin className="w-3.5 h-3.5 text-[#E6B747] shrink-0 mt-0.5" strokeWidth={1.7} />
                 <span className="leading-relaxed">{contactInfo.address}</span>
               </li>
-              <li className="flex gap-2 text-[12px] text-gray-400">
+              <li className="flex gap-2 text-[12px] text-gray-300">
                 <Phone className="w-3.5 h-3.5 text-[#E6B747] shrink-0 mt-0.5" strokeWidth={1.7} />
                 <a href={`tel:${contactInfo.phone}`} className="hover:text-[#E6B747] transition-colors">{contactInfo.phone}</a>
               </li>
-              <li className="flex gap-2 text-[12px] text-gray-400">
+              <li className="flex gap-2 text-[12px] text-gray-300">
                 <Mail className="w-3.5 h-3.5 text-[#E6B747] shrink-0 mt-0.5" strokeWidth={1.7} />
                 <a href={`mailto:${contactInfo.email}`} className="hover:text-[#E6B747] transition-colors">{contactInfo.email}</a>
               </li>
@@ -162,17 +162,17 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-[#E6B747]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-[11px] text-gray-500">
+          <p className="text-[11px] text-gray-300">
             © {year} Prabhukul. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
-            <p className="text-[11px] text-gray-500">
+            <p className="text-[11px] text-gray-300">
               Powered by{' '}
               <a
                 href={footerData.poweredBy.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#E6B747]/70 hover:text-[#E6B747] transition-colors font-medium"
+                className="text-[#E6B747] hover:underline transition-colors font-medium"
               >
                 {footerData.poweredBy.label}
               </a>
@@ -182,9 +182,9 @@ export default function Footer() {
               to="/admin/login"
               aria-label="Admin Portal"
               title="Admin Portal"
-              className="text-gray-600 hover:text-[#E6B747] transition-all p-1 rounded opacity-50 hover:opacity-100 flex items-center justify-center"
+              className="text-gray-400 hover:text-[#E6B747] transition-all p-1 rounded flex items-center justify-center min-w-[32px] min-h-[32px]"
             >
-              <Shield className="w-3.5 h-3.5" />
+              <Shield className="w-4 h-4" />
             </Link>
           </div>
         </div>

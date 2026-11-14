@@ -46,7 +46,7 @@ export default function MobileAppBottomBar() {
   return (
     <nav 
       aria-label="Mobile Bottom Navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#FAF6F0]/95 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))]"
+      className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#FAF6F0]/95 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-2 py-1 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
     >
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
@@ -60,7 +60,7 @@ export default function MobileAppBottomBar() {
                 key={item.label}
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'))}
-                className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative text-stone-500 hover:text-stone-800 font-medium cursor-pointer"
+                className="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 px-2 rounded-xl transition-all relative text-stone-600 hover:text-stone-900 font-medium cursor-pointer"
                 aria-label="View Cart"
               >
                 <div className="relative">
@@ -82,10 +82,10 @@ export default function MobileAppBottomBar() {
             <NavLink
               key={item.label}
               to={item.path}
-              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative ${
+              className={`flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 px-2 rounded-xl transition-all relative ${
                 isActive
                   ? 'text-[#8D1B1C] font-bold scale-105'
-                  : 'text-stone-500 hover:text-stone-800 font-medium'
+                  : 'text-stone-600 hover:text-stone-900 font-medium'
               }`}
             >
               <div className="relative">
