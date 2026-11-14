@@ -5,5 +5,5 @@ Disallow: /checkout
 Disallow: /customer/
 
 # Host & Sitemaps
-Sitemap: https://prabhukul.in/sitemap.xml
-Host: https://prabhukul.in
+Sitemap: https://www.prabhukul.com/sitemap.xml
+Host: https://www.prabhukul.com

@@ -20,7 +20,9 @@ export default function SEO({
   useEffect(() => {
     const settings = getAdminSettings();
     const siteName = settings.siteTitle || 'Prabhukul';
-    const siteUrl = 'https://prabhukul.in';
+    const siteUrl = typeof window !== 'undefined' && window.location.origin.includes('prabhukul') 
+      ? window.location.origin 
+      : 'https://www.prabhukul.com';
     
     // Page Title
     const finalTitle = title ? `${title} | ${siteName}` : `${siteName} | Pure Hathras Hing, Digestives & Spices`;
