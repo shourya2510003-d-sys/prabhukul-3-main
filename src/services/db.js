@@ -224,21 +224,24 @@ export function saveToStorage(key, data) {
   try {
     localStorage.setItem(key, JSON.stringify(data));
   } catch (storageErr) {
-    console.warn("localStorage quota exceeded, syncing directly to Cloud:", storageErr);
+    console.warn("localStorage quota exceeded:", storageErr);
   }
-  // Auto-sync to Firebase to prevent data loss on reload
+  // Only push to Firebase when an Admin is actively making changes
   if (typeof window !== 'undefined') {
-    if (key === 'pk_products_v2') {
-      pushToFirebase("prabhukul", "products", "items", data).catch(console.error);
-      window.dispatchEvent(new Event('pk_data_updated'));
-    }
-    if (key === 'pk_homepage') {
-      pushToFirebase("prabhukul", "homepage", "data", data).catch(console.error);
-      window.dispatchEvent(new Event('pk_data_updated'));
-    }
-    if (key === 'pk_media_v2') {
-      pushToFirebase("prabhukul", "media", "items", data).catch(console.error);
-      window.dispatchEvent(new Event('pk_data_updated'));
+    const isAdmin = sessionStorage.getItem('pk_auth') || window.location.pathname.startsWith('/admin');
+    if (isAdmin) {
+      if (key === 'pk_products_v2') {
+        pushToFirebase("prabhukul", "products", "items", data).catch(() => {});
+        window.dispatchEvent(new Event('pk_data_updated'));
+      }
+      if (key === 'pk_homepage') {
+        pushToFirebase("prabhukul", "homepage", "data", data).catch(() => {});
+        window.dispatchEvent(new Event('pk_data_updated'));
+      }
+      if (key === 'pk_media_v2') {
+        pushToFirebase("prabhukul", "media", "items", data).catch(() => {});
+        window.dispatchEvent(new Event('pk_data_updated'));
+      }
     }
   }
 }

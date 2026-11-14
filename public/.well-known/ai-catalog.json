@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ard.ai/schema/catalog-v1.json",
+  "name": "Prabhukul",
+  "description": "Handcrafted pure Hathras Hing (Asafoetida) & traditional wellness products",
+  "url": "https://www.prabhukul.com",
+  "endpoints": [
+    {
+      "name": "Product Catalog",
+      "type": "catalog",
+      "url": "https://www.prabhukul.com/shop",
+      "description": "Full product catalog with pricing, weight variants, and descriptions"
+    },
+    {
+      "name": "Sitemap",
+      "type": "sitemap",
+      "url": "https://www.prabhukul.com/sitemap.xml",
+      "description": "XML sitemap of all canonical URLs"
+    }
+  ],
+  "categories": [
+    "Spices & Seasonings",
+    "Ayurvedic Wellness",
+    "Culinary Herbs"
+  ]
+}
