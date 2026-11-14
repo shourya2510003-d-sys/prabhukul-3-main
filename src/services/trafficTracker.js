@@ -8,8 +8,10 @@ import { doc, getDoc, setDoc, increment } from 'firebase/firestore';
 export async function trackPageView(pagePath = '/') {
   if (typeof window === 'undefined') return;
 
-  // Don't track admin pages to keep public stats accurate
+  // Don't track admin pages or automated bots / Lighthouse crawlers
   if (pagePath.startsWith('/admin')) return;
+  const ua = navigator?.userAgent || '';
+  if (/Lighthouse|HeadlessChrome|Chrome-Lighthouse|bot|crawler|spider/i.test(ua)) return;
 
   try {
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD

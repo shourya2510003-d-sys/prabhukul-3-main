@@ -1,5 +1,6 @@
 import { doc, onSnapshot, getDoc, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
+import { isMobileApp } from '../utils/platform';
 
 // Current App Version installed in this APK build
 export const CURRENT_APP_VERSION = '1.0.1';
@@ -12,7 +13,7 @@ const UPDATE_STORAGE_KEY = 'pk_app_update_info';
  * Collection: 'prabhukul', Document: 'app_release'
  */
 export function subscribeAppUpdates(callback) {
-  if (typeof window === 'undefined') return () => {};
+  if (typeof window === 'undefined' || !isMobileApp()) return () => {};
 
   try {
     const unsub = onSnapshot(
