@@ -5,7 +5,7 @@ import { products as initialProducts } from '../../data/catalog';
 import seoData from '../../data/seoData.json';
 import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
-import { Heart, Plus, Minus, Star, Package, Check, MessageCircle } from 'lucide-react';
+import { Heart, Plus, Minus, Star, Package, Check, MessageCircle, ShieldCheck, Truck, Award, Sparkles, Clock, RefreshCw } from 'lucide-react';
 import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 import { slugify, getProductUrl, getProductSlug } from '../../utils/slugify';
@@ -288,7 +288,63 @@ export default function Product() {
                   ))}
                 </div>
               )}
-              <p className="text-xs text-gray-400 mt-4 text-center italic">Disclaimer: The image is for representation purposes only. The packaging you receive might vary.</p>
+              {/* E-Commerce Purity & Delivery Highlights Card */}
+              <div className="mt-4 bg-white/90 border border-stone-200/90 rounded-xl p-4 shadow-xs">
+                <div className="grid grid-cols-2 gap-3 text-left">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#8D1B1C]/10 text-[#8D1B1C] flex items-center justify-center shrink-0 mt-0.5">
+                      <Award className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-bold text-[#2D0B0C]">100% Hathras Pure</div>
+                      <div className="text-[10.5px] text-stone-500 leading-tight">Artisanal cured resin, GI tagged origin</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-bold text-[#2D0B0C]">Potent Culinary Aroma</div>
+                      <div className="text-[10.5px] text-stone-500 leading-tight">Just 1 tiny pinch brings full rich tadka</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                      <Truck className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-bold text-[#2D0B0C]">Fast Delivery</div>
+                      <div className="text-[10.5px] text-stone-500 leading-tight">Ships in 24-48 hrs with real-time tracking</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                      <ShieldCheck className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-bold text-[#2D0B0C]">Quality Guaranteed</div>
+                      <div className="text-[10.5px] text-stone-500 leading-tight">Aroma sealed for long-lasting freshness</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Culinary Pairing Micro-Strip */}
+                <div className="mt-3.5 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-600">
+                  <span className="font-semibold text-[#8D1B1C]">Best with:</span>
+                  <div className="flex items-center gap-1.5 flex-wrap font-medium text-[10.5px]">
+                    <span className="bg-[#FAF6F0] px-2 py-0.5 rounded border border-stone-200">Dal Tadka</span>
+                    <span className="bg-[#FAF6F0] px-2 py-0.5 rounded border border-stone-200">Kadhi</span>
+                    <span className="bg-[#FAF6F0] px-2 py-0.5 rounded border border-stone-200">Sambar</span>
+                    <span className="bg-[#FAF6F0] px-2 py-0.5 rounded border border-stone-200">Aloo Sabzi</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-gray-400 mt-3 text-center italic">Disclaimer: The image is for representation purposes only. Packaging might vary slightly by batch.</p>
             </div>
           </div>
 
