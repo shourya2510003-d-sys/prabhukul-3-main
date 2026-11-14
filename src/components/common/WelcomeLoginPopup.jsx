@@ -162,7 +162,7 @@ export default function WelcomeLoginPopup() {
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
               <input type={showPass ? 'text' : 'password'} name="password" required placeholder="Enter your password" value={form.password} onChange={handleChange} className="w-full bg-white border border-stone-200 rounded-xl pl-8 pr-9 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#8D1B1C] focus:ring-1 focus:ring-[#8D1B1C]/20 transition-all" />
-              <button type="button" onClick={() => setShowPass(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer" tabIndex={-1}>{showPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}</button>
+              <button type="button" onClick={() => setShowPass(v => !v)} aria-label={showPass ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer" tabIndex={0}>{showPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}</button>
             </div>
           </div>
 
