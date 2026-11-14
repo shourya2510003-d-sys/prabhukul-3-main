@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ShoppingBag, Sparkles } from 'lucide-react';
 import { getProducts } from '../../services/db';
 import { addToCart } from '../../services/cart';
 import { bestSellerIds } from '../../data/homeData';
+
+function getBaseName(title) {
+  return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
+}
 
 export default function ShopBestsellersCarousel() {
   const [bestsellers, setBestsellers] = useState([]);
@@ -12,14 +16,26 @@ export default function ShopBestsellersCarousel() {
   useEffect(() => {
     const loadData = () => {
       const all = getProducts().filter(p => p.visible !== false);
-      // Filter explicitly matching bestSellerIds or flagged as isBestseller
+      
+      // Match best sellers by ID or flag, and group by unique base name
       const filtered = all.filter(p => 
         (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id))) ||
         p.isBestseller === true ||
         p.badge === 'bestseller'
       );
-      // If none explicitly matched, take top 6 products as fallback
-      setBestsellers(filtered.length > 0 ? filtered : all.slice(0, 6));
+      
+      const list = filtered.length > 0 ? filtered : all;
+      const uniqueList = [];
+      const seen = new Set();
+      list.forEach(p => {
+        const base = getBaseName(p.title);
+        if (!seen.has(base)) {
+          seen.add(base);
+          uniqueList.push(p);
+        }
+      });
+
+      setBestsellers(uniqueList);
     };
 
     loadData();
@@ -46,40 +62,44 @@ export default function ShopBestsellersCarousel() {
   if (bestsellers.length === 0) return null;
 
   return (
-    <section className="w-full bg-white py-12 sm:py-16 border-b border-black/[0.05]">
+    <section className="w-full bg-white py-14 sm:py-20 border-b border-[#EADCCB]/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header matching Prabhuji Bestselling Products design */}
+        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#751718] tracking-tight">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="w-6 h-[2px] bg-[#C8922A]" />
+              <span className="text-[11px] font-bold tracking-widest text-[#8D1B1C] uppercase">Most Loved by Households</span>
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#3E0F12] tracking-tight">
               Shop Prabhukul's Bestselling Products
             </h2>
           </div>
 
-          <div className="flex items-center justify-center sm:justify-end gap-3">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center justify-start sm:justify-end gap-3">
+            <div className="flex items-center gap-2">
               <button
                 onClick={handlePrev}
                 aria-label="Previous best sellers"
                 disabled={totalSlides <= 1}
-                className="w-8 h-8 rounded-full border border-stone-300 bg-white hover:border-[#751718] hover:text-[#751718] text-stone-600 flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-2xs active:scale-95"
+                className="w-9 h-9 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4.5 h-4.5" />
               </button>
               <button
                 onClick={handleNext}
                 aria-label="Next best sellers"
                 disabled={totalSlides <= 1}
-                className="w-8 h-8 rounded-full border border-stone-300 bg-white hover:border-[#751718] hover:text-[#751718] text-stone-600 flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-2xs active:scale-95"
+                className="w-9 h-9 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4.5 h-4.5" />
               </button>
             </div>
 
             <Link
               to="/best-sellers"
-              className="px-4 py-1.5 rounded-full border border-stone-300 bg-white hover:border-[#751718] hover:text-[#751718] text-stone-700 text-xs font-bold tracking-wider uppercase transition-all shadow-2xs"
+              className="px-5 py-2 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] text-xs font-bold tracking-widest uppercase transition-all shadow-xs"
             >
               VIEW ALL
             </Link>
@@ -87,26 +107,26 @@ export default function ShopBestsellersCarousel() {
         </div>
 
         {/* 4-Item Product Cards Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {visibleProducts.map((product) => {
-            const baseTitle = product.title.replace(/\s*\d+\s*[gG]m?.*/i, '').trim();
+            const baseTitle = getBaseName(product.title);
 
             return (
               <div
                 key={product.id}
-                className="bg-white rounded-2xl border border-stone-200/90 hover:border-[#751718]/40 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                className="bg-white rounded-2xl border border-[#E8DDD0] hover:border-[#C8922A] shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-[0_12px_32px_rgba(45,11,12,0.12)] transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5"
               >
-                {/* Image Stage with BEST SELLER Tag */}
-                <div className="relative p-6 pt-8 bg-gradient-to-b from-[#FAF6F0] to-white flex items-center justify-center min-h-[220px]">
-                  <span className="absolute top-3 left-1/2 -translate-x-1/2 bg-[#751718] text-white text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-sm shadow-xs whitespace-nowrap">
+                {/* Image Stage: Large & Clear Showcase */}
+                <div className="relative p-6 pt-9 bg-gradient-to-b from-[#FAF6F0] via-[#FAF6F0]/60 to-white flex items-center justify-center min-h-[260px] sm:min-h-[280px]">
+                  <span className="absolute top-3 left-1/2 -translate-x-1/2 bg-[#8D1B1C] text-[#E6B747] text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm border border-[#E6B747]/40 whitespace-nowrap">
                     BEST SELLER
                   </span>
 
-                  <Link to={`/product/${product.id}`} className="w-full flex items-center justify-center">
+                  <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center">
                     <img
                       src={product.image}
                       alt={product.title}
-                      className="max-h-[160px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="max-h-[210px] sm:max-h-[220px] w-auto max-w-[90%] object-contain filter drop-shadow-[0_6px_14px_rgba(45,11,12,0.12)] transition-transform duration-300 group-hover:scale-108"
                       loading="lazy"
                     />
                   </Link>
@@ -116,17 +136,21 @@ export default function ShopBestsellersCarousel() {
                 <div className="p-5 pt-3 flex flex-col flex-1 justify-between text-left">
                   <div>
                     <Link to={`/product/${product.id}`}>
-                      <h3 className="font-serif text-base font-bold text-stone-900 hover:text-[#751718] transition-colors line-clamp-1">
+                      <h3 className="font-serif text-base sm:text-[17px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors line-clamp-1">
                         {baseTitle}
                       </h3>
                     </Link>
 
-                    <div className="mt-2 flex items-baseline gap-2">
-                      <span className="font-sans text-base font-extrabold text-[#D96B27]">
+                    <p className="text-[11px] text-[#5C534E] line-clamp-1 mt-1 font-sans">
+                      {product.description || "Premium quality aroma and authentic taste."}
+                    </p>
+
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="font-sans text-lg sm:text-xl font-extrabold text-[#C85A17]">
                         Rs. {product.price}.00
                       </span>
                       {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
-                        <span className="text-xs text-stone-400 line-through">
+                        <span className="text-xs text-[#9E9087] line-through">
                           Rs. {product.originalPrice}.00
                         </span>
                       )}
@@ -134,10 +158,10 @@ export default function ShopBestsellersCarousel() {
                   </div>
 
                   {/* Actions: View Product & Add to Cart */}
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center gap-2">
+                  <div className="mt-5 pt-3.5 border-t border-[#E8DDD0]/70 flex items-center gap-2.5">
                     <Link
                       to={`/product/${product.id}`}
-                      className="flex-1 py-2 px-3 rounded-full bg-[#9B5376] hover:bg-[#833D60] text-white text-xs font-bold text-center tracking-wide transition-all shadow-xs"
+                      className="flex-1 py-2.5 px-3 rounded-full bg-[#8D1B1C] hover:bg-[#6E1415] text-white text-xs font-bold text-center tracking-wider uppercase transition-all shadow-sm active:scale-98"
                     >
                       View Product
                     </Link>
@@ -150,11 +174,11 @@ export default function ShopBestsellersCarousel() {
                         addToCart(product, 1);
                         window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
                       }}
-                      className="p-2 rounded-full border border-stone-300 bg-white hover:border-[#751718] hover:text-[#751718] text-stone-700 transition-all cursor-pointer shadow-xs active:scale-90"
-                      title="Add to Cart & Continue Shopping"
+                      className="p-2.5 rounded-full border border-[#D5C2AF] bg-[#FAF6F0] hover:bg-[#8D1B1C] hover:text-white text-[#3E0F12] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
+                      title="Add to Cart"
                       aria-label="Add to cart"
                     >
-                      <ShoppingBag className="w-4 h-4" />
+                      <ShoppingBag className="w-4.5 h-4.5" />
                     </button>
                   </div>
                 </div>

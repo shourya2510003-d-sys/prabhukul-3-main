@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
 import Home from '../pages/Home';
+import Product from '../pages/Product';
 import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
 
 // Fallback Error Boundary Component for Graceful Chunk/Network Error Recovery
@@ -47,9 +48,10 @@ const lazyWithRetry = (importFn) =>
         err?.name === 'ChunkLoadError';
 
       if (isChunkError) {
-        const lastReload = parseInt(sessionStorage.getItem('pk_chunk_reload') || '0', 10);
-        if (Date.now() - lastReload > 5000) {
-          sessionStorage.setItem('pk_chunk_reload', Date.now().toString());
+        // Automatically perform clean reload without getting stuck
+        const reloadCount = parseInt(sessionStorage.getItem('pk_chunk_reload_count') || '0', 10);
+        if (reloadCount < 2) {
+          sessionStorage.setItem('pk_chunk_reload_count', (reloadCount + 1).toString());
           window.location.reload();
           return new Promise(() => {}); // hold suspense while reloading
         }
@@ -80,7 +82,7 @@ const IngredientsQuality = withSuspense(lazyWithRetry(() => import('../pages/Ing
 const BestSellersPage = withSuspense(lazyWithRetry(() => import('../pages/BestSellers')));
 const WhyChooseUs = withSuspense(lazyWithRetry(() => import('../pages/WhyChooseUs')));
 const Recipes = withSuspense(lazyWithRetry(() => import('../pages/Recipes')));
-const Product = withSuspense(lazyWithRetry(() => import('../pages/Product')));
+// Product is eagerly imported above to prevent chunk load errors on direct product links
 const Contact = withSuspense(lazyWithRetry(() => import('../pages/Contact')));
 const BulkEnquiry = withSuspense(lazyWithRetry(() => import('../pages/BulkEnquiry')));
 const Blog = withSuspense(lazyWithRetry(() => import('../pages/Blog')));
