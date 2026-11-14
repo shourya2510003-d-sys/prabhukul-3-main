@@ -25,7 +25,7 @@ export default function IngredientsQualityPage() {
             </div>
             <h1 
               className="font-serif text-4xl sm:text-5xl font-bold text-[#3E0F12] uppercase tracking-wide"
-              style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+              
             >
               Ingredients & Quality
             </h1>

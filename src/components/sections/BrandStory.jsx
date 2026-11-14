@@ -48,7 +48,7 @@ export default function BrandStory() {
 
             <h2
               className="font-serif text-4xl sm:text-5xl font-bold leading-[1.1] text-[#163728]"
-              style={{ fontFamily: "'Playfair Display','Cormorant Garamond',serif" }}
+              
             >
               {config.heading || 'Rooted in Tradition. Committed to Purity.'}
             </h2>

@@ -296,57 +296,54 @@ export default function Product() {
           <div className="lg:w-1/2 pt-4">
             
             {/* Breadcrumbs */}
-            <div className="text-[10px] uppercase tracking-widest text-gray-500 mb-6 font-medium" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <span onClick={() => navigate('/')} className="cursor-pointer hover:text-[#8D1B1C]">HOME</span>
-              <span className="mx-2">&gt;</span>
-              <span onClick={() => navigate('/shop')} className="cursor-pointer hover:text-[#8D1B1C]">SHOP</span>
-              <span className="mx-2">&gt;</span>
-              <span className="text-[#8D1B1C]">{getBaseName(product.title).toUpperCase()}</span>
+            <div className="text-[11px] uppercase tracking-wider text-stone-500 mb-4 font-semibold flex items-center flex-wrap gap-1.5 font-sans">
+              <span onClick={() => navigate('/')} className="cursor-pointer hover:text-[#8D1B1C] transition-colors">HOME</span>
+              <span className="text-stone-300">&gt;</span>
+              <span onClick={() => navigate('/shop')} className="cursor-pointer hover:text-[#8D1B1C] transition-colors">SHOP</span>
+              <span className="text-stone-300">&gt;</span>
+              <span className="text-[#8D1B1C] font-bold">{getBaseName(product.title).toUpperCase()}</span>
             </div>
 
-            <h1 
-               className="text-3xl lg:text-[2.6rem] text-[#2D0B0C] leading-snug mb-3 font-bold"
-               style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
-            >
+            <h1 className="text-2xl sm:text-3xl lg:text-[2.25rem] text-[#2D0B0C] leading-tight mb-3 font-extrabold tracking-tight font-sans">
               {getBaseName(product.title)}
             </h1>
 
             {/* Official Hathras GI Tag & ODOP Trust Seals */}
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#8D1B1C]/8 border border-[#8D1B1C]/25 text-[#8D1B1C] text-[10px] font-extrabold tracking-wider uppercase">
+            <div className="flex flex-wrap items-center gap-2 mb-3.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8D1B1C]/8 border border-[#8D1B1C]/25 text-[#8D1B1C] text-[10.5px] font-bold tracking-wide uppercase font-sans">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8D1B1C]"></span>
                 GI Tag Certified (Hathras Hing)
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#C8922A]/10 border border-[#C8922A]/35 text-[#8D1B1C] text-[10px] font-extrabold tracking-wider uppercase">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8922A]/10 border border-[#C8922A]/35 text-[#8D1B1C] text-[10.5px] font-bold tracking-wide uppercase font-sans">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C8922A]"></span>
                 ODOP Hathras (UP Govt)
               </span>
             </div>
 
-            <div className="text-[11px] font-bold tracking-wider text-gray-500 mb-5 uppercase" style={{ fontFamily: "'Inter', sans-serif" }}>
-              SIZE : {currentWeight}
+            <div className="text-xs font-bold tracking-wider text-stone-600 mb-3.5 uppercase font-sans">
+              SIZE : <span className="text-[#8D1B1C]">{currentWeight}</span>
             </div>
 
-            <div className="flex items-center gap-3 mb-6">
-              <div className="flex items-center">
+            <div className="flex items-center gap-3 mb-5 font-sans">
+              <div className="flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className={`w-3.5 h-3.5 ${i < stars ? 'text-[#2D0B0C] fill-[#2D0B0C]' : 'text-gray-300 fill-gray-200'}`} />
+                  <Star key={i} className={`w-3.5 h-3.5 ${i < stars ? 'text-[#E6B747] fill-[#E6B747]' : 'text-gray-300 fill-gray-200'}`} />
                 ))}
               </div>
-              <span className="text-xs text-gray-500">({product?.rating || '5.0'}) \ {Math.floor(Math.random() * 10) + 2} Questions \ {Math.floor(Math.random() * 15) + 5} Answers</span>
+              <span className="text-xs text-stone-500 font-medium">({product?.rating || '4.9'}) • 7 Questions &amp; Answers</span>
             </div>
 
-            <div className="flex items-baseline gap-2.5 mb-6">
-              <span className="text-2xl font-bold text-[#2D0B0C]" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>₹{product?.price || 0}.00</span>
+            <div className="flex items-baseline gap-2.5 mb-5 font-sans">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] tracking-tight">₹{product?.price || 0}.00</span>
               {Boolean(product?.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
                 <>
-                  <span className="text-sm font-semibold text-gray-400 line-through">₹{product.originalPrice}.00</span>
-                  <span className="bg-[#FAF6F0] text-[#8D1B1C] text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full border border-[#8D1B1C]/20">
-                    Save ₹{Number(product.originalPrice) - Number(product.price)}
+                  <span className="text-sm font-semibold text-stone-400 line-through">₹{product.originalPrice}.00</span>
+                  <span className="bg-[#8D1B1C]/10 text-[#8D1B1C] text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#8D1B1C]/20">
+                    SAVE ₹{Number(product.originalPrice) - Number(product.price)}
                   </span>
                 </>
               )}
-              <span className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
+              <span className="text-[10px] font-semibold text-stone-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
             </div>
 
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
@@ -512,19 +509,18 @@ export default function Product() {
           <div className="mt-8 w-full border-t border-black/[0.04] pt-12">
             
             {/* Tab Headers */}
-            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-black/[0.04] pb-2 mb-12 overflow-x-auto px-4">
+            <div className="flex justify-center items-center gap-8 md:gap-16 border-b border-black/[0.04] pb-2 mb-12 overflow-x-auto px-4 font-sans">
               {availableTabs.map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`text-[1.1rem] md:text-[1.25rem] font-bold whitespace-nowrap transition-colors relative pb-3
-                    ${activeTab === tab ? 'text-[#D4A64A]' : 'text-[#2D0B0C] hover:text-[#8D1B1C]'}`}
-                  style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+                  className={`text-[1.05rem] md:text-[1.15rem] font-bold whitespace-nowrap transition-colors relative pb-3
+                    ${activeTab === tab ? 'text-[#8D1B1C]' : 'text-[#2D0B0C] hover:text-[#8D1B1C]'}`}
                 >
                   {tab}
                   {/* Underline for active tab */}
                   {activeTab === tab && (
-                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#D4A64A]"></span>
+                    <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#8D1B1C] rounded-full"></span>
                   )}
                 </button>
               ))}
@@ -562,7 +558,7 @@ export default function Product() {
         {/* Related Products */}
         {relatedProducts.length > 0 && (
           <div className="mt-24 pt-16 border-t border-black/[0.04]">
-            <h2 className="text-3xl font-bold text-center text-[#2D0B0C] mb-12" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>
+            <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#2D0B0C] mb-12 font-sans tracking-tight">
               You May Also Like
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -587,7 +583,7 @@ export default function Product() {
 
         {/* Customer Reviews */}
         <div className="mt-24 pt-16 border-t border-black/[0.04]">
-          <h2 className="text-3xl font-bold text-center text-[#2D0B0C] mb-12" style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}>
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#2D0B0C] mb-12 font-sans tracking-tight">
             Customer Reviews
           </h2>
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">

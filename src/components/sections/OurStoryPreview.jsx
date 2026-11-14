@@ -19,7 +19,7 @@ export default function OurStoryPreview() {
 
             <h2 
               className="font-serif text-3xl sm:text-4xl font-bold text-[#2D0B0C] text-center lg:text-left"
-              style={{ fontFamily: "'Playfair Display','Cormorant Garamond',serif" }}
+              
             >
               A Legacy Crafted Over Generations
             </h2>

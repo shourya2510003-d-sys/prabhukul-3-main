@@ -120,7 +120,7 @@ export default function PromoBannerGrid() {
           </div>
           <h2
             className="font-serif text-5xl sm:text-6xl font-bold text-[#163728] uppercase tracking-wide"
-            style={{ fontFamily: "'Playfair Display','Cormorant Garamond',serif" }}
+            
           >
             Our Collection
           </h2>

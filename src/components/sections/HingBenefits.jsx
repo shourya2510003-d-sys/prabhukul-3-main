@@ -34,7 +34,7 @@ export default function HingBenefits() {
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#C8922A] font-bold mb-2">{config.subtitle || 'The Spice Science'}</p>
               <h2 
                 className="font-serif text-3xl sm:text-4xl font-bold text-[#3E0F12] uppercase tracking-wide"
-                style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+                
               >
                 {config.heading || 'Benefits of Hing'}
               </h2>

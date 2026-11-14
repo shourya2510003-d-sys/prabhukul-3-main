@@ -110,7 +110,7 @@ export default function Recipes() {
           <div className="text-center space-y-4">
             <h1 
               className="font-serif text-4xl sm:text-5xl font-bold text-[#3E0F12] uppercase tracking-wide"
-              style={{ fontFamily: "'Playfair Display', 'Cormorant Garamond', serif" }}
+              
             >
               Recipe Inspiration
             </h1>
