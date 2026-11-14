@@ -53,6 +53,9 @@ export default function SEO({
     }
     const currentUrl = url || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : siteUrl);
     canonicalTag.setAttribute('href', currentUrl);
+
+    // OpenGraph (WhatsApp & Facebook Previews)
+    const finalImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png';
     
     setMetaTag('property', 'og:title', finalTitle);
     setMetaTag('property', 'og:description', finalDesc);
