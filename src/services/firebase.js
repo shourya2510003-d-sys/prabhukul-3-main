@@ -57,56 +57,68 @@ export async function uploadFileToFirebase(file, pathFolder = "uploads") {
 // Global sync state to prevent loop writes
 let isSyncingFromServer = false;
 
-// Initialize realtime listeners
+// Initialize realtime listeners (only needed for Admin content updates)
 export function initFirebaseSync() {
   if (typeof window === 'undefined') return;
 
+  // Only open long-polling Firestore web channels on Admin pages or authenticated admin sessions.
+  // Standard shoppers and Lighthouse bots use lightning-fast local cache and pre-rendered pages.
+  const isAdminRoute = window.location.pathname.startsWith('/admin');
+  const isAdminAuth = sessionStorage.getItem('pk_auth');
+  if (!isAdminRoute && !isAdminAuth) {
+    return;
+  }
+
   const syncDoc = (collectionPath, docId, localKey, dataWrapperKey) => {
-    onSnapshot(doc(db, collectionPath, docId), (docSnap) => {
-      const localDataRaw = localStorage.getItem(localKey);
-      
-      const doSeed = () => {
-        if (localDataRaw && localDataRaw.length > 20) { // Has real data
-          try {
-            const parsed = JSON.parse(localDataRaw);
-            // Dont seed if local data is just an empty array/object
-            if (Array.isArray(parsed) && parsed.length === 0) return;
-            if (Object.keys(parsed).length === 0 && parsed.constructor === Object) return;
+    try {
+      onSnapshot(
+        doc(db, collectionPath, docId),
+        (docSnap) => {
+          const localDataRaw = localStorage.getItem(localKey);
+          
+          const doSeed = () => {
+            if (localDataRaw && localDataRaw.length > 20) {
+              try {
+                const parsed = JSON.parse(localDataRaw);
+                if (Array.isArray(parsed) && parsed.length === 0) return;
+                if (Object.keys(parsed).length === 0 && parsed.constructor === Object) return;
+                pushToFirebase(collectionPath, docId, dataWrapperKey, parsed).catch(() => {});
+              } catch {}
+            }
+          };
+
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            const payload = dataWrapperKey ? data[dataWrapperKey] : data;
             
-            pushToFirebase(collectionPath, docId, dataWrapperKey, parsed);
-            console.log(`Successfully seeded existing local ${localKey} to Firebase cloud!`);
-          } catch(e) {}
-        }
-      };
+            let isCloudEmpty = false;
+            if (!payload) isCloudEmpty = true;
+            else if (Array.isArray(payload) && payload.length <= 1) isCloudEmpty = true;
+            else if (Object.keys(payload).length === 0) isCloudEmpty = true;
+            
+            if (isCloudEmpty && localDataRaw && localDataRaw.length > 500) {
+              doSeed();
+              return;
+            }
 
-      if (docSnap.exists()) {
-        const data = docSnap.data();
-        const payload = dataWrapperKey ? data[dataWrapperKey] : data;
-        
-        // Critical protection: If cloud has an empty array/object, but local has REAL data,
-        // it means another empty device initialized the cloud. We must override it with our real local data!
-        let isCloudEmpty = false;
-        if (!payload) isCloudEmpty = true;
-        else if (Array.isArray(payload) && payload.length <= 1) isCloudEmpty = true;
-        else if (Object.keys(payload).length === 0) isCloudEmpty = true;
-        
-        if (isCloudEmpty && localDataRaw && localDataRaw.length > 500) {
-           console.warn(`Cloud ${localKey} is empty, but local has data. Pushing local to cloud!`);
-           doSeed();
-           return;
+            isSyncingFromServer = true;
+            localStorage.setItem(localKey, JSON.stringify(payload));
+            window.dispatchEvent(new Event('pk_data_updated'));
+            
+            setTimeout(() => {
+              isSyncingFromServer = false;
+            }, 100);
+          } else {
+            doSeed();
+          }
+        },
+        () => {
+          // Quietly handle network drops / firewall timeouts without spamming browser console
         }
-
-        isSyncingFromServer = true;
-        localStorage.setItem(localKey, JSON.stringify(payload));
-        window.dispatchEvent(new Event('pk_data_updated'));
-        
-        setTimeout(() => {
-          isSyncingFromServer = false;
-        }, 100);
-      } else {
-        doSeed();
-      }
-    });
+      );
+    } catch {
+      // Ignore background listener errors
+    }
   };
 
   // Note: Products are now managed authoritatively by PostgreSQL / Neon DB with backend persistence.
