@@ -54,6 +54,30 @@ export default function MobileAppBottomBar() {
           const isActive = location.pathname === item.path || 
             (item.path === '/home' && (location.pathname === '/' || location.pathname === '/home'));
 
+          if (item.label === 'Cart') {
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'))}
+                className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative text-stone-500 hover:text-stone-800 font-medium cursor-pointer"
+                aria-label="View Cart"
+              >
+                <div className="relative">
+                  <Icon className="w-5 h-5" />
+                  {item.badge > 0 && (
+                    <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#8D1B1C] text-white text-[9px] font-bold flex items-center justify-center shadow-sm">
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] mt-0.5 tracking-tight font-serif">
+                  {item.label}
+                </span>
+              </button>
+            );
+          }
+
           return (
             <NavLink
               key={item.label}

@@ -7,6 +7,7 @@ import { getCart } from '../../services/cart';
 import { getCurrentCustomer, customerLogout, trackCustomerHeartbeat } from '../../services/customerAuth';
 import { getWishlist } from '../../services/wishlistService';
 import WishlistModal from '../common/WishlistModal';
+import QuickCartDrawer from '../common/QuickCartDrawer';
 import DiwaliDhamakaBanner from '../common/DiwaliDhamakaBanner';
 
 export default function Navbar() {
@@ -14,6 +15,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [wishlistCount, setWishlistCount] = useState(0);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [customer, setCustomer] = useState(getCurrentCustomer());
@@ -69,9 +71,13 @@ export default function Navbar() {
     window.addEventListener('cartUpdated', updateCartCount);
     window.addEventListener('pk_wishlist_updated', updateWishlistCount);
 
+    const handleOpenCartDrawer = () => setCartDrawerOpen(true);
+    window.addEventListener('pk_open_cart_drawer', handleOpenCartDrawer);
+
     return () => {
       window.removeEventListener('cartUpdated', updateCartCount);
       window.removeEventListener('pk_wishlist_updated', updateWishlistCount);
+      window.removeEventListener('pk_open_cart_drawer', handleOpenCartDrawer);
     };
   }, []);
 
@@ -346,22 +352,31 @@ export default function Navbar() {
                   </span>
                 )}
               </button>
-              <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 relative">
+              <button 
+                onClick={() => setCartDrawerOpen(true)} 
+                aria-label="Cart" 
+                className="text-gray-700 hover:text-[#8D1B1C] transition-colors p-1 relative cursor-pointer"
+                title="View Cart"
+              >
                 <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.5} />
                 <span className="absolute -top-1.5 -right-1.5 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold">
                   {cartCount}
                 </span>
-              </Link>
+              </button>
             </div>
 
             {/* Mobile / Tablet Hamburger and Cart Menu */}
             <div className="flex lg:hidden items-center space-x-3">
-              <Link to="/checkout" aria-label="Cart" className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative">
+              <button 
+                onClick={() => setCartDrawerOpen(true)} 
+                aria-label="Cart" 
+                className="text-gray-700 hover:text-[#8D1B1C] p-1.5 relative cursor-pointer"
+              >
                 <ShoppingBag className="w-5 h-5" />
                 <span className="absolute top-0 right-0 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center font-bold">
                   {cartCount}
                 </span>
-              </Link>
+              </button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="text-gray-700 hover:text-[#8D1B1C] p-1.5 focus:outline-none"
@@ -471,6 +486,9 @@ export default function Navbar() {
 
       {/* Interactive Customer Wishlist Modal with 2-day reminder */}
       <WishlistModal isOpen={wishlistOpen} onClose={() => setWishlistOpen(false)} />
+
+      {/* Slide-out Quick Cart Drawer (Allows adding more items without forced checkout) */}
+      <QuickCartDrawer isOpen={cartDrawerOpen} onClose={() => setCartDrawerOpen(false)} />
     </div>
   );
 }

@@ -3,6 +3,8 @@ import SEO from '../../components/common/SEO';
 import ScrollReveal from '../../components/common/ScrollReveal';
 import Hero from '../../components/sections/Hero';
 import TrustStatsStrip from '../../components/sections/TrustStatsStrip';
+import ExploreTopPicks from '../../components/sections/ExploreTopPicks';
+import ShopBestsellersCarousel from '../../components/sections/ShopBestsellersCarousel';
 import ShopByCategory from '../../components/sections/ShopByCategory';
 import PopularHings from '../../components/sections/PopularHings';
 import BestSellers from '../../components/sections/BestSellers';
@@ -95,6 +97,8 @@ export default function Home() {
         switch (blockKey) {
           case 'hero': return <Hero key={blockKey} />;
           case 'trustStatsStrip': return <ScrollReveal key={blockKey} variant="scale-up" delay={0.1}><TrustStatsStrip /></ScrollReveal>;
+          case 'exploreTopPicks': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ExploreTopPicks /></ScrollReveal></div>;
+          case 'shopBestsellersCarousel': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ShopBestsellersCarousel /></ScrollReveal></div>;
 
           case 'shopByCategory': return <ScrollReveal key={blockKey} variant="fade-up"><ShopByCategory /></ScrollReveal>;
           case 'popularHings': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><PopularHings /></ScrollReveal></div>;

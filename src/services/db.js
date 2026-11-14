@@ -426,7 +426,7 @@ export function getBlocks(previewDraft = false) {
 
   // Define default order
   const defaultOrder = [
-    'hero', 'trustStatsStrip', 'shopByCategory', 'popularHings', 'bestSellers', 
+    'hero', 'trustStatsStrip', 'exploreTopPicks', 'shopBestsellersCarousel', 'shopByCategory', 'popularHings', 'bestSellers', 
     'brandStory', 'whyChoose', 'productReviews', 'hingBenefits', 'ingredientsQuality',
     'manufacturingProcess', 'testimonials', 'certifications',
     'socialFeed', 'faqs', 'blogs', 'finalCTA', 'contactPreview', 'newsletter'
@@ -442,7 +442,24 @@ export function getBlocks(previewDraft = false) {
   if (!blocks.layoutOrder) {
     blocks.layoutOrder = defaultOrder;
   } else {
-    // Add any missing items to layoutOrder
+    // Add any missing items to layoutOrder right after trustStatsStrip if it's exploreTopPicks or shopBestsellersCarousel
+    if (!blocks.layoutOrder.includes('exploreTopPicks')) {
+      const idx = blocks.layoutOrder.indexOf('trustStatsStrip');
+      if (idx !== -1) {
+        blocks.layoutOrder.splice(idx + 1, 0, 'exploreTopPicks');
+      } else {
+        blocks.layoutOrder.push('exploreTopPicks');
+      }
+    }
+    if (!blocks.layoutOrder.includes('shopBestsellersCarousel')) {
+      const idx = blocks.layoutOrder.indexOf('exploreTopPicks');
+      if (idx !== -1) {
+        blocks.layoutOrder.splice(idx + 1, 0, 'shopBestsellersCarousel');
+      } else {
+        blocks.layoutOrder.push('shopBestsellersCarousel');
+      }
+    }
+
     defaultOrder.forEach(key => {
       if (!blocks.layoutOrder.includes(key)) {
         blocks.layoutOrder.push(key);

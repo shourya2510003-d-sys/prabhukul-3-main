@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Star, Heart, ShoppingCart, Sparkles, Check } from 'lucide-react';
 import { addToCart } from '../../services/cart';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
+import { bestSellerIds } from '../../data/homeData';
 
 export default function PremiumProductCard({ product, onQuickAdd }) {
   const [added, setAdded] = useState(false);
@@ -10,6 +11,11 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
   const stars = Math.round(product.rating || 5);
   const baseTitle = product.title.replace(/\s*\d+\s*[gG]m?.*/i, '').trim();
   const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard Pack';
+  const isBestSeller = Boolean(
+    product.isBestseller || 
+    product.badge === 'bestseller' || 
+    (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(product.id)))
+  );
 
   useEffect(() => {
     setIsWishlisted(isProductInWishlist(product.id));
@@ -43,11 +49,13 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
     <div 
       className="group relative flex flex-col justify-between bg-white rounded-2xl overflow-hidden border border-[#E8DDD0] hover:border-[#C8922A] shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-[0_12px_30px_rgba(200,146,42,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5"
     >
-      {/* Top Heritage Ribbon / Best Seller Badge */}
+      {/* Top Heritage Ribbon / Best Seller / Sale Badge */}
       <div className="absolute top-3 left-3 z-20 flex flex-col gap-1.5">
-        <span className="inline-flex items-center gap-1 bg-gradient-to-r from-[#8D1B1C] to-[#5C1112] text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-md border border-[#E6B747]/40">
-          <Sparkles className="w-2.5 h-2.5 text-[#E6B747]" /> Best Seller
-        </span>
+        {isBestSeller && (
+          <span className="inline-flex items-center gap-1 bg-gradient-to-r from-[#8D1B1C] to-[#5C1112] text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-md border border-[#E6B747]/40">
+            <Sparkles className="w-2.5 h-2.5 text-[#E6B747]" /> Best Seller
+          </span>
+        )}
         {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
           <span className="bg-[#FAF6F0] text-[#8D1B1C] text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full border border-[#8D1B1C]/20 shadow-xs">
             Save ₹{Number(product.originalPrice) - Number(product.price)}

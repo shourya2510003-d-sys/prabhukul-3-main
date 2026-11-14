@@ -154,10 +154,14 @@ export default function Product() {
     );
   }
 
+  const [showAddedBanner, setShowAddedBanner] = useState(false);
+
   const handleAddToCart = (e) => {
     e.preventDefault();
     addToCart(product, quantity);
-    navigate('/checkout');
+    setShowAddedBanner(true);
+    window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
+    setTimeout(() => setShowAddedBanner(false), 2500);
   };
 
   const handleBuyNow = (e) => {
