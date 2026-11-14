@@ -75,7 +75,7 @@ function generateProductSchema(product, slug) {
       "url": canonicalUrl,
       "priceCurrency": "INR",
       "price": Number(product.price) || 0,
-      "priceValidFrom": "2024-01-01",
+      "validFrom": "2024-01-01",
       "priceValidUntil": "2027-12-31",
       "itemCondition": "https://schema.org/NewCondition",
       "availability": (product.stock === undefined || product.stock > 0)

@@ -104,7 +104,7 @@ export default function SEO({
           "url": currentUrl,
           "priceCurrency": "INR",
           "price": Number(productData.price) || 0,
-          "priceValidFrom": "2024-01-01",
+          "validFrom": "2024-01-01",
           "priceValidUntil": "2027-12-31",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": (productData.stock === undefined || productData.stock > 0) 
