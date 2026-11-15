@@ -728,6 +728,29 @@ export default function Product() {
         {/* Verified Customer Reviews Section */}
         <ProductReviewsBlock product={product} />
       </div>
+
+      {/* ── MOBILE STICKY BOTTOM ACTION BAR (Amazon/Flipkart Style) ── */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/98 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-3 py-2 shadow-[0_-6px_25px_rgba(0,0,0,0.12)] flex items-center gap-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+        <div className="flex flex-col min-w-0 pr-1">
+          <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider leading-none">Total</span>
+          <span className="text-base font-extrabold text-[#2D0B0C] tracking-tight leading-none mt-1">₹{(Number(product?.price || 0) * quantity)}.00</span>
+          <span className="text-[9px] text-[#8D1B1C] font-semibold">{currentWeight}</span>
+        </div>
+
+        <button 
+          onClick={handleAddToCart}
+          className="flex-1 h-11 bg-white border-2 border-[#8D1B1C] text-[#8D1B1C] active:bg-[#8D1B1C]/5 transition-all text-xs font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+        >
+          <span>ADD TO BAG</span>
+        </button>
+
+        <button 
+          onClick={handleBuyNow}
+          className="flex-1 h-11 bg-[#8D1B1C] active:bg-[#721516] text-[#FAF6F0] transition-all text-xs font-bold tracking-wider uppercase rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span>BUY NOW</span>
+        </button>
+      </div>
     </div>
   );
 }
@@ -973,29 +996,6 @@ function ProductReviewsBlock({ product }) {
             </div>
           </div>
         )}
-      </div>
-
-      {/* ── MOBILE STICKY BOTTOM ACTION BAR (Amazon/Flipkart Style) ── */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/98 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-3 py-2 shadow-[0_-6px_25px_rgba(0,0,0,0.12)] flex items-center gap-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
-        <div className="flex flex-col min-w-0 pr-1">
-          <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider leading-none">Total</span>
-          <span className="text-base font-extrabold text-[#2D0B0C] tracking-tight leading-none mt-1">₹{(Number(product?.price || 0) * quantity)}.00</span>
-          <span className="text-[9px] text-[#8D1B1C] font-semibold">{currentWeight}</span>
-        </div>
-
-        <button 
-          onClick={handleAddToCart}
-          className="flex-1 h-11 bg-white border-2 border-[#8D1B1C] text-[#8D1B1C] active:bg-[#8D1B1C]/5 transition-all text-xs font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-        >
-          <span>ADD TO BAG</span>
-        </button>
-
-        <button 
-          onClick={handleBuyNow}
-          className="flex-1 h-11 bg-[#8D1B1C] active:bg-[#721516] text-[#FAF6F0] transition-all text-xs font-bold tracking-wider uppercase rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-        >
-          <span>BUY NOW</span>
-        </button>
       </div>
     </div>
   );
