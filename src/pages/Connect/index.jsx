@@ -134,13 +134,53 @@ export default function ConnectPage() {
   const location = useLocation();
 
   const [selectedCat, setSelectedCat] = useState(null);
-  const [formLang, setFormLang] = useState('hi'); // Default Hindi for user-friendly Indian audience
+  const [formLang, setFormLang] = useState('hi'); // Default Hindi
+  const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [loading, setLoading] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [formData, setFormData] = useState({});
   const [validationErrors, setValidationErrors] = useState({});
 
   const t = formTranslations[formLang] || formTranslations.en;
+
+  // Language options
+  const languageOptions = [
+    { code: 'hi', label: 'हिन्दी (Hindi)' },
+    { code: 'en', label: 'English' },
+    { code: 'gu', label: 'ગુજરાતી (Gujarati)' },
+    { code: 'mr', label: 'मराठी (Marathi)' },
+    { code: 'bn', label: 'বাংলা (Bengali)' },
+    { code: 'ta', label: 'தமிழ் (Tamil)' },
+    { code: 'te', label: 'తెలుగు (Telugu)' },
+    { code: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
+    { code: 'pa', label: 'ਪੰਜਾਬੀ (Punjabi)' },
+    { code: 'ur', label: 'اردو (Urdu)' },
+  ];
+
+  const handleSelectLanguage = (code) => {
+    setFormLang(code);
+    setShowLangDropdown(false);
+
+    // Apply Google Translate to entire page if available
+    try {
+      if (code === 'en') {
+        // Reset translate cookie
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=' + window.location.hostname + '; path=/;';
+      } else {
+        document.cookie = `googtrans=/en/${code}; path=/;`;
+        document.cookie = `googtrans=/en/${code}; domain=` + window.location.hostname + '; path=/;';
+      }
+
+      const selectEl = document.querySelector('.goog-te-combo');
+      if (selectEl) {
+        selectEl.value = code;
+        selectEl.dispatchEvent(new Event('change'));
+      }
+    } catch (e) {
+      console.log('Translate error:', e);
+    }
+  };
 
   // Capture campaign source from URL parameters (e.g. ?source=qr_stall_delhi or ?utm_source=pamphlet)
   const [campaignSource, setCampaignSource] = useState('MASTER_QR_LANDING');
@@ -1636,31 +1676,43 @@ export default function ConnectPage() {
                 </div>
               </div>
 
-              {/* Right: Language Translator Pills + Close Button */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Right: Language Translator Dropdown Trigger + Close Button */}
+              <div className="flex items-center gap-2 shrink-0 relative">
                 
-                {/* Language Switcher */}
-                <div className="flex items-center bg-black/25 rounded-lg p-0.5 border border-white/15">
-                  <Languages className="w-3.5 h-3.5 text-amber-300 ml-1 mr-0.5 hidden xs:inline" />
-                  {[
-                    { code: 'hi', label: 'हिन्दी' },
-                    { code: 'en', label: 'EN' },
-                    { code: 'gu', label: 'ગુજ' },
-                    { code: 'mr', label: 'मरा' },
-                  ].map((lang) => (
-                    <button
-                      key={lang.code}
-                      type="button"
-                      onClick={() => setFormLang(lang.code)}
-                      className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                        formLang === lang.code
-                          ? 'bg-[#E6B747] text-[#2D0B0C] shadow-xs'
-                          : 'text-white/80 hover:text-white'
-                      }`}
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
+                {/* Language Translator Button */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setShowLangDropdown(!showLangDropdown)}
+                    className="flex items-center gap-1.5 bg-black/30 hover:bg-black/45 border border-white/20 text-[#FAF6F0] px-2.5 py-1 rounded-full text-[11px] font-bold transition-all shadow-xs cursor-pointer"
+                    title="Translate Form Language"
+                  >
+                    <Languages className="w-3.5 h-3.5 text-[#E6B747]" />
+                    <span>{languageOptions.find(l => l.code === formLang)?.label.split(' ')[0] || 'हिन्दी'}</span>
+                    <span className="text-[9px] text-[#E6B747]">▼</span>
+                  </button>
+
+                  {/* Small Dropdown Menu */}
+                  {showLangDropdown && (
+                    <div className="absolute right-0 mt-1.5 w-44 bg-white text-[#2D0B0C] rounded-2xl shadow-xl border border-[#E8DDD0] py-1.5 z-50 animate-in fade-in duration-150 max-h-60 overflow-y-auto">
+                      <div className="px-3 py-1 border-b border-stone-100 text-[10px] font-extrabold uppercase tracking-wider text-stone-400">
+                        Choose Language / भाषा चुनें
+                      </div>
+                      {languageOptions.map((lang) => (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          onClick={() => handleSelectLanguage(lang.code)}
+                          className={`w-full text-left px-3 py-1.5 text-xs font-semibold flex items-center justify-between hover:bg-[#FAF6F0] transition-colors cursor-pointer ${
+                            formLang === lang.code ? 'text-[#8D1B1C] bg-[#FAF6F0] font-bold' : 'text-stone-700'
+                          }`}
+                        >
+                          <span>{lang.label}</span>
+                          {formLang === lang.code && <Check className="w-3.5 h-3.5 text-[#8D1B1C]" />}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <button

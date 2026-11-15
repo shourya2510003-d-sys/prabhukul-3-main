@@ -12,14 +12,31 @@ body,
   overflow-x: hidden;
 }
 
-/* Custom base styles can be added here if needed */
-body {
-  @apply antialiased text-gray-900 bg-[#FAF6F0] font-sans;
-  font-family: 'Arimo', 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Hide Google Translate top banner / attribution frame but keep engine active */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame {
+  display: none !important;
 }
+body {
+  top: 0px !important;
+}
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+.goog-text-highlight {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.skiptranslate {
+  display: inline-block;
+}
+#google_translate_element {
+  display: none !important;
+}
+
 
 /* GPU hardware acceleration for smooth 60fps animations */
 img, svg, button {
