@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2 } from 'lucide-react';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, Lock } from 'lucide-react';
 import { getCart, clearCart, updateQuantity, removeFromCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -290,237 +290,367 @@ export default function Checkout() {
   }
 
   return (
-    <div className="bg-[#FAF6F0] min-h-screen py-12">
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+    <div className="bg-[#F0F2F2] min-h-screen py-6 sm:py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
-        {/* Checkout Form */}
-        <div>
-          <h2 className="text-3xl font-serif font-bold text-[#2D0B0C] mb-6">Secure Checkout</h2>
-          
-          {/* Customer Logged In status banner */}
-          {customer ? (
-            <div className="mb-6 p-4 bg-white rounded-2xl border border-[#E8DDD0] flex items-center justify-between shadow-xs">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#8D1B1C] text-[#E6B747] font-bold flex items-center justify-center text-sm">
-                  {customer.name?.charAt(0) || 'C'}
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-[#2D0B0C]">{customer.name}</p>
-                  <p className="text-[11px] text-gray-500">{customer.phone || customer.email}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-50 rounded-full border border-[#E6B747]/40 text-xs font-bold text-[#8D1B1C]">
-                <Coins className="w-3.5 h-3.5 text-amber-500 fill-[#E6B747]" />
-                {(customer.goldCoins || 0).toLocaleString('en-IN')} Coins
-              </div>
-            </div>
-          ) : (
-            <div className="mb-6 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl border border-[#E6B747]/50 flex items-center justify-between shadow-xs">
-              <div>
-                <p className="text-xs font-bold text-[#8D1B1C]">🎁 New Customer? Get ₹200 OFF!</p>
-                <p className="text-[11px] text-gray-600">Register & claim 2,000 Gold Coins instantly.</p>
-              </div>
-              <Link to="/customer/login" className="px-3.5 py-1.5 bg-[#8D1B1C] text-white rounded-lg text-xs font-bold hover:bg-[#6c1415] transition-all">
-                Login / Sign Up
-              </Link>
-            </div>
-          )}
-
-          <form onSubmit={handleCheckoutSubmit} className="space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF]">
-            <h3 className="font-bold text-[#8D1B1C] border-b pb-2">Shipping Details</h3>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <input required value={formData.name} placeholder="Full Name" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, name: e.target.value})} />
-              <input required type="email" value={formData.email} placeholder="Email Address" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, email: e.target.value})} />
-              <input required type="tel" value={formData.phone} placeholder="Phone Number" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, phone: e.target.value})} />
-              <input required value={formData.address} placeholder="Full Address" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, address: e.target.value})} />
-              <input required value={formData.city} placeholder="City" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, city: e.target.value})} />
-              <input required value={formData.state} placeholder="State (e.g. Uttar Pradesh)" className="p-3 border rounded-xl" onChange={e => setFormData({...formData, state: e.target.value})} />
-              <input required value={formData.pincode} placeholder="PIN Code" className="col-span-2 p-3 border rounded-xl" onChange={e => setFormData({...formData, pincode: e.target.value})} />
-            </div>
-
-            <button 
-              type="submit" 
-              disabled={loading}
-              className="w-full bg-[#8D1B1C] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6c1415] transition-all shadow-md mt-6 flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
-            >
-              {loading ? 'Processing...' : `Pay ₹${totalAmount.toLocaleString('en-IN')}`}
-            </button>
-
-            {/* Direct WhatsApp Instant Checkout Option */}
-            <div className="relative flex py-2 items-center">
-              <div className="flex-grow border-t border-gray-200"></div>
-              <span className="flex-shrink mx-4 text-xs font-bold text-gray-400 uppercase tracking-widest">OR</span>
-              <div className="flex-grow border-t border-gray-200"></div>
-            </div>
-
-            <a
-              href={getCartWhatsAppOrderUrl(cartItems, totalAmount, formData)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white py-3.5 rounded-xl font-bold text-base transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <MessageCircle className="w-5 h-5 fill-white" /> Order Directly on WhatsApp
-            </a>
-
-            <div className="flex items-center justify-center gap-2 text-xs text-gray-400 mt-2">
-              <Shield className="w-4 h-4" /> 100% Safe & Secure Checkout
-            </div>
-          </form>
+        {/* Amazon-style clean Header */}
+        <div className="mb-6 pb-4 border-b border-[#D5D9D9] flex items-center justify-between">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0F1111] flex items-center gap-2">
+              <span>Checkout</span>
+              <span className="text-[#565959] font-normal text-base sm:text-lg">
+                ({cartItems.reduce((acc, item) => acc + item.quantity, 0)} {cartItems.reduce((acc, item) => acc + item.quantity, 0) === 1 ? 'item' : 'items'})
+              </span>
+            </h1>
+            <p className="text-xs text-[#565959] mt-0.5">Safe &amp; encrypted transaction powered by Razorpay</p>
+          </div>
+          <div className="flex items-center gap-1.5 text-xs text-[#007600] font-semibold bg-emerald-50 px-3 py-1.5 rounded-md border border-emerald-200">
+            <Lock className="w-3.5 h-3.5" />
+            <span>100% Secure</span>
+          </div>
         </div>
 
-        {/* Order Summary */}
-        <div>
-          <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#F0E8DF] sticky top-28">
-            <h3 className="text-xl font-serif font-bold text-[#2D0B0C] mb-6">Order Summary</h3>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          {/* Main Content: Steps 1 & 2 */}
+          <div className="lg:col-span-8 space-y-4">
             
-            <div className="divide-y mb-6 max-h-96 overflow-y-auto pr-1">
-              {cartItems.length === 0 ? (
-                <p className="text-gray-400 text-sm py-4">No items in cart</p>
-              ) : (
-                cartItems.map(item => (
-                  <div key={item.id} className="py-3.5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3.5 flex-1 min-w-0">
-                      <div className="w-14 h-14 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center shrink-0 border border-[#E8DDD0]">
+            {/* Step 1: Account / Sign In status */}
+            <div className="bg-white rounded-lg border border-[#D5D9D9] p-4 sm:p-5 shadow-2xs">
+              <div className="flex items-center justify-between">
+                <div className="flex items-start gap-3">
+                  <span className="w-6 h-6 rounded-full bg-[#0F1111] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    1
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0F1111]">
+                      {customer ? 'Account & Loyalty Coins' : 'Sign In / Account'}
+                    </h3>
+                    {customer ? (
+                      <p className="text-xs text-[#565959] mt-0.5">
+                        Logged in as <strong className="text-[#0F1111]">{customer.name}</strong> ({customer.phone || customer.email})
+                      </p>
+                    ) : (
+                      <p className="text-xs text-[#565959] mt-0.5">
+                        Checking out as Guest. Have an account or want ₹200 off?
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {customer ? (
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-50 rounded-full border border-amber-300 text-xs font-bold text-[#8D1B1C]">
+                    <Coins className="w-3.5 h-3.5 text-amber-600 fill-amber-400" />
+                    <span>{(customer.goldCoins || 0).toLocaleString('en-IN')} Coins</span>
+                  </div>
+                ) : (
+                  <Link 
+                    to="/customer/login" 
+                    className="text-xs font-bold text-[#007185] hover:text-[#C7511F] hover:underline shrink-0"
+                  >
+                    Sign In
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Step 2: Delivery & Shipping Address */}
+            <div className="bg-white rounded-lg border border-[#D5D9D9] p-4 sm:p-6 shadow-2xs">
+              <div className="flex items-start gap-3 mb-4 pb-3 border-b border-[#E7E7E7]">
+                <span className="w-6 h-6 rounded-full bg-[#0F1111] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  2
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-[#0F1111]">Delivery Address</h3>
+                  <p className="text-xs text-[#565959]">Enter where you want Prabhukul to dispatch your package</p>
+                </div>
+              </div>
+
+              <form onSubmit={handleCheckoutSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">Full Name</label>
+                    <input 
+                      required 
+                      value={formData.name} 
+                      placeholder="e.g. Ramesh Kumar" 
+                      className="w-full px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, name: e.target.value})} 
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">Mobile Number (for delivery updates)</label>
+                    <input 
+                      required 
+                      type="tel" 
+                      value={formData.phone} 
+                      placeholder="+91 98765 43210" 
+                      className="w-full px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, phone: e.target.value})} 
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">Email Address</label>
+                    <input 
+                      required 
+                      type="email" 
+                      value={formData.email} 
+                      placeholder="ramesh@gmail.com" 
+                      className="w-full px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, email: e.target.value})} 
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">Flat, House no., Building, Street</label>
+                    <input 
+                      required 
+                      value={formData.address} 
+                      placeholder="e.g. 102 Krishna Tower, Civil Lines" 
+                      className="w-full px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, address: e.target.value})} 
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">Town / City</label>
+                    <input 
+                      required 
+                      value={formData.city} 
+                      placeholder="e.g. Kanpur" 
+                      className="w-full px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, city: e.target.value})} 
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">State</label>
+                    <input 
+                      required 
+                      value={formData.state} 
+                      placeholder="e.g. Uttar Pradesh" 
+                      className="w-full px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, state: e.target.value})} 
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-[#0F1111] mb-1">6 Digits PIN Code</label>
+                    <input 
+                      required 
+                      value={formData.pincode} 
+                      placeholder="e.g. 204101" 
+                      className="w-full sm:w-1/2 px-3 py-2 bg-white border border-[#888C8C] rounded-md text-sm text-[#0F1111] placeholder-[#888C8C] focus:outline-none focus:border-[#e77600] focus:ring-1 focus:ring-[#e77600]" 
+                      onChange={e => setFormData({...formData, pincode: e.target.value})} 
+                    />
+                  </div>
+                </div>
+
+                {/* Primary Amazon-Style Yellow CTA Button */}
+                <div className="pt-3">
+                  <button 
+                    type="submit" 
+                    disabled={loading}
+                    className="w-full bg-[#FFD814] hover:bg-[#F7CA00] active:bg-[#F0B800] border border-[#FCD200] text-[#0F1111] py-3 rounded-full font-semibold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  >
+                    {loading ? 'Processing Order...' : `Use this address & Pay ₹${totalAmount.toLocaleString('en-IN')}`}
+                  </button>
+                  <p className="text-[11px] text-center text-[#565959] mt-2">
+                    By placing your order, you agree to Prabhukul's privacy notice and terms of sale.
+                  </p>
+                </div>
+              </form>
+            </div>
+
+            {/* Alternative: Order via WhatsApp */}
+            <div className="bg-white rounded-lg border border-[#D5D9D9] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
+                  <MessageCircle className="w-5 h-5 fill-emerald-600 text-white" />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0F1111]">Prefer ordering directly on WhatsApp?</h4>
+                  <p className="text-[11px] text-[#565959]">Send your cart items to our official support team</p>
+                </div>
+              </div>
+              <a
+                href={getCartWhatsAppOrderUrl(cartItems, totalAmount, formData)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-4 py-2 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-400 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <span>Chat &amp; Order</span>
+              </a>
+            </div>
+
+          </div>
+
+          {/* Right Sidebar: Amazon-style Order Summary */}
+          <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+            
+            {/* Price Box */}
+            <div className="bg-white rounded-lg border border-[#D5D9D9] p-4 sm:p-5 shadow-2xs">
+              
+              <button 
+                type="button"
+                onClick={handleCheckoutSubmit}
+                disabled={loading}
+                className="w-full mb-3 bg-[#FFD814] hover:bg-[#F7CA00] active:bg-[#F0B800] border border-[#FCD200] text-[#0F1111] py-2.5 rounded-full font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {loading ? 'Processing...' : `Place your order`}
+              </button>
+
+              <h3 className="text-base font-bold text-[#0F1111] pb-2 border-b border-[#E7E7E7]">
+                Order Summary
+              </h3>
+
+              <div className="py-3 space-y-2 text-xs text-[#565959]">
+                <div className="flex justify-between">
+                  <span>Items ({cartItems.reduce((acc, item) => acc + item.quantity, 0)}):</span>
+                  <span className="text-[#0F1111] font-medium">₹{subtotal.toLocaleString('en-IN')}</span>
+                </div>
+
+                {discountAmount > 0 && (
+                  <div className="flex justify-between text-[#007600] font-semibold">
+                    <span className="flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5" /> 2,000 Coins Discount:
+                    </span>
+                    <span>-₹{discountAmount}</span>
+                  </div>
+                )}
+
+                <div className="flex justify-between">
+                  <span>Delivery:</span>
+                  <span className={deliveryFee === 0 && subtotal > 399 ? "text-[#007600] font-bold" : "text-[#0F1111] font-medium"}>
+                    {deliveryFee === 0 ? (subtotal > 399 ? "FREE" : "₹0") : `₹${deliveryFee}`}
+                  </span>
+                </div>
+
+                {subtotal > 399 && (
+                  <p className="text-[10.5px] text-[#007600] font-medium">
+                    ✓ Your order qualifies for FREE Delivery
+                  </p>
+                )}
+              </div>
+
+              <div className="pt-3 border-t border-[#E7E7E7] flex justify-between items-baseline">
+                <span className="text-base font-bold text-[#B12704]">Order Total:</span>
+                <span className="text-xl font-bold text-[#B12704]">₹{totalAmount.toLocaleString('en-IN')}</span>
+              </div>
+
+              {/* Loyalty Reward highlight */}
+              <div className="mt-3 p-2 bg-emerald-50/70 border border-emerald-200 rounded-md flex items-center justify-between text-[11px]">
+                <div className="flex items-center gap-1.5 text-[#007600] font-semibold">
+                  <Coins className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+                  <span>Coins earned on order:</span>
+                </div>
+                <span className="font-bold text-[#007600]">+{coinsEarnedOnOrder} Coins</span>
+              </div>
+
+              {/* Gold Coins Promotion block */}
+              <div className="mt-3 pt-3 border-t border-[#E7E7E7]">
+                {customer ? (
+                  isEligibleForCoinsDiscount ? (
+                    <label className="flex items-start gap-2.5 p-2.5 bg-amber-50/50 rounded-md border border-amber-200 cursor-pointer hover:bg-amber-50 transition-colors">
+                      <input
+                        type="checkbox"
+                        checked={applyCoins}
+                        onChange={e => setApplyCoins(e.target.checked)}
+                        className="mt-0.5 accent-[#8D1B1C] w-4 h-4 rounded"
+                      />
+                      <div className="text-xs">
+                        <p className="font-bold text-[#0F1111]">Redeem 2,000 Coins (-₹200)</p>
+                        <p className="text-[10px] text-[#565959]">Applied for order above ₹999</p>
+                      </div>
+                    </label>
+                  ) : (
+                    <div className="text-[11px] text-[#565959] bg-stone-50 p-2.5 rounded-md border border-stone-200">
+                      {(customer.goldCoins || 0) < 2000 ? (
+                        <p>You have {(customer.goldCoins || 0).toLocaleString('en-IN')} Coins. Earn +{coinsEarnedOnOrder} on this order!</p>
+                      ) : (
+                        <p>
+                          🪙 Add <strong>₹{(999 - subtotal).toLocaleString('en-IN')}</strong> more for ₹200 OFF using 2,000 Coins.
+                        </p>
+                      )}
+                    </div>
+                  )
+                ) : (
+                  <div className="text-[11px] text-[#565959] bg-amber-50/50 p-2.5 rounded-md border border-amber-200">
+                    <p>
+                      🎁 <Link to="/customer/login" className="text-[#007185] font-bold hover:underline">Sign in</Link> or{' '}
+                      <Link to="/customer/signup" className="text-[#007185] font-bold hover:underline">Register</Link> to get 2,000 welcome coins for ₹200 OFF on ₹999+.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Review Items Card */}
+            <div className="bg-white rounded-lg border border-[#D5D9D9] p-4 shadow-2xs">
+              <h4 className="text-xs font-bold text-[#0F1111] uppercase tracking-wider mb-2.5">
+                Review Items in Cart
+              </h4>
+              <div className="divide-y divide-[#E7E7E7] max-h-72 overflow-y-auto pr-1">
+                {cartItems.map(item => (
+                  <div key={item.id} className="py-2.5 flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <div className="w-12 h-12 bg-[#F7F7F7] rounded border border-[#E7E7E7] overflow-hidden shrink-0 flex items-center justify-center">
                         {item.image ? (
                           <img loading="lazy" decoding="async" src={item.image} alt={item.name || item.title} className="w-full h-full object-cover" />
                         ) : (
-                          <Package className="text-gray-400" />
+                          <Package className="w-5 h-5 text-gray-400" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-xs sm:text-sm text-[#2D0B0C] truncate leading-tight">
-                          {item.name || item.title}
-                        </p>
-                        <p className="text-[11px] text-gray-500 mt-0.5">₹{item.price} each</p>
-
-                        {/* Interactive Quantity Stepper (+ / - / delete) */}
-                        <div className="flex items-center gap-2 mt-2">
-                          <div className="inline-flex items-center border border-[#D4A64A]/50 rounded-lg bg-white shadow-xs overflow-hidden">
-                            <button
-                              type="button"
-                              onClick={() => handleUpdateQty(item.id, item.quantity - 1)}
-                              title="Decrease quantity"
-                              className="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] transition-colors cursor-pointer"
-                            >
-                              <Minus className="w-3 h-3" />
-                            </button>
-                            <span className="w-8 text-center text-xs font-bold text-[#2D0B0C] select-none">
-                              {item.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleUpdateQty(item.id, item.quantity + 1)}
-                              title="Increase quantity"
-                              className="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-[#FAF6F0] hover:text-[#8D1B1C] transition-colors cursor-pointer"
-                            >
-                              <Plus className="w-3 h-3" />
-                            </button>
-                          </div>
-
+                        <p className="font-medium text-xs text-[#0F1111] truncate">{item.name || item.title}</p>
+                        <p className="text-[11px] text-[#565959]">Qty: {item.quantity}</p>
+                        
+                        {/* Compact Qty Stepper */}
+                        <div className="flex items-center gap-1.5 mt-1">
+                          <button
+                            type="button"
+                            onClick={() => handleUpdateQty(item.id, item.quantity - 1)}
+                            className="w-5 h-5 rounded border border-[#D5D9D9] bg-[#F0F2F2] hover:bg-[#E3E6E6] text-xs flex items-center justify-center cursor-pointer"
+                          >
+                            <Minus className="w-2.5 h-2.5" />
+                          </button>
+                          <span className="text-[11px] font-bold text-[#0F1111] px-1">{item.quantity}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleUpdateQty(item.id, item.quantity + 1)}
+                            className="w-5 h-5 rounded border border-[#D5D9D9] bg-[#F0F2F2] hover:bg-[#E3E6E6] text-xs flex items-center justify-center cursor-pointer"
+                          >
+                            <Plus className="w-2.5 h-2.5" />
+                          </button>
                           <button
                             type="button"
                             onClick={() => handleRemoveItem(item.id)}
-                            title="Remove item"
-                            className="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                            className="ml-2 text-[10px] text-[#007185] hover:underline cursor-pointer"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            Delete
                           </button>
                         </div>
                       </div>
                     </div>
-
                     <div className="text-right shrink-0">
-                      <p className="font-bold text-sm sm:text-base text-[#8D1B1C]">
-                        ₹{(item.price * item.quantity).toLocaleString('en-IN')}
-                      </p>
+                      <p className="font-bold text-xs text-[#B12704]">₹{(item.price * item.quantity).toLocaleString('en-IN')}</p>
                     </div>
                   </div>
-                ))
-              )}
-            </div>
-
-            {/* Loyalty Gold Coins Redemption Section */}
-            <div className="mb-6 p-4 bg-gradient-to-br from-amber-50/60 to-[#FAF6F0] rounded-xl border border-[#E6B747]/40">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
-                  <Coins className="w-4 h-4 text-amber-500 fill-[#E6B747]" />
-                  <span className="text-xs font-bold text-[#2D0B0C]">Prabhukul Loyalty Coins</span>
-                </div>
-                {customer && (
-                  <span className="text-[11px] text-gray-500 font-semibold">
-                    Balance: {(customer.goldCoins || 0).toLocaleString('en-IN')}
-                  </span>
-                )}
+                ))}
               </div>
-
-              {customer ? (
-                isEligibleForCoinsDiscount ? (
-                  <label className="flex items-start gap-3 mt-3 p-3 bg-white rounded-lg border border-[#E6B747] cursor-pointer hover:bg-amber-50/30 transition-colors">
-                    <input
-                      type="checkbox"
-                      checked={applyCoins}
-                      onChange={e => setApplyCoins(e.target.checked)}
-                      className="mt-0.5 accent-[#8D1B1C] w-4 h-4 rounded"
-                    />
-                    <div className="flex-1 text-xs">
-                      <p className="font-bold text-[#8D1B1C]">Redeem 2,000 Gold Coins (-₹200 OFF)</p>
-                      <p className="text-[10px] text-gray-600">Applied to your total since order is above ₹999.</p>
-                    </div>
-                  </label>
-                ) : (
-                  <div className="mt-2 text-[11px] text-gray-600 leading-relaxed bg-white/70 p-2.5 rounded-lg border border-dashed border-[#E6B747]/60">
-                    {(customer.goldCoins || 0) < 2000 ? (
-                      <p>You need 2,000 Coins for ₹200 discount. Complete this order to earn +{coinsEarnedOnOrder} Coins!</p>
-                    ) : (
-                      <p>
-                        🪙 <strong>Add ₹{(999 - subtotal).toLocaleString('en-IN')} more</strong> to unlock ₹200 discount using your 2,000 Gold Coins (min. order ₹999).
-                      </p>
-                    )}
-                  </div>
-                )
-              ) : (
-                <div className="mt-2 text-[11px] text-gray-600 bg-white/80 p-2.5 rounded-lg border border-dashed border-[#E6B747]/60">
-                  <p>
-                    <Link to="/customer/login" className="text-[#8D1B1C] font-bold underline">Login</Link> or{' '}
-                    <Link to="/customer/signup" className="text-[#8D1B1C] font-bold underline">Register</Link> to use 2,000 welcome coins for ₹200 OFF on orders ₹999+.
-                  </p>
-                </div>
-              )}
-            </div>
-            
-            <div className="space-y-2 text-sm text-gray-600">
-              <div className="flex justify-between"><p>Subtotal</p><p>₹{subtotal.toLocaleString('en-IN')}</p></div>
-              {discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-700 font-semibold">
-                  <p className="flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> 2,000 Coins Discount</p>
-                  <p>-₹{discountAmount}</p>
-                </div>
-              )}
-              <div className="flex justify-between"><p>Shipping</p><p className={deliveryFee === 0 && subtotal > 399 ? "text-green-600 font-semibold" : ""}>{deliveryFee === 0 ? (subtotal > 399 ? "Free" : "Calculated at next step") : `₹${deliveryFee}`}</p></div>
-            </div>
-            
-            <div className="flex justify-between items-center mt-6 pt-6 border-t font-bold text-xl text-[#2D0B0C]">
-              <p>Total</p>
-              <p>₹{totalAmount.toLocaleString('en-IN')}</p>
             </div>
 
-            {/* Coins Earning Indicator */}
-            <div className="mt-4 p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
-                <Coins className="w-4 h-4 text-emerald-600" />
-                <span>You will earn</span>
-              </div>
-              <span className="font-extrabold text-emerald-700">+{coinsEarnedOnOrder} Gold Coins</span>
+            {/* Delivery badge */}
+            <div className="bg-white rounded-lg border border-[#D5D9D9] p-3 text-xs text-[#565959] flex items-center gap-2.5">
+              <Truck className="w-4 h-4 text-[#007600] shrink-0" />
+              <span>Dispatched via Shiprocket. Tracking link sent on SMS &amp; WhatsApp.</span>
             </div>
 
-            <div className="mt-6 bg-gray-50 p-4 rounded-xl flex items-start gap-3">
-               <Truck className="w-5 h-5 text-[#8D1B1C] shrink-0 mt-0.5" />
-               <p className="text-xs text-gray-600 leading-relaxed">
-                 We ship all orders via **Shiprocket Logistics**. You will receive an AWB tracking number once the order is verified and dispatched.
-               </p>
-            </div>
           </div>
+
         </div>
       </div>
     </div>

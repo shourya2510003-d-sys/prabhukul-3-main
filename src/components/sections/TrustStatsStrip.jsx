@@ -101,56 +101,42 @@ export default function TrustStatsStrip() {
   const CurrentIcon = currentStat.icon;
 
   return (
-    <section className="w-full bg-[#FAF5EE] text-[#2D0B0C] py-3.5 sm:py-6 border-y border-[#E6B747]/40 shadow-xs relative overflow-hidden" id="trust-stats-strip">
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/60 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/60 to-transparent" />
+    <section className="w-full bg-[#FAF5EE] text-[#2D0B0C] py-2.5 sm:py-5 border-y border-[#E6B747]/30 shadow-xs relative overflow-hidden" id="trust-stats-strip">
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/50 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/50 to-transparent" />
 
-      {/* MOBILE VIEW: Single Centered Card with Slide Indicators (<md) */}
-      <div className="md:hidden px-4">
-        <div className="relative max-w-sm mx-auto bg-white rounded-2xl border border-[#E6B747]/40 p-3.5 shadow-sm flex items-center justify-between gap-3">
-          <button 
-            onClick={() => setActiveIndex(prev => (prev - 1 + stats.length) % stats.length)}
-            aria-label="Previous stat"
-            className="w-11 h-11 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-700 active:scale-90 transition-transform cursor-pointer shrink-0"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          <div className="flex items-center justify-center gap-3 flex-1 min-w-0">
-            <div className="w-10 h-10 rounded-full border border-[#C8922A]/40 flex items-center justify-center bg-[#FAF5EE] shadow-2xs shrink-0">
-              <CurrentIcon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={1.8} />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="font-serif text-lg font-bold text-[#0D3B2E] tracking-tight leading-none">
-                <AnimatedCounter targetValue={currentStat.value} />
-              </span>
-              <span className="font-sans text-[10px] uppercase tracking-wider text-[#6B5E51] font-bold leading-tight mt-1 truncate">
-                {currentStat.label}
-              </span>
-            </div>
-          </div>
-
-          <button 
-            onClick={() => setActiveIndex(prev => (prev + 1) % stats.length)}
-            aria-label="Next stat"
-            className="w-11 h-11 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-700 active:scale-90 transition-transform cursor-pointer shrink-0"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Dots Pagination */}
-        <div className="flex items-center justify-center gap-1.5 mt-2">
-          {stats.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveIndex(i)}
-              aria-label={`Go to slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === activeIndex ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#C8922A]/40'
-              }`}
-            />
-          ))}
+      {/* MOBILE VIEW: Smooth Auto-Sliding Continuous Ticker / Marquee (<md) */}
+      <div className="md:hidden w-full overflow-hidden relative">
+        <div className="animate-marquee-smooth py-1 px-3">
+          {/* Double the list for seamless 360-degree loop */}
+          {[...stats, ...stats].map((item, idx) => {
+            const Icon = item.icon;
+            const isHighlight = (idx % stats.length === 0) || (idx % stats.length === 1); // GI Tag & ODOP UP
+            return (
+              <div
+                key={`${item.label}-${idx}`}
+                className={`flex items-center gap-2.5 py-1.5 px-3.5 rounded-full border shrink-0 transition-all shadow-2xs mr-2.5 ${
+                  isHighlight
+                    ? 'bg-white border-[#E6B747] text-[#8D1B1C] ring-1 ring-[#E6B747]/30'
+                    : 'bg-white/90 border-[#E8DDD0] text-stone-700'
+                }`}
+              >
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                  isHighlight ? 'bg-[#8D1B1C] text-[#E6B747]' : 'bg-[#FAF5EE] text-[#8D1B1C]'
+                }`}>
+                  <Icon className="w-3.5 h-3.5" strokeWidth={2} />
+                </div>
+                <div className="flex flex-col text-left">
+                  <span className="font-serif text-xs font-bold text-[#2D0B0C] leading-none">
+                    {item.value}
+                  </span>
+                  <span className="font-sans text-[8.5px] uppercase tracking-wider text-stone-500 font-bold leading-tight mt-0.5 whitespace-nowrap">
+                    {item.label}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

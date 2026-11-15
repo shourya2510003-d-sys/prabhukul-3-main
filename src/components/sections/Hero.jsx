@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
 import { getBlocks } from '../../services/db';
 
-// Modern WebP & High-Definition Image Assets (Ultra Fast Loading & Razor Sharp)
+// Modern WebP & High-Definition Image Assets (Desktop)
 import banner1Webp from '../../assets/images/hero-banner-new-1.webp';
 import banner1HdWebp from '../../assets/images/hero-banner-new-1-hd.webp';
 import banner1Jpg from '../../assets/images/hero-banner-new-1.jpg';
@@ -27,6 +28,10 @@ import banner5Webp from '../../assets/images/hero-banner-new-5.webp';
 import banner5HdWebp from '../../assets/images/hero-banner-new-5-hd.webp';
 import banner5Jpg from '../../assets/images/hero-banner-new-5.jpg';
 import banner5HdJpg from '../../assets/images/hero-banner-new-5-hd.jpg';
+
+// Dedicated Mobile Banner (1000 x 1500 px ratio 2:3 from 'hero banner prabhukul mobile view')
+import mobileBannerJpg from '../../assets/images/mobile-hero/prabhukul-hing-heritage.jpg';
+import mobileBannerPng from '../../assets/images/mobile-hero/prabhukul-hing-heritage.png';
 
 const SLIDES = [
   {
@@ -138,7 +143,30 @@ export default function Hero() {
       onTouchEnd={() => setIsPaused(false)}
     >
       <h1 className="sr-only">Prabhukul Pure Hathras Hing &amp; Ayurvedic Wellness Essentials</h1>
-      <div className="relative w-full overflow-hidden">
+
+      {/* ── MOBILE VIEW: Dedicated 1000 x 1500 px (ratio 2:3) Banner from mobile view folder ── */}
+      <div className="block sm:hidden w-full relative">
+        <Link
+          to="/shop"
+          className="relative block w-full aspect-[1000/1500] max-w-[500px] mx-auto overflow-hidden cursor-pointer focus:outline-none"
+          aria-label="Shop Prabhukul Pure Hathras Hing"
+        >
+          <img
+            src={mobileBannerJpg || mobileBannerPng}
+            alt="Prabhukul Hing - Heritage in Every Pinch"
+            width="1000"
+            height="1500"
+            className="w-full h-full object-cover block select-none"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            draggable={false}
+          />
+        </Link>
+      </div>
+
+      {/* ── DESKTOP & TABLET VIEW: Wide Multi-Slide Carousel ── */}
+      <div className="hidden sm:block relative w-full overflow-hidden">
         {/* Slides Track */}
         <div
           className="flex transition-transform duration-700 ease-in-out w-full"
@@ -146,8 +174,8 @@ export default function Hero() {
         >
           {activeSlides.map((slide, index) => (
             <div key={slide.id} className="min-w-full w-full flex-shrink-0">
-              <a
-                href={slide.link}
+              <Link
+                to={slide.link}
                 className="block w-full cursor-pointer focus:outline-none"
                 tabIndex={currentIndex === index ? 0 : -1}
               >
@@ -187,12 +215,12 @@ export default function Hero() {
                     />
                   </picture>
                 )}
-              </a>
+              </Link>
             </div>
           ))}
         </div>
 
-        {/* Navigation Arrows (Hidden on mobile for clean uncluttered swipeable look, visible on desktop) */}
+        {/* Navigation Arrows (Visible on desktop & tablet) */}
         <button
           type="button"
           onClick={(e) => {

@@ -463,17 +463,30 @@ export default function Product() {
               <span className="text-xs text-stone-500 font-medium">({product?.rating || '4.9'}) • 7 Questions &amp; Answers</span>
             </div>
 
-            <div className="flex items-baseline gap-2.5 mb-5 font-sans">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] tracking-tight">₹{product?.price || 0}.00</span>
-              {Boolean(product?.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
-                <>
-                  <span className="text-sm font-semibold text-stone-400 line-through">₹{product.originalPrice}.00</span>
-                  <span className="bg-[#8D1B1C]/10 text-[#8D1B1C] text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#8D1B1C]/20">
-                    SAVE ₹{Number(product.originalPrice) - Number(product.price)}
-                  </span>
-                </>
-              )}
-              <span className="text-[10px] font-semibold text-stone-500 tracking-wider uppercase">(MRP INCLUSIVE OF ALL TAXES)</span>
+            {/* Price & Savings Presentation Block */}
+            <div className="bg-gradient-to-br from-white via-white to-[#FAF6F0] border border-[#E8DDD0] rounded-2xl p-4 sm:p-5 shadow-xs mb-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-3xl sm:text-4xl font-black text-[#8D1B1C] tracking-tight font-sans">
+                  ₹{product?.price || 0}.00
+                </span>
+
+                {Boolean(product?.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm sm:text-base font-semibold text-stone-400 line-through">
+                      MRP ₹{product.originalPrice}.00
+                    </span>
+                    <span className="bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-extrabold tracking-wide uppercase px-2.5 py-0.5 rounded-full shadow-2xs">
+                      {Math.round(((Number(product.originalPrice) - Number(product.price)) / Number(product.originalPrice)) * 100)}% OFF • SAVE ₹{Number(product.originalPrice) - Number(product.price)}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 mt-2 pt-2 border-t border-stone-100 text-[10.5px] text-stone-500 font-medium">
+                <span className="text-emerald-600 font-bold">✓ Inclusive of all taxes</span>
+                <span className="text-stone-300">•</span>
+                <span>Free shipping on orders above ₹499</span>
+              </div>
             </div>
 
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
