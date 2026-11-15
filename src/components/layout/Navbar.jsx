@@ -48,9 +48,18 @@ export default function Navbar() {
     return () => clearInterval(interval);
   }, [customer?.customerId]);
 
-  // Load basic data
-  const data = getHomeData();
-  const contactInfo = data.contactInfo || { phone: '+91 70172 68682' };
+  useEffect(() => {
+    const handleSync = () => setCartCount(getCart().reduce((acc, item) => acc + item.quantity, 0));
+    const handleToggleDrawer = () => setIsOpen(prev => !prev);
+    const handleCloseDrawer = () => setIsOpen(false);
+
+    window.addEventListener('pk_toggle_mobile_drawer', handleToggleDrawer);
+    window.addEventListener('pk_close_mobile_drawer', handleCloseDrawer);
+    return () => {
+      window.removeEventListener('pk_toggle_mobile_drawer', handleToggleDrawer);
+      window.removeEventListener('pk_close_mobile_drawer', handleCloseDrawer);
+    };
+  }, []);
   
   // Setup cart & wishlist listeners
   useEffect(() => {
@@ -359,24 +368,29 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Mobile / Tablet Hamburger and Cart Menu */}
-            <div className="flex lg:hidden items-center space-x-1 sm:space-x-2">
+            {/* Mobile / Tablet Header Actions (Clean & Uncluttered: Search Icon + Quick Cart) */}
+            <div className="flex lg:hidden items-center space-x-1">
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={() => navigate('/shop')}
+                className="text-gray-700 hover:text-[#8D1B1C] min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer"
+                title="Search products"
+              >
+                <Search className="w-5 h-5 text-gray-700" />
+              </button>
+
               <button 
                 onClick={() => setCartDrawerOpen(true)} 
                 aria-label="Cart" 
-                className="text-gray-800 hover:text-[#8D1B1C] min-w-[44px] min-h-[44px] flex items-center justify-center relative cursor-pointer"
+                className="text-gray-800 hover:text-[#8D1B1C] min-w-[40px] min-h-[40px] flex items-center justify-center relative cursor-pointer"
               >
                 <ShoppingBag className="w-5 h-5" />
-                <span className="absolute top-1.5 right-1.5 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center font-bold">
-                  {cartCount}
-                </span>
-              </button>
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="text-gray-800 hover:text-[#8D1B1C] min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none cursor-pointer"
-                aria-label="Toggle Menu"
-              >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {cartCount > 0 && (
+                  <span className="absolute top-1 right-1 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center font-bold">
+                    {cartCount}
+                  </span>
+                )}
               </button>
             </div>
 

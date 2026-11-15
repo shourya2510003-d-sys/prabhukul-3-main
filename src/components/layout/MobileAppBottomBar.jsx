@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, ShoppingBag, Gift, User, ShieldCheck } from 'lucide-react';
+import { Home, ShoppingBag, Gift, User, ShieldCheck, Menu } from 'lucide-react';
 import { getCart } from '../../services/cart';
 import { checkAuth } from '../../services/db';
 
@@ -38,11 +38,12 @@ export default function MobileAppBottomBar() {
     { label: 'Spin & Win', path: '/customer/profile#spin', icon: Gift },
     { label: 'Cart', path: '/checkout', icon: ShoppingBag, badge: cartCount },
     { 
-      label: isAdmin ? 'Admin Desk' : 'Account', 
+      label: isAdmin ? 'Admin' : 'Account', 
       path: isAdmin ? '/admin/dashboard' : '/customer/profile', 
       icon: isAdmin ? ShieldCheck : User,
       highlight: isAdmin
     },
+    { label: 'Menu', isMenuTrigger: true, icon: Menu },
   ];
 
   return (
@@ -56,13 +57,30 @@ export default function MobileAppBottomBar() {
           const isActive = location.pathname === item.path || 
             (item.path === '/home' && (location.pathname === '/' || location.pathname === '/home'));
 
+          if (item.isMenuTrigger) {
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('pk_toggle_mobile_drawer'))}
+                className="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 px-1.5 rounded-xl transition-all relative text-stone-600 hover:text-[#8D1B1C] font-medium cursor-pointer"
+                aria-label="Open Full Menu"
+              >
+                <Icon className="w-5 h-5" />
+                <span className="text-[9.5px] mt-0.5 tracking-tight font-serif">
+                  {item.label}
+                </span>
+              </button>
+            );
+          }
+
           if (item.label === 'Cart') {
             return (
               <button
                 key={item.label}
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'))}
-                className="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 px-2 rounded-xl transition-all relative text-stone-600 hover:text-stone-900 font-medium cursor-pointer"
+                className="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 px-1.5 rounded-xl transition-all relative text-stone-600 hover:text-stone-900 font-medium cursor-pointer"
                 aria-label="View Cart"
               >
                 <div className="relative">
@@ -73,7 +91,7 @@ export default function MobileAppBottomBar() {
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] mt-0.5 tracking-tight font-serif">
+                <span className="text-[9.5px] mt-0.5 tracking-tight font-serif">
                   {item.label}
                 </span>
               </button>
@@ -84,7 +102,7 @@ export default function MobileAppBottomBar() {
             <NavLink
               key={item.label}
               to={item.path}
-              className={`flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 px-2 rounded-xl transition-all relative ${
+              className={`flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 px-1.5 rounded-xl transition-all relative ${
                 isActive
                   ? 'text-[#8D1B1C] font-bold scale-105'
                   : 'text-stone-600 hover:text-stone-900 font-medium'
@@ -101,7 +119,7 @@ export default function MobileAppBottomBar() {
                   <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
                 )}
               </div>
-              <span className="text-[10px] mt-0.5 tracking-tight font-serif">
+              <span className="text-[9.5px] mt-0.5 tracking-tight font-serif">
                 {item.label}
               </span>
             </NavLink>
