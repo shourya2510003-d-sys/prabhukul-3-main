@@ -465,8 +465,8 @@ export const formTranslations = {
   }
 };
 
-export function translateText(text, lang = hi) {
-  if (!text || lang === en) return text;
+export function translateText(text, lang = "hi") {
+  if (!text || lang === "en") return text;
   const dict = formTranslations[lang] || formTranslations.hi;
   const trimmed = String(text).trim();
   return dict[trimmed] || text;
