@@ -33,24 +33,23 @@ function SidebarLink({ item, isActive, badgeCount }) {
   return (
     <Link
       to={item.path}
-      className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-200 text-xs font-medium ${
+      className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-r-full transition-colors text-xs font-medium ${
         isActive
-          ? 'bg-zinc-800 text-white shadow-sm'
-          : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+          ? 'bg-[#E8F0FE] text-[#1A73E8] font-semibold'
+          : 'text-[#3C4043] hover:bg-[#F1F3F4] hover:text-[#202124]'
       }`}
     >
       <div className="flex items-center gap-3">
-        <Icon className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-white' : 'text-zinc-400 group-hover:text-zinc-200'}`} />
-        <span className="tracking-wide">{item.name}</span>
+        <Icon className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-[#1A73E8]' : 'text-[#5F6368]'}`} />
+        <span className="tracking-normal">{item.name}</span>
       </div>
 
       <div className="flex items-center gap-1.5">
         {badgeCount > 0 && (
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#1A73E8] text-white">
             {badgeCount > 99 ? '99+' : badgeCount}
           </span>
         )}
-        {isActive && <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />}
       </div>
     </Link>
   );
@@ -208,49 +207,47 @@ export default function AdminLayout() {
   const alertPhone = adminSettings.adminAlertPhone || '917017268682';
 
   const Sidebar = ({ onClose }) => (
-    <div className="flex flex-col h-full bg-gradient-to-b from-[#111111] via-[#141414] to-[#0d0d0d] relative overflow-hidden">
-      {/* Shine overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent pointer-events-none" />
-      {/* Gold top border */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/40 to-transparent" />
-
-      {/* Brand with Transparent Logo */}
-      <div className="px-5 py-5 border-b border-white/5 shrink-0 z-10">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-transparent flex items-center justify-center border border-[#E6B747]/40 shadow-lg shadow-[#E6B747]/10 p-1 shrink-0">
-              <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="w-full h-full object-contain" />
-            </div>
-            <div>
-              <h1 className="font-serif text-sm font-bold !text-white tracking-widest uppercase leading-none">Prabhukul</h1>
-              <span className="text-[9px] tracking-[0.2em] text-[#E6B747] font-semibold uppercase mt-1 block">Admin Panel</span>
-            </div>
+    <div className="flex flex-col h-full bg-white border-r border-[#E0E0E0] text-[#3C4043] select-none">
+      {/* Brand Header */}
+      <div className="h-16 px-5 border-b border-[#E0E0E0] flex items-center justify-between shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg overflow-hidden bg-[#F8F9FA] border border-[#DADCE0] p-1 flex items-center justify-center shrink-0">
+            <img loading="lazy" decoding="async" src={logoImg} alt="Prabhukul" className="w-full h-full object-contain" />
           </div>
-          {onClose && <button onClick={onClose} className="text-gray-500 hover:text-white lg:hidden"><X className="w-5 h-5" /></button>}
+          <div>
+            <h1 className="font-normal text-sm text-[#202124] tracking-tight leading-none">
+              Prabhukul <span className="text-[#5F6368] font-normal text-xs">Admin</span>
+            </h1>
+          </div>
         </div>
+        {onClose && (
+          <button onClick={onClose} className="text-[#5F6368] hover:text-[#202124] lg:hidden p-1 rounded-full hover:bg-[#F1F3F4]">
+            <X className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
-      {/* Nav with Live Badges and Grouping */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1 z-10 scrollbar-thin">
+      {/* Nav with Google-style Material Pills */}
+      <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-0.5 scrollbar-thin">
         {['CORE', 'SALES', 'CATALOG', 'STOREFRONT', 'SETTINGS'].map(cat => {
           const catItems = menuItems.filter(m => m.category === cat);
           if (catItems.length === 0) return null;
 
           const catLabels = {
-            CORE: 'Overview',
+            CORE: 'Main',
             SALES: 'Sales & Growth',
-            CATALOG: 'Product Store',
-            STOREFRONT: 'Content & SEO',
-            SETTINGS: 'Configuration'
+            CATALOG: 'Catalog',
+            STOREFRONT: 'Storefront & Content',
+            SETTINGS: 'System'
           };
 
           return (
-            <div key={cat} className="space-y-0.5 pt-2 first:pt-0">
-              <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-gray-500/80 px-3 py-1 flex items-center justify-between">
+            <div key={cat} className="space-y-0.5 pt-3 first:pt-0">
+              <div className="text-[11px] font-medium text-[#5F6368] px-3.5 py-1 flex items-center justify-between">
                 <span>{catLabels[cat]}</span>
                 {cat === 'SALES' && totalNewAlerts > 0 && (
-                  <span className="text-[9px] text-rose-400 font-bold uppercase tracking-wider animate-pulse flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span> {totalNewAlerts}
+                  <span className="text-[10px] text-[#1A73E8] font-semibold bg-[#E8F0FE] px-2 py-0.2 rounded-full">
+                    {totalNewAlerts}
                   </span>
                 )}
               </div>
@@ -271,120 +268,115 @@ export default function AdminLayout() {
       </nav>
 
       {/* Admin Mobile WhatsApp Alert Display in Sidebar Bottom */}
-      <div className="px-4 py-2.5 mx-3 mb-2 rounded-xl bg-white/[0.03] border border-white/10 z-10">
-        <div className="flex items-center justify-between">
-          <span className="text-[9px] text-gray-400 uppercase tracking-widest font-bold">Alert Mobile</span>
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+      <div className="p-3 mx-2 mb-2 rounded-xl bg-[#F8F9FA] border border-[#E0E0E0]">
+        <div className="flex items-center justify-between text-[11px] text-[#5F6368]">
+          <span>Alerts Connected</span>
+          <span className="w-2 h-2 rounded-full bg-[#1E8E3E]"></span>
         </div>
-        <p className="font-mono text-xs text-[#E6B747] font-bold mt-1">+{alertPhone}</p>
-        <Link to="/admin/settings" className="text-[9px] text-gray-400 hover:text-white underline mt-0.5 block">
-          Change alert number
-        </Link>
+        <p className="font-mono text-xs text-[#202124] font-medium mt-1">+{alertPhone}</p>
       </div>
 
-      {/* Bottom */}
-      <div className="px-3 py-4 border-t border-white/5 shrink-0 z-10 space-y-2">
+      {/* Bottom Actions */}
+      <div className="px-2 py-3 border-t border-[#E0E0E0] shrink-0 space-y-0.5">
         <a
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white transition-all group"
+          className="flex items-center gap-3 px-3.5 py-2 rounded-r-full text-[#3C4043] hover:text-[#202124] hover:bg-[#F1F3F4] transition-all text-xs font-medium"
         >
-          <ExternalLink className="w-4 h-4 shrink-0 text-gray-600 group-hover:text-gray-300" />
-          <span className="text-[12px] font-semibold">Visit Website</span>
+          <ExternalLink className="w-4 h-4 text-[#5F6368]" />
+          <span>Live Store</span>
         </a>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-400 hover:bg-red-900/20 hover:text-red-400 transition-all group"
+          className="w-full flex items-center gap-3 px-3.5 py-2 rounded-r-full text-[#3C4043] hover:text-[#D93025] hover:bg-[#FCE8E6] transition-all text-xs font-medium"
         >
-          <LogOut className="w-4 h-4 shrink-0 text-gray-600 group-hover:text-red-400" />
-          <span className="text-[12px] font-semibold">Logout</span>
+          <LogOut className="w-4 h-4 text-[#5F6368]" />
+          <span>Sign Out</span>
         </button>
       </div>
     </div>
   );
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-zinc-50 font-sans">
+    <div className="h-screen w-screen overflow-hidden flex bg-[#F8F9FA] font-sans text-[#202124]">
 
       {/* Desktop Sidebar - 100% Fixed and never moves */}
-      <aside className="hidden lg:flex flex-col w-60 shrink-0 h-screen shadow-xl shadow-black/10 z-40 select-none border-r border-zinc-800">
+      <aside className="hidden lg:flex flex-col w-64 shrink-0 h-screen z-40 select-none">
         <Sidebar />
       </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
           <aside className="relative w-64 h-full shadow-2xl">
             <Sidebar onClose={() => setMobileOpen(false)} />
           </aside>
         </div>
       )}
 
-      {/* Main content - this window scrolls smoothly while sidebar stays completely fixed */}
-      <div className="flex-1 h-screen overflow-y-auto overflow-x-hidden flex flex-col min-w-0 bg-[#FBFBFA]">
+      {/* Main content */}
+      <div className="flex-1 h-screen overflow-y-auto overflow-x-hidden flex flex-col min-w-0 bg-[#F8F9FA]">
 
-        {/* Top Header */}
-        <header className="h-16 bg-white/90 backdrop-blur-md sticky top-0 z-30 border-b border-zinc-200/80 flex items-center justify-between px-6 shrink-0 shadow-2xs">
+        {/* Top Header - Google Style Clean Bar */}
+        <header className="h-16 bg-white sticky top-0 z-30 border-b border-[#E0E0E0] flex items-center justify-between px-6 shrink-0">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors"
+              className="lg:hidden p-2 rounded-full text-[#5F6368] hover:bg-[#F1F3F4] transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
-              <span className="text-zinc-400 font-mono">Console</span>
-              <span>/</span>
-              <span className="text-zinc-900 font-semibold">{currentPageName}</span>
+            <div className="flex items-center gap-2 text-sm text-[#5F6368]">
+              <span className="text-[#202124] font-medium text-base">{currentPageName}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {/* Search */}
-            <div className="hidden md:flex items-center bg-zinc-100/80 border border-zinc-200/70 rounded-full px-3.5 py-1.5 w-60 focus-within:ring-2 focus-within:ring-zinc-400 transition-all">
-              <Search className="w-3.5 h-3.5 text-zinc-400 mr-2 shrink-0" />
+            <div className="hidden md:flex items-center bg-[#EDF2FC] hover:bg-[#E4ECFA] focus-within:bg-white focus-within:shadow-md border border-transparent focus-within:border-[#1A73E8] rounded-full px-4 py-2 w-72 transition-all">
+              <Search className="w-4 h-4 text-[#5F6368] mr-2 shrink-0" />
               <input
                 type="text"
-                placeholder="Search CRM..."
-                className="bg-transparent border-none outline-none text-xs w-full text-zinc-800 placeholder-zinc-400"
+                placeholder="Search orders, leads, products..."
+                className="bg-transparent border-none outline-none text-xs w-full text-[#202124] placeholder-[#5F6368]"
               />
             </div>
 
-            {/* Notification Bell with Badge & Dropdown */}
+            {/* Notification Bell */}
             <div className="relative" ref={notifDropdownRef}>
               <button 
                 onClick={() => setShowNotificationsMenu(!showNotificationsMenu)}
-                className="relative p-2 text-zinc-500 hover:text-zinc-900 transition-colors rounded-xl hover:bg-zinc-100"
+                className="relative p-2 text-[#5F6368] hover:text-[#202124] transition-colors rounded-full hover:bg-[#F1F3F4]"
                 title="Notifications"
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-5 h-5" />
                 {totalNewAlerts > 0 && (
-                  <span className="absolute top-1 right-1 w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                  <span className="absolute top-1 right-1 w-2 h-2 bg-[#D93025] rounded-full" />
                 )}
               </button>
 
               {/* Notification Popover Menu */}
               {showNotificationsMenu && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-zinc-200 z-50 overflow-hidden text-left animate-in fade-in duration-150">
-                  <div className="p-4 bg-zinc-950 text-white flex items-center justify-between">
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-[#DADCE0] z-50 overflow-hidden text-left animate-in fade-in duration-150">
+                  <div className="p-4 bg-white border-b border-[#E0E0E0] flex items-center justify-between">
                     <div>
-                      <h4 className="font-semibold text-xs tracking-wide">Live Notifications</h4>
-                      <p className="text-[10px] text-zinc-400 mt-0.5">Alert Phone: +{alertPhone}</p>
+                      <h4 className="font-medium text-sm text-[#202124]">Notifications</h4>
+                      <p className="text-[11px] text-[#5F6368] mt-0.5">Alert Phone: +{alertPhone}</p>
                     </div>
                     <Link
                       to="/admin/settings"
                       onClick={() => setShowNotificationsMenu(false)}
-                      className="text-[10px] bg-zinc-800 hover:bg-zinc-700 px-2.5 py-1 rounded-full text-zinc-200 font-medium transition-colors"
+                      className="text-xs text-[#1A73E8] font-medium hover:underline"
                     >
-                      Config
+                      Settings
                     </Link>
                   </div>
 
-                  <div className="max-h-80 overflow-y-auto divide-y divide-zinc-100 p-1">
+                  <div className="max-h-80 overflow-y-auto divide-y divide-[#F1F3F4] p-1">
                     {recentNotifications.length === 0 ? (
-                      <div className="p-6 text-center text-xs text-zinc-400">
+                      <div className="p-6 text-center text-xs text-[#5F6368]">
                         No pending alerts. You're all caught up!
                       </div>
                     ) : (
@@ -393,45 +385,35 @@ export default function AdminLayout() {
                           key={idx}
                           to={notif.link}
                           onClick={() => setShowNotificationsMenu(false)}
-                          className="p-3 hover:bg-zinc-50 transition-colors flex items-start gap-3 rounded-xl block"
+                          className="p-3 hover:bg-[#F8F9FA] transition-colors flex items-start gap-3 rounded-xl block"
                         >
                           <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                            notif.type === 'ORDER' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'
+                            notif.type === 'ORDER' ? 'bg-[#E8F0FE] text-[#1A73E8]' : 'bg-[#FEF7E0] text-[#B06000]'
                           }`}>
                             {notif.type === 'ORDER' ? <Package className="w-4 h-4" /> : <Users className="w-4 h-4" />}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-semibold text-zinc-900 truncate">{notif.title}</p>
-                            <p className="text-[11px] text-zinc-500 truncate">{notif.subtitle}</p>
-                            <span className="text-[9px] text-zinc-400 font-mono mt-1 inline-block">{notif.time}</span>
+                            <p className="text-xs font-medium text-[#202124] truncate">{notif.title}</p>
+                            <p className="text-[11px] text-[#5F6368] truncate">{notif.subtitle}</p>
+                            <span className="text-[10px] text-[#5F6368] mt-1 inline-block">{notif.time}</span>
                           </div>
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-2"></span>
                         </Link>
                       ))
                     )}
                   </div>
 
-                  <div className="p-3 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between text-xs">
+                  <div className="p-3 bg-[#F8F9FA] border-t border-[#E0E0E0] flex items-center justify-between text-xs">
                     <Link
                       to="/admin/leads"
                       onClick={() => setShowNotificationsMenu(false)}
-                      className="font-medium text-zinc-700 hover:underline"
+                      className="font-medium text-[#1A73E8] hover:underline"
                     >
                       Leads ({counts.leads})
                     </Link>
-                    <a
-                      href={`https://wa.me/${alertPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`🔔 Prabhukul Admin WhatsApp Alert Connected!\nActive Number: +${alertPhone}\nYou will receive live customer inquiries and orders here.`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg text-[11px] transition-colors border border-emerald-200/50"
-                      title="Open WhatsApp with current alert status"
-                    >
-                      <MessageSquare className="w-3 h-3" /> Test WhatsApp
-                    </a>
                     <Link
                       to="/admin/orders"
                       onClick={() => setShowNotificationsMenu(false)}
-                      className="font-medium text-zinc-700 hover:underline"
+                      className="font-medium text-[#1A73E8] hover:underline"
                     >
                       Orders ({counts.orders})
                     </Link>
@@ -440,29 +422,27 @@ export default function AdminLayout() {
               )}
             </div>
 
-            <div className="w-px h-5 bg-zinc-200 mx-1 hidden sm:block"></div>
-
-            {/* Visit Website button (desktop) */}
+            {/* Visit Store Button */}
             <a
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium border border-zinc-200 text-zinc-700 px-3 py-1.5 rounded-xl hover:bg-zinc-100 transition-all bg-white shadow-2xs"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium border border-[#DADCE0] text-[#3C4043] px-3.5 py-1.5 rounded-full hover:bg-[#F8F9FA] transition-all bg-white"
             >
-              <span>Visit Site</span>
-              <ExternalLink className="w-3 h-3 text-zinc-400" />
+              <span>Visit Store</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#5F6368]" />
             </a>
 
-            {/* Admin avatar */}
-            <div className="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center text-white font-semibold text-xs shadow-xs">
+            {/* Account Icon */}
+            <div className="w-8 h-8 rounded-full bg-[#1A73E8] flex items-center justify-center text-white font-medium text-xs">
               A
             </div>
           </div>
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-5 lg:p-8">
-          <div className="max-w-[1400px] mx-auto">
+        <main className="flex-1 p-6 md:p-8">
+          <div className="max-w-6xl mx-auto">
             <Outlet key={syncTick} />
           </div>
         </main>
