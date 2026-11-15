@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
-  BarChart, Bar, PieChart, Pie, Cell
+  BarChart, Bar, PieChart, Pie, Cell, CartesianGrid
 } from 'recharts';
 import {
   getProducts, getCategories, getBlogs, getMedia,
