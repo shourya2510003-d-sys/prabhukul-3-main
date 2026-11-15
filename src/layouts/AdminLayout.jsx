@@ -4,7 +4,8 @@ import {
   LayoutDashboard, Home, ShoppingBag, FolderHeart, FileImage,
   BookOpen, MessageSquare, HelpCircle, Image, Phone, Award,
   Settings, LogOut, Menu, X, Search, Bell, ExternalLink,
-  ChevronRight, Package, Users, Coins, UserCheck, Flame, CheckCircle, Clock
+  ChevronRight, Package, Users, Coins, UserCheck, Flame, CheckCircle, Clock,
+  Globe
 } from 'lucide-react';
 import { checkAuth, logout, getAdminSettings, updateAdminActivity } from '../services/db';
 import { db } from '../services/firebase';
@@ -18,6 +19,7 @@ const menuItems = [
   { name: 'Orders',              path: '/admin/orders',       icon: Package,         badgeKey: 'orders' },
   { name: 'Homepage',            path: '/admin/homepage',      icon: Home,            badgeKey: null },
   { name: 'Products',            path: '/admin/products',      icon: ShoppingBag,     badgeKey: null },
+  { name: 'Search Console & SEO', path: '/admin/search-console', icon: Globe,           badgeKey: null },
   { name: 'Categories',          path: '/admin/categories',    icon: FolderHeart,     badgeKey: null },
   { name: 'Banners',             path: '/admin/banners',       icon: FileImage,       badgeKey: null },
   { name: 'Blogs',               path: '/admin/blogs',         icon: BookOpen,        badgeKey: null },
