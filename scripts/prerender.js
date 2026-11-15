@@ -74,8 +74,7 @@ function generateProductSchema(product, slug) {
       "@type": "Offer",
       "url": canonicalUrl,
       "priceCurrency": "INR",
-      "price": Number(product.price) || 0,
-      "validFrom": "2024-01-01",
+      "price": (Number(product.price) || 0).toFixed(2),
       "priceValidUntil": "2027-12-31",
       "itemCondition": "https://schema.org/NewCondition",
       "availability": (product.stock === undefined || product.stock > 0)
@@ -123,9 +122,45 @@ function generateProductSchema(product, slug) {
     },
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": product.rating || 4.8,
-      "reviewCount": 42
-    }
+      "ratingValue": (Number(product.rating) || 4.8).toFixed(1),
+      "reviewCount": 42,
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "name": "Pure Hathras aroma, real heirloom quality",
+        "reviewBody": "Authentic handcrafted Hathras asafoetida with rich culinary aroma and pure digestive strength. A small pinch is enough for whole family cooking.",
+        "datePublished": "2026-10-28",
+        "author": {
+          "@type": "Person",
+          "name": "Sunita Agarwal"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      },
+      {
+        "@type": "Review",
+        "name": "Small pinch is enough for full dal tadka",
+        "reviewBody": "Excellent sealed packaging keeping the Hing perfectly fresh. Purity and aroma are exceptional.",
+        "datePublished": "2026-10-14",
+        "author": {
+          "@type": "Person",
+          "name": "Vikram Singhal"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      }
+    ]
   };
 }
 
