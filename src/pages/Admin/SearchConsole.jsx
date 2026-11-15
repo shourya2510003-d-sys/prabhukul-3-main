@@ -128,47 +128,38 @@ export default function SearchConsole() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#202124] -m-5 md:-m-8 flex flex-col font-sans">
+    <div className="space-y-6 font-sans text-[#202124]">
       
-      {/* ── Google Search Console Top Header Bar ── */}
-      <header className="h-16 bg-white border-b border-[#E0E0E0] px-4 md:px-6 flex items-center justify-between sticky top-0 z-20">
-        <div className="flex items-center gap-4 flex-1 max-w-4xl">
-          {/* GSC Logo */}
-          <div className="flex items-center gap-2 shrink-0">
+      {/* ── Search Console & URL Inspection Sub-Header ── */}
+      <div className="bg-white border border-[#E0E0E0] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#EDF2FC] flex items-center justify-center shrink-0">
             <svg viewBox="0 0 48 48" className="w-6 h-6">
               <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
             </svg>
-            <span className="font-medium text-[#5F6368] text-lg tracking-tight hidden sm:inline">
-              Google <span className="text-[#202124] font-normal">Search Console</span>
-            </span>
           </div>
-
-          {/* Search / URL Inspection Pill in Header */}
-          <div className="flex-1 max-w-xl mx-2 md:mx-6">
-            <div className="flex items-center gap-2.5 bg-[#EDF2FC] hover:bg-[#E4ECFA] focus-within:bg-white focus-within:shadow-md border border-transparent focus-within:border-[#1A73E8] rounded-full px-4 py-2 transition-all">
-              <Search className="w-4 h-4 text-[#5F6368] shrink-0" />
-              <input
-                type="text"
-                placeholder="Inspect any URL in 'https://www.prabhukul.com/'"
-                value={searchUrlInput}
-                onChange={(e) => setSearchUrlInput(e.target.value)}
-                className="w-full bg-transparent border-none outline-none text-xs text-[#202124] placeholder-[#5F6368]"
-              />
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="font-medium text-base text-[#202124]">Google Search Console Property</h2>
+              <span className="text-[10px] font-semibold bg-[#E8F0FE] text-[#1A73E8] px-2 py-0.5 rounded-full">
+                prabhukul.com
+              </span>
             </div>
+            <p className="text-xs text-[#5F6368] mt-0.5">Live search performance, clicks, impressions & indexing status</p>
           </div>
         </div>
 
-        {/* Right Header Status / Account */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right Actions */}
+        <div className="flex items-center gap-3 self-end md:self-auto">
           {isConnected ? (
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Live Sync
+                Live Sync Active
               </span>
               <button
                 onClick={handleDisconnect}
-                className="text-xs text-[#5F6368] hover:text-[#202124] underline ml-1"
+                className="text-xs text-[#5F6368] hover:text-[#D93025] underline ml-1 cursor-pointer"
               >
                 Disconnect
               </button>
@@ -177,7 +168,7 @@ export default function SearchConsole() {
             <button
               onClick={handleConnect}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1A73E8] bg-[#E8F0FE] hover:bg-[#D2E3FC] rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#1A73E8] bg-[#E8F0FE] hover:bg-[#D2E3FC] rounded-full transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               <span>{isLoading ? 'Connecting...' : 'Connect GSC'}</span>
@@ -188,120 +179,63 @@ export default function SearchConsole() {
             href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fwww.prabhukul.com%2F" 
             target="_blank" 
             rel="noreferrer"
-            className="p-2 text-[#5F6368] hover:text-[#202124] hover:bg-[#F1F3F4] rounded-full transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3C4043] hover:text-[#202124] px-3 py-1.5 rounded-full border border-[#DADCE0] hover:bg-[#F8F9FA] transition-colors"
             title="Open real Google Search Console"
           >
-            <ExternalLink className="w-4 h-4" />
+            <span>Open GSC</span>
+            <ExternalLink className="w-3.5 h-3.5 text-[#5F6368]" />
           </a>
         </div>
-      </header>
+      </div>
 
-      {/* ── Sub-Navigation / Left sidebar & Content Layout ── */}
-      <div className="flex flex-1 overflow-hidden">
-        
-        {/* Clean GSC Internal Sidebar */}
-        <aside className="w-64 bg-white border-r border-[#E0E0E0] hidden md:flex flex-col shrink-0 p-3 overflow-y-auto">
-          {/* Active Property Pill */}
-          <div className="flex items-center justify-between p-2.5 mb-2 bg-[#F8F9FA] hover:bg-[#F1F3F4] rounded-xl border border-[#DADCE0] text-xs font-medium cursor-pointer transition-colors">
-            <div className="flex items-center gap-2 truncate">
-              <span className="w-5 h-5 rounded bg-[#9334E8] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
-                ⚡
-              </span>
-              <span className="truncate text-[#202124]">https://www.prabhuk...</span>
-            </div>
-            <ChevronDown className="w-4 h-4 text-[#5F6368] shrink-0" />
-          </div>
+      {/* ── Sub Navigation Tabs (Overview, Insights, Product Snippets) ── */}
+      <div className="flex items-center justify-between border-b border-[#E0E0E0] gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+          <button
+            onClick={() => setActiveSection('insights')}
+            className={`px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-2 cursor-pointer ${
+              activeSection === 'insights'
+                ? 'border-[#1A73E8] text-[#1A73E8] font-semibold'
+                : 'border-transparent text-[#5F6368] hover:text-[#202124]'
+            }`}
+          >
+            <span>💡</span>
+            <span>Insights & Queries</span>
+          </button>
+          <button
+            onClick={() => setActiveSection('overview')}
+            className={`px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-2 cursor-pointer ${
+              activeSection === 'overview'
+                ? 'border-[#1A73E8] text-[#1A73E8] font-semibold'
+                : 'border-transparent text-[#5F6368] hover:text-[#202124]'
+            }`}
+          >
+            <TrendingUp className="w-3.5 h-3.5" />
+            <span>Search Performance Graph</span>
+          </button>
+          <button
+            onClick={() => setActiveSection('snippets')}
+            className={`px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-2 cursor-pointer ${
+              activeSection === 'snippets'
+                ? 'border-[#1A73E8] text-[#1A73E8] font-semibold'
+                : 'border-transparent text-[#5F6368] hover:text-[#202124]'
+            }`}
+          >
+            <span>🏷️</span>
+            <span>Product Snippets Validation</span>
+            <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
+          </button>
+        </div>
 
-          <div className="space-y-0.5 text-xs">
-            <button 
-              onClick={() => setActiveSection('overview')}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-full font-medium transition-colors ${
-                activeSection === 'overview' 
-                  ? 'bg-[#E8F0FE] text-[#1A73E8] font-semibold' 
-                  : 'text-[#3C4043] hover:bg-[#F1F3F4]'
-              }`}
-            >
-              <span className="text-base">🏠</span>
-              <span>Overview</span>
-            </button>
+        {/* Date Range Selector Pill */}
+        <div className="hidden sm:inline-flex items-center gap-2 bg-white border border-[#DADCE0] hover:bg-[#F8F9FA] px-3 py-1 rounded-md text-xs font-medium text-[#3C4043] shadow-2xs cursor-pointer mb-2">
+          <span>{dateRange}</span>
+          <ChevronDown className="w-3.5 h-3.5 text-[#5F6368]" />
+        </div>
+      </div>
 
-            <button 
-              onClick={() => setActiveSection('insights')}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-full font-medium transition-colors ${
-                activeSection === 'insights' 
-                  ? 'bg-[#E8F0FE] text-[#1A73E8] font-semibold' 
-                  : 'text-[#3C4043] hover:bg-[#F1F3F4]'
-              }`}
-            >
-              <span className="text-base">💡</span>
-              <span>Insights</span>
-            </button>
-
-            <button 
-              onClick={() => setActiveSection('performance')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-r-full font-medium transition-colors ${
-                activeSection === 'performance' 
-                  ? 'bg-[#E8F0FE] text-[#1A73E8] font-semibold' 
-                  : 'text-[#3C4043] hover:bg-[#F1F3F4]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <TrendingUp className="w-4 h-4 text-[#5F6368]" />
-                <span>Performance</span>
-              </div>
-              <ChevronDown className="w-3.5 h-3.5 text-[#5F6368]" />
-            </button>
-
-            <button 
-              onClick={() => setActiveSection('inspection')}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-r-full font-medium transition-colors ${
-                activeSection === 'inspection' 
-                  ? 'bg-[#E8F0FE] text-[#1A73E8] font-semibold' 
-                  : 'text-[#3C4043] hover:bg-[#F1F3F4]'
-              }`}
-            >
-              <Search className="w-4 h-4 text-[#5F6368]" />
-              <span>URL inspection</span>
-            </button>
-          </div>
-
-          <div className="pt-4 mt-2 border-t border-[#E0E0E0] text-[11px] font-semibold text-[#5F6368] px-3">
-            Indexing
-          </div>
-          <div className="space-y-0.5 text-xs mt-1">
-            <button className="w-full flex items-center gap-3 px-3.5 py-2 rounded-r-full text-[#3C4043] hover:bg-[#F1F3F4]">
-              <FileText className="w-4 h-4 text-[#5F6368]" />
-              <span>Pages</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3.5 py-2 rounded-r-full text-[#3C4043] hover:bg-[#F1F3F4]">
-              <Layers className="w-4 h-4 text-[#5F6368]" />
-              <span>Sitemaps</span>
-            </button>
-          </div>
-
-          <div className="pt-4 mt-2 border-t border-[#E0E0E0] text-[11px] font-semibold text-[#5F6368] px-3">
-            Shopping
-          </div>
-          <div className="space-y-0.5 text-xs mt-1">
-            <button 
-              onClick={() => setActiveSection('snippets')}
-              className={`w-full flex items-center justify-between px-3.5 py-2 rounded-r-full font-medium transition-colors ${
-                activeSection === 'snippets' 
-                  ? 'bg-[#E8F0FE] text-[#1A73E8] font-semibold' 
-                  : 'text-[#3C4043] hover:bg-[#F1F3F4]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-sm">🏷️</span>
-                <span>Product snippets</span>
-              </div>
-              <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-            </button>
-          </div>
-        </aside>
-
-        {/* ── Main Dashboard Stage ── */}
-        <main className="flex-1 p-6 md:p-8 max-w-5xl mx-auto overflow-y-auto space-y-6">
+      {/* ── Main Dashboard Stage ── */}
+      <div className="space-y-6">
           
           {/* Top Title and Date Picker */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -613,7 +547,6 @@ export default function SearchConsole() {
             </div>
           )}
 
-        </main>
       </div>
 
     </div>
