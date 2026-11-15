@@ -2,11 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sparkles, Gift, Clock, ArrowRight, CheckCircle2, 
   ShoppingBag, LogOut, Coins, RotateCw, ShieldCheck, ChevronRight,
-  TrendingUp, Award, Zap, X, Camera, Loader2
+  TrendingUp, Award, Zap, X, Camera, Loader2, Bell, BellRing
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getCurrentCustomer, customerLogout, claimSpinReward, trackCustomerHeartbeat, updateCustomerProfile } from '../../../services/customerAuth';
 import { compressAndOptimizeImage } from '../../../utils/mediaOptimizer';
+import { 
+  requestNotificationPermission, 
+  hasNotificationPermission, 
+  scheduleSpinAvailableReminder,
+  checkAndSendSpinReminder 
+} from '../../../services/notificationService';
 import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../../components/common/SEO';
 
@@ -86,7 +92,44 @@ export default function CustomerProfile() {
   const [spinDegree, setSpinDegree] = useState(0);
   const [wonPrize, setWonPrize] = useState(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [timeLeft, setTimeLeft] = useState('');
+  const [isLocked24Hr, setIsLocked24Hr] = useState(false);
+  const [notifGranted, setNotifGranted] = useState(false);
   const fileInputRef = useRef(null);
+
+  // Compute 24-hour lock status and countdown
+  useEffect(() => {
+    checkAndSendSpinReminder();
+    setNotifGranted(hasNotificationPermission());
+
+    const updateTimer = () => {
+      const cust = getCurrentCustomer();
+      if (!cust) return;
+
+      if (cust.nextSpinAvailableAt) {
+        const diff = new Date(cust.nextSpinAvailableAt).getTime() - Date.now();
+        if (diff > 0) {
+          setIsLocked24Hr(true);
+          const hrs = Math.floor(diff / (1000 * 60 * 60));
+          const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const secs = Math.floor((diff % (1000 * 60)) / 1000);
+          setTimeLeft(`${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`);
+          return;
+        }
+      } else if (cust.hasSpunToday) {
+        // Fallback for legacy hasSpunToday without nextSpinAvailableAt
+        setIsLocked24Hr(true);
+        setTimeLeft('Tomorrow');
+        return;
+      }
+      setIsLocked24Hr(false);
+      setTimeLeft('');
+    };
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 1000);
+    return () => clearInterval(interval);
+  }, [customer?.lastSpunAt]);
 
   useEffect(() => {
     const cust = getCurrentCustomer();
@@ -195,7 +238,7 @@ export default function CustomerProfile() {
   };
 
   const handleSpin = async () => {
-    if (spinning || customer?.hasSpunToday) return;
+    if (spinning || isLocked24Hr) return;
 
     setSpinning(true);
     setWonPrize(null);
@@ -219,8 +262,28 @@ export default function CustomerProfile() {
       setShowBlastModal(true);
       triggerCelebrationBlast();
       await claimSpinReward(chosenSlice.coins, chosenSlice.text);
-      setCustomer(getCurrentCustomer());
+      const updated = getCurrentCustomer();
+      setCustomer(updated);
+      
+      // Auto-schedule phone notification for 24 hours later
+      if (updated?.nextSpinAvailableAt) {
+        scheduleSpinAvailableReminder(updated.nextSpinAvailableAt);
+      }
     }, 4500);
+  };
+
+  const handleEnableNotification = async () => {
+    const res = await requestNotificationPermission();
+    if (res === 'granted') {
+      setNotifGranted(true);
+      const cust = getCurrentCustomer();
+      if (cust?.nextSpinAvailableAt) {
+        scheduleSpinAvailableReminder(cust.nextSpinAvailableAt);
+      }
+      alert('✅ Phone Notifications Enabled! Aapko spin active hote hi mobile screen par reminder mil jayega.');
+    } else {
+      alert('Notification permission not granted. Please allow notifications in your browser settings.');
+    }
   };
 
   if (!customer) return null;
@@ -428,20 +491,51 @@ export default function CustomerProfile() {
                   </div>
                 )}
 
-                {customer?.hasSpunToday && !wonPrize && (
-                  <div className="p-3 bg-[#FFF8EB] border border-[#F5D99F] text-[#8D1B1C] rounded-xl text-xs font-semibold">
-                    ✓ You have already spun the wheel for today! Come back tomorrow for another chance.
+                {/* 24 Hours Countdown & Active Status */}
+                {isLocked24Hr && !wonPrize && (
+                  <div className="p-3.5 bg-[#FFF8EB] border border-[#F5D99F] rounded-xl text-xs space-y-2">
+                    <div className="flex items-center justify-between font-semibold text-[#8D1B1C]">
+                      <span className="flex items-center gap-1.5">
+                        <Clock className="w-4 h-4 text-[#C8922A]" /> Next Spin in:
+                      </span>
+                      <span className="font-mono font-bold text-sm bg-white px-2.5 py-0.5 rounded border border-[#F5D99F] text-[#8D1B1C]">
+                        {timeLeft || '24h 00m'}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#565959] leading-snug">
+                      Daily spin is locked for 24 hours from your last turn to keep the contest fair for all patrons.
+                    </p>
+
+                    {/* Phone Notification Opt-in Reminder */}
+                    <div className="pt-2 border-t border-[#F5D99F]/50 flex items-center justify-between">
+                      <span className="text-[10.5px] text-[#0F1111] font-medium flex items-center gap-1">
+                        <Bell className="w-3.5 h-3.5 text-[#C8922A]" /> Remind on phone:
+                      </span>
+                      {notifGranted ? (
+                        <span className="text-[10px] text-[#007600] font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3" /> Reminder Set
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={handleEnableNotification}
+                          className="text-[10px] font-bold text-[#007185] hover:text-[#C7511F] hover:underline flex items-center gap-1 cursor-pointer"
+                        >
+                          <BellRing className="w-3 h-3 text-amber-600 animate-bounce" /> Notify Me
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
 
                 <div>
                   <button
                     onClick={handleSpin}
-                    disabled={spinning || customer?.hasSpunToday}
+                    disabled={spinning || isLocked24Hr}
                     className="w-full sm:w-auto px-8 py-3 bg-[#FFD814] hover:bg-[#F7CA00] active:bg-[#F0B800] border border-[#FCD200] text-[#0F1111] rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xs transition-all disabled:opacity-50 disabled:bg-[#E3E6E6] disabled:border-[#D5D9D9] disabled:cursor-not-allowed flex items-center justify-center gap-2 mx-auto md:mx-0 cursor-pointer"
                   >
                     <RotateCw className={`w-4 h-4 ${spinning ? 'animate-spin' : ''}`} />
-                    {spinning ? 'Spinning Wheel...' : (customer?.hasSpunToday ? 'Come Back Tomorrow' : 'Spin the Wheel Now')}
+                    {spinning ? 'Spinning Wheel...' : (isLocked24Hr ? `Locked (${timeLeft})` : 'Spin the Wheel Now')}
                   </button>
                 </div>
               </div>

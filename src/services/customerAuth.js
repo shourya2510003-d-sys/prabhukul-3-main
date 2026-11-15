@@ -212,11 +212,14 @@ export async function recordCustomerPurchase(orderData) {
 
 /**
  * Spin & Win Reward Processing:
+ * Stores exact timestamp of spin so exactly 24 hours lock is maintained
  */
 export async function claimSpinReward(rewardCoins, rewardTitle) {
   const cust = getCurrentCustomer();
   if (!cust?.customerId) return false;
 
+  const now = new Date();
+  const nextSpinTime = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
   const newBalance = (cust.goldCoins || 0) + rewardCoins;
   const newHistory = [
     {
@@ -224,13 +227,15 @@ export async function claimSpinReward(rewardCoins, rewardTitle) {
       amount: rewardCoins,
       type: 'CREDIT',
       title: `Spin & Win: ${rewardTitle}`,
-      date: new Date().toISOString()
+      date: now.toISOString()
     },
     ...(cust.coinHistory || [])
   ];
 
   cust.goldCoins = newBalance;
   cust.coinHistory = newHistory;
+  cust.lastSpunAt = now.toISOString();
+  cust.nextSpinAvailableAt = nextSpinTime;
   cust.hasSpunToday = true;
   setCustomerSession(cust);
 
@@ -238,6 +243,8 @@ export async function claimSpinReward(rewardCoins, rewardTitle) {
     await updateDoc(doc(db, 'customers', cust.customerId), {
       goldCoins: newBalance,
       coinHistory: newHistory,
+      lastSpunAt: now.toISOString(),
+      nextSpinAvailableAt: nextSpinTime,
       hasSpunToday: true
     });
   } catch (e) {}
