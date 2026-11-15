@@ -10,7 +10,7 @@ import {
   HelpCircle, ChevronRight, Check, AlertCircle, ShoppingBag,
   Info, Clock, Award, Languages
 } from 'lucide-react';
-import { formTranslations } from '../../data/connectTranslations';
+import { formTranslations, translateText } from '../../data/connectTranslations';
 
 // Approved Prabhukul Hing Products & Specifications
 const APPROVED_PRODUCTS = [
@@ -141,7 +141,8 @@ export default function ConnectPage() {
   const [formData, setFormData] = useState({});
   const [validationErrors, setValidationErrors] = useState({});
 
-  const t = formTranslations[formLang] || formTranslations.en;
+  const t = formTranslations[formLang] || formTranslations.hi || {};
+  const tr = (str) => translateText(str, formLang);
 
   // Language options
   const languageOptions = [
@@ -412,9 +413,7 @@ export default function ConnectPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              State / Region
-            </label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("State / Region")}</label>
             <input
               type="text"
               name="state"
@@ -462,9 +461,7 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Society / Locality
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Society / Locality")}</label>
                 <input
                   type="text"
                   name="societyArea"
@@ -475,49 +472,43 @@ export default function ConnectPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Primary Language for Communication
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Primary Language for Communication")}</label>
                 <select
                   name="language"
                   value={formData.language || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
                 >
-                  <option value="">Select language...</option>
-                  <option value="Hindi">Hindi (हिंदी)</option>
-                  <option value="English">English</option>
-                  <option value="Hinglish / Both">Hindi + English</option>
-                  <option value="Gujarati">Gujarati</option>
-                  <option value="Marathi">Marathi</option>
-                  <option value="Bengali">Bengali</option>
-                  <option value="Other">Other Regional Language</option>
+                  <option value="">{tr("Select language...")}</option>
+                  <option value="Hindi">{tr("Hindi (हिंदी)")}</option>
+                  <option value="English">{tr("English")}</option>
+                  <option value="Hinglish / Both">{tr("Hindi + English")}</option>
+                  <option value="Gujarati">{tr("Gujarati")}</option>
+                  <option value="Marathi">{tr("Marathi")}</option>
+                  <option value="Bengali">{tr("Bengali")}</option>
+                  <option value="Other">{tr("Other Regional Language")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Prior Selling Experience? <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Prior Selling Experience?")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="priorSelling"
                   value={formData.priorSelling || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
                 >
-                  <option value="">Select...</option>
-                  <option value="Yes">Yes, have experience in reselling / direct sales</option>
-                  <option value="No">No prior experience, excited to learn</option>
+                  <option value="">{tr("Select...")}</option>
+                  <option value="Yes">{tr("Yes, have experience in reselling / direct sales")}</option>
+                  <option value="No">{tr("No prior experience, excited to learn")}</option>
                 </select>
               </div>
 
               {formData.priorSelling === 'Yes' && (
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                    What products/brands sold previously?
-                  </label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("What products/brands sold previously?")}</label>
                   <input
                     type="text"
                     name="priorBrands"
@@ -531,9 +522,7 @@ export default function ConnectPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                Where will you sell? (Select all that apply)
-              </label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Where will you sell? (Select all that apply)")}</label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                 {['Apartment Society', 'Friends & Family', 'WhatsApp Groups', 'Social Media', 'Exhibitions / Stalls', 'Other'].map(opt => (
                   <button
@@ -554,84 +543,74 @@ export default function ConnectPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Reachable Network <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Reachable Network")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="reachableNetwork"
                   value={formData.reachableNetwork || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select size...</option>
-                  <option value="Below 20">Below 20 contacts</option>
-                  <option value="20–50">20–50 contacts</option>
-                  <option value="51–100">51–100 contacts</option>
-                  <option value="100+">100+ contacts</option>
-                  <option value="Not sure">Not sure</option>
+                  <option value="">{tr("Select size...")}</option>
+                  <option value="Below 20">{tr("Below 20 contacts")}</option>
+                  <option value="20–50">{tr("20–50 contacts")}</option>
+                  <option value="51–100">{tr("51–100 contacts")}</option>
+                  <option value="100+">{tr("100+ contacts")}</option>
+                  <option value="Not sure">{tr("Not sure")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Time Available Weekly <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Time Available Weekly")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="timeWeekly"
                   value={formData.timeWeekly || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select hours...</option>
-                  <option value="Below 3 hours">Below 3 hrs / week</option>
-                  <option value="3–5 hours">3–5 hrs / week</option>
-                  <option value="6–10 hours">6–10 hrs / week</option>
-                  <option value="10+ hours">10+ hrs / week</option>
+                  <option value="">{tr("Select hours...")}</option>
+                  <option value="Below 3 hours">{tr("Below 3 hrs / week")}</option>
+                  <option value="3–5 hours">{tr("3–5 hrs / week")}</option>
+                  <option value="6–10 hours">{tr("6–10 hrs / week")}</option>
+                  <option value="10+ hours">{tr("10+ hrs / week")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Preferred Model <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Preferred Model")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="preferredModel"
                   value={formData.preferredModel || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select model...</option>
-                  <option value="Refer customers">Refer customers (Earn margin on orders)</option>
-                  <option value="Buy approved stock and resell">Buy approved stock & resell directly</option>
-                  <option value="Need guidance">Need guidance from Prabhukul team</option>
+                  <option value="">{tr("Select model...")}</option>
+                  <option value="Refer customers">{tr("Refer customers (Earn margin on orders)")}</option>
+                  <option value="Buy approved stock and resell">{tr("Buy approved stock & resell directly")}</option>
+                  <option value="Need guidance">{tr("Need guidance from Prabhukul team")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Expected Monthly Sales Target (Optional)
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Expected Monthly Sales Target (Optional)")}</label>
                 <select
                   name="salesTarget"
                   value={formData.salesTarget || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select expected target...</option>
-                  <option value="Below ₹5k">Below ₹5,000</option>
-                  <option value="₹5–15k">₹5,000 – ₹15,000</option>
-                  <option value="₹15–30k">₹15,000 – ₹30,000</option>
-                  <option value="Above ₹30k">Above ₹30,000</option>
-                  <option value="Undecided">Undecided / Flexible</option>
+                  <option value="">{tr("Select expected target...")}</option>
+                  <option value="Below ₹5k">{tr("Below ₹5,000")}</option>
+                  <option value="₹5–15k">{tr("₹5,000 – ₹15,000")}</option>
+                  <option value="₹15–30k">{tr("₹15,000 – ₹30,000")}</option>
+                  <option value="Above ₹30k">{tr("Above ₹30,000")}</option>
+                  <option value="Undecided">{tr("Undecided / Flexible")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Motivation / What made you choose Prabhukul?
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Motivation / What made you choose Prabhukul?")}</label>
                 <input
                   type="text"
                   name="motivation"
@@ -650,65 +629,57 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Shop Type <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Shop Type")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="shopType"
                   value={formData.shopType || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select type...</option>
-                  <option value="Kirana / Grocery">Kirana / Grocery Store</option>
-                  <option value="Supermarket / Mart">Supermarket / Mart</option>
-                  <option value="Spices Specialist">Dry Fruits & Food Specialties Store</option>
-                  <option value="Organic / Wellness Store">Organic & Natural Store</option>
-                  <option value="General Store">General Merchant Store</option>
-                  <option value="Other">Other Retail Counter</option>
+                  <option value="">{tr("Select type...")}</option>
+                  <option value="Kirana / Grocery">{tr("Kirana / Grocery Store")}</option>
+                  <option value="Supermarket / Mart">{tr("Supermarket / Mart")}</option>
+                  <option value="Spices Specialist">{tr("Dry Fruits & Food Specialties Store")}</option>
+                  <option value="Organic / Wellness Store">{tr("Organic & Natural Store")}</option>
+                  <option value="General Store">{tr("General Merchant Store")}</option>
+                  <option value="Other">{tr("Other Retail Counter")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Years Operating <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Years Operating")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="yearsOperating"
                   value={formData.yearsOperating || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select experience...</option>
-                  <option value="Under 1 year">Under 1 year (New shop)</option>
-                  <option value="1–3 years">1–3 years</option>
-                  <option value="3–10 years">3–10 years</option>
-                  <option value="10+ years">10+ years established</option>
+                  <option value="">{tr("Select experience...")}</option>
+                  <option value="Under 1 year">{tr("Under 1 year (New shop)")}</option>
+                  <option value="1–3 years">{tr("1–3 years")}</option>
+                  <option value="3–10 years">{tr("3–10 years")}</option>
+                  <option value="10+ years">{tr("10+ years established")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Currently Sell Hing? <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Currently Sell Hing?")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="sellsHingNow"
                   value={formData.sellsHingNow || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select...</option>
-                  <option value="Yes">Yes, actively sell Hing brands</option>
-                  <option value="No">No, want to introduce quality Hing</option>
+                  <option value="">{tr("Select...")}</option>
+                  <option value="Yes">{tr("Yes, actively sell Hing brands")}</option>
+                  <option value="No">{tr("No, want to introduce quality Hing")}</option>
                 </select>
               </div>
             </div>
 
             {formData.sellsHingNow === 'Yes' && (
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Which Hing brands do you currently keep on your shelf?
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Which Hing brands do you currently keep on your shelf?")}</label>
                 <input
                   type="text"
                   name="currentlySellsBrands"
@@ -722,60 +693,52 @@ export default function ConnectPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  GST Status
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("GST Status")}</label>
                 <select
                   name="gstStatus"
                   value={formData.gstStatus || 'Not Registered'}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Not Registered">Not Registered / Composition</option>
-                  <option value="Registered">Registered (GSTIN available)</option>
-                  <option value="Applied">Applied for GST</option>
+                  <option value="Not Registered">{tr("Not Registered / Composition")}</option>
+                  <option value="Registered">{tr("Registered (GSTIN available)")}</option>
+                  <option value="Applied">{tr("Applied for GST")}</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Expected First Order Budget <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Expected First Order Budget")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="expectedFirstOrder"
                   value={formData.expectedFirstOrder || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select budget...</option>
-                  <option value="Trial Batch">Trial Counter Display Batch</option>
-                  <option value="₹5–10k">₹5,000 – ₹10,000</option>
-                  <option value="₹10–25k">₹10,000 – ₹25,000</option>
-                  <option value="Above ₹25k">Above ₹25,000 (Bulk stock)</option>
-                  <option value="Need Price List First">Need Price List First</option>
+                  <option value="">{tr("Select budget...")}</option>
+                  <option value="Trial Batch">{tr("Trial Counter Display Batch")}</option>
+                  <option value="₹5–10k">{tr("₹5,000 – ₹10,000")}</option>
+                  <option value="₹10–25k">{tr("₹10,000 – ₹25,000")}</option>
+                  <option value="Above ₹25k">{tr("Above ₹25,000 (Bulk stock)")}</option>
+                  <option value="Need Price List First">{tr("Need Price List First")}</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Repeat Frequency Expected
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Repeat Frequency Expected")}</label>
                 <select
                   name="repeatFrequency"
                   value={formData.repeatFrequency || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select frequency...</option>
-                  <option value="Weekly replenishment">Weekly replenishment</option>
-                  <option value="Monthly reorder">Monthly reorder</option>
-                  <option value="As required / On-demand">As required / On-demand</option>
+                  <option value="">{tr("Select frequency...")}</option>
+                  <option value="Weekly replenishment">{tr("Weekly replenishment")}</option>
+                  <option value="Monthly reorder">{tr("Monthly reorder")}</option>
+                  <option value="As required / On-demand">{tr("As required / On-demand")}</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                FMCG Brands or Primary Distributor Source (Optional)
-              </label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("FMCG Brands or Primary Distributor Source (Optional)")}</label>
               <input
                 type="text"
                 name="fmcgDistributorSource"
@@ -793,132 +756,118 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Food Business Type <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Food Business Type")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="businessType"
                   value={formData.businessType || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select type...</option>
-                  <option value="Hotel / Resort">Hotel / Resort Kitchen</option>
-                  <option value="Restaurant">Fine Dine / Family Restaurant</option>
-                  <option value="Outdoor Caterer">Wedding & Banquet Caterer</option>
-                  <option value="Cloud Kitchen / QSR">Cloud Kitchen / QSR Chain</option>
-                  <option value="Institutional Canteen">Mess / Corporate Canteen</option>
-                  <option value="Sweet / Namkeen Maker">Sweet / Farsan / Namkeen Maker</option>
-                  <option value="Other">Other Food Establishment</option>
+                  <option value="">{tr("Select type...")}</option>
+                  <option value="Hotel / Resort">{tr("Hotel / Resort Kitchen")}</option>
+                  <option value="Restaurant">{tr("Fine Dine / Family Restaurant")}</option>
+                  <option value="Outdoor Caterer">{tr("Wedding & Banquet Caterer")}</option>
+                  <option value="Cloud Kitchen / QSR">{tr("Cloud Kitchen / QSR Chain")}</option>
+                  <option value="Institutional Canteen">{tr("Mess / Corporate Canteen")}</option>
+                  <option value="Sweet / Namkeen Maker">{tr("Sweet / Farsan / Namkeen Maker")}</option>
+                  <option value="Other">{tr("Other Food Establishment")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Number of Outlets <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Number of Outlets")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="outletsCount"
                   value={formData.outletsCount || '1'}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="1">Single Outlet</option>
-                  <option value="2–5">2–5 Outlets</option>
-                  <option value="6–10">6–10 Outlets</option>
-                  <option value="10+">10+ Chain Outlets</option>
+                  <option value="1">{tr("Single Outlet")}</option>
+                  <option value="2–5">{tr("2–5 Outlets")}</option>
+                  <option value="6–10">{tr("6–10 Outlets")}</option>
+                  <option value="10+">{tr("10+ Chain Outlets")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Monthly Hing Consumption (Kg) <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Monthly Hing Consumption (Kg)")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="monthlyHingRequirement"
                   value={formData.monthlyHingRequirement || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select consumption...</option>
-                  <option value="Under 1 kg">Under 1 Kg / month</option>
-                  <option value="1–5 kg">1–5 Kg / month</option>
-                  <option value="6–20 kg">6–20 Kg / month</option>
-                  <option value="21–50 kg">21–50 Kg / month</option>
-                  <option value="Above 50 kg">Above 50 Kg / month (Large Canteen)</option>
-                  <option value="Not sure">Not sure yet</option>
+                  <option value="">{tr("Select consumption...")}</option>
+                  <option value="Under 1 kg">{tr("Under 1 Kg / month")}</option>
+                  <option value="1–5 kg">{tr("1–5 Kg / month")}</option>
+                  <option value="6–20 kg">{tr("6–20 Kg / month")}</option>
+                  <option value="21–50 kg">{tr("21–50 Kg / month")}</option>
+                  <option value="Above 50 kg">{tr("Above 50 Kg / month (Large Canteen)")}</option>
+                  <option value="Not sure">{tr("Not sure yet")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Current Hing Usage
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Current Hing Usage")}</label>
                 <select
                   name="currentHingUse"
                   value={formData.currentHingUse || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select usage pattern...</option>
-                  <option value="Regular daily commercial kitchen use">Regular daily use in tadka / curries</option>
-                  <option value="Occasional / event based">Occasional / event based</option>
-                  <option value="Not currently using hing">Not currently using hing</option>
+                  <option value="">{tr("Select usage pattern...")}</option>
+                  <option value="Regular daily commercial kitchen use">{tr("Regular daily use in tadka / curries")}</option>
+                  <option value="Occasional / event based">{tr("Occasional / event based")}</option>
+                  <option value="Not currently using hing">{tr("Not currently using hing")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Packaging Preference
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Packaging Preference")}</label>
                 <select
                   name="packagingPreference"
                   value={formData.packagingPreference || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select pack format...</option>
-                  <option value="Bulk packs (500g, 1kg, 5kg)">Bulk packs (500g, 1 Kg, 5 Kg bags)</option>
-                  <option value="Small packs (50g, 100g bottles)">Small retail jars (50g, 100g)</option>
-                  <option value="Both bulk and small packs">Both bulk & small packs</option>
+                  <option value="">{tr("Select pack format...")}</option>
+                  <option value="Bulk packs (500g, 1kg, 5kg)">{tr("Bulk packs (500g, 1 Kg, 5 Kg bags)")}</option>
+                  <option value="Small packs (50g, 100g bottles)">{tr("Small retail jars (50g, 100g)")}</option>
+                  <option value="Both bulk and small packs">{tr("Both bulk & small packs")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Purchase Frequency Expected
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Purchase Frequency Expected")}</label>
                 <select
                   name="purchaseFrequency"
                   value={formData.purchaseFrequency || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select frequency...</option>
-                  <option value="Weekly kitchen supply">Weekly kitchen replenishment</option>
-                  <option value="Monthly bulk indent">Monthly bulk indent</option>
-                  <option value="As required / seasonal">As required / Event-wise</option>
+                  <option value="">{tr("Select frequency...")}</option>
+                  <option value="Weekly kitchen supply">{tr("Weekly kitchen replenishment")}</option>
+                  <option value="Monthly bulk indent">{tr("Monthly bulk indent")}</option>
+                  <option value="As required / seasonal">{tr("As required / Event-wise")}</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                Biggest current supplier challenge?
-              </label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Biggest current supplier challenge?")}</label>
               <select
                 name="supplierChallenge"
                 value={formData.supplierChallenge || ''}
                 onChange={handleChange}
                 className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
               >
-                <option value="None / Looking for best quality">None / Looking for authentic Hathras Hing</option>
-                <option value="Inconsistent Aroma & Quality">Inconsistent Aroma & Potency across batches</option>
-                <option value="High Price / Middlemen Margin">High Price / Middlemen Trading Margins</option>
-                <option value="Delayed Delivery & Supply Shortage">Delayed Delivery & Stockout Shortages</option>
-                <option value="Adulteration issues">Fear of chemical adulteration / weak smell</option>
+                <option value="None / Looking for best quality">{tr("None / Looking for authentic Hathras Hing")}</option>
+                <option value="Inconsistent Aroma & Quality">{tr("Inconsistent Aroma & Potency across batches")}</option>
+                <option value="High Price / Middlemen Margin">{tr("High Price / Middlemen Trading Margins")}</option>
+                <option value="Delayed Delivery & Supply Shortage">{tr("Delayed Delivery & Stockout Shortages")}</option>
+                <option value="Adulteration issues">{tr("Fear of chemical adulteration / weak smell")}</option>
               </select>
             </div>
           </div>
@@ -929,64 +878,56 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Wholesale Business Model <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Wholesale Business Model")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="businessType"
                   value={formData.businessType || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Wholesaler / Mandi Trader">Grain / Spice Mandi Wholesaler</option>
-                  <option value="Semi-Wholesaler">Semi-Wholesaler / Regional Trader</option>
-                  <option value="Food Manufacturer">Snacks / Namkeen / Pickle Manufacturer</option>
-                  <option value="Institutional Supplier">Institutional Government / Military Canteen Supplier</option>
-                  <option value="Other">Other Bulk Buyer</option>
+                  <option value="Wholesaler / Mandi Trader">{tr("Grain / Spice Mandi Wholesaler")}</option>
+                  <option value="Semi-Wholesaler">{tr("Semi-Wholesaler / Regional Trader")}</option>
+                  <option value="Food Manufacturer">{tr("Snacks / Namkeen / Pickle Manufacturer")}</option>
+                  <option value="Institutional Supplier">{tr("Institutional Government / Military Canteen Supplier")}</option>
+                  <option value="Other">{tr("Other Bulk Buyer")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Procurement Pattern <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Procurement Pattern")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="orderPattern"
                   value={formData.orderPattern || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select pattern...</option>
-                  <option value="One-time bulk order">One-time bulk order</option>
-                  <option value="Monthly recurring contract">Monthly recurring contract</option>
-                  <option value="Quarterly seasonal buying">Quarterly seasonal buying</option>
+                  <option value="">{tr("Select pattern...")}</option>
+                  <option value="One-time bulk order">{tr("One-time bulk order")}</option>
+                  <option value="Monthly recurring contract">{tr("Monthly recurring contract")}</option>
+                  <option value="Quarterly seasonal buying">{tr("Quarterly seasonal buying")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Expected Order Value
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Expected Order Value")}</label>
                 <select
                   name="expectedOrderValue"
                   value={formData.expectedOrderValue || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="₹25k–50k">₹25,000 – ₹50,000</option>
-                  <option value="₹50k–1 Lakh">₹50,000 – ₹1 Lakh</option>
-                  <option value="₹1–5 Lakhs">₹1 Lakh – ₹5 Lakhs</option>
-                  <option value="Above ₹5 Lakhs">Above ₹5 Lakhs</option>
-                  <option value="Need Price Quotation">Need Price Quotation First</option>
+                  <option value="₹25k–50k">{tr("₹25,000 – ₹50,000")}</option>
+                  <option value="₹50k–1 Lakh">{tr("₹50,000 – ₹1 Lakh")}</option>
+                  <option value="₹1–5 Lakhs">{tr("₹1 Lakh – ₹5 Lakhs")}</option>
+                  <option value="Above ₹5 Lakhs">{tr("Above ₹5 Lakhs")}</option>
+                  <option value="Need Price Quotation">{tr("Need Price Quotation First")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Customer Network Served (Retailers / Cities / Institutions)
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Customer Network Served (Retailers / Cities / Institutions)")}</label>
                 <input
                   type="text"
                   name="marketsServed"
@@ -998,9 +939,7 @@ export default function ConnectPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  GSTIN / Tax ID (Optional)
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("GSTIN / Tax ID (Optional)")}</label>
                 <input
                   type="text"
                   name="gstin"
@@ -1019,100 +958,88 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Active Retailers Served in Network <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Active Retailers Served in Network")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="activeOutletsCount"
                   value={formData.activeOutletsCount || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select counter count...</option>
-                  <option value="Under 50 outlets">Under 50 retail outlets</option>
-                  <option value="50–100 outlets">50–100 active counters</option>
-                  <option value="100–300 outlets">100–300 active grocery shops</option>
-                  <option value="300+ outlets">300+ strong retail distribution network</option>
+                  <option value="">{tr("Select counter count...")}</option>
+                  <option value="Under 50 outlets">{tr("Under 50 retail outlets")}</option>
+                  <option value="50–100 outlets">{tr("50–100 active counters")}</option>
+                  <option value="100–300 outlets">{tr("100–300 active grocery shops")}</option>
+                  <option value="300+ outlets">{tr("300+ strong retail distribution network")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Initial Stock / Working Capital Capacity <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Initial Stock / Working Capital Capacity")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="initialStockCapacity"
                   value={formData.initialStockCapacity || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select investment readiness...</option>
-                  <option value="Below ₹1 Lakh">Below ₹1 Lakh</option>
-                  <option value="₹1–3 Lakhs">₹1 Lakh – ₹3 Lakhs</option>
-                  <option value="₹3–5 Lakhs">₹3 Lakhs – ₹5 Lakhs</option>
-                  <option value="Above ₹5 Lakhs">Above ₹5 Lakhs</option>
-                  <option value="Discuss commercial terms">Discuss commercial terms / credit</option>
+                  <option value="">{tr("Select investment readiness...")}</option>
+                  <option value="Below ₹1 Lakh">{tr("Below ₹1 Lakh")}</option>
+                  <option value="₹1–3 Lakhs">{tr("₹1 Lakh – ₹3 Lakhs")}</option>
+                  <option value="₹3–5 Lakhs">{tr("₹3 Lakhs – ₹5 Lakhs")}</option>
+                  <option value="Above ₹5 Lakhs">{tr("Above ₹5 Lakhs")}</option>
+                  <option value="Discuss commercial terms">{tr("Discuss commercial terms / credit")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Working Capital Readiness <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Working Capital Readiness")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="workingCapitalReady"
                   value={formData.workingCapitalReady || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select status...</option>
-                  <option value="Immediate Funds Ready">Immediate working capital ready</option>
-                  <option value="Within 15 days">Funds available within 15 days</option>
-                  <option value="Prefer to discuss credit/terms">Prefer to discuss terms first</option>
+                  <option value="">{tr("Select status...")}</option>
+                  <option value="Immediate Funds Ready">{tr("Immediate working capital ready")}</option>
+                  <option value="Within 15 days">{tr("Funds available within 15 days")}</option>
+                  <option value="Prefer to discuss credit/terms">{tr("Prefer to discuss terms first")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Sales Team Strength
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Sales Team Strength")}</label>
                 <select
                   name="salesTeamSize"
                   value={formData.salesTeamSize || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Self / 1–2 delivery personnel">Self / 1–2 delivery boys</option>
-                  <option value="3–5 sales representatives">3–5 sales representatives</option>
-                  <option value="5–10 sales personnel">5–10 sales personnel</option>
-                  <option value="10+ dedicated field team">10+ dedicated field team</option>
+                  <option value="Self / 1–2 delivery personnel">{tr("Self / 1–2 delivery boys")}</option>
+                  <option value="3–5 sales representatives">{tr("3–5 sales representatives")}</option>
+                  <option value="5–10 sales personnel">{tr("5–10 sales personnel")}</option>
+                  <option value="10+ dedicated field team">{tr("10+ dedicated field team")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Warehouse & Vehicles Logistics
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Warehouse & Vehicles Logistics")}</label>
                 <select
                   name="warehouseStatus"
                   value={formData.warehouseStatus || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Owned warehouse with delivery vehicles">Owned warehouse with delivery vehicles</option>
-                  <option value="Rented commercial warehouse">Rented commercial warehouse</option>
-                  <option value="Shop storage only">Shop storage only</option>
+                  <option value="Owned warehouse with delivery vehicles">{tr("Owned warehouse with delivery vehicles")}</option>
+                  <option value="Rented commercial warehouse">{tr("Rented commercial warehouse")}</option>
+                  <option value="Shop storage only">{tr("Shop storage only")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Existing Brands & Categories Handled
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Existing Brands & Categories Handled")}</label>
                 <input
                   type="text"
                   name="existingBrands"
@@ -1124,21 +1051,19 @@ export default function ConnectPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Brand / Launch Support Needed from Prabhukul
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Brand / Launch Support Needed from Prabhukul")}</label>
                 <select
                   name="supportNeeded"
                   value={formData.supportNeeded || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select support needed...</option>
-                  <option value="Sampling & Counter Display Units">Sampling & Retail Counter Display Units</option>
-                  <option value="Marketing collaterals & Banners">Marketing collaterals & Banners</option>
-                  <option value="Sales team training on Hing purity">Sales team training on Hing purity</option>
-                  <option value="Area exclusivity & aggressive margins">Area exclusivity & aggressive margins</option>
-                  <option value="All of the above">Comprehensive launch support</option>
+                  <option value="">{tr("Select support needed...")}</option>
+                  <option value="Sampling & Counter Display Units">{tr("Sampling & Retail Counter Display Units")}</option>
+                  <option value="Marketing collaterals & Banners">{tr("Marketing collaterals & Banners")}</option>
+                  <option value="Sales team training on Hing purity">{tr("Sales team training on Hing purity")}</option>
+                  <option value="Area exclusivity & aggressive margins">{tr("Area exclusivity & aggressive margins")}</option>
+                  <option value="All of the above">{tr("Comprehensive launch support")}</option>
                 </select>
               </div>
             </div>
@@ -1150,62 +1075,54 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Buyer Profile <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Buyer Profile")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="buyerType"
                   value={formData.buyerType || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Importer">Direct Importer</option>
-                  <option value="Overseas Distributor">Overseas FMCG Distributor</option>
-                  <option value="Supermarket Chain">Ethnic / Asian Supermarket Chain</option>
-                  <option value="Food Manufacturer">Overseas Food Manufacturer</option>
-                  <option value="Trading Agent">Trading Agent / Broker</option>
-                  <option value="Other">Other Overseas Entity</option>
+                  <option value="Importer">{tr("Direct Importer")}</option>
+                  <option value="Overseas Distributor">{tr("Overseas FMCG Distributor")}</option>
+                  <option value="Supermarket Chain">{tr("Ethnic / Asian Supermarket Chain")}</option>
+                  <option value="Food Manufacturer">{tr("Overseas Food Manufacturer")}</option>
+                  <option value="Trading Agent">{tr("Trading Agent / Broker")}</option>
+                  <option value="Other">{tr("Other Overseas Entity")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Currently Import Hing? <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Currently Import Hing?")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="currentHingImports"
                   value={formData.currentHingImports || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="No, new category for us">No, new product category for us</option>
-                  <option value="Yes, actively importing">Yes, actively importing Indian spices/hing</option>
+                  <option value="No, new category for us">{tr("No, new product category for us")}</option>
+                  <option value="Yes, actively importing">{tr("Yes, actively importing Indian spices/hing")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Target Shipment Size <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Target Shipment Size")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="frequency"
                   value={formData.frequency || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="LCL / Pallet Air Cargo">LCL / Pallet Air Cargo (Trial)</option>
-                  <option value="20ft Full Container Load">20ft Full Container Load (FCL)</option>
-                  <option value="40ft Container Load">40ft Container Load</option>
-                  <option value="Monthly container / regular">Monthly regular contract</option>
+                  <option value="LCL / Pallet Air Cargo">{tr("LCL / Pallet Air Cargo (Trial)")}</option>
+                  <option value="20ft Full Container Load">{tr("20ft Full Container Load (FCL)")}</option>
+                  <option value="40ft Container Load">{tr("40ft Container Load")}</option>
+                  <option value="Monthly container / regular">{tr("Monthly regular contract")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Destination Port / City <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Destination Port / City")} <span className="text-[#8D1B1C]">*</span></label>
                 <input
                   type="text"
                   name="portOfDischarge"
@@ -1217,26 +1134,22 @@ export default function ConnectPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Incoterms Preference
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Incoterms Preference")}</label>
                 <select
                   name="incoterms"
                   value={formData.incoterms || 'FOB Mundra / Nhava Sheva'}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="FOB Mundra / Nhava Sheva">FOB Mundra / Nhava Sheva (India)</option>
-                  <option value="CIF Destination Port">CIF Destination Port</option>
-                  <option value="Ex-Works Hathras Factory">Ex-Works Hathras Factory</option>
-                  <option value="Need Guidance">Need Shipping Guidance</option>
+                  <option value="FOB Mundra / Nhava Sheva">{tr("FOB Mundra / Nhava Sheva (India)")}</option>
+                  <option value="CIF Destination Port">{tr("CIF Destination Port")}</option>
+                  <option value="Ex-Works Hathras Factory">{tr("Ex-Works Hathras Factory")}</option>
+                  <option value="Need Guidance">{tr("Need Shipping Guidance")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Company Website / IEC / LinkedIn
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Company Website / IEC / LinkedIn")}</label>
                 <input
                   type="text"
                   name="companyWebsite"
@@ -1255,85 +1168,75 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Brand Status <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Brand Status")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="brandStatus"
                   value={formData.brandStatus || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="New brand launch">New brand launch (Startup)</option>
-                  <option value="Existing sales & looking for new contract packer">Existing brand looking for better contract packer</option>
-                  <option value="Under trademark registration">Under trademark registration</option>
+                  <option value="New brand launch">{tr("New brand launch (Startup)")}</option>
+                  <option value="Existing sales & looking for new contract packer">{tr("Existing brand looking for better contract packer")}</option>
+                  <option value="Under trademark registration">{tr("Under trademark registration")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Initial Batch Volume <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Initial Batch Volume")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="batchVolume"
                   value={formData.batchVolume || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="500–1,000 units (Starter MOQ)">500–1,000 units (Starter MOQ)</option>
-                  <option value="1,000–5,000 units">1,000–5,000 units</option>
-                  <option value="Above 5,000 units">5,000–10,000 units</option>
-                  <option value="10,000+ units batch">10,000+ units batch</option>
+                  <option value="500–1,000 units (Starter MOQ)">{tr("500–1,000 units (Starter MOQ)")}</option>
+                  <option value="1,000–5,000 units">{tr("1,000–5,000 units")}</option>
+                  <option value="Above 5,000 units">{tr("5,000–10,000 units")}</option>
+                  <option value="10,000+ units batch">{tr("10,000+ units batch")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Artwork & Packaging Readiness
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Artwork & Packaging Readiness")}</label>
                 <select
                   name="specClarity"
                   value={formData.specClarity || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Need Prabhukul to provide packaging bottles/labels">Need Prabhukul to provide jars & standard packaging</option>
-                  <option value="Fully finalized artwork & specifications ready">Fully finalized label artwork & barcode ready</option>
-                  <option value="Will supply own printed containers">Will supply own printed containers</option>
+                  <option value="Need Prabhukul to provide packaging bottles/labels">{tr("Need Prabhukul to provide jars & standard packaging")}</option>
+                  <option value="Fully finalized artwork & specifications ready">{tr("Fully finalized label artwork & barcode ready")}</option>
+                  <option value="Will supply own printed containers">{tr("Will supply own printed containers")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Need Pre-Production Product Samples?
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Need Pre-Production Product Samples?")}</label>
                 <select
                   name="sampleRequest"
                   value={formData.sampleRequest || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Yes, please courier formulation samples">Yes, please courier formulation samples</option>
-                  <option value="No, ready for direct production batch">No, ready for direct commercial production</option>
-                  <option value="Would like to visit Hathras factory first">Would like to visit Hathras factory first</option>
+                  <option value="Yes, please courier formulation samples">{tr("Yes, please courier formulation samples")}</option>
+                  <option value="No, ready for direct production batch">{tr("No, ready for direct commercial production")}</option>
+                  <option value="Would like to visit Hathras factory first">{tr("Would like to visit Hathras factory first")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  FSSAI / Business Registration Status
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("FSSAI / Business Registration Status")}</label>
                 <select
                   name="fssaiStatus"
                   value={formData.fssaiStatus || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="FSSAI License Active">FSSAI License Active</option>
-                  <option value="FSSAI Applied / In Process">FSSAI Applied / In Process</option>
-                  <option value="Need Prabhukul Guidance for FSSAI">Need Prabhukul guidance for FSSAI compliance</option>
+                  <option value="FSSAI License Active">{tr("FSSAI License Active")}</option>
+                  <option value="FSSAI Applied / In Process">{tr("FSSAI Applied / In Process")}</option>
+                  <option value="Need Prabhukul Guidance for FSSAI">{tr("Need Prabhukul guidance for FSSAI compliance")}</option>
                 </select>
               </div>
             </div>
@@ -1345,78 +1248,68 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Industrial Application <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Industrial Application")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="businessType"
                   value={formData.businessType || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Hing Manufacturer / Compounder">Hing Compounding / Repacking Unit</option>
-                  <option value="Herbal / Botanical Processor">Herbal Extract & Botanical Processor</option>
-                  <option value="Food Processing Factory">Commercial Food Processing Factory</option>
-                  <option value="Raw Material Exporter / Trader">Raw Material Exporter / Mandi Trader</option>
+                  <option value="Hing Manufacturer / Compounder">{tr("Hing Compounding / Repacking Unit")}</option>
+                  <option value="Herbal / Botanical Processor">{tr("Herbal Extract & Botanical Processor")}</option>
+                  <option value="Food Processing Factory">{tr("Commercial Food Processing Factory")}</option>
+                  <option value="Raw Material Exporter / Trader">{tr("Raw Material Exporter / Mandi Trader")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Raw Hing Grade / Form <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Raw Hing Grade / Form")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="rawMaterialForm"
                   value={formData.rawMaterialForm || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="Kabuli Khada Tears (Lump)">Kabuli Khada Tears (Pure Lump)</option>
-                  <option value="Raw Hing Paste / Milk Grade">Raw Hing Paste / Milk Grade</option>
-                  <option value="Brown Khada Resin">Brown Khada Resin Material</option>
-                  <option value="High Potency Compounded Base">High Potency Compounded Base</option>
+                  <option value="Kabuli Khada Tears (Lump)">{tr("Kabuli Khada Tears (Pure Lump)")}</option>
+                  <option value="Raw Hing Paste / Milk Grade">{tr("Raw Hing Paste / Milk Grade")}</option>
+                  <option value="Brown Khada Resin">{tr("Brown Khada Resin Material")}</option>
+                  <option value="High Potency Compounded Base">{tr("High Potency Compounded Base")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Batch Quantity (Kgs) <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Batch Quantity (Kgs)")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="quantityRange"
                   value={formData.quantityRange || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="10–25 kg (Trial Sample)">10–25 Kg (Commercial Trial)</option>
-                  <option value="25–100 kg">25–100 Kg</option>
-                  <option value="100–500 kg">100–500 Kg</option>
-                  <option value="500+ kg bulk batch">500+ Kg bulk batch</option>
+                  <option value="10–25 kg (Trial Sample)">{tr("10–25 Kg (Commercial Trial)")}</option>
+                  <option value="25–100 kg">{tr("25–100 Kg")}</option>
+                  <option value="100–500 kg">{tr("100–500 Kg")}</option>
+                  <option value="500+ kg bulk batch">{tr("500+ Kg bulk batch")}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Procurement Frequency
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Procurement Frequency")}</label>
                 <select
                   name="orderPattern"
                   value={formData.orderPattern || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="One-time trial batch">One-time trial batch</option>
-                  <option value="Monthly raw material supply">Monthly raw material contract</option>
-                  <option value="Quarterly bulk dispatch">Quarterly bulk dispatch</option>
+                  <option value="One-time trial batch">{tr("One-time trial batch")}</option>
+                  <option value="Monthly raw material supply">{tr("Monthly raw material contract")}</option>
+                  <option value="Quarterly bulk dispatch">{tr("Quarterly bulk dispatch")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Target Price Range per Kg (Optional)
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Target Price Range per Kg (Optional)")}</label>
                 <input
                   type="text"
                   name="targetPriceRange"
@@ -1435,40 +1328,36 @@ export default function ConnectPage() {
           <div className="space-y-4 pt-3 border-t border-gray-100">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  You are enquiring as: <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("You are enquiring as:")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="enquiryProfile"
                   value={formData.enquiryProfile || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select your profile...</option>
-                  <option value="Individual Consumer / Family Kitchen">Individual Consumer / Family Kitchen</option>
-                  <option value="Retailer / Shopkeeper">Retailer / Shopkeeper</option>
-                  <option value="Restaurant / Food Caterer">Restaurant / Food Caterer</option>
-                  <option value="Wholesale / Distributor Candidate">Wholesale / Distributor Candidate</option>
-                  <option value="Other Business / Corporate Gifting">Other Business / Corporate Gifting</option>
+                  <option value="">{tr("Select your profile...")}</option>
+                  <option value="Individual Consumer / Family Kitchen">{tr("Individual Consumer / Family Kitchen")}</option>
+                  <option value="Retailer / Shopkeeper">{tr("Retailer / Shopkeeper")}</option>
+                  <option value="Restaurant / Food Caterer">{tr("Restaurant / Food Caterer")}</option>
+                  <option value="Wholesale / Distributor Candidate">{tr("Wholesale / Distributor Candidate")}</option>
+                  <option value="Other Business / Corporate Gifting">{tr("Other Business / Corporate Gifting")}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                  Primary Area of Interest <span className="text-[#8D1B1C]">*</span>
-                </label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Primary Area of Interest")} <span className="text-[#8D1B1C]">*</span></label>
                 <select
                   name="interestArea"
                   value={formData.interestArea || ''}
                   onChange={handleChange}
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
-                  <option value="">Select interest...</option>
-                  <option value="Hing Quality & Purity Testing Advice">Hing Quality & Purity Guidance</option>
-                  <option value="Product Samples & Price List">Product Samples & Price List</option>
-                  <option value="Bulk Purchase Quotation">Bulk Purchase Quotation</option>
-                  <option value="Partnership / Reselling Opportunity">Partnership / Reselling Opportunity</option>
-                  <option value="Other Query">Other Query</option>
+                  <option value="">{tr("Select interest...")}</option>
+                  <option value="Hing Quality & Purity Testing Advice">{tr("Hing Quality & Purity Guidance")}</option>
+                  <option value="Product Samples & Price List">{tr("Product Samples & Price List")}</option>
+                  <option value="Bulk Purchase Quotation">{tr("Bulk Purchase Quotation")}</option>
+                  <option value="Partnership / Reselling Opportunity">{tr("Partnership / Reselling Opportunity")}</option>
+                  <option value="Other Query">{tr("Other Query")}</option>
                 </select>
               </div>
             </div>
@@ -1478,9 +1367,7 @@ export default function ConnectPage() {
         {/* Product Multi-select (For relevant B2B categories) */}
         {['RETAILER', 'HORECA', 'WHOLESALE_BULK', 'DISTRIBUTOR_SUPER_STOCKIST', 'EXPORT', 'PRIVATE_LABEL'].includes(cid) && (
           <div className="pt-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1.5">
-              Select Products Required (Click all that apply)
-            </label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1.5">{tr("Select Products Required (Click all that apply)")}</label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               {APPROVED_PRODUCTS.map(p => (
                 <button
@@ -1503,47 +1390,41 @@ export default function ConnectPage() {
         {/* Timeline & Expected First Order (Universal Commercial Qualifying) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              Purchase / Launch Timeline <span className="text-[#8D1B1C]">*</span>
-            </label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Purchase / Launch Timeline")} <span className="text-[#8D1B1C]">*</span></label>
             <select
               name="timeline"
               value={formData.timeline || 'Immediately'}
               onChange={handleChange}
               className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
             >
-              <option value="Immediately">Immediately (Ready to order)</option>
-              <option value="Within 7 days">Within 7 days</option>
-              <option value="Within 30 days">Within 30 days</option>
-              <option value="1–3 months">1–3 months</option>
-              <option value="Exploring & planning">Exploring & planning</option>
+              <option value="Immediately">{tr("Immediately (Ready to order)")}</option>
+              <option value="Within 7 days">{tr("Within 7 days")}</option>
+              <option value="Within 30 days">{tr("Within 30 days")}</option>
+              <option value="1–3 months">{tr("1–3 months")}</option>
+              <option value="Exploring & planning">{tr("Exploring & planning")}</option>
             </select>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              Preferred Contact Time / Window
-            </label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Preferred Contact Time / Window")}</label>
             <select
               name="preferredContactTime"
               value={formData.preferredContactTime || 'Anytime during business hours'}
               onChange={handleChange}
               className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none focus:border-[#8D1B1C]"
             >
-              <option value="Anytime during business hours">Anytime during business hours</option>
-              <option value="Morning (10 AM – 1 PM)">Morning (10 AM – 1 PM)</option>
-              <option value="Afternoon (1 PM – 5 PM)">Afternoon (1 PM – 5 PM)</option>
-              <option value="Evening (5 PM – 8 PM)">Evening (5 PM – 8 PM)</option>
-              <option value="WhatsApp message first">WhatsApp message first</option>
+              <option value="Anytime during business hours">{tr("Anytime during business hours")}</option>
+              <option value="Morning (10 AM – 1 PM)">{tr("Morning (10 AM – 1 PM)")}</option>
+              <option value="Afternoon (1 PM – 5 PM)">{tr("Afternoon (1 PM – 5 PM)")}</option>
+              <option value="Evening (5 PM – 8 PM)">{tr("Evening (5 PM – 8 PM)")}</option>
+              <option value="WhatsApp message first">{tr("WhatsApp message first")}</option>
             </select>
           </div>
         </div>
 
         {/* Notes / Special Instructions Textarea */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-            Additional Requirement Details / Specific Questions
-          </label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">{tr("Additional Requirement Details / Specific Questions")}</label>
           <textarea
             name="requirement"
             rows="2"
