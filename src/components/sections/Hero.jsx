@@ -155,10 +155,10 @@ export default function Hero() {
                   <img
                     src={slide.src}
                     alt={slide.alt}
-                    width="2880"
-                    height="1350"
+                    width="1920"
+                    height="900"
                     className="w-full h-auto block object-contain select-none"
-                    style={{ aspectRatio: '2880 / 1350' }}
+                    style={{ aspectRatio: '1920 / 900' }}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     decoding={index === 0 ? 'sync' : 'async'}
                     fetchPriority={index === 0 ? 'high' : 'auto'}
@@ -169,17 +169,17 @@ export default function Hero() {
                     <source
                       type="image/webp"
                       srcSet={slide.webpSrcSet}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2560px"
                     />
                     <img
                       src={slide.fallbackSrc}
                       srcSet={slide.fallbackSrcSet}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2880px"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 2560px"
                       alt={slide.alt}
-                      width="2880"
-                      height="1350"
+                      width="1920"
+                      height="900"
                       className="w-full h-auto block object-contain select-none"
-                      style={{ aspectRatio: '2880 / 1350' }}
+                      style={{ aspectRatio: '1920 / 900' }}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding={index === 0 ? 'sync' : 'async'}
                       fetchPriority={index === 0 ? 'high' : 'auto'}
