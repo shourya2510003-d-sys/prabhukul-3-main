@@ -1533,86 +1533,83 @@ export default function ConnectPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FDFBF7] via-[#F8F3EA] to-[#F3EDE0] pt-3 pb-8 px-3 sm:px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#FBF8F3] py-6 sm:py-8 px-4 sm:px-6 relative">
       
-      {/* Subtle Background Accents */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-[#D4A64A]/10 via-[#8D1B1C]/5 to-transparent blur-3xl pointer-events-none" />
-
-      {/* Main Page Header - Ultra Compact */}
-      <div className="max-w-4xl mx-auto text-center mb-4 sm:mb-6 relative z-10">
+      {/* Page Header - Clean, Crisp & Perfectly Spaced */}
+      <div className="max-w-4xl mx-auto text-center mb-6 sm:mb-8">
         
-        {/* Compact Title Row with Retail Link */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 pb-2 border-b border-[#E8DDD0]">
-          <div className="text-center sm:text-left">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.2em] uppercase text-[#8D1B1C]">
-              <Sparkles className="w-3 h-3 text-[#C8922A]" />
-              <span>Prabhukul® Connection Portal</span>
-            </div>
-            <h1 className="font-serif text-xl sm:text-2xl font-black text-[#2D0B0C] tracking-tight">
-              How would you like to connect with us?
-            </h1>
+        {/* Top Tag & Store Pill */}
+        <div className="flex items-center justify-between gap-4 mb-3">
+          <div className="inline-flex items-center gap-1.5 bg-[#8D1B1C]/8 text-[#8D1B1C] px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase border border-[#8D1B1C]/15">
+            <Sparkles className="w-3.5 h-3.5 text-[#C8922A]" />
+            <span>Connection & Trade Portal</span>
           </div>
 
-          {/* Quick Direct Store Button */}
           <button
             onClick={() => navigate('/shop')}
-            className="inline-flex items-center gap-1.5 bg-[#8D1B1C] hover:bg-[#721516] text-[#FAF6F0] px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs hover:shadow transition-all shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8D1B1C] hover:text-[#2D0B0C] px-3 py-1 rounded-full bg-white border border-[#E8DDD0] shadow-2xs hover:shadow-xs transition-all cursor-pointer"
           >
-            <span>🛒 Home Kitchen? Visit Store</span>
-            <ArrowRight className="w-3 h-3 text-[#E6B747]" />
+            <span>🛒 Home Kitchen Store</span>
+            <ArrowRight className="w-3 h-3 text-[#C8922A]" />
           </button>
         </div>
+
+        <h1 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] tracking-tight">
+          How would you like to connect with Prabhukul?
+        </h1>
+        <p className="text-xs sm:text-sm text-stone-600 mt-1.5 max-w-lg mx-auto">
+          Choose your partnership or enquiry category below to get direct assistance:
+        </p>
       </div>
 
-      {/* 10 Category Cards Grid - Compact, Dense & Visible Without Scrolling */}
-      <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-2.5 sm:gap-3.5 relative z-10">
+      {/* 10 Category Cards Grid - Clean, Spacious 1-col on Mobile, 2-col on Desktop */}
+      <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 relative z-10">
         {CATEGORIES.map((cat, idx) => (
           <div
             key={cat.id}
             onClick={() => handleCardClick(cat)}
-            className={`group relative p-3 sm:p-4 rounded-xl sm:rounded-2xl cursor-pointer transition-all duration-200 ease-out 
-              bg-white/90 hover:bg-white border border-[#E8DDD0] shadow-xs
-              hover:shadow-md hover:border-[#D4A64A] hover:-translate-y-0.5 active:scale-[0.99] flex flex-col justify-between`}
+            className="group relative p-4 sm:p-5 rounded-2xl cursor-pointer transition-all duration-200 
+              bg-white border border-[#E8DDD0] hover:border-[#D4A64A] shadow-xs hover:shadow-md 
+              hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-between gap-3.5"
           >
-            {/* Top Golden Accent Glow on Hover */}
-            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#8D1B1C] via-[#E6B747] to-[#8D1B1C] opacity-0 group-hover:opacity-100 transition-opacity" />
-
-            <div>
-              <div className="flex items-center gap-2 sm:gap-2.5 mb-1.5">
-                <span className="text-xl sm:text-2xl w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#FAF6F0] border border-[#E8DDD0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
-                  {cat.icon}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <span className="text-[9px] font-extrabold tracking-wider uppercase px-1.5 py-0.2 rounded bg-amber-50 text-[#8D1B1C] border border-amber-200/60 inline-block">
+            {/* Left: Icon + Text Block */}
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-11 h-11 rounded-xl bg-[#FAF6F0] border border-[#E8DDD0] flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 group-hover:bg-[#FFFDF9] transition-all shadow-2xs">
+                {cat.icon}
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 mb-0.5">
+                  <span className="text-[10px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#8D1B1C] border border-amber-200/60 inline-block">
                     {cat.badge}
                   </span>
-                  <h3 className="font-serif text-xs sm:text-sm font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors truncate">
-                    {idx + 1}. {cat.title}
-                  </h3>
                 </div>
+                <h3 className="font-serif text-sm sm:text-base font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors truncate">
+                  {idx + 1}. {cat.title}
+                </h3>
+                <p className="text-xs text-stone-500 line-clamp-1 mt-0.5 leading-normal">
+                  {cat.subtitle}
+                </p>
               </div>
-              <p className="text-[11px] sm:text-xs text-stone-600 line-clamp-2 leading-tight">
-                {cat.subtitle}
-              </p>
             </div>
 
-            <div className="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between text-[11px]">
-              <span className="font-bold text-[#8D1B1C] group-hover:text-[#6c1415] flex items-center gap-1">
-                {cat.btn}
-              </span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#8D1B1C] group-hover:translate-x-0.5 transition-transform" />
+            {/* Right: Action Arrow Button */}
+            <div className="shrink-0 flex items-center gap-1 text-xs font-bold text-[#8D1B1C] group-hover:text-[#6c1415] pl-1">
+              <span className="hidden md:inline text-[11px] font-semibold">{cat.btn}</span>
+              <div className="w-8 h-8 rounded-full bg-[#FAF6F0] group-hover:bg-[#8D1B1C] group-hover:text-white text-[#8D1B1C] border border-[#E8DDD0] flex items-center justify-center transition-all shadow-2xs">
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Trust & Heritage Bottom Bar - Compact Single Line */}
-      <div className="max-w-4xl mx-auto mt-6 text-center border-t border-[#D4A64A]/30 pt-4">
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[11px] text-gray-700 font-semibold">
-          <span className="bg-white/90 px-3 py-1 rounded-full border border-[#E8DDD0]">✔️ 40+ Years Hing Heritage</span>
-          <span className="bg-white/90 px-3 py-1 rounded-full border border-[#E8DDD0]">✔️ Hathras, UP Manufacturing</span>
-          <span className="bg-white/90 px-3 py-1 rounded-full border border-[#E8DDD0]">✔️ ISO & Lab Tested Purity</span>
-          <span className="bg-white/90 px-3 py-1 rounded-full border border-[#E8DDD0]">✔️ Direct Commercial Terms</span>
+      {/* Trust & Heritage Bottom Bar */}
+      <div className="max-w-4xl mx-auto mt-8 text-center border-t border-[#E8DDD0] pt-5">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-xs text-stone-600 font-medium">
+          <span className="flex items-center gap-1.5"><span className="text-emerald-700 font-bold">✓</span> 40+ Years Hing Heritage</span>
+          <span className="flex items-center gap-1.5"><span className="text-emerald-700 font-bold">✓</span> Hathras, UP Manufacturing</span>
+          <span className="flex items-center gap-1.5"><span className="text-emerald-700 font-bold">✓</span> ISO & Lab Tested Purity</span>
+          <span className="flex items-center gap-1.5"><span className="text-emerald-700 font-bold">✓</span> Direct Commercial Terms</span>
         </div>
       </div>
 
