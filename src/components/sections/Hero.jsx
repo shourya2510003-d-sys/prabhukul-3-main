@@ -23,37 +23,50 @@ import banner4HdWebp from '../../assets/images/hero-banner-new-4-hd.webp';
 import banner4Jpg from '../../assets/images/hero-banner-new-4.jpg';
 import banner4HdJpg from '../../assets/images/hero-banner-new-4-hd.jpg';
 
+import banner5Webp from '../../assets/images/hero-banner-new-5.webp';
+import banner5HdWebp from '../../assets/images/hero-banner-new-5-hd.webp';
+import banner5Jpg from '../../assets/images/hero-banner-new-5.jpg';
+import banner5HdJpg from '../../assets/images/hero-banner-new-5-hd.jpg';
+
 const SLIDES = [
   {
     id: 1,
-    webpSrcSet: `${banner1Webp} 1920w, ${banner1HdWebp} 2880w`,
+    webpSrcSet: `${banner1Webp} 1920w, ${banner1HdWebp} 2560w`,
     fallbackSrc: banner1HdJpg,
-    fallbackSrcSet: `${banner1Jpg} 1920w, ${banner1HdJpg} 2880w`,
+    fallbackSrcSet: `${banner1Jpg} 1920w, ${banner1HdJpg} 2560w`,
     alt: 'Prabhukul Authentic Hathras Hing - Pure Taste, Trust & Tradition',
     link: '/shop'
   },
   {
     id: 2,
-    webpSrcSet: `${banner2Webp} 1920w, ${banner2HdWebp} 2880w`,
+    webpSrcSet: `${banner2Webp} 1920w, ${banner2HdWebp} 2560w`,
     fallbackSrc: banner2HdJpg,
-    fallbackSrcSet: `${banner2Jpg} 1920w, ${banner2HdJpg} 2880w`,
+    fallbackSrcSet: `${banner2Jpg} 1920w, ${banner2HdJpg} 2560w`,
     alt: 'Prabhukul 40+ Years of Purity & Heritage Spices',
     link: '/shop'
   },
   {
     id: 3,
-    webpSrcSet: `${banner3Webp} 1920w, ${banner3HdWebp} 2880w`,
+    webpSrcSet: `${banner3Webp} 1920w, ${banner3HdWebp} 2560w`,
     fallbackSrc: banner3HdJpg,
-    fallbackSrcSet: `${banner3Jpg} 1920w, ${banner3HdJpg} 2880w`,
+    fallbackSrcSet: `${banner3Jpg} 1920w, ${banner3HdJpg} 2560w`,
     alt: 'Prabhukul Premium Hing & Traditional Digestives Selection',
     link: '/shop'
   },
   {
     id: 4,
-    webpSrcSet: `${banner4Webp} 1920w, ${banner4HdWebp} 2880w`,
+    webpSrcSet: `${banner4Webp} 1920w, ${banner4HdWebp} 2560w`,
     fallbackSrc: banner4HdJpg,
-    fallbackSrcSet: `${banner4Jpg} 1920w, ${banner4HdJpg} 2880w`,
+    fallbackSrcSet: `${banner4Jpg} 1920w, ${banner4HdJpg} 2560w`,
     alt: 'Prabhukul Special Offers & Premium Wellness Collection',
+    link: '/shop'
+  },
+  {
+    id: 5,
+    webpSrcSet: `${banner5Webp} 1920w, ${banner5HdWebp} 2560w`,
+    fallbackSrc: banner5HdJpg,
+    fallbackSrcSet: `${banner5Jpg} 1920w, ${banner5HdJpg} 2560w`,
+    alt: 'Prabhukul Generational Heritage - Pure Hathras Asafoetida',
     link: '/shop'
   }
 ];
