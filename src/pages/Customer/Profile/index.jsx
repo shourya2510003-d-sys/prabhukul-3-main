@@ -116,11 +116,6 @@ export default function CustomerProfile() {
           setTimeLeft(`${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`);
           return;
         }
-      } else if (cust.hasSpunToday) {
-        // Fallback for legacy hasSpunToday without nextSpinAvailableAt
-        setIsLocked24Hr(true);
-        setTimeLeft('Tomorrow');
-        return;
       }
       setIsLocked24Hr(false);
       setTimeLeft('');
@@ -129,7 +124,7 @@ export default function CustomerProfile() {
     updateTimer();
     const interval = setInterval(updateTimer, 1000);
     return () => clearInterval(interval);
-  }, [customer?.lastSpunAt]);
+  }, [customer?.lastSpunAt, customer?.nextSpinAvailableAt]);
 
   useEffect(() => {
     const cust = getCurrentCustomer();
