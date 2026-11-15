@@ -18,7 +18,7 @@ const APPROVED_PRODUCTS = [
   'Dana Hing (Granular Bold Aroma)',
   'Kabuli Khada Raw Hing',
   'Hing Digestive Churan / Goli',
-  'Ayurvedic Mukhwas & Mouth Freshener',
+  'Artisanal Mukhwas & Mouth Freshener',
   'Hing Achar & Pickles',
   'Premium Gift & Family Combos'
 ];
@@ -618,8 +618,8 @@ export default function ConnectPage() {
                   <option value="">Select type...</option>
                   <option value="Kirana / Grocery">Kirana / Grocery Store</option>
                   <option value="Supermarket / Mart">Supermarket / Mart</option>
-                  <option value="Spices Specialist">Dry Fruits & Spices Store</option>
-                  <option value="Organic / Ayurveda Store">Organic / Ayurveda Store</option>
+                  <option value="Spices Specialist">Dry Fruits & Food Specialties Store</option>
+                  <option value="Organic / Wellness Store">Organic & Natural Store</option>
                   <option value="General Store">General Merchant Store</option>
                   <option value="Other">Other Retail Counter</option>
                 </select>
@@ -1311,8 +1311,8 @@ export default function ConnectPage() {
                   className="w-full p-3 rounded-xl border border-gray-200 text-xs bg-gray-50/80 outline-none"
                 >
                   <option value="Hing Manufacturer / Compounder">Hing Compounding / Repacking Unit</option>
-                  <option value="Pharmaceutical / Ayurvedic Processor">Ayurvedic / Herbal Medicine Processor</option>
-                  <option value="Spices Grinding Factory">Commercial Spice Mill / Factory</option>
+                  <option value="Herbal / Botanical Processor">Herbal Extract & Botanical Processor</option>
+                  <option value="Food Processing Factory">Commercial Food Processing Factory</option>
                   <option value="Raw Material Exporter / Trader">Raw Material Exporter / Mandi Trader</option>
                 </select>
               </div>

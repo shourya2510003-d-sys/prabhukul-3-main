@@ -71,8 +71,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Pure Hathras Hing & Wellness | Buy 100% Pure Hing Online"
-        description="Buy authentic 100% pure Hathras Hing (Asafoetida), Ayurvedic digestives, Hing Goli and natural wellness spices online from Prabhukul. Generational purity and unmatched aroma."
+        title="Pure Hathras Hing | Buy 100% Pure Hing Online"
+        description="Buy authentic 100% pure Hathras Hing (Asafoetida), Hing Goli and artisanal kitchen digestives online from Prabhukul. Generational purity and unmatched aroma."
       />
 
       {isPreviewDraft && (

@@ -59,7 +59,7 @@ export default function HingBenefits() {
             </div>
 
             <p className="text-[10px] text-[#9E9087] italic border-l-2 border-[#D4A64A]/40 pl-3">
-              Disclaimer: Hing has been used in traditional Ayurvedic practice for centuries. This content is informational only and not a substitute for professional medical advice.
+              Disclaimer: Hing has been cherished in traditional Indian cooking for generations. This culinary information is for educational purposes.
             </p>
           </div>
 

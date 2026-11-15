@@ -162,7 +162,7 @@ export function calculateLeadScoreAndPriority(category, data) {
     }
 
     case 'RAW_HING': {
-      if (data.businessType === 'Hing Manufacturer / Compounder' || data.businessType === 'Pharmaceutical / Ayurvedic Processor') {
+      if (data.businessType === 'Hing Manufacturer / Compounder' || data.businessType === 'Herbal / Botanical Processor') {
         score += 25;
         reasons.push('Direct industrial processor/manufacturer');
       }

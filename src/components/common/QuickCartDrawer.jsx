@@ -85,7 +85,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                 </div>
                 <h3 className="font-serif text-base font-bold text-[#2D0B0C]">Your cart is empty</h3>
                 <p className="text-xs text-gray-500 mt-1 max-w-[220px]">
-                  Add your favorite hing and spices to place quick orders.
+                  Add your favorite Hathras hing and digestives to place quick orders.
                 </p>
                 <button
                   onClick={onClose}

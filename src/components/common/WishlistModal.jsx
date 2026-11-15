@@ -95,7 +95,7 @@ export default function WishlistModal({ isOpen, onClose }) {
               </div>
               <h4 className="font-serif text-lg font-bold text-[#2D0B0C] mb-1">Your wishlist is empty</h4>
               <p className="text-xs text-stone-500 max-w-xs mx-auto mb-6">
-                Explore our pure compounding hing and gourmet spices to save your favorites.
+                Explore our pure Hathras hing and artisanal digestives to save your favorites.
               </p>
               <button
                 onClick={() => { onClose(); navigate('/shop'); }}

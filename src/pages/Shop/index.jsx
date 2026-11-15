@@ -102,8 +102,8 @@ export default function Shop() {
   return (
     <>
       <SEO 
-        title="Shop Collections – Handcrafted Organic Spices & Digestives" 
-        description="Browse through the premium collections of organic asafoetida (hing), digestives, amla candies, and tea at Prabhukul." 
+        title="Shop Collections – Handcrafted Hathras Hing & Digestives" 
+        description="Browse through the premium collections of authentic Hathras asafoetida (hing), digestives, and Hing Goli at Prabhukul." 
       />
       
       {/* Shop Page Banner */}
@@ -115,7 +115,7 @@ export default function Shop() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8 md:p-12">
           <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-wider uppercase mb-2">Our Collection</h1>
-          <p className="text-[#E6B747] text-sm md:text-base tracking-widest uppercase font-medium">Authentic Hathras Hing & Spices</p>
+          <p className="text-[#E6B747] text-sm md:text-base tracking-widest uppercase font-medium">Authentic Hathras Hing & Digestives</p>
         </div>
       </div>
 

@@ -104,7 +104,7 @@ export default function MobileAppAuthGate({ onAuthenticated }) {
             HATHRAS (U.P.) INDIA
           </p>
           <p className="text-xs text-stone-600 mt-2 font-medium">
-            Pure, Authentic Heritage Hing, Digestives & Spices
+            Pure, Authentic Heritage Hathras Hing & Digestives
           </p>
         </div>
       </div>

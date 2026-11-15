@@ -31,16 +31,16 @@ export default function AIAssistant() {
       return "Here is a product description for your Hing:\n\n**Prabhukul Super Compound Hing**\nExperience the authentic aroma and robust flavor of traditional Hathras Hing. Our Super Compound Asafoetida is crafted using generations-old techniques to ensure maximum purity and digestive benefits. Perfect for tempering (tadka) in dals, curries, and vegetable preparations. A tiny pinch is all you need to transform your daily meals into a gourmet experience.\n\n* 100% Authentic Aroma\n* Supports Digestion\n* No Added Preservatives";
     }
     if (lower.includes('blog') || lower.includes('asafoetida')) {
-      return "**Blog Intro: The Golden Spice of Hathras**\n\nFor centuries, Asafoetida (Hing) has been the secret ingredient in Indian kitchens, replacing onion and garlic while providing an unmatched umami flavor. But beyond its culinary magic, this pungent resin holds remarkable Ayurvedic benefits. Let's dive into why adding a pinch of Prabhukul's authentic Hathras Hing to your daily diet can revolutionize your digestive health.";
+      return "**Blog Intro: The Golden Essence of Hathras**\n\nFor centuries, Asafoetida (Hing) has been the secret ingredient in Indian kitchens, replacing onion and garlic while providing an unmatched umami flavor. But beyond its culinary magic, this pungent resin holds remarkable digestive virtues. Let's dive into why adding a pinch of Prabhukul's authentic Hathras Hing to your daily cooking elevates your food.";
     }
     if (lower.includes('faq')) {
-      return "Here are some generated FAQ answers:\n\n**Q: How long does Prabhukul Hing last?**\nA: When stored in an airtight container in a cool, dry place, our hing retains its aroma and flavor for up to 24 months.\n\n**Q: Is it safe for daily consumption?**\nA: Absolutely! A small pinch daily is highly recommended in Ayurveda for maintaining good digestive health.";
+      return "Here are some generated FAQ answers:\n\n**Q: How long does Prabhukul Hing last?**\nA: When stored in an airtight container in a cool, dry place, our hing retains its aroma and flavor for up to 24 months.\n\n**Q: Is it safe for daily consumption?**\nA: Absolutely! A small pinch daily in your dal or tadka is a time-tested Indian culinary practice.";
     }
     if (lower.includes('whatsapp') || lower.includes('marketing')) {
-      return "📱 **WhatsApp Marketing Message:**\n\nNamaste! 🙏\nElevate your everyday cooking with the authentic aroma of Hathras! ✨\n\nTry *Prabhukul's Super Compound Hing* today and experience the difference in your tadka! \n\n✅ 100% Pure Aroma\n✅ Great for Digestion\n✅ Legacy of 1985\n\n🛒 Order now and get FREE delivery on orders above ₹499!\nTap here to buy: [Link]";
+      return "📱 **WhatsApp Marketing Message:**\n\nNamaste! 🙏\nElevate your everyday cooking with the authentic aroma of Hathras! ✨\n\nTry *Prabhukul's Super Compound Hing* today and experience the difference in your tadka! \n\n✅ 100% Pure Aroma\n✅ Traditional Kitchen Favorite\n✅ Legacy of 1985\n\n🛒 Order now and get FREE delivery on orders above ₹499!\nTap here to buy: [Link]";
     }
     if (lower.includes('seo') || lower.includes('keyword')) {
-      return "**Suggested SEO Keywords for Prabhukul:**\n\n1. Best hing in India\n2. Authentic Hathras hing\n3. Pure asafoetida online\n4. Buy compounded hing\n5. Ayurvedic digestive spices\n6. Traditional Indian spices\n7. Premium quality hing powder\n8. Prabhukul spices";
+      return "**Suggested SEO Keywords for Prabhukul:**\n\n1. Best hing in India\n2. Authentic Hathras hing\n3. Pure asafoetida online\n4. Buy compounded hing\n5. Traditional hing powder\n6. Artisanal Hing Goli\n7. Premium quality hing powder\n8. Prabhukul Hathras hing";
     }
     
     return "I can certainly help you with that! Could you provide a bit more detail about what you'd like me to generate for your Prabhukul store?";

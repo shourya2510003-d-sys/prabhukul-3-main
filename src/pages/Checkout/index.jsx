@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, Lock } from 'lucide-react';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, Lock, CreditCard, Smartphone, Building, Wallet, AlertCircle } from 'lucide-react';
 import { getCart, clearCart, updateQuantity, removeFromCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -281,9 +281,9 @@ export default function Checkout() {
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
         <ShoppingCart className="w-16 h-16 text-gray-400 mb-4" />
         <h2 className="text-2xl font-serif font-bold text-[#2D0B0C] mb-2">Your Cart is Empty</h2>
-        <p className="text-gray-600 mb-6">Looks like you haven't added any premium spices yet.</p>
+        <p className="text-gray-600 mb-6">Looks like you haven't added any premium Hing yet.</p>
         <button onClick={() => navigate('/shop')} className="bg-[#8D1B1C] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#6c1415] transition-all cursor-pointer">
-          Explore Products
+          Explore Hathras Hing Products
         </button>
       </div>
     );
@@ -449,14 +449,67 @@ export default function Checkout() {
                   </div>
                 </div>
 
+                {/* Step 3: Payment Options Supported via Razorpay */}
+                <div className="pt-3 border-t border-[#E7E7E7] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#0F1111] uppercase tracking-wider">
+                      Accepted Payment Modes (Online Prepaid)
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-[#007600] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      100% Secure via Razorpay
+                    </span>
+                  </div>
+
+                  {/* Payment Methods Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
+                      <Smartphone className="w-4 h-4 text-[#007185] shrink-0" />
+                      <div>
+                        <p className="font-bold text-[#0F1111] text-[11px]">UPI</p>
+                        <p className="text-[9.5px] text-[#565959]">GPay, PhonePe, Paytm</p>
+                      </div>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
+                      <CreditCard className="w-4 h-4 text-[#8D1B1C] shrink-0" />
+                      <div>
+                        <p className="font-bold text-[#0F1111] text-[11px]">Cards</p>
+                        <p className="text-[9.5px] text-[#565959]">Visa, Master, RuPay</p>
+                      </div>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
+                      <Building className="w-4 h-4 text-amber-700 shrink-0" />
+                      <div>
+                        <p className="font-bold text-[#0F1111] text-[11px]">Net Banking</p>
+                        <p className="text-[9.5px] text-[#565959]">50+ Indian Banks</p>
+                      </div>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
+                      <Wallet className="w-4 h-4 text-purple-700 shrink-0" />
+                      <div>
+                        <p className="font-bold text-[#0F1111] text-[11px]">Wallets &amp; EMI</p>
+                        <p className="text-[9.5px] text-[#565959]">Amazon Pay, Mobikwik</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Explicit COD Notice */}
+                  <div className="p-2.5 bg-amber-50/70 border border-amber-200 rounded-lg flex items-center gap-2 text-[11px] text-[#8D1B1C]">
+                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span><strong>Note:</strong> We accept online prepaid payments only. Cash on Delivery (COD) is not available.</span>
+                  </div>
+                </div>
+
                 {/* Primary Amazon-Style Yellow CTA Button */}
-                <div className="pt-3">
+                <div className="pt-2">
                   <button 
                     type="submit" 
                     disabled={loading}
                     className="w-full bg-[#FFD814] hover:bg-[#F7CA00] active:bg-[#F0B800] border border-[#FCD200] text-[#0F1111] py-3 rounded-full font-semibold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
-                    {loading ? 'Processing Order...' : `Use this address & Pay ₹${totalAmount.toLocaleString('en-IN')}`}
+                    {loading ? 'Processing Order...' : `Pay ₹${totalAmount.toLocaleString('en-IN')} via Razorpay`}
                   </button>
                   <p className="text-[11px] text-center text-[#565959] mt-2">
                     By placing your order, you agree to Prabhukul's privacy notice and terms of sale.

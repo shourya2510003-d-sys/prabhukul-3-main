@@ -24,7 +24,7 @@ import teaDiamondImg from '../../assets/images/uploaded-tea-diamond.jpg';
 import teaPremiumImg from '../../assets/images/uploaded-tea-premium.jpg';
 
 const timelineMilestones = [
-  { year: '1985', title: 'The Genesis', desc: 'Prabhukul was established in Hathras, Uttar Pradesh—the historic capital of asafoetida. We began with a micro-facility committed to absolute spice purity.' },
+  { year: '1985', title: 'The Genesis', desc: 'Prabhukul was established in Hathras, Uttar Pradesh—the historic capital of asafoetida. We began with a micro-facility committed to absolute Hing purity.' },
   { year: '1998', title: 'Perfecting Blends', desc: 'Introduced traditional compounding methods to align with age-old recipes, locking in the essential volatile oils that define raw hing.' },
   { year: '2012', title: 'Standard Expansion', desc: 'Extended our distribution network across Northern India and established certified quality controls for sourcing raw organic resins.' },
   { year: '2022', title: 'National Legacy', desc: 'Serving millions of culinary tables and professional kitchens nationwide as a multi-generational household staple.' },
@@ -32,7 +32,7 @@ const timelineMilestones = [
 
 const brandValues = [
   { title: 'Pure Integrity', desc: 'We do not add artificial colors, chemical preservatives, or synthetic compounding agents to any batch.' },
-  { title: 'Time-Honored Craft', desc: 'We preserve original Hathras compounding methods, curing raw spice materials slowly to maximize flavor.' },
+  { title: 'Time-Honored Craft', desc: 'We preserve original Hathras compounding methods, curing raw hing materials slowly to maximize flavor.' },
   { title: 'Uncompromising Quality', desc: 'As an ISO certified company, every batch undergoes lab testing before leaving our packaging plant.' },
   { title: 'Legacy of Trust', desc: 'Building relationships with traders and consumers since 1985 through consistency and sourcing clarity.' },
 ];
@@ -57,7 +57,7 @@ const hingBenefitsList = [
   { title: 'Digestive Powerhouse', desc: 'Traditionally revered for relieving gastric discomfort, bloating, and aiding digestive wellness naturally.' },
   { title: 'Pure Hathras Aroma', desc: 'Contains rich volatile organic oils for an unmistakable, authentic fragrance in every pinch.' },
   { title: 'Zero Fillers & Chalk', desc: '100% genuine compounding resin with edible starches; no synthetic colorants or industrial impurities.' },
-  { title: 'Anti-Inflammatory', desc: 'Packed with rich plant antioxidants and bioactive coumarins trusted by Ayurvedic physicians.' },
+  { title: 'Rich in Natural Compounds', desc: 'Packed with rich plant aroma and bioactive resins revered in culinary heritage.' },
   { title: 'Culinary Umami Depth', desc: 'Elevates everyday dals, curries, pickles, and dry sabzis with authentic restaurant-quality depth.' },
   { title: 'GI & ODOP Certified', desc: 'Officially recognized with Hathras Geographical Indication and UP Government ODOP accreditation.' },
 ];
@@ -145,7 +145,7 @@ export default function About() {
 
             {/* Subtitle description */}
             <p className="text-sm sm:text-base text-[#5C534E] max-w-2xl mx-auto leading-relaxed">
-              {content.heroSubtitle || 'Rooted in the historic spice capital of Hathras, Uttar Pradesh — dedicated to preserving authentic asafoetida craftsmanship for over 4 decades.'}
+              {content.heroSubtitle || 'Rooted in the historic Hing capital of Hathras, Uttar Pradesh — dedicated to preserving authentic asafoetida craftsmanship for over 4 decades.'}
             </p>
 
             <div className="pt-2 flex justify-center items-center gap-3">
@@ -164,7 +164,7 @@ export default function About() {
           <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D4A64A]/40 shadow-xl aspect-[16/4] sm:aspect-[16/3] bg-gradient-to-r from-[#2D0B0C] via-[#3E0F12] to-[#2D0B0C]">
             <img 
               src={ingredientsImg} 
-              alt="Hathras Spices Panorama" 
+              alt="Hathras Pure Hing Panorama" 
               className="w-full h-full object-cover opacity-85 hover:scale-103 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
@@ -373,7 +373,7 @@ export default function About() {
                 Benefits Of Pure Hing
               </h2>
               <p className="text-xs sm:text-sm text-[#5C534E] leading-relaxed">
-                Why three generations of Indian home chefs and traditional Ayurvedic practitioners swear by authentic Hathras asafoetida.
+                Why three generations of Indian home chefs and culinary connoisseurs swear by authentic Hathras asafoetida.
               </p>
               <div className="w-16 h-[1.5px] bg-[#D4A64A] mx-auto mt-2" />
             </div>

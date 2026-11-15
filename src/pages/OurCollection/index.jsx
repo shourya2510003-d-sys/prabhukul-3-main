@@ -15,12 +15,12 @@ const collectionGroups = [
   {
     category: 'Hing Dana',
     title: 'Pure Hing Dana (Resin)',
-    desc: 'Concentrated crystals and granules of raw, unrefined asafoetida resin. Used for clinical ayurvedic preparations and extreme potency tempering.'
+    desc: 'Concentrated crystals and granules of raw, unrefined asafoetida resin. Known for its intense aroma and high-potency tempering.'
   },
   {
     category: 'Digestive',
-    title: 'Ayurvedic Digestives & Churnas',
-    desc: 'Tangy and flavorful digestives like Hingwati, Pudina Wati, and Anardana candies, formulated under traditional Ayurvedic texts to stimulate digestion and relieve bloating.'
+    title: 'Traditional Digestives & Churnas',
+    desc: 'Tangy and flavorful digestives like Hingwati, Pudina Wati, and Anardana candies, prepared using traditional culinary recipes to refresh the palate after meals.'
   },
   {
     category: 'Tea',
@@ -33,7 +33,7 @@ export default function OurCollection() {
   return (
     <>
       <SEO 
-        title="Our Collection – Premium Compounded Spices & Botanicals" 
+        title="Our Collection – Premium Hathras Hing & Digestives" 
         description="Explore the full categorised collections of Hathras hing, digestive churnas, and premium Assamese tea by Prabhukul." 
       />
       <div 

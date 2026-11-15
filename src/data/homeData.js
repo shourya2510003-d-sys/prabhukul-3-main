@@ -84,12 +84,12 @@ export const whyChoose = [
 
 // 7. Benefits of Hing
 export const hingBenefits = [
-  { title: 'Aids Digestion',        desc: 'Traditionally used to relieve bloating, gas, and indigestion after meals.' },
-  { title: 'Culinary Enhancer',     desc: 'Adds a deep, savoury umami note to dals, curries, and pickles.' },
-  { title: 'Anti-inflammatory',     desc: 'Contains compounds believed to help reduce inflammation — consult a physician for medical use.' },
+  { title: 'Aids Digestion',        desc: 'Traditionally used to relieve bloating, heaviness, and indigestion after meals.' },
+  { title: 'Culinary Enhancer',     desc: 'Adds a deep, savoury umami note and rich aroma to dals, curries, and pickles.' },
+  { title: 'Traditional Kitchen Use', desc: 'Cherished in Indian kitchens for its authentic flavour profile and wholesome properties.' },
   { title: 'Gluten-Free Option',    desc: 'Prabhukul\'s pure hing variants are free from wheat flour fillers.' },
-  { title: 'Rich in Antioxidants',  desc: 'Asafoetida resin contains naturally occurring antioxidant compounds.' },
-  { title: 'Respiratory Support',   desc: 'Used in folk remedies for respiratory comfort. Not a substitute for medical treatment.' },
+  { title: 'Natural & Pure',        desc: 'Authentic Ferula asafoetida resin processed with time-honored artisanal care.' },
+  { title: 'Rich Aroma & Flavour',   desc: 'A tiny pinch elevates the taste, warmth, and depth of everyday home cooking.' },
 ];
 
 // 8. Ingredients & Quality
@@ -221,7 +221,7 @@ export const blogs = [
   {
     id: 1,
     title: 'The History of Hing in Indian Cooking',
-    excerpt: 'From ancient Ayurvedic texts to your modern kitchen — how asafoetida became India\'s most indispensable spice.',
+    excerpt: 'From ancient Indian culinary traditions to your modern kitchen — how Hathras asafoetida became indispensable.',
     date: 'June 2026',
     readTime: '5 min read',
     image: blogImg1,
@@ -281,7 +281,7 @@ export const newsletterContent = {
 
 // 18. Footer
 export const footerData = {
-  description: 'Premium asafoetida and spices from the heart of Hathras, crafted with tradition and trusted across India.',
+  description: 'Premium authentic Hathras Hing and traditional digestives, crafted with purity and heritage.',
   quickLinks: [
     { label: 'Home',         href: '/' },
     { label: 'Shop',         href: '/shop' },

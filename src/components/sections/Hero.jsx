@@ -47,7 +47,7 @@ const SLIDES = [
     webpSrcSet: `${banner2Webp} 1920w, ${banner2HdWebp} 2560w`,
     fallbackSrc: banner2HdJpg,
     fallbackSrcSet: `${banner2Jpg} 1920w, ${banner2HdJpg} 2560w`,
-    alt: 'Prabhukul 40+ Years of Purity & Heritage Spices',
+    alt: 'Prabhukul 40+ Years of Purity & Heritage Hathras Hing',
     link: '/shop'
   },
   {
@@ -142,7 +142,7 @@ export default function Hero() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      <h1 className="sr-only">Prabhukul Pure Hathras Hing &amp; Ayurvedic Wellness Essentials</h1>
+      <h1 className="sr-only">Prabhukul Pure Hathras Hing &amp; Artisanal Digestives</h1>
 
       {/* ── MOBILE VIEW: Dedicated 1000 x 1500 px (ratio 2:3) Banner from mobile view folder ── */}
       <div className="block sm:hidden w-full relative">
