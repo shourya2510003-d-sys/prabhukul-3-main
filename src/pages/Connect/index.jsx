@@ -8,8 +8,9 @@ import {
   X, CheckCircle, ArrowRight, ShieldCheck, Phone, Mail, 
   MessageSquare, Sparkles, Building2, Store, Truck, Globe, 
   HelpCircle, ChevronRight, Check, AlertCircle, ShoppingBag,
-  Info, Clock, Award
+  Info, Clock, Award, Languages
 } from 'lucide-react';
+import { formTranslations } from '../../data/connectTranslations';
 
 // Approved Prabhukul Hing Products & Specifications
 const APPROVED_PRODUCTS = [
@@ -133,10 +134,13 @@ export default function ConnectPage() {
   const location = useLocation();
 
   const [selectedCat, setSelectedCat] = useState(null);
+  const [formLang, setFormLang] = useState('hi'); // Default Hindi for user-friendly Indian audience
   const [loading, setLoading] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [formData, setFormData] = useState({});
   const [validationErrors, setValidationErrors] = useState({});
+
+  const t = formTranslations[formLang] || formTranslations.en;
 
   // Capture campaign source from URL parameters (e.g. ?source=qr_stall_delhi or ?utm_source=pamphlet)
   const [campaignSource, setCampaignSource] = useState('MASTER_QR_LANDING');
@@ -280,15 +284,15 @@ export default function ConnectPage() {
     return (
       <div className="space-y-4">
         {/* Universal Contact Block */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              Full Name <span className="text-[#8D1B1C]">*</span>
+              {t.fullName} <span className="text-[#8D1B1C]">*</span>
             </label>
             <input
               type="text"
               name="name"
-              placeholder="e.g. Rajesh Sharma"
+              placeholder={t.fullNamePlaceholder}
               value={formData.name || ''}
               onChange={handleChange}
               className={`w-full p-3 rounded-xl border text-sm bg-gray-50/80 outline-none transition-colors ${
@@ -302,12 +306,12 @@ export default function ConnectPage() {
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              Mobile / WhatsApp <span className="text-[#8D1B1C]">*</span>
+              {t.mobile} <span className="text-[#8D1B1C]">*</span>
             </label>
             <input
               type="tel"
               name="phone"
-              placeholder="10-digit number"
+              placeholder={t.mobilePlaceholder}
               value={formData.phone || ''}
               onChange={handleChange}
               className={`w-full p-3 rounded-xl border text-sm bg-gray-50/80 outline-none transition-colors ${
@@ -322,15 +326,15 @@ export default function ConnectPage() {
 
         {/* Business Name if not Home Partner or General */}
         {cid !== 'HOME_PARTNER' && cid !== 'GENERAL_ENQUIRY' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                Business / Firm / Company Name <span className="text-[#8D1B1C]">*</span>
+                {t.businessName} <span className="text-[#8D1B1C]">*</span>
               </label>
               <input
                 type="text"
                 name="businessName"
-                placeholder="e.g. Shree Balaji Traders"
+                placeholder={t.businessNamePlaceholder}
                 value={formData.businessName || ''}
                 onChange={handleChange}
                 className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 focus:border-[#8D1B1C] outline-none"
@@ -338,12 +342,12 @@ export default function ConnectPage() {
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-                Designation / Role
+                {t.designation}
               </label>
               <input
                 type="text"
                 name="designation"
-                placeholder="e.g. Owner, Purchase Head, Director"
+                placeholder={t.designationPlaceholder}
                 value={formData.designation || ''}
                 onChange={handleChange}
                 className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 focus:border-[#8D1B1C] outline-none"
@@ -356,12 +360,12 @@ export default function ConnectPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              City / District <span className="text-[#8D1B1C]">*</span>
+              {t.city} <span className="text-[#8D1B1C]">*</span>
             </label>
             <input
               type="text"
               name="city"
-              placeholder="e.g. Hathras / Jaipur"
+              placeholder={t.cityPlaceholder}
               value={formData.city || ''}
               onChange={handleChange}
               className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 focus:border-[#8D1B1C] outline-none"
@@ -382,12 +386,12 @@ export default function ConnectPage() {
           </div>
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-              {cid === 'EXPORT' ? 'Country *' : 'PIN Code / Country'}
+              {cid === 'EXPORT' ? 'Country *' : t.pinCountry}
             </label>
             <input
               type="text"
               name="country"
-              placeholder={cid === 'EXPORT' ? 'e.g. UAE / USA' : 'PIN / India'}
+              placeholder={cid === 'EXPORT' ? 'e.g. UAE / USA' : t.pinCountryPlaceholder}
               value={formData.country || ''}
               onChange={handleChange}
               className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 focus:border-[#8D1B1C] outline-none"
@@ -398,12 +402,12 @@ export default function ConnectPage() {
         {/* Email Address */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-[#5C534E] mb-1">
-            Email Address {cid === 'EXPORT' ? <span className="text-[#8D1B1C]">*</span> : <span className="text-gray-400 font-normal">(Optional)</span>}
+            {t.email} {cid === 'EXPORT' ? <span className="text-[#8D1B1C]">*</span> : <span className="text-gray-400 font-normal">{t.optional}</span>}
           </label>
           <input
             type="email"
             name="email"
-            placeholder="commercial@example.com"
+            placeholder={t.emailPlaceholder}
             value={formData.email || ''}
             onChange={handleChange}
             className="w-full p-3 rounded-xl border border-gray-200 text-sm bg-gray-50/80 focus:border-[#8D1B1C] outline-none"
@@ -1613,54 +1617,84 @@ export default function ConnectPage() {
         </div>
       </div>
 
-      {/* Production Structured Enquiry Modal */}
+      {/* Production Structured Enquiry Modal (Mobile-friendly Bottom-Sheet / Responsive Dialog) */}
       {selectedCat && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl border border-white/20 animate-in zoom-in-95 duration-200 flex flex-col max-h-[92vh]">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center justify-center sm:p-4 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl w-full sm:max-w-2xl overflow-hidden shadow-2xl border border-white/20 animate-in slide-in-from-bottom sm:slide-in-from-none sm:zoom-in-95 duration-200 flex flex-col max-h-[92vh] sm:max-h-[88vh]">
             
-            {/* Modal Header */}
-            <div className="bg-[#8D1B1C] p-5 text-white flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl">{selectedCat.icon}</span>
-                <div>
-                  <h3 className="font-serif text-lg sm:text-xl font-bold">
+            {/* Modal Header with Language Selector */}
+            <div className="bg-[#8D1B1C] px-4 py-3.5 sm:px-5 sm:py-4 text-white flex items-center justify-between shrink-0 shadow-sm">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <span className="text-2xl sm:text-3xl shrink-0">{selectedCat.icon}</span>
+                <div className="min-w-0">
+                  <h3 className="font-serif text-base sm:text-lg font-bold truncate">
                     {selectedCat.title}
                   </h3>
-                  <p className="text-xs text-[#E6B747] font-medium tracking-wide">
-                    {selectedCat.badge} • Qualification Form
+                  <p className="text-[11px] text-[#E6B747] font-medium tracking-wide truncate">
+                    {selectedCat.badge} • {t.badge}
                   </p>
                 </div>
               </div>
-              <button
-                onClick={() => setSelectedCat(null)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
+
+              {/* Right: Language Translator Pills + Close Button */}
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                
+                {/* Language Switcher */}
+                <div className="flex items-center bg-black/25 rounded-lg p-0.5 border border-white/15">
+                  <Languages className="w-3.5 h-3.5 text-amber-300 ml-1 mr-0.5 hidden xs:inline" />
+                  {[
+                    { code: 'hi', label: 'हिन्दी' },
+                    { code: 'en', label: 'EN' },
+                    { code: 'gu', label: 'ગુજ' },
+                    { code: 'mr', label: 'मरा' },
+                  ].map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => setFormLang(lang.code)}
+                      className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
+                        formLang === lang.code
+                          ? 'bg-[#E6B747] text-[#2D0B0C] shadow-xs'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => setSelectedCat(null)}
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+                  title="Close Form"
+                >
+                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-6 overflow-y-auto flex-1">
+            {/* Modal Body with proper smooth touch scrolling */}
+            <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1">
               {successData ? (
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle className="w-8 h-8" />
+                <div className="text-center py-6 sm:py-8">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                    <CheckCircle className="w-7 h-7 sm:w-8 sm:h-8" />
                   </div>
-                  <h4 className="font-serif text-2xl font-bold text-[#2D0B0C] mb-2">
-                    Thank You for Connecting with Prabhukul®
+                  <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#2D0B0C] mb-1.5 sm:mb-2">
+                    {t.thankYou}
                   </h4>
-                  <p className="text-xs text-gray-500 mb-4">
-                    Enquiry Reference ID: <span className="font-mono font-bold text-[#8D1B1C]">{successData.enquiryId}</span>
+                  <p className="text-xs text-gray-500 mb-3 sm:mb-4">
+                    {t.refId}: <span className="font-mono font-bold text-[#8D1B1C]">{successData.enquiryId}</span>
                   </p>
                   <p className="text-xs text-gray-600 max-w-md mx-auto leading-relaxed">
-                    Your enquiry has been submitted successfully. Our team will review your requirement and contact you using the details provided. Please keep your enquiry reference number for future communication.
+                    {t.thankYouDesc}
                   </p>
                   <div className="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
                     <button
                       onClick={() => setSelectedCat(null)}
-                      className="px-6 py-2.5 bg-[#8D1B1C] text-white rounded-xl text-xs font-bold hover:bg-[#6c1415] transition-colors"
+                      className="px-6 py-2.5 bg-[#8D1B1C] text-white rounded-xl text-xs font-bold hover:bg-[#6c1415] transition-colors cursor-pointer"
                     >
-                      Done / Back to Categories
+                      {t.backBtn}
                     </button>
                     <a
                       href={`https://wa.me/917017268682?text=${encodeURIComponent(`Namaste, I submitted enquiry ref: ${successData.enquiryId} for ${successData.category}.`)}`}
@@ -1668,7 +1702,7 @@ export default function ConnectPage() {
                       rel="noreferrer"
                       className="px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-1.5"
                     >
-                      <MessageSquare className="w-4 h-4" /> Direct WhatsApp Connect
+                      <MessageSquare className="w-4 h-4" /> {t.whatsappBtn}
                     </a>
                   </div>
                 </div>
@@ -1676,24 +1710,24 @@ export default function ConnectPage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {renderCategoryFields()}
 
-                  <div className="pt-4">
+                  <div className="pt-3">
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full bg-[#8D1B1C] hover:bg-[#6c1415] text-[#FAF6F0] py-3.5 rounded-xl font-bold text-sm tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                      className="w-full bg-[#8D1B1C] hover:bg-[#6c1415] text-[#FAF6F0] py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                     >
                       {loading ? (
-                        <span>Registering & Routing Enquiry...</span>
+                        <span>{t.submitting}</span>
                       ) : (
                         <>
-                          <span>Submit Official Enquiry</span>
+                          <span>{t.submitBtn}</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}
                     </button>
                     <p className="text-[11px] text-gray-400 text-center mt-2 flex items-center justify-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      Encrypted transmission • Direct Hathras Factory Contact
+                      {t.trustFoot}
                     </p>
                   </div>
                 </form>
