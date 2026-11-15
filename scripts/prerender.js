@@ -221,6 +221,13 @@ async function run() {
     fs.mkdirSync(productDir, { recursive: true });
     fs.writeFileSync(path.resolve(productDir, 'index.html'), productHtml, 'utf8');
     count++;
+
+    // ALSO pre-render by numeric ID (e.g. /product/12) so legacy URLs crawled by Google have identical valid schema & canonical
+    if (product.id && String(product.id) !== slug) {
+      const idDir = path.resolve(distDir, 'product', String(product.id));
+      fs.mkdirSync(idDir, { recursive: true });
+      fs.writeFileSync(path.resolve(idDir, 'index.html'), productHtml, 'utf8');
+    }
   }
 
   // Pre-generate static HTML for key static routes
