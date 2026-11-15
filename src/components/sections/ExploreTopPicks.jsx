@@ -71,57 +71,57 @@ export default function ExploreTopPicks() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Header Row with Title, Navigation Arrows and VIEW ALL Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-6 h-[2px] bg-[#C8922A]" />
-              <span className="text-[11px] font-bold tracking-widest text-[#8D1B1C] uppercase">Handcrafted In Hathras</span>
+            <div className="flex items-center gap-1.5 mb-1">
+              <span className="w-4 h-[2px] bg-[#C8922A]" />
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-widest text-[#8D1B1C] uppercase">Handcrafted In Hathras</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#3E0F12] tracking-tight">
+            <h2 className="font-serif text-xl sm:text-3xl lg:text-4xl font-extrabold text-[#3E0F12] tracking-tight">
               Explore India's Top Picks
             </h2>
           </div>
 
-          <div className="flex items-center justify-start sm:justify-end gap-3">
-            {/* Carousel Arrows */}
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
+            {/* Carousel Arrows (Desktop & Tablet) */}
+            <div className="hidden sm:flex items-center gap-1.5">
               <button
                 onClick={handlePrev}
                 aria-label="Previous products"
                 disabled={totalSlides <= 1}
-                className="w-9 h-9 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
+                className="w-8 h-8 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
               >
-                <ChevronLeft className="w-4.5 h-4.5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNext}
                 aria-label="Next products"
                 disabled={totalSlides <= 1}
-                className="w-9 h-9 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
+                className="w-8 h-8 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
               >
-                <ChevronRight className="w-4.5 h-4.5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* View All Pill Link */}
             <Link
               to="/shop"
-              className="px-5 py-2 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] text-xs font-bold tracking-widest uppercase transition-all shadow-xs"
+              className="px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full border border-[#D5C2AF] bg-white hover:border-[#8D1B1C] hover:text-[#8D1B1C] text-[#3E0F12] text-[10px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase transition-all shadow-xs"
             >
               VIEW ALL
             </Link>
           </div>
         </div>
 
-        {/* Category Pills Bar (Center aligned with heritage styling) */}
-        <div className="flex items-center justify-start sm:justify-center flex-wrap gap-2.5 sm:gap-3 mb-10 overflow-x-auto pb-2 sm:pb-0 scrollbar-none">
+        {/* Category Pills Bar (Horizontal scroll on mobile without wrapping clutter) */}
+        <div className="flex items-center sm:justify-center gap-2 mb-6 sm:mb-10 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => handleCategorySelect(cat)}
-                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap shadow-2xs ${
+                className={`px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap shadow-2xs shrink-0 ${
                   isActive
                     ? 'bg-[#8D1B1C] text-white shadow-md shadow-[#8D1B1C]/25 ring-2 ring-[#8D1B1C]/20'
                     : 'bg-white text-[#5C534E] hover:bg-[#F6EFE7] hover:text-[#3E0F12] border border-[#E8DDD0]'

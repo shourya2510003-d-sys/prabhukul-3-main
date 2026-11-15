@@ -192,7 +192,7 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Navigation Arrows */}
+        {/* Navigation Arrows (Hidden on mobile for clean uncluttered swipeable look, visible on desktop) */}
         <button
           type="button"
           onClick={(e) => {
@@ -200,7 +200,7 @@ export default function Hero() {
             prevSlide();
           }}
           aria-label="Previous Slide"
-          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white flex items-center justify-center transition-all duration-200 shadow-lg hover:scale-105 active:scale-95 focus:outline-none z-20 cursor-pointer"
+          className="hidden sm:flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white items-center justify-center transition-all duration-200 shadow-lg hover:scale-105 active:scale-95 focus:outline-none z-20 cursor-pointer"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -212,26 +212,26 @@ export default function Hero() {
             nextSlide();
           }}
           aria-label="Next Slide"
-          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white flex items-center justify-center transition-all duration-200 shadow-lg hover:scale-105 active:scale-95 focus:outline-none z-20 cursor-pointer"
+          className="hidden sm:flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white items-center justify-center transition-all duration-200 shadow-lg hover:scale-105 active:scale-95 focus:outline-none z-20 cursor-pointer"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
 
         {/* Indicators / Dots */}
-        <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2.5 z-20 bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">
+        <div className="absolute bottom-1.5 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 sm:gap-2 z-20 bg-black/25 backdrop-blur-xs px-2.5 py-1 rounded-full">
           {activeSlides.map((_, index) => (
             <button
               key={index}
               type="button"
               onClick={() => setCurrentIndex(index)}
               aria-label={`Go to slide ${index + 1}`}
-              className="p-2 flex items-center justify-center focus:outline-none cursor-pointer"
+              className="p-1 flex items-center justify-center focus:outline-none cursor-pointer"
             >
               <span
                 className={`block transition-all duration-300 rounded-full ${
                   currentIndex === index
-                    ? 'w-6 sm:w-8 h-2 sm:h-2.5 bg-[#E6B747] shadow-sm'
-                    : 'w-2 sm:w-2.5 h-2 sm:h-2.5 bg-white/70 hover:bg-white'
+                    ? 'w-4 sm:w-8 h-1.5 sm:h-2.5 bg-[#E6B747] shadow-sm'
+                    : 'w-1.5 sm:w-2.5 h-1.5 sm:h-2.5 bg-white/70 hover:bg-white'
                 }`}
               />
             </button>
