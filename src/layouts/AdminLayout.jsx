@@ -446,10 +446,18 @@ export default function AdminLayout() {
               <ExternalLink className="w-3.5 h-3.5 text-[#5F6368]" />
             </a>
 
-            {/* Account Icon */}
-            <div className="w-8 h-8 rounded-full bg-[#1A73E8] flex items-center justify-center text-white font-medium text-xs">
-              A
-            </div>
+            {/* Account Icon / DP */}
+            <Link 
+              to="/admin/settings"
+              title="Admin Profile Settings"
+              className="w-8 h-8 rounded-full bg-[#1A73E8] border border-[#DADCE0] overflow-hidden flex items-center justify-center text-white font-medium text-xs hover:ring-2 hover:ring-[#1A73E8]/50 transition-all cursor-pointer"
+            >
+              {adminSettings.adminAvatar ? (
+                <img src={adminSettings.adminAvatar} alt="Admin" className="w-full h-full object-cover" />
+              ) : (
+                <span>{adminSettings.adminUsername?.charAt(0).toUpperCase() || 'A'}</span>
+              )}
+            </Link>
           </div>
         </header>
 

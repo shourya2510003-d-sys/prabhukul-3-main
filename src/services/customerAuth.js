@@ -246,8 +246,29 @@ export async function claimSpinReward(rewardCoins, rewardTitle) {
 }
 
 /**
- * Fetch all customers for Admin CRM
+ * Update Customer Profile (Avatar DP, Name, etc.)
  */
+export async function updateCustomerProfile({ avatarUrl, name }) {
+  const cust = getCurrentCustomer();
+  if (!cust?.customerId) return false;
+
+  if (avatarUrl !== undefined) cust.avatar = avatarUrl;
+  if (name !== undefined) cust.name = name.trim();
+
+  setCustomerSession(cust);
+
+  try {
+    const updateData = {};
+    if (avatarUrl !== undefined) updateData.avatar = avatarUrl;
+    if (name !== undefined) updateData.name = name.trim();
+
+    await updateDoc(doc(db, 'customers', cust.customerId), updateData);
+  } catch (e) {
+    console.error('Error updating customer profile in firestore:', e);
+  }
+
+  return cust;
+}
 export async function getAllCustomersForAdmin() {
   try {
     const q = query(collection(db, 'customers'), orderBy('lastActiveAt', 'desc'));

@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sparkles, Gift, Clock, ArrowRight, CheckCircle2, 
   ShoppingBag, LogOut, Coins, RotateCw, ShieldCheck, ChevronRight,
-  TrendingUp, Award, Zap, X
+  TrendingUp, Award, Zap, X, Camera, Loader2
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { getCurrentCustomer, customerLogout, claimSpinReward, trackCustomerHeartbeat } from '../../../services/customerAuth';
+import { getCurrentCustomer, customerLogout, claimSpinReward, trackCustomerHeartbeat, updateCustomerProfile } from '../../../services/customerAuth';
+import { compressAndOptimizeImage } from '../../../utils/mediaOptimizer';
 import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../../components/common/SEO';
 
@@ -84,6 +85,8 @@ export default function CustomerProfile() {
   const [spinning, setSpinning] = useState(false);
   const [spinDegree, setSpinDegree] = useState(0);
   const [wonPrize, setWonPrize] = useState(null);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     const cust = getCurrentCustomer();
@@ -101,6 +104,48 @@ export default function CustomerProfile() {
 
     return () => clearInterval(heartbeat);
   }, [navigate]);
+
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingAvatar(true);
+    try {
+      let finalDataUrl = '';
+      try {
+        const optimized = await compressAndOptimizeImage(file, {
+          maxWidth: 600,
+          maxHeight: 600,
+          quality: 0.85,
+          targetType: 'image/webp'
+        });
+        if (optimized?.dataUrl) {
+          finalDataUrl = optimized.dataUrl;
+        }
+      } catch (optErr) {
+        console.warn('Optimizer error, fallback to FileReader:', optErr);
+      }
+
+      if (!finalDataUrl) {
+        finalDataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const updated = await updateCustomerProfile({ avatarUrl: finalDataUrl });
+      if (updated) {
+        setCustomer({ ...updated });
+      }
+    } catch (err) {
+      console.error('Failed to upload DP:', err);
+      alert('Could not update profile photo. Please try a smaller image.');
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
 
   const handleLogout = () => {
     customerLogout();
@@ -193,8 +238,44 @@ export default function CustomerProfile() {
           <div className="bg-white rounded-2xl p-5 sm:p-7 border border-[#D5D9D9] shadow-2xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#FFF8EB] border border-[#F5D99F] text-[#8D1B1C] flex items-center justify-center font-serif text-2xl font-bold shadow-2xs">
-                  {customer.name?.charAt(0).toUpperCase() || 'P'}
+                {/* User Avatar / DP with Upload Trigger */}
+                <div className="relative group shrink-0">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FFF8EB] border-2 border-[#F5D99F] text-[#8D1B1C] flex items-center justify-center font-serif text-2xl font-bold shadow-2xs overflow-hidden relative">
+                    {customer.avatar ? (
+                      <img 
+                        src={customer.avatar} 
+                        alt={customer.name} 
+                        className="w-full h-full object-cover" 
+                      />
+                    ) : (
+                      <span>{customer.name?.charAt(0).toUpperCase() || 'P'}</span>
+                    )}
+
+                    {uploadingAvatar && (
+                      <div className="absolute inset-0 bg-black/50 backdrop-blur-2xs flex items-center justify-center text-white">
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Camera Upload Badge */}
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadingAvatar}
+                    className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#8D1B1C] text-white border-2 border-white shadow-md flex items-center justify-center hover:bg-[#6c1415] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                    title="Change Profile Photo"
+                  >
+                    <Camera className="w-3.5 h-3.5" />
+                  </button>
+
+                  <input 
+                    type="file" 
+                    ref={fileInputRef} 
+                    onChange={handleAvatarChange} 
+                    accept="image/*" 
+                    className="hidden" 
+                  />
                 </div>
                 <div>
                   <div className="flex items-center gap-2.5 flex-wrap">

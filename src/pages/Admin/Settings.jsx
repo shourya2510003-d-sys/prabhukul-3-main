@@ -201,6 +201,45 @@ export default function Settings() {
             <div className="space-y-4">
               <h3 className="font-serif text-md font-bold text-[#2D0B0C] border-b border-[#FAF6F0] pb-2">Administrative Profile</h3>
               
+              {/* Admin Avatar DP Upload */}
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Admin Profile Picture (DP)</label>
+                <div className="flex items-center gap-3 pt-1">
+                  <div className="w-14 h-14 rounded-full border-2 border-[#D4A64A]/50 bg-stone-100 overflow-hidden flex items-center justify-center shrink-0">
+                    {settings.adminAvatar ? (
+                      <img src={settings.adminAvatar} alt="Admin DP" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-bold text-[#1A73E8] text-lg">A</span>
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          handleFieldChange('adminAvatar', reader.result);
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                      className="text-xs text-gray-500 file:mr-2.5 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#8D1B1C] file:text-white hover:file:bg-[#6c1415] file:cursor-pointer"
+                    />
+                    {settings.adminAvatar && (
+                      <button
+                        type="button"
+                        onClick={() => handleFieldChange('adminAvatar', '')}
+                        className="text-[11px] text-rose-600 hover:underline mt-1 block"
+                      >
+                        Remove photo
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
               <div className="space-y-1">
                 <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Admin Username *</label>
                 <input
