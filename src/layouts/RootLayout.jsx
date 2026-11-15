@@ -44,7 +44,7 @@ export default function RootLayout() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800 pb-16 lg:pb-0">
+    <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800 pb-28 sm:pb-24 lg:pb-0">
       <ScrollToTop />
       <GlobalAudioPlayer />
       <Navbar />

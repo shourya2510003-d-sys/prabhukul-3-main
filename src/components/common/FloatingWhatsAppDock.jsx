@@ -14,8 +14,8 @@ export default function FloatingWhatsAppDock() {
   const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(defaultMessage)}`;
 
   return (
-    <div className="fixed bottom-16 lg:bottom-6 right-3 sm:right-6 z-40 flex items-end select-none">
-      {/* Mobile: compact round floating button; Desktop: expandable badge */}
+    <div className="fixed bottom-24 lg:bottom-6 right-3 sm:right-6 z-40 flex items-end select-none">
+      {/* Desktop: expandable badge */}
       <div className="hidden sm:flex">
         {!minimized ? (
           <div className="relative flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#E6B747]/60 shadow-[0_8px_25px_rgba(45,11,12,0.18)] pl-3 pr-2 py-1.5 rounded-full transition-all duration-300 hover:shadow-[0_10px_30px_rgba(200,146,42,0.3)] hover:scale-[1.02]">

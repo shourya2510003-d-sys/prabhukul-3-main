@@ -185,22 +185,22 @@ export default function ExploreTopPicks() {
                       </p>
 
                       <div className="mt-3 flex items-baseline gap-2">
-                        <span className="font-sans text-lg sm:text-xl font-extrabold text-[#C85A17]">
-                          Rs. {product.price}.00
+                        <span className="font-sans text-base sm:text-xl font-extrabold text-[#8D1B1C]">
+                          ₹{product.price}.00
                         </span>
                         {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
                           <span className="text-xs text-[#9E9087] line-through">
-                            Rs. {product.originalPrice}.00
+                            ₹{product.originalPrice}.00
                           </span>
                         )}
                       </div>
                     </div>
 
                     {/* Actions: View Product & Add to Cart Drawer */}
-                    <div className="mt-5 pt-3.5 border-t border-[#E8DDD0]/70 flex items-center gap-2.5">
+                    <div className="mt-4 pt-3 border-t border-[#E8DDD0]/70 flex items-center gap-2">
                       <Link
                         to={getProductUrl(product)}
-                        className="flex-1 py-2.5 px-3 rounded-full bg-[#8D1B1C] hover:bg-[#6E1415] text-white text-xs font-bold text-center tracking-wider uppercase transition-all shadow-sm active:scale-98"
+                        className="flex-1 py-2 sm:py-2.5 px-3 rounded-xl bg-[#8D1B1C] hover:bg-[#6E1415] text-white text-[11px] sm:text-xs font-bold text-center tracking-wider uppercase transition-all shadow-xs active:scale-98"
                       >
                         View Product
                       </Link>
@@ -213,11 +213,11 @@ export default function ExploreTopPicks() {
                           addToCart(product, 1);
                           window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
                         }}
-                        className="p-2.5 rounded-full border border-[#D5C2AF] bg-[#FAF6F0] hover:bg-[#8D1B1C] hover:text-white text-[#3E0F12] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
+                        className="p-2 sm:p-2.5 rounded-xl border border-[#D5C2AF] bg-[#FAF6F0] hover:bg-[#8D1B1C] hover:text-white text-[#3E0F12] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
                         title="Add to Cart"
                         aria-label="Add to cart"
                       >
-                        <ShoppingBag className="w-4.5 h-4.5" />
+                        <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                       </button>
                     </div>
 
