@@ -26,41 +26,31 @@ export default function DiwaliDhamakaBanner() {
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#FFD700] to-transparent opacity-70" />
 
       {/* MOBILE COMPACT SLEEK VIEW (<sm) */}
-      <div className="sm:hidden px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+      <div className="sm:hidden px-3 py-1 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0 flex-1">
-          <span className="text-sm shrink-0">🪔</span>
-          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-            <span className="bg-gradient-to-r from-[#FFD700] to-[#E69500] text-[#2A0508] font-black text-[9px] px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 shadow-xs">
-              DIWALI DHAMAKA
-            </span>
-            <span className="text-[10px] font-bold text-amber-100 truncate">
-              18% OFF Tea & Digestives • 10% OFF Hing
-            </span>
-          </div>
+          <span className="text-xs shrink-0">🪔</span>
+          <span className="bg-gradient-to-r from-[#FFD700] to-[#E69500] text-[#2A0508] font-black text-[8px] px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 shadow-xs">
+            DIWALI SALE
+          </span>
+          <span className="text-[9.5px] font-bold text-amber-100 truncate">
+            18% OFF Tea • 10% OFF Hing
+          </span>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            onClick={fireDiwaliCrackers}
-            title="Burst Crackers!"
-            className="text-sm min-w-[44px] min-h-[44px] flex items-center justify-center hover:scale-110 active:scale-90 transition-transform cursor-pointer"
-            aria-label="Burst Diwali Crackers"
-          >
-            🎉
-          </button>
           <Link
             to="/shop"
-            className="bg-gradient-to-r from-[#FFD700] to-[#E5A823] text-[#2A0508] font-black text-[10px] min-h-[44px] px-3 rounded-full uppercase tracking-wider shadow-xs shrink-0 flex items-center gap-1"
+            className="bg-gradient-to-r from-[#FFD700] to-[#E5A823] text-[#2A0508] font-black text-[9px] py-1 px-2.5 rounded-full uppercase tracking-wider shadow-xs shrink-0 flex items-center gap-0.5"
           >
             <span>CLAIM</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-2.5 h-2.5" />
           </Link>
           <button
             onClick={() => setIsVisible(false)}
             aria-label="Close Diwali Banner"
-            className="text-amber-200 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+            className="text-amber-200 hover:text-white p-1 flex items-center justify-center cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

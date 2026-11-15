@@ -10,7 +10,9 @@ export default function MobileAppBottomBar() {
   const location = useLocation();
 
   // Hide on admin routes because admin has its own dedicated navigation/sidebar
+  // Also hide on product detail page so dedicated Buy Now / Add to Bag sticky bar gets full priority!
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const isProductDetailRoute = location.pathname.startsWith('/product/');
 
   useEffect(() => {
     const updateCount = () => {
@@ -28,7 +30,7 @@ export default function MobileAppBottomBar() {
     setIsAdmin(checkAuth());
   }, [location.pathname]);
 
-  if (isAdminRoute) return null;
+  if (isAdminRoute || isProductDetailRoute) return null;
 
   const navItems = [
     { label: 'Home', path: '/home', icon: Home },

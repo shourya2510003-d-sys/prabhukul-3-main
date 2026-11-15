@@ -285,8 +285,8 @@ export default function Product() {
                   ))}
                 </div>
               )}
-              {/* E-Commerce Purity & Delivery Highlights Card */}
-              <div className="mt-4 bg-white/90 border border-stone-200/90 rounded-xl p-4 shadow-xs">
+              {/* E-Commerce Purity & Delivery Highlights Card (Desktop & Tablet) */}
+              <div className="hidden lg:block mt-4 bg-white/90 border border-stone-200/90 rounded-xl p-4 shadow-xs">
                 <div className="grid grid-cols-2 gap-3 text-left">
                   <div className="flex items-start gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-[#8D1B1C]/10 text-[#8D1B1C] flex items-center justify-center shrink-0 mt-0.5">
@@ -341,7 +341,7 @@ export default function Product() {
                 </div>
               </div>
 
-              <p className="text-[11px] text-gray-400 mt-3 text-center italic">Disclaimer: The image is for representation purposes only. Packaging might vary slightly by batch.</p>
+              <p className="hidden lg:block text-[11px] text-gray-400 mt-3 text-center italic">Disclaimer: The image is for representation purposes only. Packaging might vary slightly by batch.</p>
             </div>
           </div>
 
@@ -524,6 +524,51 @@ export default function Product() {
                 </div>
                 <div className="text-[11px] text-stone-500 leading-tight">
                   <span className="font-semibold text-stone-700">Pan-India Delivery</span> • Dispatched within 24-48 hrs
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile-Only E-Commerce Purity & Delivery Highlights Card (Placed after CTA so Buy Now is top priority) */}
+            <div className="lg:hidden mt-6 bg-white/95 border border-stone-200 rounded-xl p-4 shadow-xs">
+              <div className="grid grid-cols-2 gap-3 text-left">
+                <div className="flex items-start gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-[#8D1B1C]/10 text-[#8D1B1C] flex items-center justify-center shrink-0 mt-0.5">
+                    <Award className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold text-[#2D0B0C]">100% Hathras Pure</div>
+                    <div className="text-[10px] text-stone-500 leading-tight">Artisanal cured resin</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold text-[#2D0B0C]">Potent Aroma</div>
+                    <div className="text-[10px] text-stone-500 leading-tight">Just 1 tiny pinch</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <Truck className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold text-[#2D0B0C]">Fast Delivery</div>
+                    <div className="text-[10px] text-stone-500 leading-tight">Ships in 24-48 hrs</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold text-[#2D0B0C]">Guaranteed</div>
+                    <div className="text-[10px] text-stone-500 leading-tight">Aroma sealed freshness</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -876,6 +921,29 @@ function ProductReviewsBlock({ product }) {
             </div>
           </div>
         )}
+      </div>
+
+      {/* ── MOBILE STICKY BOTTOM ACTION BAR (Amazon/Flipkart Style) ── */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/98 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-3 py-2 shadow-[0_-6px_25px_rgba(0,0,0,0.12)] flex items-center gap-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+        <div className="flex flex-col min-w-0 pr-1">
+          <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider leading-none">Total</span>
+          <span className="text-base font-extrabold text-[#2D0B0C] tracking-tight leading-none mt-1">₹{(Number(product?.price || 0) * quantity)}.00</span>
+          <span className="text-[9px] text-[#8D1B1C] font-semibold">{currentWeight}</span>
+        </div>
+
+        <button 
+          onClick={handleAddToCart}
+          className="flex-1 h-11 bg-white border-2 border-[#8D1B1C] text-[#8D1B1C] active:bg-[#8D1B1C]/5 transition-all text-xs font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+        >
+          <span>ADD TO BAG</span>
+        </button>
+
+        <button 
+          onClick={handleBuyNow}
+          className="flex-1 h-11 bg-[#8D1B1C] active:bg-[#721516] text-[#FAF6F0] transition-all text-xs font-bold tracking-wider uppercase rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span>BUY NOW</span>
+        </button>
       </div>
     </div>
   );

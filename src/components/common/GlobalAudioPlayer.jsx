@@ -78,10 +78,10 @@ export default function GlobalAudioPlayer() {
         <source src="/heritage_bg.wav" type="audio/wav" />
       </audio>
 
-      {/* Luxury Golden Ambient Sound Controller: Lifted on mobile (bottom-20) to never overlap mobile bottom bar */}
+      {/* Luxury Golden Ambient Sound Controller: Lifted on mobile (bottom-16) to never overlap mobile bottom bar */}
       <button 
         onClick={togglePlay}
-        className="fixed bottom-20 lg:bottom-6 left-4 sm:left-6 z-40 bg-gradient-to-r from-[#3E0F12] to-[#6E1415] text-[#E6B747] p-2.5 sm:p-3 rounded-full shadow-[0_6px_25px_rgba(62,15,18,0.45)] hover:scale-110 active:scale-95 transition-all duration-300 border border-[#E6B747]/50 flex items-center justify-center group cursor-pointer"
+        className="fixed bottom-16 lg:bottom-6 left-3 sm:left-6 z-40 bg-gradient-to-r from-[#3E0F12] to-[#6E1415] text-[#E6B747] p-2 sm:p-3 rounded-full shadow-[0_4px_16px_rgba(62,15,18,0.45)] hover:scale-110 active:scale-95 transition-all duration-300 border border-[#E6B747]/50 flex items-center justify-center group cursor-pointer"
         aria-label="Toggle Indian Heritage Flute Music"
         title={isPlaying ? "Mute Background Music" : "Play Background Music"}
       >
