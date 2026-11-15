@@ -126,14 +126,66 @@ export default function Product() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    // Support lookup by either numeric ID, product.slug, or slugified title
-    const cleanId = (id || '').toString().toLowerCase().trim();
-    const found = allProducts.find(p => {
+    // Support lookup by either numeric ID, product.slug, slugified title, or fuzzy keyword/token match
+    const rawId = (id || '').toString();
+    const cleanId = decodeURIComponent(rawId).toLowerCase().trim().replace(/^\/+|\/+$/g, '');
+
+    // 1. Direct exact matching
+    let found = allProducts.find(p => {
       if (p.id.toString() === cleanId) return true;
       if (p.slug && p.slug.toLowerCase() === cleanId) return true;
       if (slugify(p.title) === cleanId) return true;
       return false;
     });
+
+    // 2. Pure number / prefix matching (e.g. product-12 or 12)
+    if (!found) {
+      const numMatch = cleanId.match(/^product-(\d+)$/) || cleanId.match(/^(\d+)$/);
+      if (numMatch) {
+        found = allProducts.find(p => p.id.toString() === numMatch[1]);
+      }
+    }
+
+    // 3. Robust token / keyword matching with weight consideration (e.g. pure-hing-matki-10gm -> Pure Hing Dana 10 GM)
+    if (!found && cleanId.length > 2) {
+      const words = cleanId.split(/[^a-z0-9]+/).filter(w => w.length > 0);
+      const targetWeightMatch = cleanId.match(/(\d+)\s*(?:gm|g)?/i);
+      const targetWeight = targetWeightMatch ? targetWeightMatch[1] : '';
+
+      let bestScore = 0;
+      let bestCandidate = null;
+
+      for (const p of allProducts) {
+        const pSlug = slugify(p.title);
+        const pTokens = pSlug.split('-');
+        let score = 0;
+
+        words.forEach(w => {
+          if (pTokens.includes(w)) score += 2;
+          else if (pSlug.includes(w)) score += 1;
+        });
+
+        const pWeightMatch = p.title.match(/(\d+)\s*(?:gm|g)?/i);
+        const pWeight = pWeightMatch ? pWeightMatch[1] : '';
+        if (targetWeight && pWeight && targetWeight === pWeight) {
+          score += 3;
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestCandidate = p;
+        }
+      }
+
+      if (bestScore >= 2) {
+        found = bestCandidate;
+      }
+    }
+
+    // 4. Ultimate fallback if catalog has products
+    if (!found && allProducts.length > 0) {
+      found = allProducts[0];
+    }
     
     if (found) {
       setProduct(found);
@@ -152,7 +204,7 @@ export default function Product() {
       setQuantity(1);
       setActiveTab('Description'); 
 
-      // Canonical redirect: If accessed via numeric ID, cleanly update browser address bar to canonical SEO slug without full page reload
+      // Canonical redirect: Cleanly sync browser URL to SEO slug without reload
       const canonicalSlug = getProductSlug(found);
       if (canonicalSlug && cleanId !== canonicalSlug && window.history?.replaceState) {
         window.history.replaceState(null, '', `/product/${canonicalSlug}`);

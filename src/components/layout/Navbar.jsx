@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield, Coins, Gift, LogOut, ChevronRight } from 'lucide-react';
+import { Menu, X, ShoppingBag, User, Heart, Search, Leaf, Sparkles, Shield, Coins, Gift, LogOut, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import logoImg from '../../assets/images/logo.png';
 import { getHomeData, checkAuth, logout, getBlocks } from '../../services/db';
 import { getCart } from '../../services/cart';
@@ -20,8 +20,22 @@ export default function Navbar() {
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [searchQuery, setSearchQuery] = useState('');
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
+
+  const handleToggleAudio = (e) => {
+    e?.stopPropagation();
+    window.dispatchEvent(new CustomEvent('pk_toggle_audio'));
+  };
+
+  useEffect(() => {
+    const handleAudioState = (e) => {
+      setIsAudioPlaying(Boolean(e.detail?.isPlaying));
+    };
+    window.addEventListener('pk_audio_state_changed', handleAudioState);
+    return () => window.removeEventListener('pk_audio_state_changed', handleAudioState);
+  }, []);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -342,6 +356,25 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
+              {/* Ambient Flute Music Toggle (Desktop) */}
+              <button
+                type="button"
+                onClick={handleToggleAudio}
+                aria-label="Toggle Background Music"
+                title={isAudioPlaying ? "Mute Background Music" : "Play Indian Heritage Flute Music"}
+                className={`p-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center border ${
+                  isAudioPlaying
+                    ? 'bg-gradient-to-r from-[#8D1B1C] to-[#5c1112] text-[#E6B747] border-[#E6B747]/60 shadow-sm animate-pulse'
+                    : 'text-gray-500 hover:text-[#8D1B1C] border-gray-200 hover:border-[#8D1B1C]/30 bg-gray-50'
+                }`}
+              >
+                {isAudioPlaying ? (
+                  <Volume2 className="w-4 h-4 text-[#FFD700]" />
+                ) : (
+                  <VolumeX className="w-4 h-4 text-gray-500" />
+                )}
+              </button>
+
               <button 
                 onClick={() => setWishlistOpen(true)}
                 aria-label="Wishlist" 
@@ -368,13 +401,32 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Mobile / Tablet Header Actions (Clean & Uncluttered: Search Icon + Quick Cart) */}
-            <div className="flex lg:hidden items-center space-x-1">
+            {/* Mobile / Tablet Header Actions (Clean & Uncluttered: Audio Toggle + Search Icon + Quick Cart) */}
+            <div className="flex lg:hidden items-center space-x-1.5">
+              {/* Music Toggle (Mobile) */}
+              <button
+                type="button"
+                onClick={handleToggleAudio}
+                aria-label="Toggle Background Music"
+                title={isAudioPlaying ? "Mute Background Music" : "Play Background Music"}
+                className={`min-w-[34px] min-h-[34px] rounded-full flex items-center justify-center transition-all cursor-pointer border ${
+                  isAudioPlaying
+                    ? 'bg-[#8D1B1C] text-[#FFD700] border-[#E6B747]/60 shadow-xs'
+                    : 'text-gray-600 bg-gray-50 border-gray-200'
+                }`}
+              >
+                {isAudioPlaying ? (
+                  <Volume2 className="w-4 h-4 text-[#FFD700] animate-pulse" />
+                ) : (
+                  <VolumeX className="w-4 h-4 text-gray-500" />
+                )}
+              </button>
+
               <button
                 type="button"
                 aria-label="Search"
                 onClick={() => navigate('/shop')}
-                className="text-gray-700 hover:text-[#8D1B1C] min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer"
+                className="text-gray-700 hover:text-[#8D1B1C] min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                 title="Search products"
               >
                 <Search className="w-5 h-5 text-gray-700" />
@@ -383,11 +435,11 @@ export default function Navbar() {
               <button 
                 onClick={() => setCartDrawerOpen(true)} 
                 aria-label="Cart" 
-                className="text-gray-800 hover:text-[#8D1B1C] min-w-[40px] min-h-[40px] flex items-center justify-center relative cursor-pointer"
+                className="text-gray-800 hover:text-[#8D1B1C] min-w-[36px] min-h-[36px] flex items-center justify-center relative cursor-pointer"
               >
                 <ShoppingBag className="w-5 h-5" />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center font-bold">
+                  <span className="absolute top-0.5 right-0.5 bg-[#8D1B1C] text-white font-sans text-[8px] rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center font-bold">
                     {cartCount}
                   </span>
                 )}

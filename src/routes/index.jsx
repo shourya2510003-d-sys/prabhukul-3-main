@@ -201,6 +201,10 @@ export const router = createBrowserRouter([
         element: <Product />,
       },
       {
+        path: 'product/:id/*',
+        element: <Product />,
+      },
+      {
         path: 'contact',
         element: <Contact />,
       },
