@@ -161,26 +161,6 @@ export default function ConnectPage() {
   const handleSelectLanguage = (code) => {
     setFormLang(code);
     setShowLangDropdown(false);
-
-    // Apply Google Translate to entire page if available
-    try {
-      if (code === 'en') {
-        // Reset translate cookie
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=' + window.location.hostname + '; path=/;';
-      } else {
-        document.cookie = `googtrans=/en/${code}; path=/;`;
-        document.cookie = `googtrans=/en/${code}; domain=` + window.location.hostname + '; path=/;';
-      }
-
-      const selectEl = document.querySelector('.goog-te-combo');
-      if (selectEl) {
-        selectEl.value = code;
-        selectEl.dispatchEvent(new Event('change'));
-      }
-    } catch (e) {
-      console.log('Translate error:', e);
-    }
   };
 
   // Capture campaign source from URL parameters (e.g. ?source=qr_stall_delhi or ?utm_source=pamphlet)

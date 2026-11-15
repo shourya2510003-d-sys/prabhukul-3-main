@@ -12,29 +12,8 @@ body,
   overflow-x: hidden;
 }
 
-/* Hide Google Translate top banner / attribution frame but keep engine active */
-.goog-te-banner-frame.skiptranslate,
-.goog-te-banner-frame,
-iframe.goog-te-banner-frame {
-  display: none !important;
-}
 body {
   top: 0px !important;
-}
-.goog-tooltip,
-.goog-tooltip:hover {
-  display: none !important;
-}
-.goog-text-highlight {
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-.skiptranslate {
-  display: inline-block;
-}
-#google_translate_element {
-  display: none !important;
 }
 
 
