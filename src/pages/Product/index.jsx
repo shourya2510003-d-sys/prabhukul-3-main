@@ -425,11 +425,36 @@ export default function Product() {
               </span>
             </div>
 
-            <div className="text-xs font-bold tracking-wider text-stone-600 mb-3.5 uppercase font-sans">
-              SIZE : <span className="text-[#8D1B1C]">{currentWeight}</span>
-            </div>
+            {/* Variants / Size Selector - Immediately Visible at the Top */}
+            {variants.length > 1 && (
+              <div className="mb-4 p-3 bg-white/90 border border-stone-200/90 rounded-xl shadow-xs">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-bold text-[#2D0B0C] tracking-wider uppercase">Select Size / Pack:</span>
+                  <span className="text-[11px] text-[#8D1B1C] font-extrabold">{currentWeight} selected</span>
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                  {variants.map(v => {
+                    const vWeight = getWeight(v.title);
+                    const isSelected = v.id === product.id;
+                    return (
+                      <button
+                        key={v.id}
+                        onClick={() => navigate(getProductUrl(v))}
+                        className={`min-w-[65px] py-2 px-3 text-xs tracking-wider uppercase rounded-lg border transition-all cursor-pointer ${
+                          isSelected 
+                            ? 'border-[#8D1B1C] bg-[#8D1B1C] text-white font-bold shadow-xs ring-2 ring-[#8D1B1C]/20' 
+                            : 'border-stone-300 bg-white text-stone-700 hover:border-[#8D1B1C] hover:text-[#8D1B1C] font-semibold'
+                        }`}
+                      >
+                        {vWeight}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
-            <div className="flex items-center gap-3 mb-5 font-sans">
+            <div className="flex items-center gap-3 mb-4 font-sans">
               <div className="flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className={`w-3.5 h-3.5 ${i < stars ? 'text-[#E6B747] fill-[#E6B747]' : 'text-gray-300 fill-gray-200'}`} />
@@ -454,35 +479,6 @@ export default function Product() {
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
               {shortDesc}
             </p>
-
-            {/* Variants / Size Selector - Immediately Visible */}
-            {variants.length > 1 && (
-              <div className="mb-6 pt-4 border-t border-black/[0.04]">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-bold text-[#2D0B0C] tracking-wider uppercase">Select Size / Pack</span>
-                  <span className="text-[11px] text-[#8D1B1C] font-semibold">{currentWeight} selected</span>
-                </div>
-                <div className="flex gap-2.5 flex-wrap">
-                  {variants.map(v => {
-                    const vWeight = getWeight(v.title);
-                    const isSelected = v.id === product.id;
-                    return (
-                      <button
-                        key={v.id}
-                        onClick={() => navigate(getProductUrl(v))}
-                        className={`min-w-[70px] py-2 px-3.5 text-xs tracking-wider uppercase rounded-sm border transition-all ${
-                          isSelected 
-                            ? 'border-[#8D1B1C] bg-[#8D1B1C] text-white font-bold shadow-sm' 
-                            : 'border-stone-300 bg-white text-stone-700 hover:border-[#8D1B1C] hover:text-[#8D1B1C] font-semibold'
-                        }`}
-                      >
-                        {vWeight}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
 
             {/* Action Row: Quantity + Add to Bag + Wishlist */}
             <div className="flex gap-3 mb-3 h-12">
