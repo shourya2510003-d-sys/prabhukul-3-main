@@ -12,16 +12,18 @@ import WelcomeLoginPopup from '../components/common/WelcomeLoginPopup';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { getCurrentCustomer } from '../services/customerAuth';
 import { isMobileApp } from '../utils/platform';
-import { trackPageView } from '../services/trafficTracker';
+import { trackPageView, initVisitorHeartbeat } from '../services/trafficTracker';
 
 export default function RootLayout() {
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const isNative = isMobileApp();
   const location = useLocation();
 
-  // Track real-time page views on route changes
+  // Track real-time page views and live visitor heartbeat on route changes
   useEffect(() => {
     trackPageView(location.pathname);
+    const stopHeartbeat = initVisitorHeartbeat(location.pathname);
+    return () => stopHeartbeat();
   }, [location.pathname]);
 
   useEffect(() => {
