@@ -626,71 +626,80 @@ export default function Product() {
 
         {/* Horizontal Full-Width Tabs Section */}
         {availableTabs.length > 0 && (
-          <div className="mt-4 w-full border-t border-black/[0.06] pt-10">
+          <div className="mt-8 w-full border-t border-[#E8DDD0] pt-6 sm:pt-10">
             
-            {/* Tab Headers */}
-            <div className="flex justify-center items-center gap-6 sm:gap-12 md:gap-16 border-b border-black/[0.06] pb-2 mb-10 overflow-x-auto px-4 font-sans">
-              {availableTabs.map(tab => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`text-sm sm:text-[1.05rem] md:text-[1.12rem] font-bold whitespace-nowrap transition-colors relative pb-3 cursor-pointer
-                    ${activeTab === tab ? 'text-[#8D1B1C]' : 'text-[#2D0B0C]/70 hover:text-[#8D1B1C]'}`}
-                >
-                  {tab}
-                  {/* Underline for active tab */}
-                  {activeTab === tab && (
-                    <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#8D1B1C] rounded-full"></span>
-                  )}
-                </button>
-              ))}
+            {/* Modern Segmented / Pill Tab Bar */}
+            <div className="max-w-4xl mx-auto px-2 sm:px-4 mb-8">
+              <div className="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-[#E8DDD0] shadow-sm flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                {availableTabs.map(tab => {
+                  const isActive = activeTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveTab(tab)}
+                      className={`flex-1 min-w-[120px] py-2.5 px-3.5 sm:px-5 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap text-center ${
+                        isActive
+                          ? 'bg-[#8D1B1C] text-white shadow-md shadow-[#8D1B1C]/20'
+                          : 'text-stone-600 hover:text-[#8D1B1C] hover:bg-[#FAF6F0]'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Tab Content */}
-            <div className="max-w-4xl mx-auto px-4 text-[#5C534E] leading-relaxed text-sm md:text-base">
-              
-              {activeTab === 'Description' && (
-                <div className="whitespace-pre-wrap">{longDesc}</div>
-              )}
+            {/* Tab Content Card */}
+            <div className="max-w-4xl mx-auto px-4">
+              <div className="bg-white/80 backdrop-blur-xs border border-[#E8DDD0] rounded-2xl p-5 sm:p-8 shadow-xs text-[#5C534E] leading-relaxed text-sm md:text-base">
+                
+                {activeTab === 'Description' && (
+                  <div className="whitespace-pre-wrap leading-relaxed text-stone-700">{longDesc}</div>
+                )}
 
-              {activeTab === 'Key Benefits' && (
-                <div className="max-w-3xl mx-auto">
-                   <ul className="list-disc pl-6 space-y-3">
-                     {parsedBenefits.map((benefit, idx) => (
-                       <li key={idx} className="text-gray-700">{benefit}</li>
-                     ))}
-                   </ul>
-                </div>
-              )}
+                {activeTab === 'Key Benefits' && (
+                  <div className="max-w-3xl mx-auto">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {parsedBenefits.map((benefit, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF6F0] border border-[#E8DDD0]/60 text-xs sm:text-sm text-stone-700">
+                          <Check className="w-4 h-4 text-[#8D1B1C] shrink-0 mt-0.5" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {activeTab === 'Heritage & Specifications' && (
-                <div className="space-y-6">
-                  {/* ODOP & GI Tag highlight card */}
-                  <div className="p-4 bg-gradient-to-r from-[#FAF6F0] via-white to-[#FAF6F0] border border-[#E6B747]/40 rounded-xl flex items-start gap-3 shadow-xs">
-                    <div className="w-10 h-10 rounded-full bg-[#8D1B1C] text-[#FAF6F0] flex items-center justify-center shrink-0 text-xs font-bold font-serif">
-                      GI
+                {activeTab === 'Heritage & Specifications' && (
+                  <div className="space-y-6">
+                    {/* ODOP & GI Tag highlight card */}
+                    <div className="p-4 bg-gradient-to-r from-[#FAF6F0] via-white to-[#FAF6F0] border border-[#E6B747]/50 rounded-xl flex items-start gap-3 shadow-xs">
+                      <div className="w-10 h-10 rounded-full bg-[#8D1B1C] text-[#E6B747] flex items-center justify-center shrink-0 text-xs font-bold font-serif shadow-xs">
+                        GI
+                      </div>
+                      <div className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        <span className="font-bold text-[#8D1B1C]">Authentic Hathras Geographical Indication (GI) & ODOP Heritage:</span> Handcrafted & compounded in Hathras, UP using age-old traditional craftsmanship officially acknowledged by the Government of India and UP ODOP Mission.
+                      </div>
                     </div>
-                    <div className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                      <span className="font-bold text-[#8D1B1C]">Authentic Hathras Geographical Indication (GI) & ODOP Heritage:</span> Handcrafted & compounded in Hathras, UP using age-old traditional craftsmanship officially acknowledged by the Government of India and UP ODOP Mission.
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 pt-2">
+                      {parsedQuickFacts.map((fact, idx) => (
+                        <ExpandableFact key={idx} title={fact.title} value={fact.value} />
+                      ))}
                     </div>
                   </div>
+                )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 pt-2">
-                    {parsedQuickFacts.map((fact, idx) => (
-                      <ExpandableFact key={idx} title={fact.title} value={fact.value} />
+                {activeTab === 'FAQs' && (
+                  <div className="space-y-3">
+                    {parsedFaqs.map((faq, idx) => (
+                      <FAQItem key={idx} q={faq.q} a={faq.a} />
                     ))}
                   </div>
-                </div>
-              )}
+                )}
 
-              {activeTab === 'FAQs' && (
-                <div className="space-y-3">
-                  {parsedFaqs.map((faq, idx) => (
-                    <FAQItem key={idx} q={faq.q} a={faq.a} />
-                  ))}
-                </div>
-              )}
-
+              </div>
             </div>
           </div>
         )}
