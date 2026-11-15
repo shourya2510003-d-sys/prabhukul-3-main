@@ -125,18 +125,39 @@ export function loadGsiScript() {
  * Initiates 1-Click Google OAuth flow with Google Search Console Readonly scopes
  */
 export async function connectGoogleSearchConsole(clientId) {
+  // If no custom Client ID provided, check localStorage
+  const effectiveClientId = clientId || (typeof window !== 'undefined' ? localStorage.getItem('pk_google_client_id') : '');
+
+  if (!effectiveClientId) {
+    throw new Error('MISSING_CLIENT_ID');
+  }
+
   await loadGsiScript();
 
   if (!window.google?.accounts?.oauth2) {
-    throw new Error('Google Identity Services library failed to load.');
+    throw new Error('Google Identity Services library failed to load. Please check your internet connection.');
   }
 
   return new Promise((resolve, reject) => {
     try {
+      let resolved = false;
+
+      // Timeout safeguard: If user closes popup or window takes more than 60s, don't hang infinitely
+      const timeoutTimer = setTimeout(() => {
+        if (!resolved) {
+          resolved = true;
+          reject(new Error('Connection timed out or popup was closed. Please try again.'));
+        }
+      }, 60000);
+
       const tokenClient = window.google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
+        client_id: effectiveClientId,
         scope: 'https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email',
         callback: async (resp) => {
+          clearTimeout(timeoutTimer);
+          if (resolved) return;
+          resolved = true;
+
           if (resp.error) {
             return reject(new Error(resp.error_description || resp.error));
           }
@@ -186,7 +207,33 @@ export async function fetchGscSites(accessToken) {
  * Fetch Search Performance Analytics (Clicks, Impressions, CTR, Position)
  */
 export async function fetchGscSearchAnalytics(accessToken, siteUrl = DEFAULT_SITE_URL, days = 28) {
+  // 1. Auto-discover exact property format if possible
+  let targetSiteUrl = siteUrl;
+  try {
+    const verifiedSites = await fetchGscSites(accessToken);
+    if (Array.isArray(verifiedSites) && verifiedSites.length > 0) {
+      console.log('📌 Verified Search Console properties for account:', verifiedSites.map(s => s.siteUrl));
+      // Look for prabhukul.com property
+      const matched = verifiedSites.find(s => 
+        s.siteUrl.includes('prabhukul.com')
+      );
+      if (matched) {
+        targetSiteUrl = matched.siteUrl;
+      } else {
+        targetSiteUrl = verifiedSites[0].siteUrl;
+      }
+      // Save matched siteUrl
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(GSC_SITE_URL_STORAGE_KEY, targetSiteUrl);
+      }
+    }
+  } catch (siteErr) {
+    console.warn('Could not list sites automatically, trying configured URL:', siteErr);
+  }
+
+  // End date should be 2-3 days in past because Google Search Console data has a 2-3 day lag
   const endDate = new Date();
+  endDate.setDate(endDate.getDate() - 2);
   const startDate = new Date();
   startDate.setDate(endDate.getDate() - days);
 
@@ -196,10 +243,10 @@ export async function fetchGscSearchAnalytics(accessToken, siteUrl = DEFAULT_SIT
     startDate: formatDate(startDate),
     endDate: formatDate(endDate),
     dimensions: ['query'],
-    rowLimit: 25
+    rowLimit: 50
   };
 
-  const encodedSite = encodeURIComponent(siteUrl);
+  const encodedSite = encodeURIComponent(targetSiteUrl);
   const res = await fetch(`https://searchconsole.googleapis.com/webmasters/v3/sites/${encodedSite}/searchAnalytics/query`, {
     method: 'POST',
     headers: {
@@ -211,11 +258,13 @@ export async function fetchGscSearchAnalytics(accessToken, siteUrl = DEFAULT_SIT
 
   if (!res.ok) {
     if (res.status === 401) throw new Error('AUTH_EXPIRED');
-    throw new Error(`Failed to query Search Console Analytics (HTTP ${res.status})`);
+    const errText = await res.text();
+    console.error('Search Console API query error:', res.status, errText);
+    throw new Error(`Failed to query Search Console Analytics (HTTP ${res.status}): ${errText}`);
   }
 
   const data = await res.json();
-  return data.rows || [];
+  return { rows: data.rows || [], activeSiteUrl: targetSiteUrl };
 }
 
 /**

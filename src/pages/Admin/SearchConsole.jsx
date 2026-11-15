@@ -36,7 +36,7 @@ export default function SearchConsole() {
     setSyncing(true);
     setError('');
     try {
-      const rows = await fetchGscSearchAnalytics(token, siteUrl, 28);
+      const { rows, activeSiteUrl } = await fetchGscSearchAnalytics(token, siteUrl, 28);
       if (Array.isArray(rows) && rows.length > 0) {
         let totalClicks = 0;
         let totalImpressions = 0;
@@ -61,7 +61,7 @@ export default function SearchConsole() {
         setMetrics(prev => ({
           ...prev,
           connected: true,
-          siteUrl,
+          siteUrl: activeSiteUrl || siteUrl,
           summary: {
             totalClicks,
             totalImpressions,
@@ -69,6 +69,13 @@ export default function SearchConsole() {
             avgPosition: (sumPos / count).toFixed(1)
           },
           topQueries: formattedQueries
+        }));
+      } else {
+        // Connected but 0 rows returned for this exact date range
+        setMetrics(prev => ({
+          ...prev,
+          connected: true,
+          siteUrl: activeSiteUrl || siteUrl
         }));
       }
     } catch (err) {
@@ -78,6 +85,7 @@ export default function SearchConsole() {
         setError('Google Session expired. Please 1-Click connect again.');
       } else {
         console.warn('GSC Live fetch note:', err.message);
+        setError(err.message);
       }
     } finally {
       setSyncing(false);
@@ -98,7 +106,11 @@ export default function SearchConsole() {
       setShowConfigModal(false);
     } catch (err) {
       console.error('GSC Auth error:', err);
-      setError(err.message || 'Failed to authenticate with Google.');
+      if (err.message === 'MISSING_CLIENT_ID') {
+        setShowConfigModal(true);
+      } else {
+        setError(err.message || 'Failed to authenticate with Google.');
+      }
     } finally {
       setLoading(false);
     }
