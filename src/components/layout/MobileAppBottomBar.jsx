@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Home, ShoppingBag, Gift, User, ShieldCheck, Menu } from 'lucide-react';
 import { getCart } from '../../services/cart';
@@ -7,12 +7,53 @@ import { checkAuth } from '../../services/db';
 export default function MobileAppBottomBar() {
   const [cartCount, setCartCount] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const location = useLocation();
 
   // Hide on admin routes because admin has its own dedicated navigation/sidebar
   // Also hide on product detail page so dedicated Buy Now / Add to Bag sticky bar gets full priority!
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isProductDetailRoute = location.pathname.startsWith('/product/');
+
+  // Smart slide-hiding on scroll:
+  // - Scrolling down: slides down smoothly out of view (hides)
+  // - Scrolling up or near top: slides up into view (reveals)
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+          const diff = currentScrollY - lastScrollY.current;
+
+          // Always show at top of page (< 50px)
+          if (currentScrollY < 50) {
+            setIsVisible(true);
+          } else if (diff > 8) {
+            // Scrolling down -> slide down to hide
+            setIsVisible(false);
+          } else if (diff < -8) {
+            // Scrolling up -> slide up to show
+            setIsVisible(true);
+          }
+
+          lastScrollY.current = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Always bring back bar on route changes
+  useEffect(() => {
+    setIsVisible(true);
+  }, [location.pathname]);
 
   useEffect(() => {
     const updateCount = () => {
@@ -48,7 +89,9 @@ export default function MobileAppBottomBar() {
   return (
     <nav 
       aria-label="Mobile Bottom Navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#FAF6F0]/95 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-2 py-1 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
+      className={`lg:hidden fixed bottom-0 left-0 right-0 bg-[#FAF6F0]/95 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-2 py-1 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] transition-transform duration-300 ease-in-out ${
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'
+      }`}
     >
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
