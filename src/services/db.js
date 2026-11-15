@@ -285,14 +285,23 @@ export function getProducts() {
   if (!stored || !Array.isArray(stored) || stored.length === 0) {
     return initialProducts;
   }
-  // Enforce consistent static Cloudinary images from initialProducts so images never revert or change randomly
+  // If the product was manually edited by admin (isImageManuallyEdited), respect user's custom images
+  // Otherwise, use canonical catalog images as baseline
   return stored.map((p) => {
     const canonical = initialProducts.find((ip) => Number(ip.id) === Number(p.id));
+    // If admin explicitly updated the image, prioritize the stored image
+    if (p.isImageManuallyEdited && (p.image || (p.images && p.images.length > 0))) {
+      return {
+        ...p,
+        image: p.image || p.images[0],
+        images: p.images && p.images.length > 0 ? p.images : (p.image ? [p.image] : [])
+      };
+    }
     if (canonical && canonical.image) {
       return {
         ...p,
-        image: canonical.image,
-        images: canonical.images && canonical.images.length > 0 ? canonical.images : [canonical.image]
+        image: p.image || canonical.image,
+        images: (p.images && p.images.length > 0) ? p.images : (canonical.images && canonical.images.length > 0 ? canonical.images : [canonical.image])
       };
     }
     return p;

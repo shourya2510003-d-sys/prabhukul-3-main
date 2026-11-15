@@ -407,9 +407,14 @@ export default function Products() {
                     value={formFields.image} 
                     onChange={(val) => {
                       setFormFields(prev => {
-                        const newImages = [...(prev.images || [])];
-                        if (val && !newImages.includes(val)) {
-                          newImages.unshift(val);
+                        let newImages = Array.isArray(prev.images) ? [...prev.images] : [];
+                        if (val) {
+                          // Filter out the old primary image if it was first in the gallery
+                          if (prev.image && newImages[0] === prev.image) {
+                            newImages[0] = val;
+                          } else if (!newImages.includes(val)) {
+                            newImages.unshift(val);
+                          }
                         }
                         return { ...prev, image: val, images: newImages };
                       });
