@@ -13,22 +13,19 @@ import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestor
 import logoImg from '../assets/images/logo-transparent.png';
 
 const menuItems = [
-  { name: 'Dashboard',           path: '/admin/dashboard',    icon: LayoutDashboard, badgeKey: null },
-  { name: 'Customers & Loyalty', path: '/admin/customers',    icon: UserCheck,       badgeKey: 'customers' },
-  { name: 'Enquiries / Leads',   path: '/admin/leads',        icon: Users,           badgeKey: 'leads' },
-  { name: 'Orders',              path: '/admin/orders',       icon: Package,         badgeKey: 'orders' },
-  { name: 'Homepage',            path: '/admin/homepage',      icon: Home,            badgeKey: null },
-  { name: 'Products',            path: '/admin/products',      icon: ShoppingBag,     badgeKey: null },
-  { name: 'Search Console & SEO', path: '/admin/search-console', icon: Globe,           badgeKey: null },
-  { name: 'Categories',          path: '/admin/categories',    icon: FolderHeart,     badgeKey: null },
-  { name: 'Banners',             path: '/admin/banners',       icon: FileImage,       badgeKey: null },
-  { name: 'Blogs',               path: '/admin/blogs',         icon: BookOpen,        badgeKey: null },
-  { name: 'Testimonials',        path: '/admin/testimonials',  icon: MessageSquare,   badgeKey: null },
-  { name: 'FAQs',                path: '/admin/faqs',          icon: HelpCircle,      badgeKey: null },
-  { name: 'Media Library',       path: '/admin/media',         icon: Image,           badgeKey: null },
-  { name: 'Contact Details',     path: '/admin/contact',       icon: Phone,           badgeKey: null },
-  { name: 'Footer Settings',     path: '/admin/footer',        icon: Award,           badgeKey: null },
-  { name: 'Settings',            path: '/admin/settings',      icon: Settings,        badgeKey: null },
+  { name: 'Dashboard',           path: '/admin/dashboard',     icon: LayoutDashboard, badgeKey: null, category: 'CORE' },
+  { name: 'Orders',              path: '/admin/orders',        icon: Package,         badgeKey: 'orders', category: 'SALES' },
+  { name: 'Enquiries / Leads',   path: '/admin/leads',         icon: Users,           badgeKey: 'leads', category: 'SALES' },
+  { name: 'Customers & Loyalty', path: '/admin/customers',     icon: UserCheck,       badgeKey: 'customers', category: 'SALES' },
+  { name: 'Products Catalog',    path: '/admin/products',      icon: ShoppingBag,     badgeKey: null, category: 'CATALOG' },
+  { name: 'Categories',          path: '/admin/categories',     icon: FolderHeart,     badgeKey: null, category: 'CATALOG' },
+  { name: 'Homepage Sections',   path: '/admin/homepage',       icon: Home,            badgeKey: null, category: 'STOREFRONT' },
+  { name: 'Search Console & SEO', path: '/admin/search-console', icon: Globe,           badgeKey: null, category: 'STOREFRONT' },
+  { name: 'Blogs & Articles',    path: '/admin/blogs',          icon: BookOpen,        badgeKey: null, category: 'STOREFRONT' },
+  { name: 'Reviews & Feedback',  path: '/admin/testimonials',   icon: MessageSquare,   badgeKey: null, category: 'STOREFRONT' },
+  { name: 'FAQs',                path: '/admin/faqs',           icon: HelpCircle,      badgeKey: null, category: 'STOREFRONT' },
+  { name: 'Media Library',       path: '/admin/media',          icon: Image,           badgeKey: null, category: 'SETTINGS' },
+  { name: 'Settings & Contact',  path: '/admin/settings',       icon: Settings,        badgeKey: null, category: 'SETTINGS' },
 ];
 
 function SidebarLink({ item, isActive, badgeCount }) {
@@ -233,25 +230,42 @@ export default function AdminLayout() {
         </div>
       </div>
 
-      {/* Nav with Live Badges */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 z-10 scrollbar-thin">
-        <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-gray-600 px-4 pb-2 pt-1 flex items-center justify-between">
-          <span>Navigation</span>
-          {totalNewAlerts > 0 && (
-            <span className="text-[9px] text-rose-400 font-bold uppercase tracking-wider animate-pulse flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span> {totalNewAlerts} New
-            </span>
-          )}
-        </p>
-        {menuItems.map(item => {
-          const badgeCount = item.badgeKey ? (counts[item.badgeKey] || 0) : 0;
+      {/* Nav with Live Badges and Grouping */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1 z-10 scrollbar-thin">
+        {['CORE', 'SALES', 'CATALOG', 'STOREFRONT', 'SETTINGS'].map(cat => {
+          const catItems = menuItems.filter(m => m.category === cat);
+          if (catItems.length === 0) return null;
+
+          const catLabels = {
+            CORE: 'Overview',
+            SALES: 'Sales & Growth',
+            CATALOG: 'Product Store',
+            STOREFRONT: 'Content & SEO',
+            SETTINGS: 'Configuration'
+          };
+
           return (
-            <SidebarLink
-              key={item.name}
-              item={item}
-              badgeCount={badgeCount}
-              isActive={location.pathname === item.path || (item.path === '/admin/dashboard' && location.pathname === '/admin')}
-            />
+            <div key={cat} className="space-y-0.5 pt-2 first:pt-0">
+              <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-gray-500/80 px-3 py-1 flex items-center justify-between">
+                <span>{catLabels[cat]}</span>
+                {cat === 'SALES' && totalNewAlerts > 0 && (
+                  <span className="text-[9px] text-rose-400 font-bold uppercase tracking-wider animate-pulse flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span> {totalNewAlerts}
+                  </span>
+                )}
+              </div>
+              {catItems.map(item => {
+                const badgeCount = item.badgeKey ? (counts[item.badgeKey] || 0) : 0;
+                return (
+                  <SidebarLink
+                    key={item.name}
+                    item={item}
+                    badgeCount={badgeCount}
+                    isActive={location.pathname === item.path || (item.path === '/admin/dashboard' && location.pathname === '/admin')}
+                  />
+                );
+              })}
+            </div>
           );
         })}
       </nav>
