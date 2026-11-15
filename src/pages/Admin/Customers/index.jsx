@@ -34,13 +34,13 @@ export default function AdminCustomers() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header */}
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#E8DDD0] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-[#E8DDD0] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#8D1B1C]/10 flex items-center justify-center border border-[#8D1B1C]/20">
+          <div className="w-12 h-12 rounded-xl bg-[#8D1B1C]/10 flex items-center justify-center border border-[#8D1B1C]/20 shrink-0">
             <Users className="w-6 h-6 text-[#8D1B1C]" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold font-serif text-[#2D0B0C]">Registered Customers & Activity CRM</h1>
+            <h1 className="text-xl sm:text-2xl font-bold font-serif text-[#2D0B0C]">Customers & Activity CRM</h1>
             <p className="text-xs text-gray-500">Monitor active user sessions, login duration, purchased items & gold coin wallets</p>
           </div>
         </div>
@@ -65,17 +65,17 @@ export default function AdminCustomers() {
         ) : filteredCustomers.length === 0 ? (
           <div className="p-12 text-center text-xs text-gray-400">No registered customers found yet.</div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <div className="overflow-x-auto w-full">
+            <table className="min-w-[850px] w-full text-left text-xs">
               <thead className="bg-[#FAF6F0] text-gray-700 font-bold border-b border-[#E8DDD0]">
                 <tr>
-                  <th className="p-4">Customer Details</th>
-                  <th className="p-4">Time Logged In</th>
-                  <th className="p-4">Gold Coins</th>
-                  <th className="p-4">Orders & Lifetime Spend</th>
-                  <th className="p-4">Items Purchased</th>
-                  <th className="p-4">Last Active</th>
-                  <th className="p-4 text-right">Actions</th>
+                  <th className="p-4 whitespace-nowrap min-w-[180px]">Customer Details</th>
+                  <th className="p-4 whitespace-nowrap min-w-[130px]">Time Logged In</th>
+                  <th className="p-4 whitespace-nowrap min-w-[120px]">Gold Coins</th>
+                  <th className="p-4 whitespace-nowrap min-w-[140px]">Orders & Spend</th>
+                  <th className="p-4 whitespace-nowrap min-w-[180px]">Items Purchased</th>
+                  <th className="p-4 whitespace-nowrap min-w-[130px]">Last Active</th>
+                  <th className="p-4 text-right whitespace-nowrap min-w-[110px]">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -97,7 +97,7 @@ export default function AdminCustomers() {
                     </td>
 
                     {/* Logged in duration */}
-                    <td className="p-4">
+                    <td className="p-4 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-bold text-[11px] border border-amber-200">
                         <Clock className="w-3 h-3 text-[#C8922A]" />
                         {cust.sessionMinutes || 1} Mins Active
@@ -105,7 +105,7 @@ export default function AdminCustomers() {
                     </td>
 
                     {/* Gold Coins Wallet */}
-                    <td className="p-4">
+                    <td className="p-4 whitespace-nowrap">
                       <span className="font-bold font-serif text-sm text-[#8D1B1C] flex items-center gap-1">
                         <Coins className="w-3.5 h-3.5 text-[#E6B747]" />
                         {(cust.goldCoins || 0).toLocaleString()} Coins
@@ -116,7 +116,7 @@ export default function AdminCustomers() {
                     </td>
 
                     {/* Orders count & spend */}
-                    <td className="p-4">
+                    <td className="p-4 whitespace-nowrap">
                       <span className="font-bold text-gray-800">{cust.ordersCount || 0} Orders</span>
                       <span className="block text-[11px] font-semibold text-emerald-700">
                         ₹{(cust.lifetimeSpent || 0).toLocaleString()}
@@ -126,9 +126,9 @@ export default function AdminCustomers() {
                     {/* Purchased items tags */}
                     <td className="p-4 max-w-xs">
                       {cust.purchasedItems && cust.purchasedItems.length > 0 ? (
-                        <div className="flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto">
                           {cust.purchasedItems.map((item, i) => (
-                            <span key={i} className="text-[10px] bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
+                            <span key={i} className="text-[10px] bg-gray-100 text-gray-700 px-2 py-0.5 rounded shrink-0">
                               {item}
                             </span>
                           ))}
@@ -139,17 +139,17 @@ export default function AdminCustomers() {
                     </td>
 
                     {/* Last active time */}
-                    <td className="p-4 text-gray-500 text-[11px]">
+                    <td className="p-4 text-gray-500 text-[11px] whitespace-nowrap">
                       {cust.lastActiveAt ? new Date(cust.lastActiveAt).toLocaleString() : 'Just now'}
                     </td>
 
                     {/* Drawer view */}
-                    <td className="p-4 text-right">
+                    <td className="p-4 text-right whitespace-nowrap">
                       <button
                         onClick={() => setSelectedCustomer(cust)}
-                        className="px-3 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-[#8D1B1C] hover:text-white hover:border-[#8D1B1C] text-[11px] font-bold transition-all"
+                        className="px-3 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-[#8D1B1C] hover:text-white hover:border-[#8D1B1C] text-[11px] font-bold transition-all cursor-pointer"
                       >
-                        View Full Details
+                        View Details
                       </button>
                     </td>
 

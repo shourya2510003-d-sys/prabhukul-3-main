@@ -135,13 +135,13 @@ export default function SearchConsole() {
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#EDF2FC] flex items-center justify-center shrink-0">
             <svg viewBox="0 0 48 48" className="w-6 h-6">
-              <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
+              <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
             </svg>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-medium text-base text-[#202124]">Google Search Console Property</h2>
-              <span className="text-[10px] font-semibold bg-[#E8F0FE] text-[#1A73E8] px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold bg-[#E8F0FE] text-[#1A73E8] px-2 py-0.5 rounded-full shrink-0">
                 prabhukul.com
               </span>
             </div>
@@ -150,7 +150,7 @@ export default function SearchConsole() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3 self-end md:self-auto">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-start md:self-auto">
           {isConnected ? (
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -189,11 +189,11 @@ export default function SearchConsole() {
       </div>
 
       {/* ── Sub Navigation Tabs (Overview, Insights, Product Snippets) ── */}
-      <div className="flex items-center justify-between border-b border-[#E0E0E0] gap-4">
-        <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+      <div className="flex items-center justify-between border-b border-[#E0E0E0] gap-2 overflow-x-auto pb-0.5">
+        <div className="flex items-center gap-1 sm:gap-4 shrink-0">
           <button
             onClick={() => setActiveSection('insights')}
-            className={`px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-2 cursor-pointer ${
+            className={`px-3 sm:px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 whitespace-nowrap ${
               activeSection === 'insights'
                 ? 'border-[#1A73E8] text-[#1A73E8] font-semibold'
                 : 'border-transparent text-[#5F6368] hover:text-[#202124]'
@@ -204,7 +204,7 @@ export default function SearchConsole() {
           </button>
           <button
             onClick={() => setActiveSection('overview')}
-            className={`px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-2 cursor-pointer ${
+            className={`px-3 sm:px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 whitespace-nowrap ${
               activeSection === 'overview'
                 ? 'border-[#1A73E8] text-[#1A73E8] font-semibold'
                 : 'border-transparent text-[#5F6368] hover:text-[#202124]'
@@ -215,20 +215,20 @@ export default function SearchConsole() {
           </button>
           <button
             onClick={() => setActiveSection('snippets')}
-            className={`px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-2 cursor-pointer ${
+            className={`px-3 sm:px-4 py-2.5 text-xs font-medium transition-colors border-b-2 -mb-[1px] flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 whitespace-nowrap ${
               activeSection === 'snippets'
                 ? 'border-[#1A73E8] text-[#1A73E8] font-semibold'
                 : 'border-transparent text-[#5F6368] hover:text-[#202124]'
             }`}
           >
             <span>🏷️</span>
-            <span>Product Snippets Validation</span>
+            <span>Product Snippets</span>
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
           </button>
         </div>
 
         {/* Date Range Selector Pill */}
-        <div className="hidden sm:inline-flex items-center gap-2 bg-white border border-[#DADCE0] hover:bg-[#F8F9FA] px-3 py-1 rounded-md text-xs font-medium text-[#3C4043] shadow-2xs cursor-pointer mb-2">
+        <div className="hidden sm:inline-flex items-center gap-2 bg-white border border-[#DADCE0] hover:bg-[#F8F9FA] px-3 py-1 rounded-md text-xs font-medium text-[#3C4043] shadow-2xs cursor-pointer mb-2 shrink-0">
           <span>{dateRange}</span>
           <ChevronDown className="w-3.5 h-3.5 text-[#5F6368]" />
         </div>

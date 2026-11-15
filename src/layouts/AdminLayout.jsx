@@ -325,8 +325,8 @@ export default function AdminLayout() {
       <div className="flex-1 h-screen overflow-y-auto overflow-x-hidden flex flex-col min-w-0 bg-[#F8F9FA]">
 
         {/* Top Header - Google Style Clean Bar */}
-        <header className="h-16 bg-white sticky top-0 z-30 border-b border-[#E0E0E0] flex items-center justify-between px-6 shrink-0">
-          <div className="flex items-center gap-4">
+        <header className="h-16 bg-white sticky top-0 z-30 border-b border-[#E0E0E0] flex items-center justify-between px-3 sm:px-6 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             {/* 3-slash hamburger toggle for both mobile drawer and desktop collapse */}
             <button
               onClick={() => {
@@ -337,16 +337,16 @@ export default function AdminLayout() {
                 }
               }}
               title={sidebarCollapsed ? "Show Sidebar" : "Hide Sidebar"}
-              className="p-2 rounded-full text-[#5F6368] hover:bg-[#F1F3F4] hover:text-[#202124] transition-colors cursor-pointer"
+              className="p-2 rounded-full text-[#5F6368] hover:bg-[#F1F3F4] hover:text-[#202124] transition-colors cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-sm text-[#5F6368]">
-              <span className="text-[#202124] font-medium text-base">{currentPageName}</span>
+            <div className="flex items-center gap-2 text-sm text-[#5F6368] min-w-0">
+              <span className="text-[#202124] font-medium text-sm sm:text-base truncate">{currentPageName}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Search */}
             <div className="hidden md:flex items-center bg-[#EDF2FC] hover:bg-[#E4ECFA] focus-within:bg-white focus-within:shadow-md border border-transparent focus-within:border-[#1A73E8] rounded-full px-4 py-2 w-72 transition-all">
               <Search className="w-4 h-4 text-[#5F6368] mr-2 shrink-0" />
@@ -372,7 +372,7 @@ export default function AdminLayout() {
 
               {/* Notification Popover Menu */}
               {showNotificationsMenu && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-[#DADCE0] z-50 overflow-hidden text-left animate-in fade-in duration-150">
+                <div className="fixed sm:absolute inset-x-2 sm:inset-x-auto right-0 sm:right-0 top-16 sm:top-auto sm:mt-2 w-auto sm:w-96 max-w-[calc(100vw-16px)] bg-white rounded-2xl shadow-2xl border border-[#DADCE0] z-50 overflow-hidden text-left animate-in fade-in duration-150">
                   <div className="p-4 bg-white border-b border-[#E0E0E0] flex items-center justify-between">
                     <div>
                       <h4 className="font-medium text-sm text-[#202124]">Notifications</h4>
@@ -450,7 +450,7 @@ export default function AdminLayout() {
             <Link 
               to="/admin/settings"
               title="Admin Profile Settings"
-              className="w-8 h-8 rounded-full bg-[#1A73E8] border border-[#DADCE0] overflow-hidden flex items-center justify-center text-white font-medium text-xs hover:ring-2 hover:ring-[#1A73E8]/50 transition-all cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#1A73E8] border border-[#DADCE0] overflow-hidden flex items-center justify-center text-white font-medium text-xs hover:ring-2 hover:ring-[#1A73E8]/50 transition-all cursor-pointer shrink-0"
             >
               {adminSettings.adminAvatar ? (
                 <img src={adminSettings.adminAvatar} alt="Admin" className="w-full h-full object-cover" />
@@ -462,7 +462,7 @@ export default function AdminLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-6 md:p-8">
+        <main className="flex-1 p-3 sm:p-6 md:p-8">
           <div className="max-w-6xl mx-auto">
             <Outlet key={syncTick} />
           </div>

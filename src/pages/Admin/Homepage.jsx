@@ -231,14 +231,14 @@ export default function Homepage() {
             <div key={sec.key} className="p-4 sm:p-5 hover:bg-[#FAF6F0]/20 transition-colors">
               
               {/* Head row */}
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex flex-col gap-1 mr-2 bg-gray-100 p-1 rounded-sm border border-gray-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="flex flex-col gap-1 shrink-0 bg-gray-100 p-1 rounded-sm border border-gray-200">
                     <button 
                       onClick={() => handleMoveUp(index)} 
                       disabled={index === 0} 
                       title="Move section up"
-                      className="text-gray-400 hover:text-gray-800 disabled:opacity-30 p-0.5"
+                      className="text-gray-400 hover:text-gray-800 disabled:opacity-30 p-0.5 cursor-pointer"
                     >
                       <ArrowUp size={14} />
                     </button>
@@ -246,7 +246,7 @@ export default function Homepage() {
                       onClick={() => handleMoveDown(index)} 
                       disabled={index === (data.blocks.layoutOrder?.length || sectionsList.length) - 1} 
                       title="Move section down"
-                      className="text-gray-400 hover:text-gray-800 disabled:opacity-30 p-0.5"
+                      className="text-gray-400 hover:text-gray-800 disabled:opacity-30 p-0.5 cursor-pointer"
                     >
                       <ArrowDown size={14} />
                     </button>
@@ -256,7 +256,7 @@ export default function Homepage() {
                     onClick={() => handleToggleBlock(sec.key)}
                     aria-label={blockState.enabled ? 'Disable block' : 'Enable block'}
                     title={blockState.enabled ? 'Click to hide from homepage' : 'Click to show on homepage'}
-                    className={`p-1.5 rounded-sm border transition-colors ${
+                    className={`p-1.5 rounded-sm border transition-colors shrink-0 cursor-pointer ${
                       blockState.enabled 
                         ? 'bg-[#163728]/10 border-[#163728]/25 text-[#163728]' 
                         : 'bg-gray-100 border-gray-200 text-gray-400'
@@ -265,11 +265,11 @@ export default function Homepage() {
                     {blockState.enabled ? <Eye className="w-4.5 h-4.5" /> : <EyeOff className="w-4.5 h-4.5" />}
                   </button>
 
-                  <div>
-                    <h4 className={`text-[13px] font-bold uppercase tracking-wider ${blockState.enabled ? 'text-[#2D0B0C]' : 'text-gray-400 line-through'}`}>
+                  <div className="min-w-0 flex-1">
+                    <h4 className={`text-[12px] sm:text-[13px] font-bold uppercase tracking-wider truncate ${blockState.enabled ? 'text-[#2D0B0C]' : 'text-gray-400 line-through'}`}>
                       {sec.name}
                     </h4>
-                    <span className="text-[9px] uppercase font-bold tracking-widest text-[#C8922A]">
+                    <span className="text-[9px] uppercase font-bold tracking-widest text-[#C8922A] block">
                       {blockState.enabled ? 'Active / Visible' : 'Disabled / Hidden'}
                     </span>
                   </div>
@@ -278,7 +278,7 @@ export default function Homepage() {
                 {sec.fields.length > 0 && (
                   <button
                     onClick={() => setExpandedSection(isExpanded ? null : sec.key)}
-                    className={`text-[10px] uppercase font-bold tracking-widest px-3.5 py-1.5 border transition-colors ${
+                    className={`text-[10px] uppercase font-bold tracking-widest px-3 py-1.5 border transition-colors shrink-0 self-start sm:self-auto rounded-sm cursor-pointer ${
                       isExpanded
                         ? 'bg-[#3E0F12] text-white border-[#3E0F12]'
                         : 'text-[#3E0F12] border-[#E8DDD0] hover:bg-[#FAF6F0]'
