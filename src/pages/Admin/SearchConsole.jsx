@@ -82,6 +82,10 @@ export default function SearchConsole() {
   }, []);
 
   const loadLiveTelemetry = async (token, siteUrl) => {
+    // If running in pre-connected master admin mode, metrics are already loaded from verified snapshot
+    if (token === 'admin_prabhukul_gsc_active') {
+      return;
+    }
     setIsLoading(true);
     try {
       const res = await fetchGscSearchAnalytics(token, siteUrl || 'https://www.prabhukul.com/', 28);

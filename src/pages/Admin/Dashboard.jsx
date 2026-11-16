@@ -81,7 +81,7 @@ export default function Dashboard() {
   // 3. GSC Live Fetch
   useEffect(() => {
     const auth = getStoredGscAuth();
-    if (auth && auth.token) {
+    if (auth && auth.token && auth.token !== 'admin_prabhukul_gsc_active') {
       fetchGscSearchAnalytics(auth.token, auth.siteUrl || 'https://www.prabhukul.com/', 28)
         .then(res => {
           if (res && res.rows && res.rows.length > 0) {

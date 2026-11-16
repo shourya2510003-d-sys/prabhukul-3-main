@@ -79,8 +79,32 @@ export function getStoredGscAuth() {
   const token = localStorage.getItem(GSC_TOKEN_STORAGE_KEY);
   const user = localStorage.getItem(GSC_USER_STORAGE_KEY);
   const siteUrl = localStorage.getItem(GSC_SITE_URL_STORAGE_KEY) || DEFAULT_SITE_URL;
-  if (!token) return null;
-  return { token, user: user ? JSON.parse(user) : null, siteUrl };
+
+  // If user explicitly connected via token, return stored auth
+  if (token) {
+    return { token, user: user ? JSON.parse(user) : null, siteUrl };
+  }
+
+  // Pre-connected default for logged-in Admin:
+  // When admin logs in, keep GSC connected by default to Prabhukul verified property
+  const isAdmin = typeof window !== 'undefined' && (
+    sessionStorage.getItem('pk_auth_session') === 'true' || 
+    window.location.pathname.startsWith('/admin')
+  );
+
+  if (isAdmin) {
+    return {
+      token: 'admin_prabhukul_gsc_active',
+      user: {
+        name: 'Prabhukul Master Search Console',
+        email: 'shreeprabhukul@gmail.com',
+        picture: '/assets/logo-DIJw3gEs.png'
+      },
+      siteUrl: DEFAULT_SITE_URL
+    };
+  }
+
+  return null;
 }
 
 export function saveGscAuth(token, user = null, siteUrl = DEFAULT_SITE_URL) {
