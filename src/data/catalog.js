@@ -71,7 +71,7 @@ export const products = [
     "images": [
       "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png"
     ],
-    "visible": true,
+    "visible": false,
     "originalPrice": 10
   },
   {
@@ -80,9 +80,9 @@ export const products = [
     "title": "Local Hing (Granular / Powder) 10 GM",
     "description": "Local hing powder.",
     "rating": 4.5,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png",
+    "image": "/assets/images/local-hing-10gm.jpg",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052423/prabhukul/product_images/19.png"
+      "/assets/images/local-hing-10gm.jpg"
     ],
     "price": 18,
     "category": "Hing",
@@ -101,7 +101,7 @@ export const products = [
       "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png"
     ],
     "price": 40,
-    "visible": true,
+    "visible": false,
     "originalPrice": 45
   },
   {
@@ -116,7 +116,7 @@ export const products = [
     "title": "Local Hing (Granular / Powder) 50 GM",
     "isImageManuallyEdited": true,
     "category": "Hing",
-    "visible": true,
+    "visible": false,
     "originalPrice": 85
   },
   {
