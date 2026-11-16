@@ -166,29 +166,31 @@ export default function WebsiteAIAssistant() {
   return (
     <>
       {/* Floating Bot Launcher (Bottom Right) */}
-      <div className="fixed bottom-24 lg:bottom-6 right-3 sm:right-6 z-40 select-none">
+      <div className="fixed bottom-20 lg:bottom-6 right-2.5 sm:right-6 z-40 select-none">
         {!isOpen ? (
           <button
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Open Prabhukul AI Assistant"
-            className="group relative flex items-center gap-2.5 bg-[#3E0F12] text-white pl-2 pr-4 py-2 rounded-full shadow-[0_8px_25px_rgba(45,11,12,0.35)] border border-[#E6B747]/70 hover:scale-[1.04] active:scale-95 transition-all duration-200 cursor-pointer"
+            className="group relative flex items-center bg-[#3E0F12] text-white p-1 sm:pl-2 sm:pr-3.5 sm:py-1.5 rounded-full shadow-[0_6px_20px_rgba(45,11,12,0.35)] border border-[#E6B747]/80 hover:scale-[1.05] active:scale-95 transition-all duration-200 cursor-pointer"
           >
             {/* Indian Lady Avatar */}
-            <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#E6B747] shadow-sm shrink-0 bg-[#FAF6F0]">
+            <div className="relative w-10 h-10 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[#E6B747] shadow-sm shrink-0 bg-[#FAF6F0]">
               <img
                 src={aiAvatarImg}
                 alt="Prabhukul AI Guide"
                 className="w-full h-full object-cover object-top"
               />
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 border border-white" />
             </div>
-            <div className="flex flex-col text-left">
+
+            {/* Text hidden on small mobile to keep it sleek & compact; visible on sm+ */}
+            <div className="hidden sm:flex flex-col text-left ml-2">
               <div className="flex items-center gap-1.5">
-                <span className="text-[12px] font-bold tracking-wide">Prabhukul AI</span>
+                <span className="text-[11px] font-bold tracking-wide">Prabhukul AI</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               </div>
-              <span className="text-[10px] text-amber-200/90 font-medium">Website & Product Guide</span>
+              <span className="text-[9px] text-amber-200/90 font-medium">Guide & Help</span>
             </div>
           </button>
         ) : null}
@@ -196,13 +198,13 @@ export default function WebsiteAIAssistant() {
 
       {/* AI Assistant Chat Window Drawer/Modal */}
       {isOpen && (
-        <div className="fixed inset-x-3 bottom-24 sm:bottom-6 sm:inset-x-auto sm:right-6 z-50 w-auto sm:w-[380px] max-h-[85vh] h-[520px] bg-white rounded-2xl shadow-[0_16px_50px_rgba(45,11,12,0.3)] border border-[#E8DDD0] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed inset-x-2 bottom-20 sm:bottom-6 sm:inset-x-auto sm:right-6 z-50 w-auto sm:w-[350px] max-h-[75vh] sm:max-h-[85vh] h-[440px] sm:h-[500px] bg-white rounded-2xl shadow-[0_16px_50px_rgba(45,11,12,0.35)] border border-[#E8DDD0] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
           
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#3E0F12] to-[#5C161A] text-white p-3 flex items-center justify-between shadow-md">
-            <div className="flex items-center gap-2.5">
+          <div className="bg-gradient-to-r from-[#3E0F12] to-[#5C161A] text-white p-2.5 sm:p-3 flex items-center justify-between shadow-md">
+            <div className="flex items-center gap-2">
               {/* Indian Lady Avatar */}
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#E6B747] shadow-sm shrink-0 bg-[#FAF6F0]">
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#E6B747] shadow-sm shrink-0 bg-[#FAF6F0]">
                 <img
                   src={aiAvatarImg}
                   alt="Prabhukul AI Guide"
@@ -210,36 +212,36 @@ export default function WebsiteAIAssistant() {
                 />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold tracking-wide">Prabhukul AI Guide</h3>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-xs sm:text-sm font-bold tracking-wide">Prabhukul AI Guide</h3>
                   <img
                     src={logoImg}
                     alt="Prabhukul Logo"
-                    className="h-4 object-contain brightness-0 invert opacity-90"
+                    className="h-3.5 sm:h-4 object-contain brightness-0 invert opacity-90"
                   />
                 </div>
-                <p className="text-[10px] text-amber-200/80">Pure Hathras Hing & Digestives Guide</p>
+                <p className="text-[9px] sm:text-[10px] text-amber-200/80">Hing & Digestives Smart Guide</p>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FAF6F0]/40 text-xs text-gray-800">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 bg-[#FAF6F0]/40 text-[11px] sm:text-xs text-gray-800">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-xs leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[88%] sm:max-w-[85%] rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-xs leading-relaxed whitespace-pre-wrap ${
                     msg.sender === 'user'
                       ? 'bg-[#3E0F12] text-white rounded-br-xs'
                       : 'bg-white text-gray-800 border border-amber-100 rounded-bl-xs'
@@ -249,7 +251,7 @@ export default function WebsiteAIAssistant() {
 
                   {/* Product Recommendation Cards inside Chat */}
                   {msg.products && msg.products.length > 0 && (
-                    <div className="mt-2.5 pt-2 border-t border-amber-100/70 space-y-1.5">
+                    <div className="mt-2 pt-2 border-t border-amber-100/70 space-y-1.5">
                       {msg.products.map(p => (
                         <div
                           key={p.id}
@@ -258,10 +260,10 @@ export default function WebsiteAIAssistant() {
                           <img
                             src={p.image}
                             alt={p.title}
-                            className="w-10 h-10 object-contain rounded bg-white p-0.5 border border-gray-100"
+                            className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded bg-white p-0.5 border border-gray-100"
                           />
                           <div className="flex-1 min-w-0 text-left">
-                            <p className="font-semibold text-gray-900 truncate text-[11px]">{p.title}</p>
+                            <p className="font-semibold text-gray-900 truncate text-[10px] sm:text-[11px]">{p.title}</p>
                             <p className="text-[10px] text-[#3E0F12] font-bold">₹{p.price}</p>
                           </div>
                           <button
@@ -271,7 +273,7 @@ export default function WebsiteAIAssistant() {
                               setIsOpen(false);
                               navigate('/cart');
                             }}
-                            className="p-1.5 rounded bg-[#3E0F12] text-white hover:bg-[#2D0B0C] transition-colors"
+                            className="p-1 sm:p-1.5 rounded bg-[#3E0F12] text-white hover:bg-[#2D0B0C] transition-colors cursor-pointer"
                             title="Add to cart"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
@@ -283,11 +285,11 @@ export default function WebsiteAIAssistant() {
 
                   {/* Action Link Button */}
                   {msg.link && (
-                    <div className="mt-2 text-left">
+                    <div className="mt-1.5 text-left">
                       <Link
                         to={msg.link}
                         onClick={() => setIsOpen(false)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#8D1B1C] hover:text-[#5C161A] underline"
+                        className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#8D1B1C] hover:text-[#5C161A] underline"
                       >
                         {msg.linkText || 'और जानें'}
                         <ExternalLink className="w-3 h-3" />
@@ -298,13 +300,13 @@ export default function WebsiteAIAssistant() {
 
                 {/* Quick Suggestion Pills */}
                 {msg.suggestions && msg.suggestions.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
+                  <div className="flex flex-wrap gap-1 mt-1.5 max-w-[95%]">
                     {msg.suggestions.map((sug, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => handleSend(sug)}
-                        className="text-[10px] font-medium bg-white text-[#5C161A] border border-[#E6B747]/70 hover:bg-[#FAF6F0] px-2.5 py-1 rounded-full transition-colors cursor-pointer text-left"
+                        className="text-[9px] sm:text-[10px] font-medium bg-white text-[#5C161A] border border-[#E6B747]/70 hover:bg-[#FAF6F0] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full transition-colors cursor-pointer text-left"
                       >
                         {sug}
                       </button>
@@ -315,7 +317,7 @@ export default function WebsiteAIAssistant() {
             ))}
 
             {isTyping && (
-              <div className="flex items-center gap-1.5 text-gray-400 bg-white border border-gray-100 px-3 py-2 rounded-2xl w-fit">
+              <div className="flex items-center gap-1.5 text-gray-400 bg-white border border-gray-100 px-3 py-1.5 rounded-2xl w-fit">
                 <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce" />
                 <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce [animation-delay:0.2s]" />
                 <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce [animation-delay:0.4s]" />
@@ -330,21 +332,21 @@ export default function WebsiteAIAssistant() {
               e.preventDefault();
               handleSend();
             }}
-            className="p-2.5 bg-white border-t border-[#E8DDD0] flex items-center gap-2"
+            className="p-2 sm:p-2.5 bg-white border-t border-[#E8DDD0] flex items-center gap-2"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask anything about Hing, pachan, orders..."
-              className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-3.5 py-2 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#8D1B1C]"
+              className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#8D1B1C]"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              className="w-8 h-8 rounded-full bg-[#3E0F12] text-white flex items-center justify-center hover:bg-[#2D0B0C] disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 cursor-pointer"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#3E0F12] text-white flex items-center justify-center hover:bg-[#2D0B0C] disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </button>
           </form>
         </div>
