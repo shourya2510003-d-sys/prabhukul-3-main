@@ -114,7 +114,6 @@ export default function Navbar() {
   ];
 
   const secondaryNavigation = [
-    { name: 'Our Story', href: '/our-story' },
     { name: 'Ingredients & Quality', href: '/ingredients-quality' },
     { name: 'Why Choose Us', href: '/why-choose-us' },
     { name: 'Partner Portal', href: '/connect' },

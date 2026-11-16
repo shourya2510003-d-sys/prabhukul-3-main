@@ -10,6 +10,7 @@ import PopularHings from '../../components/sections/PopularHings';
 import BestSellers from '../../components/sections/BestSellers';
 import BrandStory from '../../components/sections/BrandStory';
 import WhyChoose from '../../components/sections/WhyChoose';
+import PartnerPortalHighlights from '../../components/sections/PartnerPortalHighlights';
 import ProductReviews from '../../components/sections/ProductReviews';
 import HingBenefits from '../../components/sections/HingBenefits';
 import IngredientsQuality from '../../components/sections/IngredientsQuality';
@@ -101,7 +102,13 @@ export default function Home() {
           case 'popularHings': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><PopularHings /></ScrollReveal></div>;
           case 'bestSellers': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><BestSellers /></ScrollReveal></div>;
           case 'brandStory': return <ScrollReveal key={blockKey} variant="slide-right"><BrandStory /></ScrollReveal>;
-          case 'whyChoose': return <ScrollReveal key={blockKey} variant="fade-up"><WhyChoose /></ScrollReveal>;
+          case 'whyChoose': 
+            return (
+              <React.Fragment key={blockKey}>
+                <ScrollReveal variant="fade-up"><WhyChoose /></ScrollReveal>
+                <ScrollReveal variant="fade-up"><PartnerPortalHighlights /></ScrollReveal>
+              </React.Fragment>
+            );
           case 'productReviews': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ProductReviews /></ScrollReveal></div>;
           case 'hingBenefits': return <ScrollReveal key={blockKey} variant="slide-left"><HingBenefits /></ScrollReveal>;
           case 'ingredientsQuality': return <ScrollReveal key={blockKey} variant="fade-up"><IngredientsQuality /></ScrollReveal>;
