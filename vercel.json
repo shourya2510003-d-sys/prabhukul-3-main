@@ -31,6 +31,71 @@
   ],
   "redirects": [
     {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product/pudina-wati-100gm",
+      "destination": "/product/special-pudina-wati-100-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/pathar-hajam-churna-100gm",
+      "destination": "/product/special-pathar-hajam-churan-100-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-prime-compound-hing-50gm",
+      "destination": "/product/compound-hing-powder-25-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-super-hing-10gm",
+      "destination": "/product/super-compound-hing-powder-10-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-diamond-tea",
+      "destination": "/product/diamond-tea-250-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-premium-hingwati-20gm",
+      "destination": "/product/premium-hing-goli-pellets-20-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/compound-hing",
+      "destination": "/product/compound-hing-powder-25-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-hing-10gm",
+      "destination": "/product/local-hing-granular-powder-10-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/hing-peda-100gm",
+      "destination": "/product/premium-hing-peda-100-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-pure-hing-dana-2gm",
+      "destination": "/product/pure-hing-dana-10-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-special-hing-25gm",
+      "destination": "/product/special-compound-hing-powder-25-gm",
+      "permanent": true
+    },
+    {
+      "source": "/unlocking-the-secrets-of-asafoetida",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
       "source": "/product-category/:path*",
       "destination": "/shop",
       "permanent": true
@@ -57,7 +122,7 @@
     },
     {
       "source": "/home-1/:path*",
-      "destination": "/home",
+      "destination": "/",
       "permanent": true
     },
     {

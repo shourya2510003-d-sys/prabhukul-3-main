@@ -46,14 +46,19 @@ export default function SEO({
     setMetaTag('name', 'keywords', 'Hing, Hathras Hing, Pure Hing, Asafoetida, Buy Hing Online, Hing Dana, Hing Goli, Best Hing in India, Hathras Asafoetida, Compounded Hing, Culinary Digestives, Shree Prabhukul, Prabhukul');
     setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
-    // Canonical link tag
+    // Canonical link tag (Always Strip tracking parameters & normalize /home to root /)
     let canonicalTag = document.querySelector('link[rel="canonical"]');
     if (!canonicalTag) {
       canonicalTag = document.createElement('link');
       canonicalTag.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalTag);
     }
-    const currentUrl = url || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : siteUrl);
+    let rawUrl = url || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : siteUrl);
+    // Normalize /home to root https://www.prabhukul.com/ to prevent duplicate canonical warning
+    if (rawUrl.endsWith('/home') || rawUrl.endsWith('/home/')) {
+      rawUrl = rawUrl.replace(/\/home\/?$/, '/');
+    }
+    const currentUrl = rawUrl;
     canonicalTag.setAttribute('href', currentUrl);
 
     // OpenGraph (WhatsApp & Facebook Previews)

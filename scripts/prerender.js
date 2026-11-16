@@ -233,6 +233,11 @@ async function run() {
   // Pre-generate static HTML for key static routes
   const staticPages = [
     {
+      route: '',
+      title: 'Prabhukul – Indian Heritage Food Brand | Pure Hathras Hing & Artisanal Digestives',
+      desc: 'Buy 100% pure authentic Hathras Hing (Asafoetida) online from Prabhukul. Traditional Hathras hing, Hing goli, and culinary digestives.'
+    },
+    {
       route: 'shop',
       title: 'Shop 100% Pure Hathras Hing & Ayurvedic Spices | Prabhukul',
       desc: 'Browse our complete collection of handcrafted pure Hathras Hing, Hing Goli pellets, Hing Dana, digestive churans, and premium tea blends.'
@@ -240,6 +245,11 @@ async function run() {
     {
       route: 'about',
       title: 'Our Heritage & Lineage of Pure Hathras Hing | Prabhukul',
+      desc: 'Learn about Prabhukuls centuries-old tradition of compounding pure Hathras Hing, our artisanal curing processes, and heritage wellness values.'
+    },
+    {
+      route: 'about-us',
+      title: 'About Us | Prabhukul Heritage & Lineage of Pure Hathras Hing',
       desc: 'Learn about Prabhukuls centuries-old tradition of compounding pure Hathras Hing, our artisanal curing processes, and heritage wellness values.'
     },
     {
