@@ -23,7 +23,7 @@ import ContactPreview from '../../components/sections/ContactPreview';
 import Newsletter from '../../components/sections/Newsletter';
 import SocialFeed from '../../components/sections/SocialFeed';
 import { useSearchParams } from 'react-router-dom';
-import { getBlocks, getAdminSettings, getHomeData, syncProductsFromBackend } from '../../services/db';
+import { getBlocks, getAdminSettings, getHomeData } from '../../services/db';
 
 export default function Home() {
   const [searchParams] = useSearchParams();

@@ -37,10 +37,12 @@ export default function Products() {
 
   useEffect(() => {
     loadData();
-    // Fetch directly from database on load
-    syncProductsFromBackend(true).then((fresh) => {
-      if (fresh) setProducts(fresh);
-    });
+    // Only attempt backend sync if a custom backend URL is configured
+    if (import.meta.env.VITE_BACKEND_URL) {
+      syncProductsFromBackend(true).then((fresh) => {
+        if (fresh) setProducts(fresh);
+      });
+    }
 
     // Check if query wants to trigger add immediately
     if (searchParams.get('action') === 'add') {

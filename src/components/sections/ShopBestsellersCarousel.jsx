@@ -5,10 +5,7 @@ import { getProducts } from '../../services/db';
 import { addToCart } from '../../services/cart';
 import { bestSellerIds } from '../../data/homeData';
 import { getProductUrl } from '../../utils/slugify';
-
-function getBaseName(title) {
-  return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
-}
+import { getBaseName, getHighestVariantProducts } from '../../utils/productUtils';
 
 export default function ShopBestsellersCarousel() {
   const [bestsellers, setBestsellers] = useState([]);
@@ -18,7 +15,7 @@ export default function ShopBestsellersCarousel() {
     const loadData = () => {
       const all = getProducts().filter(p => p.visible !== false);
       
-      // Match best sellers by ID or flag, and group by unique base name
+      // Match best sellers by ID or flag, and group by unique base name (selecting highest gram variant)
       const filtered = all.filter(p => 
         (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id))) ||
         p.isBestseller === true ||
@@ -26,15 +23,7 @@ export default function ShopBestsellersCarousel() {
       );
       
       const list = filtered.length > 0 ? filtered : all;
-      const uniqueList = [];
-      const seen = new Set();
-      list.forEach(p => {
-        const base = getBaseName(p.title);
-        if (!seen.has(base)) {
-          seen.add(base);
-          uniqueList.push(p);
-        }
-      });
+      const uniqueList = getHighestVariantProducts(list);
 
       setBestsellers(uniqueList);
     };

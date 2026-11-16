@@ -253,6 +253,7 @@ export function saveToStorage(key, data) {
 // Automatically sync products from backend into local cache on startup
 let isBackendSynced = false;
 export async function syncProductsFromBackend(includeAll = true) {
+  if (!import.meta.env.VITE_BACKEND_URL) return null;
   try {
     const backendProducts = await fetchProductsFromBackend(includeAll);
     if (Array.isArray(backendProducts) && backendProducts.length > 0) {
@@ -269,7 +270,7 @@ export async function syncProductsFromBackend(includeAll = true) {
   return null;
 }
 
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && import.meta.env.VITE_BACKEND_URL) {
   // Defer backend sync to idle time so initial FCP, LCP and TBT load instantly
   const deferSync = () => syncProductsFromBackend(true);
   if ('requestIdleCallback' in window) {

@@ -5,10 +5,7 @@ import { getProducts, getCategories } from '../../services/db';
 import { addToCart } from '../../services/cart';
 import { bestSellerIds } from '../../data/homeData';
 import { getProductUrl } from '../../utils/slugify';
-
-function getBaseName(title) {
-  return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
-}
+import { getBaseName, getHighestVariantProducts } from '../../utils/productUtils';
 
 export default function ExploreTopPicks() {
   const [products, setProducts] = useState([]);
@@ -30,20 +27,12 @@ export default function ExploreTopPicks() {
     return () => window.removeEventListener('pk_data_updated', loadData);
   }, []);
 
-  // Filter products by active category & group by unique base names so different products show
+  // Filter products by active category & group by unique base names with highest weight variant
   const filteredByCategory = activeCategory === 'All'
     ? products
     : products.filter(p => p.category === activeCategory);
 
-  const uniqueProducts = [];
-  const seenBase = new Set();
-  filteredByCategory.forEach(p => {
-    const base = getBaseName(p.title);
-    if (!seenBase.has(base)) {
-      seenBase.add(base);
-      uniqueProducts.push(p);
-    }
-  });
+  const uniqueProducts = getHighestVariantProducts(filteredByCategory);
 
   const itemsPerPage = 4;
   const totalSlides = Math.ceil(uniqueProducts.length / itemsPerPage);

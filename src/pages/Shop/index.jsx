@@ -37,8 +37,10 @@ export default function Shop() {
   }, [searchParams, categories]);
 
   useEffect(() => {
-    // Proactively sync products from Cloud PostgreSQL so inactive / active changes are always 100% fresh
-    syncProductsFromBackend(true);
+    // Only attempt backend sync if a custom backend URL is configured
+    if (import.meta.env.VITE_BACKEND_URL) {
+      syncProductsFromBackend(true);
+    }
 
     const loadShopData = () => {
       setProducts(getProducts().filter(p => p.visible !== false));

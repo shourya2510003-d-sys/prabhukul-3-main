@@ -25,8 +25,8 @@ export const categories = [
   { id: 4, name: 'All Products', slug: '/shop', image: hingDanaCatImg },
 ];
 
-// 3. Best Sellers – ids from catalog
-export const bestSellerIds = [14, 1, 8, 11, 19, 9];
+// 3. Best Sellers – ids from catalog (using high variants: 100 GM / 25 GM / 250 GM)
+export const bestSellerIds = [11, 4, 16, 20, 31, 26];
 
 // 4. Promotional Banners
 export const promoBanners = [

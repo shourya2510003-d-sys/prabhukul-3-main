@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { getProducts, getCategories } from '../../services/db';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 import { getProductUrl } from '../../utils/slugify';
+import { getHighestVariantProducts } from '../../utils/productUtils';
 
 // Animation configurations
 const containerVariants = {
@@ -50,27 +51,11 @@ export default function PopularHings() {
     return () => window.removeEventListener('pk_data_updated', loadData);
   }, []);
 
-  // Group products by base name to show unique product types
-  function getBaseName(title) {
-    return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
-  }
-
-  const groupedProducts = [];
-  const seenBaseNames = new Set();
-  
   const filteredByCategory = selectedCategory === 'All'
     ? products
     : products.filter(p => p.category === selectedCategory);
 
-  filteredByCategory.forEach(p => {
-    const base = getBaseName(p.title);
-    if (!seenBaseNames.has(base)) {
-      seenBaseNames.add(base);
-      groupedProducts.push(p);
-    }
-  });
-
-  const filteredProducts = groupedProducts;
+  const filteredProducts = getHighestVariantProducts(filteredByCategory);
 
   // Show up to 4 popular products per category
   const displayedProducts = filteredProducts.slice(0, 4);
