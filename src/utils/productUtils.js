@@ -37,11 +37,23 @@ export function getHighestVariantProducts(products = []) {
     }
   });
 
-  // Re-sort to enforce Category Priority: Hing (1), Digestive (2), Hing Dana (3), Tea (4)
-  const catPriority = { 'Hing': 1, 'Digestive': 2, 'Hing Dana': 3, 'Tea': 4 };
+  // Re-sort to enforce priority: Hing & Hing Goli on top, followed by other Digestives, Hing Dana, then Tea
+  const getProductPriority = (p) => {
+    const title = (p.title || '').toLowerCase();
+    // Hing Goli is customer's top choice right alongside or above Compound Hing
+    if (title.includes('hing goli')) return 1.5;
+    // Hide or demote basic 'Compound Hing Powder' if user wants Hing Goli in its place
+    if (title === 'compound hing powder 25 gm' || title.startsWith('compound hing powder')) return 5;
+    if (p.category === 'Hing') return 1;
+    if (p.category === 'Digestive') return 2;
+    if (p.category === 'Hing Dana') return 3;
+    if (p.category === 'Tea') return 4;
+    return 99;
+  };
+
   uniqueProducts.sort((a, b) => {
-    const pA = catPriority[a.category] || 99;
-    const pB = catPriority[b.category] || 99;
+    const pA = getProductPriority(a);
+    const pB = getProductPriority(b);
     if (pA !== pB) return pA - pB;
     // Secondary sort: higher price or higher weight first
     return (b.price || 0) - (a.price || 0);
