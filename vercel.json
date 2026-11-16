@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/cart-2/:path*",
+      "destination": "/cart",
+      "permanent": true
+    },
+    {
       "source": "/product/pudina-wati-100gm",
       "destination": "/product/special-pudina-wati-100-gm",
       "permanent": true
