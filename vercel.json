@@ -29,6 +29,58 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/product-category/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product-tag/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/shop-2/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/home-1/:path*",
+      "destination": "/home",
+      "permanent": true
+    },
+    {
+      "source": "/2023/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/2024/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/prabhukul-premium-asafetida-about/:path*",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/10-incredible-health-benefits-of-hing-asafoetida-you-should-know/:path*",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

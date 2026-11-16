@@ -3,6 +3,10 @@ Allow: /
 Disallow: /admin/
 Disallow: /checkout
 Disallow: /customer/
+Disallow: /product-tag/
+Disallow: /product-category/
+Disallow: /tag/
+Disallow: /category/
 
 # Host & Sitemaps
 Sitemap: https://www.prabhukul.com/sitemap.xml
