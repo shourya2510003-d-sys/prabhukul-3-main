@@ -43,9 +43,21 @@ export default function Shop() {
     }
 
     const loadShopData = () => {
-      setProducts(getProducts().filter(p => p.visible !== false));
+      const all = getProducts().filter(p => p.visible !== false);
+      // Prioritize Hing & Digestive at the top, Tea at the bottom
+      const catOrder = { 'Hing': 1, 'Digestive': 2, 'Hing Dana': 3, 'Tea': 4 };
+      const sorted = [...all].sort((a, b) => (catOrder[a.category] || 99) - (catOrder[b.category] || 99));
+      setProducts(sorted);
+      
       const dbCats = getCategories().map(c => c.name);
-      setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
+      const prioritizedCats = ['All', 'Hing', 'Digestive', 'Hing Dana', 'Tea'];
+      // Keep any extra category that might exist
+      dbCats.forEach(c => {
+        if (c !== 'All Products' && !prioritizedCats.includes(c)) {
+          prioritizedCats.push(c);
+        }
+      });
+      setCategories(prioritizedCats);
     };
 
     loadShopData();

@@ -7,7 +7,7 @@ import GlobalAudioPlayer from '../components/common/GlobalAudioPlayer';
 import MobileAppBottomBar from '../components/layout/MobileAppBottomBar';
 import AppUpdateNotifier from '../components/common/AppUpdateNotifier';
 import MobileAppAuthGate from '../components/common/MobileAppAuthGate';
-import FloatingWhatsAppDock from '../components/common/FloatingWhatsAppDock';
+import WebsiteAIAssistant from '../components/common/WebsiteAIAssistant';
 import WelcomeLoginPopup from '../components/common/WelcomeLoginPopup';
 import bgImg from '../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { getCurrentCustomer } from '../services/customerAuth';
@@ -61,7 +61,7 @@ export default function RootLayout() {
       </main>
       <Footer />
       <MobileAppBottomBar />
-      <FloatingWhatsAppDock />
+      <WebsiteAIAssistant />
       <AppUpdateNotifier />
       <WelcomeLoginPopup />
     </div>

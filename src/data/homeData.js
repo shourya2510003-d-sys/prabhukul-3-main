@@ -17,12 +17,13 @@ export const allProductsCatImg = '/assets/images/ingredients-composite.png';
 export const popHing1 = '/assets/images/super-compound-hing.png';
 export const popHing2 = '/assets/images/hero-pink-box.png';
 
-// 2. Shop by Category
+// 2. Shop by Category (Priority: Hing & Digestive first, Tea below)
 export const categories = [
   { id: 1, name: 'Hing',       slug: '/shop?category=Hing',       image: hingCatImg },
   { id: 2, name: 'Digestive',  slug: '/shop?category=Digestive',  image: digestiveCatImg },
-  { id: 3, name: 'Tea',        slug: '/shop?category=Tea',        image: teaCatImg },
-  { id: 4, name: 'All Products', slug: '/shop', image: hingDanaCatImg },
+  { id: 3, name: 'Hing Dana',  slug: '/shop?category=Hing%20Dana', image: hingDanaCatImg },
+  { id: 4, name: 'Tea',        slug: '/shop?category=Tea',        image: teaCatImg },
+  { id: 5, name: 'All Products', slug: '/shop', image: allProductsCatImg },
 ];
 
 // 3. Best Sellers – ids from catalog (using high variants: 100 GM / 25 GM / 250 GM)

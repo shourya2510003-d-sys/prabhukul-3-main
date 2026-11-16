@@ -1,0 +1,338 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Bot, X, Send, Sparkles, ShoppingBag, ExternalLink, RefreshCw, MessageSquare } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { getProducts } from '../../services/db';
+import { getProductUrl } from '../../utils/slugify';
+import { addToCart } from '../../services/cart';
+
+export default function WebsiteAIAssistant() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      sender: 'bot',
+      text: 'नमस्ते! 🙏 मैं प्रभुकुल का AI गाइड हूँ। आप हाथरस की शुद्ध हींग, पाचक चूर्ण, स्पेशल कॉम्बो या वेबसाइट के बारे में कुछ भी पूछ सकते हैं!',
+      suggestions: [
+        'शुद्ध हींग कौन सी है?',
+        'हजमे और पेट के लिए क्या है?',
+        'ऑर्डर और डिलीवरी कैसे होगी?',
+        'प्रभुकुल के बारे में बताएं'
+      ]
+    }
+  ]);
+  const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const [products, setProducts] = useState([]);
+  const messagesEndRef = useRef(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    setProducts(getProducts().filter(p => p.visible !== false));
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, isOpen]);
+
+  // Intelligent Response Generation Engine based on Prabhukul Knowledge Base & Products
+  const generateReply = (query) => {
+    const q = query.toLowerCase().trim();
+
+    // 1. Hing pure / Hathras hing inquiries
+    if (q.includes('हींग') || q.includes('hing') || q.includes('asafoetida') || q.includes('shudh') || q.includes('pure')) {
+      const hingProducts = products.filter(p => p.category === 'Hing' || p.category === 'Hing Dana');
+      const topPicks = hingProducts.slice(0, 3);
+      return {
+        text: 'प्रभुकुल®️ हाथरस (उ.प्र.) की 100% शुद्ध और पारंपरिक हींग तैयार करता है। हमारी हींग में तेज व प्राकृतिक खुशबू (bold aroma) होती है जो एक चुटकी में ही पूरे खाने का स्वाद बढ़ा देती है:',
+        products: topPicks,
+        link: '/shop?category=Hing',
+        linkText: 'सभी हींग उत्पाद देखें'
+      };
+    }
+
+    // 2. Digestive / Stomach / Gas / Acidity / Pachan
+    if (q.includes('पाचक') || q.includes('digest') || q.includes('pet') || q.includes('gas') || q.includes('acidity') || q.includes('churan') || q.includes('goli') || q.includes('mouth') || q.includes('harad')) {
+      const digestiveProducts = products.filter(p => p.category === 'Digestive');
+      const topDigestives = digestiveProducts.slice(0, 3);
+      return {
+        text: 'पाचन और हाजमे के लिए प्रभुकुल के पाचक बेहद लोकप्रिय हैं। इनमें शोधित हरड़, हींग गोली, स्पेशल पत्थर हजम चूर्ण और शाही मुखवास शामिल हैं, जो पेट को हल्का और स्वस्थ रखते हैं:',
+        products: topDigestives,
+        link: '/shop?category=Digestive',
+        linkText: 'सभी पाचक उत्पाद देखें'
+      };
+    }
+
+    // 3. Order / Delivery / Payment / Shipping
+    if (q.includes('order') || q.includes('ऑर्डर') || q.includes('delivery') || q.includes('डिलीवरी') || q.includes('shipping') || q.includes('payment') || q.includes('cod') || q.includes('online')) {
+      return {
+        text: 'प्रभुकुल वेबसाइट पर ऑर्डर करना बहुत आसान है!\n• ₹500 या उससे अधिक के ऑर्डर पर पूरे भारत में फ्री डिलीवरी है।\n• चेकआउट पर आप Razorpay (UPI, GPay, PhonePe, Paytm, Cards, NetBanking) से 100% सुरक्षित भुगतान कर सकते हैं।\n• 3-5 कार्यदिवसों में आपके घर तक डिलीवरी हो जाती है।',
+        link: '/shop',
+        linkText: 'शॉपिंग शुरू करें'
+      };
+    }
+
+    // 4. About Prabhukul / Hathras Heritage / Quality
+    if (q.includes('about') || q.includes('history') || q.includes('prabhukul') || q.includes('प्रभुकुल') || q.includes('company') || q.includes('hathras') || q.includes('कहा') || q.includes('story')) {
+      return {
+        text: 'प्रभुकुल®️ की स्थापना 1985 में हाथरस (उत्तर प्रदेश) में हुई थी — जिसे भारत में हींग का ऐतिहासिक केंद्र माना जाता है। 35+ वर्षों से हम बिना मिलावट के पारंपरिक व उच्चतम गुणवत्ता वाली हींग और पाचक उत्पाद उपलब्ध करा रहे हैं।',
+        link: '/about',
+        linkText: 'प्रभुकुल स्टोरी पढ़ें'
+      };
+    }
+
+    // 5. Tea
+    if (q.includes('tea') || q.includes('चाय') || q.includes('chai')) {
+      const teaProducts = products.filter(p => p.category === 'Tea');
+      return {
+        text: 'प्रभुकुल प्रीमियम और डायमंड टी असम के चुनिंदा बागानों की कड़क और खुशबूदार चाय पत्तियों से तैयार की जाती है:',
+        products: teaProducts,
+        link: '/shop?category=Tea',
+        linkText: 'चाय संग्रह देखें'
+      };
+    }
+
+    // 6. Wholesale / Dealership / B2B enquiry
+    if (q.includes('wholesale') || q.includes('distributor') || q.includes('bulk') || q.includes('dealer') || q.includes('व्यापार') || q.includes('थोक')) {
+      return {
+        text: 'होलसेल, डिस्ट्रीब्यूटरशिप या बल्क सप्लाई के लिए आप हमारे "Trade & Connect Portal" पर सीधे फॉर्म भर सकते हैं या हमारी बिज़नेस टीम से संपर्क कर सकते हैं।',
+        link: '/connect',
+        linkText: 'Connect & Trade पोर्टल खोलें'
+      };
+    }
+
+    // 7. General search across product catalog
+    const matched = products.filter(p => 
+      p.title.toLowerCase().includes(q) || 
+      (p.description && p.description.toLowerCase().includes(q))
+    ).slice(0, 3);
+
+    if (matched.length > 0) {
+      return {
+        text: `आपकी खोज "${query}" के लिए ये उत्पाद उपलब्ध हैं:`,
+        products: matched,
+        link: `/shop?q=${encodeURIComponent(query)}`,
+        linkText: 'स्टोर में परिणाम देखें'
+      };
+    }
+
+    // Default Fallback
+    return {
+      text: 'मैं समझ गया! आप हमारी वेबसाइट पर शुद्ध हींग (Super Compound, Bandhani, Dana), पाचक चूर्ण, मुखवास और स्पेशल कॉम्बो ऑर्डर कर सकते हैं। आप किस उत्पाद या जानकारी के बारे में जानना चाहते हैं?',
+      suggestions: [
+        'बेस्टसेलर हींग दिखाएं',
+        'हजमे के पाचक उत्पाद',
+        'डिलीवरी और पेमेंट के बारे में बताएं',
+        'कस्टमर सपोर्ट से संपर्क करें'
+      ],
+      link: '/shop',
+      linkText: 'पूरा कैटलॉग देखें'
+    };
+  };
+
+  const handleSend = (textToSend) => {
+    const query = textToSend || input;
+    if (!query.trim()) return;
+
+    const userMsg = {
+      id: Date.now(),
+      sender: 'user',
+      text: query
+    };
+
+    setMessages(prev => [...prev, userMsg]);
+    setInput('');
+    setIsTyping(true);
+
+    setTimeout(() => {
+      const reply = generateReply(query);
+      const botMsg = {
+        id: Date.now() + 1,
+        sender: 'bot',
+        text: reply.text,
+        products: reply.products || [],
+        suggestions: reply.suggestions || [],
+        link: reply.link,
+        linkText: reply.linkText
+      };
+      setMessages(prev => [...prev, botMsg]);
+      setIsTyping(false);
+    }, 500);
+  };
+
+  return (
+    <>
+      {/* Floating Bot Launcher (Bottom Right) */}
+      <div className="fixed bottom-24 lg:bottom-6 right-3 sm:right-6 z-40 select-none">
+        {!isOpen ? (
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open Prabhukul AI Assistant"
+            className="group relative flex items-center gap-2.5 bg-[#3E0F12] text-white pl-3.5 pr-4 py-2.5 rounded-full shadow-[0_8px_25px_rgba(45,11,12,0.35)] border border-[#E6B747]/60 hover:scale-[1.04] active:scale-95 transition-all duration-200 cursor-pointer"
+          >
+            <div className="relative w-8 h-8 rounded-full bg-[#E6B747] flex items-center justify-center text-[#3E0F12] shadow-inner shrink-0">
+              <span className="absolute inset-0 rounded-full bg-[#E6B747] animate-ping opacity-40" />
+              <Bot className="w-5 h-5 relative z-10" />
+            </div>
+            <div className="flex flex-col text-left">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[12px] font-bold tracking-wide">Prabhukul AI</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              </div>
+              <span className="text-[10px] text-amber-200/90 font-medium">Website & Product Guide</span>
+            </div>
+          </button>
+        ) : null}
+      </div>
+
+      {/* AI Assistant Chat Window Drawer/Modal */}
+      {isOpen && (
+        <div className="fixed inset-x-3 bottom-24 sm:bottom-6 sm:inset-x-auto sm:right-6 z-50 w-auto sm:w-[380px] max-h-[85vh] h-[520px] bg-white rounded-2xl shadow-[0_16px_50px_rgba(45,11,12,0.3)] border border-[#E8DDD0] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+          
+          {/* Header */}
+          <div className="bg-gradient-to-r from-[#3E0F12] to-[#5C161A] text-white p-3.5 flex items-center justify-between shadow-md">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-full bg-[#E6B747] text-[#3E0F12] flex items-center justify-center shadow-sm">
+                <Bot className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold tracking-wide flex items-center gap-1.5">
+                  Prabhukul AI Guide
+                  <Sparkles className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
+                </h3>
+                <p className="text-[10px] text-amber-200/80">Always active • 100% Hathras Purity</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Messages Scroll Area */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FAF6F0]/40 text-xs text-gray-800">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-xs leading-relaxed whitespace-pre-wrap ${
+                    msg.sender === 'user'
+                      ? 'bg-[#3E0F12] text-white rounded-br-xs'
+                      : 'bg-white text-gray-800 border border-amber-100 rounded-bl-xs'
+                  }`}
+                >
+                  {msg.text}
+
+                  {/* Product Recommendation Cards inside Chat */}
+                  {msg.products && msg.products.length > 0 && (
+                    <div className="mt-2.5 pt-2 border-t border-amber-100/70 space-y-1.5">
+                      {msg.products.map(p => (
+                        <div
+                          key={p.id}
+                          className="flex items-center gap-2 bg-[#FAF6F0] p-1.5 rounded-lg border border-[#E8DDD0] hover:border-[#D4A64A] transition-colors"
+                        >
+                          <img
+                            src={p.image}
+                            alt={p.title}
+                            className="w-10 h-10 object-contain rounded bg-white p-0.5 border border-gray-100"
+                          />
+                          <div className="flex-1 min-w-0 text-left">
+                            <p className="font-semibold text-gray-900 truncate text-[11px]">{p.title}</p>
+                            <p className="text-[10px] text-[#3E0F12] font-bold">₹{p.price}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              addToCart(p, 1);
+                              setIsOpen(false);
+                              navigate('/cart');
+                            }}
+                            className="p-1.5 rounded bg-[#3E0F12] text-white hover:bg-[#2D0B0C] transition-colors"
+                            title="Add to cart"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Action Link Button */}
+                  {msg.link && (
+                    <div className="mt-2 text-left">
+                      <Link
+                        to={msg.link}
+                        onClick={() => setIsOpen(false)}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#8D1B1C] hover:text-[#5C161A] underline"
+                      >
+                        {msg.linkText || 'और जानें'}
+                        <ExternalLink className="w-3 h-3" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+
+                {/* Quick Suggestion Pills */}
+                {msg.suggestions && msg.suggestions.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
+                    {msg.suggestions.map((sug, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => handleSend(sug)}
+                        className="text-[10px] font-medium bg-white text-[#5C161A] border border-[#E6B747]/70 hover:bg-[#FAF6F0] px-2.5 py-1 rounded-full transition-colors cursor-pointer text-left"
+                      >
+                        {sug}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {isTyping && (
+              <div className="flex items-center gap-1.5 text-gray-400 bg-white border border-gray-100 px-3 py-2 rounded-2xl w-fit">
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce" />
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce [animation-delay:0.2s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce [animation-delay:0.4s]" />
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Input Footer */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSend();
+            }}
+            className="p-2.5 bg-white border-t border-[#E8DDD0] flex items-center gap-2"
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask anything about Hing, pachan, orders..."
+              className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-3.5 py-2 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#8D1B1C]"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim()}
+              className="w-8 h-8 rounded-full bg-[#3E0F12] text-white flex items-center justify-center hover:bg-[#2D0B0C] disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" />
+            </button>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}

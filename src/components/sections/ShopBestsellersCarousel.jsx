@@ -24,6 +24,9 @@ export default function ShopBestsellersCarousel() {
       
       const list = filtered.length > 0 ? filtered : all;
       const uniqueList = getHighestVariantProducts(list);
+      // Prioritize Hing & Digestive before Tea
+      const catOrder = { 'Hing': 1, 'Digestive': 2, 'Hing Dana': 3, 'Tea': 4 };
+      uniqueList.sort((a, b) => (catOrder[a.category] || 99) - (catOrder[b.category] || 99));
 
       setBestsellers(uniqueList);
     };

@@ -16,10 +16,19 @@ export default function ExploreTopPicks() {
   useEffect(() => {
     const loadData = () => {
       const dbProducts = getProducts().filter(p => p.visible !== false);
+      // Prioritize Hing & Digestive before Tea
+      const catOrder = { 'Hing': 1, 'Digestive': 2, 'Hing Dana': 3, 'Tea': 4 };
+      dbProducts.sort((a, b) => (catOrder[a.category] || 99) - (catOrder[b.category] || 99));
       setProducts(dbProducts);
 
       const dbCats = getCategories().map(c => c.name);
-      setCategories(['All', ...dbCats.filter(c => c !== 'All Products')]);
+      const prioritizedCats = ['All', 'Hing', 'Digestive', 'Hing Dana', 'Tea'];
+      dbCats.forEach(c => {
+        if (c !== 'All Products' && !prioritizedCats.includes(c)) {
+          prioritizedCats.push(c);
+        }
+      });
+      setCategories(prioritizedCats);
     };
 
     loadData();
