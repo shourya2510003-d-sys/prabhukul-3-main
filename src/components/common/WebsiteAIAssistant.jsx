@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Send, Sparkles, ShoppingBag, ExternalLink, RefreshCw, MessageSquare } from 'lucide-react';
+import { X, Send, Sparkles, ShoppingBag, ExternalLink, RefreshCw, MessageSquare, Globe } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getProducts } from '../../services/db';
 import { getProductUrl } from '../../utils/slugify';
@@ -9,24 +9,46 @@ import logoImg from '../../assets/images/logo-transparent.png';
 
 export default function WebsiteAIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      sender: 'bot',
-      text: 'नमस्ते! 🙏 मैं प्रभुकुल की AI सलाहकार हूँ। आप हाथरस की शुद्ध हींग, पाचक चूर्ण, स्पेशल कॉम्बो या वेबसाइट के बारे में कुछ भी पूछ सकते हैं!',
-      suggestions: [
-        'शुद्ध हींग कौन सी है?',
-        'हजमे और पेट के लिए क्या है?',
-        'ऑर्डर और डिलीवरी कैसे होगी?',
-        'प्रभुकुल के बारे में बताएं'
-      ]
-    }
-  ]);
+  const [language, setLanguage] = useState('hi'); // 'hi' or 'en'
+  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [products, setProducts] = useState([]);
   const messagesEndRef = useRef(null);
   const navigate = useNavigate();
+
+  // Reset or initialize welcome message when language changes or first load
+  useEffect(() => {
+    if (language === 'hi') {
+      setMessages([
+        {
+          id: 1,
+          sender: 'bot',
+          text: 'नमस्ते! 🙏 मैं प्रभुकुल की AI सलाहकार हूँ। आप हाथरस की शुद्ध हींग, पाचक चूर्ण, स्पेशल कॉम्बो या वेबसाइट के बारे में कुछ भी पूछ सकते हैं!',
+          suggestions: [
+            'शुद्ध हींग कौन सी है?',
+            'हजमे और पेट के लिए क्या है?',
+            'ऑर्डर और डिलीवरी कैसे होगी?',
+            'प्रभुकुल के बारे में बताएं'
+          ]
+        }
+      ]);
+    } else {
+      setMessages([
+        {
+          id: 1,
+          sender: 'bot',
+          text: 'Hello! 🙏 Welcome to Prabhukul AI Guide. Ask me anything about Hathras Pure Hing (Asafoetida), Ayurvedic Digestives, Special Combos, or how to order!',
+          suggestions: [
+            'Which is the purest Hing?',
+            'Best for digestion & stomach?',
+            'Shipping & Delivery info',
+            'About Prabhukul heritage'
+          ]
+        }
+      ]);
+    }
+  }, [language]);
 
   useEffect(() => {
     setProducts(getProducts().filter(p => p.visible !== false));
@@ -38,14 +60,24 @@ export default function WebsiteAIAssistant() {
     }
   }, [messages, isOpen]);
 
-  // Intelligent Response Generation Engine based on Prabhukul Knowledge Base & Products
-  const generateReply = (query) => {
+  // Intelligent Response Generation Engine with Bilingual Support (Hindi + English)
+  const generateReply = (query, currentLang) => {
     const q = query.toLowerCase().trim();
+    // Auto-detect if user typed english or hindi, or fallback to currentLang
+    const isEn = currentLang === 'en' || /^[a-zA-Z0-9\s.,?!'"@#-]+$/.test(q);
 
     // 1. Hing pure / Hathras hing inquiries
-    if (q.includes('हींग') || q.includes('hing') || q.includes('asafoetida') || q.includes('shudh') || q.includes('pure')) {
+    if (q.includes('हींग') || q.includes('hing') || q.includes('asafoetida') || q.includes('shudh') || q.includes('pure') || q.includes('compounded')) {
       const hingProducts = products.filter(p => p.category === 'Hing' || p.category === 'Hing Dana');
       const topPicks = hingProducts.slice(0, 3);
+      if (isEn) {
+        return {
+          text: 'Prabhukul® manufactures 100% authentic and traditionally compounded Hathras Hing (Asafoetida). Known for its robust aroma and digestive purity, a single pinch elevates any recipe:',
+          products: topPicks,
+          link: '/shop?category=Hing',
+          linkText: 'Explore All Hing Products'
+        };
+      }
       return {
         text: 'प्रभुकुल®️ हाथरस (उ.प्र.) की 100% शुद्ध और पारंपरिक हींग तैयार करता है। हमारी हींग में तेज व प्राकृतिक खुशबू (bold aroma) होती है जो एक चुटकी में ही पूरे खाने का स्वाद बढ़ा देती है:',
         products: topPicks,
@@ -55,9 +87,17 @@ export default function WebsiteAIAssistant() {
     }
 
     // 2. Digestive / Stomach / Gas / Acidity / Pachan
-    if (q.includes('पाचक') || q.includes('digest') || q.includes('pet') || q.includes('gas') || q.includes('acidity') || q.includes('churan') || q.includes('goli') || q.includes('mouth') || q.includes('harad')) {
+    if (q.includes('पाचक') || q.includes('digest') || q.includes('pet') || q.includes('gas') || q.includes('acidity') || q.includes('churan') || q.includes('goli') || q.includes('mouth') || q.includes('harad') || q.includes('stomach') || q.includes('bloat')) {
       const digestiveProducts = products.filter(p => p.category === 'Digestive');
       const topDigestives = digestiveProducts.slice(0, 3);
+      if (isEn) {
+        return {
+          text: 'For quick relief from acidity, gas, and heavy meals, Prabhukul offers classical Ayurvedic digestive churan and pachak tablets including Shodhit Harad, Hing Goli, and Shahi Mukhwas:',
+          products: topDigestives,
+          link: '/shop?category=Digestive',
+          linkText: 'Explore Digestive Range'
+        };
+      }
       return {
         text: 'पाचन और हाजमे के लिए प्रभुकुल के पाचक बेहद लोकप्रिय हैं। इनमें शोधित हरड़, हींग गोली, स्पेशल पत्थर हजम चूर्ण और शाही मुखवास शामिल हैं, जो पेट को हल्का और स्वस्थ रखते हैं:',
         products: topDigestives,
@@ -67,7 +107,14 @@ export default function WebsiteAIAssistant() {
     }
 
     // 3. Order / Delivery / Payment / Shipping
-    if (q.includes('order') || q.includes('ऑर्डर') || q.includes('delivery') || q.includes('डिलीवरी') || q.includes('shipping') || q.includes('payment') || q.includes('cod') || q.includes('online')) {
+    if (q.includes('order') || q.includes('ऑर्डर') || q.includes('delivery') || q.includes('डिलीवरी') || q.includes('shipping') || q.includes('payment') || q.includes('cod') || q.includes('online') || q.includes('buy') || q.includes('track')) {
+      if (isEn) {
+        return {
+          text: 'Ordering on Prabhukul is quick and secure!\n• FREE shipping across India on orders ₹500 and above.\n• 100% secure checkout via Razorpay (UPI, GPay, PhonePe, Cards, NetBanking).\n• Dispatched promptly and delivered right to your doorstep within 3-5 business days.',
+          link: '/shop',
+          linkText: 'Start Shopping Now'
+        };
+      }
       return {
         text: 'प्रभुकुल वेबसाइट पर ऑर्डर करना बहुत आसान है!\n• ₹500 या उससे अधिक के ऑर्डर पर पूरे भारत में फ्री डिलीवरी है।\n• चेकआउट पर आप Razorpay (UPI, GPay, PhonePe, Paytm, Cards, NetBanking) से 100% सुरक्षित भुगतान कर सकते हैं।\n• 3-5 कार्यदिवसों में आपके घर तक डिलीवरी हो जाती है।',
         link: '/shop',
@@ -76,7 +123,14 @@ export default function WebsiteAIAssistant() {
     }
 
     // 4. About Prabhukul / Hathras Heritage / Quality
-    if (q.includes('about') || q.includes('history') || q.includes('prabhukul') || q.includes('प्रभुकुल') || q.includes('company') || q.includes('hathras') || q.includes('कहा') || q.includes('story')) {
+    if (q.includes('about') || q.includes('history') || q.includes('prabhukul') || q.includes('प्रभुकुल') || q.includes('company') || q.includes('hathras') || q.includes('कहा') || q.includes('story') || q.includes('who are you')) {
+      if (isEn) {
+        return {
+          text: 'Prabhukul® was founded in 1985 in Hathras (Uttar Pradesh) — celebrated as India’s historic hing capital. For over 35+ years, we have preserved authentic compounding recipes to bring uncompromised purity to millions of Indian kitchens.',
+          link: '/about',
+          linkText: 'Read Prabhukul Story'
+        };
+      }
       return {
         text: 'प्रभुकुल®️ की स्थापना 1985 में हाथरस (उत्तर प्रदेश) में हुई थी — जिसे भारत में हींग का ऐतिहासिक केंद्र माना जाता है। 35+ वर्षों से हम बिना मिलावट के पारंपरिक व उच्चतम गुणवत्ता वाली हींग और पाचक उत्पाद उपलब्ध करा रहे हैं।',
         link: '/about',
@@ -87,6 +141,14 @@ export default function WebsiteAIAssistant() {
     // 5. Tea
     if (q.includes('tea') || q.includes('चाय') || q.includes('chai')) {
       const teaProducts = products.filter(p => p.category === 'Tea');
+      if (isEn) {
+        return {
+          text: 'Prabhukul Premium and Diamond Tea are curated from select Assam tea gardens for a rich liquor, bold aroma, and satisfying kadak cup:',
+          products: teaProducts,
+          link: '/shop?category=Tea',
+          linkText: 'View Tea Collection'
+        };
+      }
       return {
         text: 'प्रभुकुल प्रीमियम और डायमंड टी असम के चुनिंदा बागानों की कड़क और खुशबूदार चाय पत्तियों से तैयार की जाती है:',
         products: teaProducts,
@@ -96,7 +158,14 @@ export default function WebsiteAIAssistant() {
     }
 
     // 6. Wholesale / Dealership / B2B enquiry
-    if (q.includes('wholesale') || q.includes('distributor') || q.includes('bulk') || q.includes('dealer') || q.includes('व्यापार') || q.includes('थोक')) {
+    if (q.includes('wholesale') || q.includes('distributor') || q.includes('bulk') || q.includes('dealer') || q.includes('व्यापार') || q.includes('थोक') || q.includes('b2b') || q.includes('dealership')) {
+      if (isEn) {
+        return {
+          text: 'For wholesale supply, distributorship, or institutional bulk buying, visit our "Trade & Connect Portal" to submit your business requirements directly to our executive team.',
+          link: '/connect',
+          linkText: 'Open Connect & Trade Portal'
+        };
+      }
       return {
         text: 'होलसेल, डिस्ट्रीब्यूटरशिप या बल्क सप्लाई के लिए आप हमारे "Trade & Connect Portal" पर सीधे फॉर्म भर सकते हैं या हमारी बिज़नेस टीम से संपर्क कर सकते हैं।',
         link: '/connect',
@@ -111,6 +180,14 @@ export default function WebsiteAIAssistant() {
     ).slice(0, 3);
 
     if (matched.length > 0) {
+      if (isEn) {
+        return {
+          text: `Found the following product matches for "${query}":`,
+          products: matched,
+          link: `/shop?q=${encodeURIComponent(query)}`,
+          linkText: 'View Results in Store'
+        };
+      }
       return {
         text: `आपकी खोज "${query}" के लिए ये उत्पाद उपलब्ध हैं:`,
         products: matched,
@@ -120,6 +197,19 @@ export default function WebsiteAIAssistant() {
     }
 
     // Default Fallback
+    if (isEn) {
+      return {
+        text: 'I can assist you with Hathras Pure Hing, Ayurvedic Digestives, Special Combos, and website navigation. What would you like to explore?',
+        suggestions: [
+          'Show Bestselling Hing',
+          'Digestives & Churan',
+          'Delivery & Shipping info',
+          'Wholesale & Trade inquiries'
+        ],
+        link: '/shop',
+        linkText: 'View Entire Catalog'
+      };
+    }
     return {
       text: 'मैं समझ गया! आप हमारी वेबसाइट पर शुद्ध हींग (Super Compound, Bandhani, Dana), पाचक चूर्ण, मुखवास और स्पेशल कॉम्बो ऑर्डर कर सकते हैं। आप किस उत्पाद या जानकारी के बारे में जानना चाहते हैं?',
       suggestions: [
@@ -148,7 +238,7 @@ export default function WebsiteAIAssistant() {
     setIsTyping(true);
 
     setTimeout(() => {
-      const reply = generateReply(query);
+      const reply = generateReply(query, language);
       const botMsg = {
         id: Date.now() + 1,
         sender: 'bot',
@@ -160,7 +250,7 @@ export default function WebsiteAIAssistant() {
       };
       setMessages(prev => [...prev, botMsg]);
       setIsTyping(false);
-    }, 500);
+    }, 450);
   };
 
   return (
@@ -198,7 +288,7 @@ export default function WebsiteAIAssistant() {
 
       {/* AI Assistant Chat Window Drawer/Modal */}
       {isOpen && (
-        <div className="fixed inset-x-2 bottom-20 sm:bottom-6 sm:inset-x-auto sm:right-6 z-50 w-auto sm:w-[350px] max-h-[75vh] sm:max-h-[85vh] h-[440px] sm:h-[500px] bg-white rounded-2xl shadow-[0_16px_50px_rgba(45,11,12,0.35)] border border-[#E8DDD0] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed inset-x-2 bottom-20 sm:bottom-6 sm:inset-x-auto sm:right-6 z-50 w-auto sm:w-[360px] max-h-[75vh] sm:max-h-[85vh] h-[450px] sm:h-[510px] bg-white rounded-2xl shadow-[0_16px_50px_rgba(45,11,12,0.35)] border border-[#E8DDD0] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-[#3E0F12] to-[#5C161A] text-white p-2.5 sm:p-3 flex items-center justify-between shadow-md">
@@ -220,17 +310,51 @@ export default function WebsiteAIAssistant() {
                     className="h-3.5 sm:h-4 object-contain brightness-0 invert opacity-90"
                   />
                 </div>
-                <p className="text-[9px] sm:text-[10px] text-amber-200/80">Hing & Digestives Smart Guide</p>
+                <p className="text-[9px] sm:text-[10px] text-amber-200/80">
+                  {language === 'hi' ? 'हींग एवं पाचक स्मार्ट गाइड' : 'Hing & Digestives Smart Guide'}
+                </p>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1.5">
+              {/* Language Switcher Pill (Hindi / English) */}
+              <div className="flex items-center bg-white/10 p-0.5 rounded-full border border-amber-300/40 text-[9px] sm:text-[10px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('hi')}
+                  className={`px-1.5 py-0.5 rounded-full transition-all cursor-pointer ${
+                    language === 'hi'
+                      ? 'bg-[#E6B747] text-[#3E0F12] shadow-xs'
+                      : 'text-white/80 hover:text-white'
+                  }`}
+                  title="Switch to Hindi"
+                >
+                  हिन्दी
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`px-1.5 py-0.5 rounded-full transition-all cursor-pointer ${
+                    language === 'en'
+                      ? 'bg-[#E6B747] text-[#3E0F12] shadow-xs'
+                      : 'text-white/80 hover:text-white'
+                  }`}
+                  title="Switch to English"
+                >
+                  EN
+                </button>
+              </div>
+
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+                title="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Messages Scroll Area */}
@@ -274,7 +398,7 @@ export default function WebsiteAIAssistant() {
                               navigate('/cart');
                             }}
                             className="p-1 sm:p-1.5 rounded bg-[#3E0F12] text-white hover:bg-[#2D0B0C] transition-colors cursor-pointer"
-                            title="Add to cart"
+                            title={language === 'hi' ? 'कार्ट में जोड़ें' : 'Add to cart'}
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
                           </button>
@@ -291,7 +415,7 @@ export default function WebsiteAIAssistant() {
                         onClick={() => setIsOpen(false)}
                         className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#8D1B1C] hover:text-[#5C161A] underline"
                       >
-                        {msg.linkText || 'और जानें'}
+                        {msg.linkText || (language === 'hi' ? 'और जानें' : 'Learn More')}
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>
@@ -338,7 +462,7 @@ export default function WebsiteAIAssistant() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about Hing, pachan, orders..."
+              placeholder={language === 'hi' ? 'हींग, पाचक, ऑर्डर के बारे में पूछें...' : 'Ask about Hing, digestives, orders...'}
               className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#8D1B1C]"
             />
             <button
