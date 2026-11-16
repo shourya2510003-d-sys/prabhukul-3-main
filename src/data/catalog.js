@@ -406,13 +406,13 @@ export const products = [
   },
   {
     "id": 28,
-    "title": "Mouth Freshner 100 GM",
+    "title": "Mouth Freshner 50 GM",
     "images": [
-      "/assets/images/uploaded-digestives.jpg"
+      "/assets/images/mouth-freshner-sahi-mixture-50gm.jpg"
     ],
     "description": "Refreshing mouth freshener.",
-    "image": "/assets/images/uploaded-digestives.jpg",
-    "isImageManuallyEdited": false,
+    "image": "/assets/images/mouth-freshner-sahi-mixture-50gm.jpg",
+    "isImageManuallyEdited": true,
     "category": "Digestive",
     "price": 82,
     "rating": 4.6,
@@ -437,11 +437,11 @@ export const products = [
   {
     "title": "Shodhit Harad 100 GM",
     "images": [
-      "/assets/images/uploaded-digestives.jpg"
+      "/assets/images/shodhit-harad-100gm.jpg"
     ],
     "id": 30,
-    "image": "/assets/images/uploaded-digestives.jpg",
-    "isImageManuallyEdited": false,
+    "image": "/assets/images/shodhit-harad-100gm.jpg",
+    "isImageManuallyEdited": true,
     "category": "Digestive",
     "description": "Healthy shodhit harad.",
     "price": 82,
