@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bot, X, Send, Sparkles, ShoppingBag, ExternalLink, RefreshCw, MessageSquare } from 'lucide-react';
+import { X, Send, Sparkles, ShoppingBag, ExternalLink, RefreshCw, MessageSquare } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getProducts } from '../../services/db';
 import { getProductUrl } from '../../utils/slugify';
 import { addToCart } from '../../services/cart';
+import aiAvatarImg from '../../assets/images/ai-guide-avatar.png';
+import logoImg from '../../assets/images/logo-transparent.png';
 
 export default function WebsiteAIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,7 +13,7 @@ export default function WebsiteAIAssistant() {
     {
       id: 1,
       sender: 'bot',
-      text: 'नमस्ते! 🙏 मैं प्रभुकुल का AI गाइड हूँ। आप हाथरस की शुद्ध हींग, पाचक चूर्ण, स्पेशल कॉम्बो या वेबसाइट के बारे में कुछ भी पूछ सकते हैं!',
+      text: 'नमस्ते! 🙏 मैं प्रभुकुल की AI सलाहकार हूँ। आप हाथरस की शुद्ध हींग, पाचक चूर्ण, स्पेशल कॉम्बो या वेबसाइट के बारे में कुछ भी पूछ सकते हैं!',
       suggestions: [
         'शुद्ध हींग कौन सी है?',
         'हजमे और पेट के लिए क्या है?',
@@ -170,11 +172,16 @@ export default function WebsiteAIAssistant() {
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Open Prabhukul AI Assistant"
-            className="group relative flex items-center gap-2.5 bg-[#3E0F12] text-white pl-3.5 pr-4 py-2.5 rounded-full shadow-[0_8px_25px_rgba(45,11,12,0.35)] border border-[#E6B747]/60 hover:scale-[1.04] active:scale-95 transition-all duration-200 cursor-pointer"
+            className="group relative flex items-center gap-2.5 bg-[#3E0F12] text-white pl-2 pr-4 py-2 rounded-full shadow-[0_8px_25px_rgba(45,11,12,0.35)] border border-[#E6B747]/70 hover:scale-[1.04] active:scale-95 transition-all duration-200 cursor-pointer"
           >
-            <div className="relative w-8 h-8 rounded-full bg-[#E6B747] flex items-center justify-center text-[#3E0F12] shadow-inner shrink-0">
-              <span className="absolute inset-0 rounded-full bg-[#E6B747] animate-ping opacity-40" />
-              <Bot className="w-5 h-5 relative z-10" />
+            {/* Indian Lady Avatar */}
+            <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#E6B747] shadow-sm shrink-0 bg-[#FAF6F0]">
+              <img
+                src={aiAvatarImg}
+                alt="Prabhukul AI Guide"
+                className="w-full h-full object-cover object-top"
+              />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
             </div>
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
@@ -192,17 +199,26 @@ export default function WebsiteAIAssistant() {
         <div className="fixed inset-x-3 bottom-24 sm:bottom-6 sm:inset-x-auto sm:right-6 z-50 w-auto sm:w-[380px] max-h-[85vh] h-[520px] bg-white rounded-2xl shadow-[0_16px_50px_rgba(45,11,12,0.3)] border border-[#E8DDD0] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
           
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#3E0F12] to-[#5C161A] text-white p-3.5 flex items-center justify-between shadow-md">
+          <div className="bg-gradient-to-r from-[#3E0F12] to-[#5C161A] text-white p-3 flex items-center justify-between shadow-md">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-[#E6B747] text-[#3E0F12] flex items-center justify-center shadow-sm">
-                <Bot className="w-5 h-5" />
+              {/* Indian Lady Avatar */}
+              <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#E6B747] shadow-sm shrink-0 bg-[#FAF6F0]">
+                <img
+                  src={aiAvatarImg}
+                  alt="Prabhukul AI Guide"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
               <div>
-                <h3 className="text-sm font-bold tracking-wide flex items-center gap-1.5">
-                  Prabhukul AI Guide
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
-                </h3>
-                <p className="text-[10px] text-amber-200/80">Always active • 100% Hathras Purity</p>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-sm font-bold tracking-wide">Prabhukul AI Guide</h3>
+                  <img
+                    src={logoImg}
+                    alt="Prabhukul Logo"
+                    className="h-4 object-contain brightness-0 invert opacity-90"
+                  />
+                </div>
+                <p className="text-[10px] text-amber-200/80">Pure Hathras Hing & Digestives Guide</p>
               </div>
             </div>
 
