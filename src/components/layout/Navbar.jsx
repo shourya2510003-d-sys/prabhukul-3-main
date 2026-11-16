@@ -107,7 +107,6 @@ export default function Navbar() {
   const primaryNavigation = [
     { name: 'Home', href: '/home' },
     { name: 'Shop', href: '/shop' },
-    { name: 'Partner Portal', href: '/connect' },
     { name: 'About Us', href: '/about-us' },
     { name: 'Best Sellers', href: '/best-sellers' },
     { name: 'Blogs', href: '/blog' },
@@ -122,7 +121,11 @@ export default function Navbar() {
     { name: 'Bulk Enquiry', href: '/bulk-enquiry' },
   ];
 
-  const allNavigation = [...primaryNavigation, ...secondaryNavigation];
+  // Eliminate duplicate links in mobile drawer by removing redundant items
+  const allNavigation = [
+    ...primaryNavigation,
+    ...secondaryNavigation.filter(sec => !primaryNavigation.some(prim => prim.href === sec.href))
+  ];
   const [annConfig, setAnnConfig] = useState(null);
 
   useEffect(() => {
