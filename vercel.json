@@ -31,6 +31,21 @@
   ],
   "redirects": [
     {
+      "source": "/product/prabhukul-premium-tea",
+      "destination": "/product/premium-tea-250-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/prabhukul-ideal-compound-hing-50gm",
+      "destination": "/product/compound-hing-powder-25-gm",
+      "permanent": true
+    },
+    {
+      "source": "/product/masala-aam-papad-100gm",
+      "destination": "/product/masala-aam-papad-100-gm",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
