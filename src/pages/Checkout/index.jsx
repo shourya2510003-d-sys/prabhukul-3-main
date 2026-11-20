@@ -8,6 +8,7 @@ import { getCurrentCustomer, recordCustomerPurchase } from '../../services/custo
 import { getAdminSettings } from '../../services/db';
 import { getCartWhatsAppOrderUrl } from '../../services/whatsappService';
 import { syncOrderToShiprocket } from '../../services/shiprocketService';
+import { evaluateOffers } from '../../services/offerApi';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -16,6 +17,7 @@ export default function Checkout() {
   const [cartItems, setCartItems] = useState([]);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [applyCoins, setApplyCoins] = useState(false);
+  const [offerEvaluation, setOfferEvaluation] = useState(null);
   
   const [formData, setFormData] = useState({
     name: customer?.name || '',
@@ -28,11 +30,19 @@ export default function Checkout() {
   });
 
   useEffect(() => {
-    const refreshCart = () => setCartItems(getCart());
+    const refreshCart = () => {
+      const items = getCart();
+      setCartItems(items);
+      if (items.length > 0) {
+        evaluateOffers({ items, customer, shippingState: formData.state })
+          .then(res => setOfferEvaluation(res))
+          .catch(() => setOfferEvaluation(null));
+      }
+    };
     refreshCart();
     window.addEventListener('cartUpdated', refreshCart);
     return () => window.removeEventListener('cartUpdated', refreshCart);
-  }, []);
+  }, [formData.state]);
 
   const handleUpdateQty = (productId, newQty) => {
     if (newQty <= 0) {
@@ -50,24 +60,31 @@ export default function Checkout() {
 
   const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
 
-  let deliveryFee = 0;
+  let standardDeliveryFee = 0;
   if (subtotal > 399) {
-    deliveryFee = 0;
+    standardDeliveryFee = 0;
   } else {
     const stateName = formData.state?.toLowerCase().trim() || '';
     if (stateName === 'uttar pradesh' || stateName === 'up') {
-      deliveryFee = 79;
+      standardDeliveryFee = 79;
     } else if (stateName) {
-      deliveryFee = 149;
+      standardDeliveryFee = 149;
     } else {
-      deliveryFee = 0; // Don't show until state is entered
+      standardDeliveryFee = 0; // Don't show until state is entered
     }
   }
 
   // Loyalty rules: 2000 coins = ₹200 discount on minimum purchase ₹999
   const isEligibleForCoinsDiscount = (customer?.goldCoins || 0) >= 2000 && subtotal >= 999;
-  const discountAmount = (applyCoins && isEligibleForCoinsDiscount) ? 200 : 0;
-  const totalAmount = Math.max(0, subtotal + deliveryFee - discountAmount);
+  const coinsDiscount = (applyCoins && isEligibleForCoinsDiscount) ? 200 : 0;
+  const smartOfferDiscount = offerEvaluation ? Math.round(offerEvaluation.totalDiscountPaise / 100) : 0;
+  const discountAmount = Math.max(coinsDiscount, smartOfferDiscount);
+  
+  // Authoritative Delivery Fee
+  const deliveryFee = offerEvaluation ? Math.round(offerEvaluation.shippingPaise / 100) : standardDeliveryFee;
+  const totalAmount = offerEvaluation 
+    ? Math.round(offerEvaluation.finalPayablePaise / 100) 
+    : Math.max(0, subtotal + deliveryFee - discountAmount);
   const coinsEarnedOnOrder = Math.floor(totalAmount);
 
   // Load Razorpay Script

@@ -1,13 +1,20 @@
 import express from 'express';
 import cors from 'cors';
 import { PrismaClient } from '@prisma/client';
+import { createOfferRoutes, createAdminOfferRoutes } from './src/routes/offerRoutes';
+import { OfferEvaluationService } from './src/services/OfferEvaluationService';
 
 const prisma = new PrismaClient();
 const app = express();
 const PORT = process.env.PORT || 4000;
+const offerEvaluationService = new OfferEvaluationService(prisma);
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
+
+// Mount Smart Offers Engine Routes
+app.use('/api/offers', createOfferRoutes(prisma));
+app.use('/api/admin/offers', createAdminOfferRoutes(prisma));
 
 // Helper function to format product with string images array for frontend compatibility
 function formatProduct(p: any) {
@@ -348,13 +355,41 @@ app.post('/api/seed', async (req, res) => {
 // --- RAZORPAY INTEGRATION ---
 app.post('/api/payment/create-order', async (req, res) => {
   try {
-    const { amount, customerId, cartItems } = req.body;
+    const { amount, customerId, customerDetails, items, cartItems, shippingState } = req.body;
+    const orderItemsList = items || cartItems || [];
+
+    // Authoritative Server-Side Price & Offer Evaluation
+    const evaluation = await offerEvaluationService.evaluate({
+      items: orderItemsList.map((i: any) => ({
+        productId: Number(i.productId || i.id),
+        quantity: Number(i.quantity) || 1,
+        price: Number(i.price) || 0
+      })),
+      customer: customerDetails || { id: customerId },
+      shippingState: shippingState || customerDetails?.state,
+      isAuthoritative: true
+    });
+
+    // Authoritative total in rupees
+    const verifiedTotalAmount = evaluation.finalPayablePaise / 100;
+    const verifiedAmountPaise = evaluation.finalPayablePaise;
+
     let validCustomerId = customerId;
     if (!validCustomerId) {
-      let firstCustomer = await prisma.customer.findFirst();
+      let firstCustomer = await prisma.customer.findFirst({
+        where: customerDetails?.phone ? { phone: customerDetails.phone } : undefined
+      });
       if (!firstCustomer) {
         firstCustomer = await prisma.customer.create({
-          data: { name: 'Guest User', email: 'guest@prabhukul.com', phone: '0000000000', address: 'Guest', city: 'Guest', state: 'Guest', pincode: '000000' }
+          data: {
+            name: customerDetails?.name || 'Guest User',
+            email: customerDetails?.email || 'guest@prabhukul.com',
+            phone: customerDetails?.phone || '0000000000',
+            address: customerDetails?.address || 'Guest',
+            city: customerDetails?.city || 'Guest',
+            state: customerDetails?.state || 'Guest',
+            pincode: customerDetails?.pincode || '000000'
+          }
         });
       }
       validCustomerId = firstCustomer.id;
@@ -363,10 +398,48 @@ app.post('/api/payment/create-order', async (req, res) => {
     const order = await prisma.order.create({
       data: {
         customerId: validCustomerId,
-        totalAmount: amount,
+        totalAmount: verifiedTotalAmount,
         paymentStatus: 'PENDING',
+        items: {
+          create: orderItemsList.map((item: any) => ({
+            productId: Number(item.productId || item.id),
+            name: item.name || item.title || 'Prabhukul Product',
+            price: Number(item.price) || 0,
+            quantity: Number(item.quantity) || 1
+          }))
+        }
       }
     });
+
+    // Persist immutable OrderOfferSnapshot
+    await prisma.orderOfferSnapshot.create({
+      data: {
+        orderId: order.id,
+        appliedOffersJson: JSON.stringify(evaluation.appliedOffers),
+        originalSubtotalPaise: evaluation.originalSubtotalPaise,
+        discountPaise: evaluation.totalDiscountPaise,
+        shippingPaise: evaluation.shippingPaise,
+        finalPayablePaise: evaluation.finalPayablePaise,
+        giftDetailsJson: JSON.stringify(evaluation.unlockedGifts)
+      }
+    });
+
+    // Create redemption records for tracking limits
+    for (const appOffer of evaluation.appliedOffers) {
+      await prisma.offerRedemption.create({
+        data: {
+          offerId: appOffer.id,
+          orderId: order.id,
+          customerId: validCustomerId,
+          discountPaise: appOffer.discountPaise
+        }
+      });
+      // Increment usage count
+      await prisma.offer.update({
+        where: { id: appOffer.id },
+        data: { usageCount: { increment: 1 } }
+      });
+    }
 
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
@@ -379,19 +452,31 @@ app.post('/api/payment/create-order', async (req, res) => {
           'Content-Type': 'application/json',
           'Authorization': `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`
         },
-        body: JSON.stringify({ amount: amount * 100, currency: "INR", receipt: order.id.toString() })
+        body: JSON.stringify({ amount: verifiedAmountPaise, currency: "INR", receipt: order.id.toString() })
       });
       const rzpData = await rzpRes.json();
       
       await prisma.order.update({ where: { id: order.id }, data: { razorpayOrderId: rzpData.id }});
-      return res.json({ orderId: rzpData.id, amount: amount * 100, currency: "INR", dbOrderId: order.id });
+      return res.json({
+        orderId: rzpData.id,
+        amount: verifiedAmountPaise,
+        currency: "INR",
+        dbOrderId: order.id,
+        evaluation
+      });
     }
 
     // Mock fallback if secret is missing
     const crypto = require('crypto');
     const razorpayOrderId = `order_${crypto.randomBytes(8).toString('hex')}`;
     await prisma.order.update({ where: { id: order.id }, data: { razorpayOrderId } });
-    res.json({ orderId: razorpayOrderId, amount: amount * 100, currency: "INR", dbOrderId: order.id });
+    res.json({
+      orderId: razorpayOrderId,
+      amount: verifiedAmountPaise,
+      currency: "INR",
+      dbOrderId: order.id,
+      evaluation
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to create order' });

@@ -1,13 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, CheckCircle2, ShieldCheck, Zap, Sparkles, Gift } from 'lucide-react';
 import { getCart, updateQuantity, removeFromCart } from '../../services/cart';
+import { evaluateOffers } from '../../services/offerApi';
 
 export default function QuickCartDrawer({ isOpen, onClose }) {
   const [cart, setCart] = useState([]);
+  const [offerEval, setOfferEval] = useState(null);
 
   const refreshCart = () => {
-    setCart(getCart());
+    const currentCart = getCart();
+    setCart(currentCart);
+    if (currentCart.length > 0) {
+      evaluateOffers({ items: currentCart })
+        .then(res => setOfferEval(res))
+        .catch(() => setOfferEval(null));
+    } else {
+      setOfferEval(null);
+    }
   };
 
   useEffect(() => {
@@ -71,10 +81,30 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
           {/* Delivery perk banner */}
           <div className="bg-[#163728] text-white px-4 py-2 text-xs flex items-center justify-between">
             <span className="flex items-center gap-1.5 font-medium">
-              <Zap className="w-3.5 h-3.5 text-[#E6B747]" /> Free Delivery pan-India on prepaid
+              <Zap className="w-3.5 h-3.5 text-[#E6B747]" /> Free Delivery pan-India on orders above ₹399
             </span>
             <span className="text-[10px] text-[#E6B747] font-bold uppercase tracking-wider">Fast dispatch</span>
           </div>
+
+          {/* Smart Offers Unlock Progress Banner */}
+          {offerEval?.nextTier && (
+            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200 px-4 py-2.5 text-xs text-[#8D1B1C]">
+              <div className="flex items-center justify-between font-semibold">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D4A64A]" />
+                  Add ₹{Math.round(offerEval.nextTier.neededAmountPaise / 100)} more to unlock {offerEval.nextTier.rewardDescription}!
+                </span>
+              </div>
+              <div className="w-full bg-amber-200/60 rounded-full h-1.5 mt-2 overflow-hidden">
+                <div 
+                  className="bg-[#8D1B1C] h-1.5 rounded-full transition-all duration-500"
+                  style={{
+                    width: `${Math.min(100, Math.max(10, (totalAmount / (totalAmount + (offerEval.nextTier.neededAmountPaise / 100))) * 100))}%`
+                  }}
+                />
+              </div>
+            </div>
+          )}
 
           {/* Cart items list */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 divide-y divide-gray-100">
@@ -163,17 +193,46 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
           {/* Footer with instant Checkout button & Continue shopping */}
           {cart.length > 0 && (
             <div className="p-4 sm:p-5 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-3">
+              {/* Applied Smart Offers Badges */}
+              {offerEval?.appliedOffers && offerEval.appliedOffers.length > 0 && (
+                <div className="space-y-1.5">
+                  {offerEval.appliedOffers.map((o) => (
+                    <div key={o.id} className="flex items-center justify-between text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                      <span className="flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                        {o.name} ({o.code})
+                      </span>
+                      <span>-₹{Math.round(o.discountPaise / 100)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Unlocked Free Gifts Preview */}
+              {offerEval?.unlockedGifts && offerEval.unlockedGifts.length > 0 && (
+                <div className="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded bg-white p-1 border border-amber-200 shrink-0">
+                    <Gift className="w-full h-full text-[#D4A64A]" />
+                  </div>
+                  <div className="flex-1 min-w-0 text-xs">
+                    <span className="font-bold text-[#8D1B1C] block">Free Gift Unlocked!</span>
+                    <span className="text-gray-600 truncate block">{offerEval.unlockedGifts[0].title}</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#8D1B1C] text-white">FREE</span>
+                </div>
+              )}
+
               {totalSavings > 0 && (
                 <div className="flex items-center justify-between text-xs font-semibold text-[#8D1B1C] bg-[#8D1B1C]/8 px-3 py-1.5 rounded-lg border border-[#8D1B1C]/15">
                   <span>Your Total Savings</span>
-                  <span>Save ₹{totalSavings}</span>
+                  <span>Save ₹{totalSavings + (offerEval ? Math.round(offerEval.totalDiscountPaise / 100) : 0)}</span>
                 </div>
               )}
 
               <div className="flex items-baseline justify-between">
                 <span className="text-xs uppercase tracking-wider font-semibold text-gray-500">Subtotal</span>
                 <span className="font-serif text-xl sm:text-2xl font-extrabold text-[#2D0B0C]">
-                  ₹{totalAmount}
+                  ₹{offerEval ? Math.round(offerEval.finalPayablePaise / 100) : totalAmount}
                 </span>
               </div>
 

@@ -14,20 +14,20 @@ model FollowerStat {
 }
 
 model Campaign {
-  id          Int     @id @default(autoincrement())
-  title       String
-  dateRange   String
-  status      String  // e.g., "Active", "Completed"
-  reach       Float   // e.g. 320.7
-  reachUp     Float   // e.g. 23.4
-  engagement  Float
-  engagementUp Float
-  clicks      Float
-  clicksUp    Float
-  conversions Float
+  id            Int     @id @default(autoincrement())
+  title         String
+  dateRange     String
+  status        String  // e.g., "Active", "Completed"
+  reach         Float   // e.g. 320.7
+  reachUp       Float   // e.g. 23.4
+  engagement    Float
+  engagementUp  Float
+  clicks        Float
+  clicksUp      Float
+  conversions   Float
   conversionsUp Float
-  budgetUsed  Float   // percentage, e.g. 72.0
-  imageUrl    String
+  budgetUsed    Float   // percentage, e.g. 72.0
+  imageUrl      String
 }
 
 model Post {
@@ -49,30 +49,33 @@ model CMSBlock {
 }
 
 model Customer {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String
-  phone     String
-  address   String
-  city      String
-  state     String
-  pincode   String
-  orders    Order[]
+  id          Int               @id @default(autoincrement())
+  name        String
+  email       String
+  phone       String
+  address     String
+  city        String
+  state       String
+  pincode     String
+  orders      Order[]
+  redemptions OfferRedemption[]
 }
 
 model Order {
-  id                Int         @id @default(autoincrement())
+  id                Int                  @id @default(autoincrement())
   customerId        Int
-  customer          Customer    @relation(fields: [customerId], references: [id])
+  customer          Customer             @relation(fields: [customerId], references: [id])
   totalAmount       Float
-  paymentStatus     String      @default("PENDING") // PENDING, SUCCESS, FAILED
+  paymentStatus     String               @default("PENDING") // PENDING, SUCCESS, FAILED
   razorpayOrderId   String?
   razorpayPaymentId String?
   razorpaySignature String?
-  shippingStatus    String      @default("UNSHIPPED") // UNSHIPPED, SHIPPED, DELIVERED
+  shippingStatus    String               @default("UNSHIPPED") // UNSHIPPED, SHIPPED, DELIVERED
   awbNumber         String?
-  createdAt         DateTime    @default(now())
+  createdAt         DateTime             @default(now())
   items             OrderItem[]
+  offerSnapshot     OrderOfferSnapshot?
+  redemptions       OfferRedemption[]
 }
 
 model OrderItem {
@@ -86,23 +89,26 @@ model OrderItem {
 }
 
 model Product {
-  id                    Int            @id @default(autoincrement())
+  id                    Int                 @id @default(autoincrement())
   title                 String
   price                 Float
   originalPrice         Float?
-  category              String         // "Hing", "Digestive", "Tea", "Hing Dana"
-  description           String         @default("")
-  fullDescription       String?        @default("")
-  rating                Float          @default(4.8)
-  stock                 Int            @default(100)
-  visible               Boolean        @default(true) // STRICT ACTIVE / INACTIVE TOGGLE
-  isFeatured            Boolean        @default(false)
-  isBestSeller          Boolean        @default(false)
-  isImageManuallyEdited Boolean        @default(false)
-  image                 String         // Primary Image URL
+  category              String              // "Hing", "Digestive", "Tea", "Hing Dana"
+  description           String              @default("")
+  fullDescription       String?             @default("")
+  rating                Float               @default(4.8)
+  stock                 Int                 @default(100)
+  visible               Boolean             @default(true) // STRICT ACTIVE / INACTIVE TOGGLE
+  isFeatured            Boolean             @default(false)
+  isBestSeller          Boolean             @default(false)
+  isImageManuallyEdited Boolean             @default(false)
+  image                 String              // Primary Image URL
   images                ProductImage[]
-  createdAt             DateTime       @default(now())
-  updatedAt             DateTime       @updatedAt
+  offerProducts         OfferProduct[]
+  bundleItems           OfferBundleItem[]
+  giftOffers            OfferGift[]
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
 }
 
 model ProductImage {
@@ -114,3 +120,148 @@ model ProductImage {
   createdAt DateTime @default(now())
 }
 
+// ─────────────────────────────────────────────────────────────
+// SMART OFFERS & PROMOTIONS ENGINE MODELS
+// ─────────────────────────────────────────────────────────────
+
+model Offer {
+  id                 Int               @id @default(autoincrement())
+  code               String            @unique
+  name               String
+  description        String            @default("")
+  offerType          String            // PERCENTAGE, FLAT, MIN_CART, TIERED, BXGY, PRODUCT_SPECIFIC, CATEGORY_SPECIFIC, COMBO, FREE_GIFT, FREE_SHIPPING, FIRST_ORDER, REPEAT_CUSTOMER, SCHEDULED
+  priority           Int               @default(10) // higher number = higher precedence
+  isActive           Boolean           @default(true)
+  startDate          DateTime?
+  endDate            DateTime?
+  minCartValuePaise  Int               @default(0) // 0 means no minimum
+  maxDiscountPaise   Int?              // Cap for percentage offers (in integer paise)
+  discountPercentage Float?            // e.g. 10.0 for 10%
+  discountAmountPaise Int?             // Flat discount in paise (e.g. 10000 = Rs 100)
+  isStackable        Boolean           @default(false)
+  globalUsageLimit   Int?              // Maximum times this offer can be redeemed globally
+  perCustomerLimit   Int?              @default(1) // Max times per customer
+  usageCount         Int               @default(0)
+  
+  // Relations
+  conditions         OfferCondition[]
+  rewards            OfferReward[]
+  products           OfferProduct[]
+  bundles            OfferBundle[]
+  gifts              OfferGift[]
+  redemptions        OfferRedemption[]
+  events             OfferEvent[]
+
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  @@index([isActive, startDate, endDate])
+  @@index([offerType])
+}
+
+model OfferCondition {
+  id              Int      @id @default(autoincrement())
+  offerId         Int
+  offer           Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  conditionType   String   // MIN_ITEMS, SPECIFIC_CATEGORY, CUSTOMER_TYPE, TIER_STEP
+  // Tiers JSON or details: e.g. [{"minPaise": 49900, "discountPct": 5}, {"minPaise": 99900, "discountPct": 10}, {"minPaise": 149900, "discountPct": 15}]
+  configJson      String   @default("{}")
+  createdAt       DateTime @default(now())
+}
+
+model OfferReward {
+  id            Int      @id @default(autoincrement())
+  offerId       Int
+  offer         Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  rewardType    String   // DISCOUNT, FREE_PRODUCT, FREE_SHIPPING
+  rewardValue   Float    @default(0)
+  configJson    String   @default("{}")
+  createdAt     DateTime @default(now())
+}
+
+model OfferProduct {
+  id        Int      @id @default(autoincrement())
+  offerId   Int
+  offer     Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  productId Int?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category  String?  // Category name when rule is category-based
+  isExclude Boolean  @default(false) // true = excluded product/category
+  
+  @@index([offerId])
+  @@index([productId])
+  @@index([category])
+}
+
+model OfferBundle {
+  id              Int               @id @default(autoincrement())
+  offerId         Int
+  offer           Offer             @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  bundleName      String
+  bundlePricePaise Int              // Special discounted bundle price in paise
+  isActive        Boolean           @default(true)
+  items           OfferBundleItem[]
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model OfferBundleItem {
+  id        Int         @id @default(autoincrement())
+  bundleId  Int
+  bundle    OfferBundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int         @default(1)
+}
+
+model OfferGift {
+  id          Int      @id @default(autoincrement())
+  offerId     Int
+  offer       Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  productId   Int
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity    Int      @default(1)
+  isAutoApply Boolean  @default(true) // Automatically add to cart or let customer pick
+  createdAt   DateTime @default(now())
+}
+
+model OfferRedemption {
+  id            Int      @id @default(autoincrement())
+  offerId       Int
+  offer         Offer    @relation(fields: [offerId], references: [id])
+  orderId       Int
+  order         Order    @relation(fields: [orderId], references: [id])
+  customerId    Int?
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  discountPaise Int
+  createdAt     DateTime @default(now())
+
+  @@index([offerId])
+  @@index([orderId])
+  @@index([customerId])
+}
+
+model OrderOfferSnapshot {
+  id                Int      @id @default(autoincrement())
+  orderId           Int      @unique
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  appliedOffersJson String   // Full JSON snapshot of applied offers and calculations
+  originalSubtotalPaise Int
+  discountPaise     Int
+  shippingPaise     Int
+  finalPayablePaise Int
+  giftDetailsJson   String?  @default("[]")
+  createdAt         DateTime @default(now())
+}
+
+model OfferEvent {
+  id        Int      @id @default(autoincrement())
+  offerId   Int
+  offer     Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  action    String   // CREATED, UPDATED, PAUSED, ACTIVATED, ARCHIVED
+  adminUser String   @default("admin")
+  details   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([offerId])
+}

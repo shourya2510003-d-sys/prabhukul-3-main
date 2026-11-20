@@ -125,6 +125,7 @@ const AdminLogin = withSuspense(lazyWithRetry(() => import('../pages/Admin/Login
 const AdminDashboard = withSuspense(lazyWithRetry(() => import('../pages/Admin/Dashboard')));
 const AdminHomepage = withSuspense(lazyWithRetry(() => import('../pages/Admin/Homepage')));
 const AdminProducts = withSuspense(lazyWithRetry(() => import('../pages/Admin/Products')));
+const AdminOffers = withSuspense(lazyWithRetry(() => import('../pages/Admin/Offers')));
 const AdminCategories = withSuspense(lazyWithRetry(() => import('../pages/Admin/Categories')));
 const AdminBanners = withSuspense(lazyWithRetry(() => import('../pages/Admin/Banners')));
 const AdminBlogs = withSuspense(lazyWithRetry(() => import('../pages/Admin/Blogs')));
@@ -286,6 +287,10 @@ export const router = createBrowserRouter([
       {
         path: 'orders',
         element: <AdminOrders />,
+      },
+      {
+        path: 'offers',
+        element: <AdminOffers />,
       },
       {
         path: 'homepage',

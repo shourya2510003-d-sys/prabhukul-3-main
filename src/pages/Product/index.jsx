@@ -5,10 +5,11 @@ import { products as initialProducts } from '../../data/catalog';
 import seoData from '../../data/seoData.json';
 import { addToCart } from '../../services/cart';
 import SEO from '../../components/common/SEO';
-import { Heart, Plus, Minus, Star, Package, Check, MessageCircle, ShieldCheck, Truck, Award, Sparkles, Clock, RefreshCw } from 'lucide-react';
+import { Heart, Plus, Minus, Star, Package, Check, MessageCircle, ShieldCheck, Truck, Award, Sparkles, Clock, RefreshCw, Tag, Gift } from 'lucide-react';
 import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 import { slugify, getProductUrl, getProductSlug } from '../../utils/slugify';
+import { fetchActiveOffers } from '../../services/offerApi';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -110,6 +111,11 @@ export default function Product() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [showAddedBanner, setShowAddedBanner] = useState(false);
+  const [activeOffers, setActiveOffers] = useState([]);
+
+  useEffect(() => {
+    fetchActiveOffers().then(data => setActiveOffers(data || [])).catch(() => {});
+  }, []);
   const [allProducts, setAllProducts] = useState(() => {
     const dbProds = getProducts();
     return dbProds && dbProds.length > 0 ? dbProds : initialProducts;
@@ -492,6 +498,27 @@ export default function Product() {
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
               {shortDesc}
             </p>
+
+            {/* Smart Offers & Promotion Badges */}
+            <div className="mb-6 p-3.5 bg-gradient-to-r from-amber-50/80 via-orange-50/50 to-amber-50/80 border border-amber-200/80 rounded-xl space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#8D1B1C] uppercase tracking-wide">
+                <Sparkles className="w-3.5 h-3.5 text-[#D4A64A]" /> Available Smart Offers
+              </div>
+              <div className="space-y-1.5 text-xs text-stone-700">
+                <div className="flex items-center gap-2">
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px]">PREPAID</span>
+                  <span>Extra 5% off automatically calculated on checkout</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-1.5 py-0.5 rounded bg-[#8D1B1C]/10 text-[#8D1B1C] font-mono font-bold text-[10px]">FREE GIFT</span>
+                  <span>Unlock complimentary authentic digestive treat above ₹499</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-mono font-bold text-[10px]">DELIVERY</span>
+                  <span>100% Free Pan-India Delivery on orders above ₹399</span>
+                </div>
+              </div>
+            </div>
 
             {/* Action Row: Quantity + Add to Bag + Wishlist */}
             <div className="flex gap-3 mb-3 h-12">

@@ -5,7 +5,7 @@ import {
   BookOpen, MessageSquare, HelpCircle, Image, Phone, Award,
   Settings, LogOut, Menu, X, Search, Bell, ExternalLink,
   ChevronRight, Package, Users, Coins, UserCheck, Flame, CheckCircle, Clock,
-  Globe
+  Globe, Sparkles
 } from 'lucide-react';
 import { checkAuth, logout, getAdminSettings, updateAdminActivity } from '../services/db';
 import { db } from '../services/firebase';
@@ -15,6 +15,7 @@ import logoImg from '../assets/images/logo-transparent.png';
 const menuItems = [
   { name: 'Dashboard',           path: '/admin/dashboard',     icon: LayoutDashboard, badgeKey: null, category: 'CORE' },
   { name: 'Orders',              path: '/admin/orders',        icon: Package,         badgeKey: 'orders', category: 'SALES' },
+  { name: 'Smart Offers & Promos', path: '/admin/offers',      icon: Sparkles,        badgeKey: null, category: 'SALES' },
   { name: 'Enquiries / Leads',   path: '/admin/leads',         icon: Users,           badgeKey: 'leads', category: 'SALES' },
   { name: 'Customers & Loyalty', path: '/admin/customers',     icon: UserCheck,       badgeKey: 'customers', category: 'SALES' },
   { name: 'Products Catalog',    path: '/admin/products',      icon: ShoppingBag,     badgeKey: null, category: 'CATALOG' },
