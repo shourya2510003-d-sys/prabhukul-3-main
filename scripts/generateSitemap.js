@@ -23,22 +23,18 @@ function slugify(text) {
     .replace(/-+$/, '');
 }
 
-// Core pages
+// Core pages (Clean canonical URLs only; category filters belong to /shop)
 const staticRoutes = [
   { url: '/', priority: '1.0', changefreq: 'daily' },
-  { url: '/shop', priority: '0.9', changefreq: 'daily' },
-  { url: '/shop?category=Hing', priority: '0.9', changefreq: 'daily' },
-  { url: '/shop?category=Digestive', priority: '0.85', changefreq: 'weekly' },
-  { url: '/shop?category=Tea', priority: '0.8', changefreq: 'weekly' },
-  { url: '/our-collection', priority: '0.8', changefreq: 'weekly' },
-  { url: '/best-sellers', priority: '0.8', changefreq: 'weekly' },
-  { url: '/about', priority: '0.7', changefreq: 'monthly' },
-  { url: '/our-story', priority: '0.7', changefreq: 'monthly' },
-  { url: '/ingredients-quality', priority: '0.7', changefreq: 'monthly' },
-  { url: '/why-choose-us', priority: '0.7', changefreq: 'monthly' },
-  { url: '/recipes', priority: '0.6', changefreq: 'weekly' },
-  { url: '/blog', priority: '0.6', changefreq: 'weekly' },
-  { url: '/faq', priority: '0.5', changefreq: 'monthly' },
+  { url: '/shop', priority: '0.95', changefreq: 'daily' },
+  { url: '/best-sellers', priority: '0.85', changefreq: 'weekly' },
+  { url: '/about-us', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ingredients-quality', priority: '0.8', changefreq: 'monthly' },
+  { url: '/why-choose-us', priority: '0.8', changefreq: 'monthly' },
+  { url: '/connect', priority: '0.8', changefreq: 'weekly' },
+  { url: '/blog', priority: '0.7', changefreq: 'weekly' },
+  { url: '/recipes', priority: '0.7', changefreq: 'weekly' },
+  { url: '/faq', priority: '0.6', changefreq: 'monthly' },
   { url: '/contact', priority: '0.6', changefreq: 'monthly' },
   { url: '/bulk-enquiry', priority: '0.7', changefreq: 'monthly' }
 ];

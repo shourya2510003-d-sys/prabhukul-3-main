@@ -41,6 +41,21 @@
       "permanent": true
     },
     {
+      "source": "/product/mouth-freshner-100-gm",
+      "destination": "/product/mouth-freshner-50-gm",
+      "permanent": true
+    },
+    {
+      "source": "/our-collection",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
       "source": "/product/pudina-wati-100gm",
       "destination": "/product/special-pudina-wati-100-gm",
       "permanent": true

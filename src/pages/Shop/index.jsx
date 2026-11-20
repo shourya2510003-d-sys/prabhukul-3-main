@@ -117,7 +117,8 @@ export default function Shop() {
     <>
       <SEO 
         title="Shop Collections – Handcrafted Hathras Hing & Digestives" 
-        description="Browse through the premium collections of authentic Hathras asafoetida (hing), digestives, and Hing Goli at Prabhukul." 
+        description="Browse through the premium collections of authentic Hathras asafoetida (hing), digestives, and Hing Goli at Prabhukul."
+        url="https://www.prabhukul.com/shop"
       />
       
       {/* Shop Page Banner */}
