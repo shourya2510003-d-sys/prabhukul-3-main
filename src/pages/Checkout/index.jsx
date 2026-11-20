@@ -82,9 +82,7 @@ export default function Checkout() {
   
   // Authoritative Delivery Fee
   const deliveryFee = offerEvaluation ? Math.round(offerEvaluation.shippingPaise / 100) : standardDeliveryFee;
-  const totalAmount = offerEvaluation 
-    ? Math.round(offerEvaluation.finalPayablePaise / 100) 
-    : Math.max(0, subtotal + deliveryFee - discountAmount);
+  const totalAmount = Math.max(0, subtotal + deliveryFee - discountAmount);
   const coinsEarnedOnOrder = Math.floor(totalAmount);
 
   // Load Razorpay Script
@@ -207,7 +205,9 @@ export default function Checkout() {
           body: JSON.stringify({
             amount: totalAmount,
             customerDetails: formData,
-            items: cartItems
+            items: cartItems,
+            coinsRedeemed: (applyCoins && isEligibleForCoinsDiscount) ? 2000 : 0,
+            coinsDiscount: (applyCoins && isEligibleForCoinsDiscount) ? 200 : 0
           })
         });
         

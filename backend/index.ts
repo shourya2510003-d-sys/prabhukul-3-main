@@ -355,7 +355,7 @@ app.post('/api/seed', async (req, res) => {
 // --- RAZORPAY INTEGRATION ---
 app.post('/api/payment/create-order', async (req, res) => {
   try {
-    const { amount, customerId, customerDetails, items, cartItems, shippingState } = req.body;
+    const { amount, customerId, customerDetails, items, cartItems, shippingState, coinsDiscount, coinsRedeemed } = req.body;
     const orderItemsList = items || cartItems || [];
 
     // Authoritative Server-Side Price & Offer Evaluation
@@ -370,9 +370,11 @@ app.post('/api/payment/create-order', async (req, res) => {
       isAuthoritative: true
     });
 
-    // Authoritative total in rupees
-    const verifiedTotalAmount = evaluation.finalPayablePaise / 100;
-    const verifiedAmountPaise = evaluation.finalPayablePaise;
+    // Authoritative total in rupees including optional loyalty coins discount
+    const loyaltyDiscountPaise = coinsDiscount ? Number(coinsDiscount) * 100 : 0;
+    const effectiveDiscountPaise = Math.max(evaluation.totalDiscountPaise, loyaltyDiscountPaise);
+    const verifiedAmountPaise = Math.max(0, evaluation.originalSubtotalPaise - effectiveDiscountPaise + evaluation.shippingPaise);
+    const verifiedTotalAmount = verifiedAmountPaise / 100;
 
     let validCustomerId = customerId;
     if (!validCustomerId) {
