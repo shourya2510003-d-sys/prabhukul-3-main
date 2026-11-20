@@ -9,6 +9,12 @@ import { getAdminSettings } from '../../services/db';
 import { getCartWhatsAppOrderUrl } from '../../services/whatsappService';
 import { syncOrderToShiprocket } from '../../services/shiprocketService';
 import { evaluateOffers } from '../../services/offerApi';
+import { 
+  GPayIcon, PhonePeIcon, PaytmIcon, UpiGenericIcon, 
+  VisaIcon, MastercardIcon, RuPayIcon, 
+  HdfcIcon, SbiIcon, IciciIcon, AxisIcon, 
+  AmazonPayIcon, MobikwikIcon 
+} from '../../components/common/PaymentIcons';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -580,7 +586,7 @@ export default function Checkout() {
                   {selectedMethod && (
                     <div className="p-3.5 bg-gradient-to-r from-stone-50 via-white to-stone-50 rounded-xl border border-stone-200 shadow-2xs space-y-2.5 animate-fadeIn">
                       {selectedMethod === 'upi' && (
-                        <div className="space-y-2">
+                        <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
                             <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
                               <Smartphone className="w-3.5 h-3.5 text-[#8D1B1C]" />
@@ -591,21 +597,21 @@ export default function Checkout() {
                             </span>
                           </div>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-700">
-                              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                              <span className="font-medium">Google Pay</span>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#4285F4] transition-colors">
+                              <GPayIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-xs">Google Pay</span>
                             </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-700">
-                              <span className="w-2 h-2 rounded-full bg-purple-600"></span>
-                              <span className="font-medium">PhonePe</span>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#5F259F] transition-colors">
+                              <PhonePeIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-xs">PhonePe</span>
                             </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-700">
-                              <span className="w-2 h-2 rounded-full bg-sky-500"></span>
-                              <span className="font-medium">Paytm UPI</span>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#002970] transition-colors">
+                              <PaytmIcon className="w-7 h-5 shrink-0" />
+                              <span className="font-semibold text-xs">Paytm UPI</span>
                             </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-700">
-                              <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-                              <span className="font-medium">Any UPI ID / QR</span>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#007600] transition-colors">
+                              <UpiGenericIcon className="w-6 h-5 shrink-0" />
+                              <span className="font-semibold text-xs">Any UPI / QR</span>
                             </div>
                           </div>
                           <p className="text-[10px] text-stone-500 italic">
@@ -615,7 +621,7 @@ export default function Checkout() {
                       )}
 
                       {selectedMethod === 'card' && (
-                        <div className="space-y-2">
+                        <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
                             <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
                               <CreditCard className="w-3.5 h-3.5 text-[#8D1B1C]" />
@@ -626,8 +632,17 @@ export default function Checkout() {
                             </span>
                           </div>
                           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-[10.5px]">
-                            {['Visa', 'Mastercard', 'RuPay', 'Amex', 'Diners', 'Corporate'].map((brand) => (
-                              <div key={brand} className="p-1.5 text-center rounded bg-white border border-stone-200 font-semibold text-stone-700 text-[10px]">
+                            <div className="p-1.5 rounded-lg bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
+                              <VisaIcon className="w-7 h-4" />
+                            </div>
+                            <div className="p-1.5 rounded-lg bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
+                              <MastercardIcon className="w-6 h-4" />
+                            </div>
+                            <div className="p-1.5 rounded-lg bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
+                              <RuPayIcon className="w-7 h-4" />
+                            </div>
+                            {['Amex', 'Diners', 'Corporate'].map((brand) => (
+                              <div key={brand} className="p-1.5 text-center rounded-lg bg-white border border-stone-200 font-bold text-stone-700 text-[10px] flex items-center justify-center shadow-3xs">
                                 {brand}
                               </div>
                             ))}
@@ -639,18 +654,36 @@ export default function Checkout() {
                       )}
 
                       {selectedMethod === 'netbanking' && (
-                        <div className="space-y-2">
+                        <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
                             <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
                               <Building className="w-3.5 h-3.5 text-[#8D1B1C]" />
                               Supported Popular Banks
                             </span>
-                            <span className="text-[10px] text-stone-500">50+ Banks</span>
+                            <span className="text-[10px] text-stone-500">50+ Banks via Razorpay</span>
                           </div>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                            {['HDFC Bank', 'State Bank of India', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra', 'Punjab National', 'Bank of Baroda', 'All Other Banks'].map((bank) => (
-                              <div key={bank} className="p-1.5 rounded bg-white border border-stone-200 font-medium text-stone-700 text-[10px] truncate">
-                                • {bank}
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#004C8F]">
+                              <HdfcIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-[11px] truncate">HDFC Bank</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#280071]">
+                              <SbiIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-[11px] truncate">State Bank of India</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#B02A30]">
+                              <IciciIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-[11px] truncate">ICICI Bank</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#97144D]">
+                              <AxisIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-[11px] truncate">Axis Bank</span>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
+                            {['Kotak Mahindra Bank', 'Punjab National Bank', 'Bank of Baroda', 'All Other Indian Banks'].map((bank) => (
+                              <div key={bank} className="p-1.5 rounded-lg bg-white border border-stone-200 font-medium text-stone-600 text-[10px] truncate text-center shadow-3xs">
+                                {bank}
                               </div>
                             ))}
                           </div>
@@ -658,20 +691,31 @@ export default function Checkout() {
                       )}
 
                       {selectedMethod === 'wallet' && (
-                        <div className="space-y-2">
+                        <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
                             <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
                               <Wallet className="w-3.5 h-3.5 text-[#8D1B1C]" />
                               Digital Wallets &amp; PayLater
                             </span>
-                            <span className="text-[10px] text-emerald-700 font-medium">Instant Checkout</span>
+                            <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                              Instant Checkout
+                            </span>
                           </div>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                            {['Amazon Pay', 'Mobikwik', 'Freecharge', 'Airtel Money'].map((wallet) => (
-                              <div key={wallet} className="p-2 rounded bg-white border border-stone-200 font-medium text-stone-700 text-[10px] text-center">
-                                {wallet}
-                              </div>
-                            ))}
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#FF9900]">
+                              <AmazonPayIcon className="w-6 h-5 shrink-0" />
+                              <span className="font-semibold text-xs">Amazon Pay</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#00A0E3]">
+                              <MobikwikIcon className="w-5 h-5 shrink-0" />
+                              <span className="font-semibold text-xs">Mobikwik</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-800 shadow-3xs font-semibold text-xs text-[#0F1111]">
+                              Freecharge
+                            </div>
+                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-800 shadow-3xs font-semibold text-xs text-[#E40000]">
+                              Airtel Money
+                            </div>
                           </div>
                         </div>
                       )}
