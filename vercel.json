@@ -151,6 +151,11 @@
       "permanent": true
     },
     {
+      "source": "/shop-2",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
       "source": "/shop-2/:path*",
       "destination": "/shop",
       "permanent": true
