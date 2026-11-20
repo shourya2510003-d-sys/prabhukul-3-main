@@ -46,6 +46,16 @@
       "permanent": true
     },
     {
+      "source": "/prabhukul-premium-asafoetida-about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/prabhukul-premium-asafoetida-about/:path*",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
@@ -128,6 +138,26 @@
     {
       "source": "/unlocking-the-secrets-of-asafoetida",
       "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/best-selling/:path*",
+      "destination": "/best-sellers",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/best-selling",
+      "destination": "/best-sellers",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/best-seller/:path*",
+      "destination": "/best-sellers",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/best-seller",
+      "destination": "/best-sellers",
       "permanent": true
     },
     {
