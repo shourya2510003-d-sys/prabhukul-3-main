@@ -25,6 +25,7 @@ export default function Checkout() {
   const [applyCoins, setApplyCoins] = useState(false);
   const [offerEvaluation, setOfferEvaluation] = useState(null);
   const [selectedMethod, setSelectedMethod] = useState('upi'); // 'upi', 'card', 'netbanking', 'wallet'
+  const [selectedSubMethod, setSelectedSubMethod] = useState(''); // e.g. 'google_pay', 'phonepe', 'hdfc', etc.
   
   const [formData, setFormData] = useState({
     name: customer?.name || '',
@@ -198,8 +199,25 @@ export default function Checkout() {
     window.scrollTo(0, 0);
   };
 
-  const handleCheckoutSubmit = async (e) => {
-    e.preventDefault();
+  const handleCheckoutSubmit = async (e, overrideMethod = null, overrideSubMethod = null) => {
+    if (e && typeof e.preventDefault === 'function') {
+      e.preventDefault();
+    }
+    
+    // Check if required address fields are filled
+    if (!formData.name || !formData.phone || !formData.address || !formData.pincode) {
+      alert("Please fill in your delivery details (Name, Phone, Address, and Pincode) first.");
+      const firstInput = document.querySelector('input[required]');
+      if (firstInput) firstInput.focus();
+      return;
+    }
+
+    const effectiveMethod = overrideMethod || selectedMethod;
+    const effectiveSubMethod = overrideSubMethod || selectedSubMethod;
+
+    if (overrideMethod) setSelectedMethod(overrideMethod);
+    if (overrideSubMethod) setSelectedSubMethod(overrideSubMethod);
+
     setLoading(true);
 
     // ONLINE (Razorpay flow)
@@ -233,13 +251,30 @@ export default function Checkout() {
         };
       }
 
+      // Configure prefill options based on chosen method/sub-method
+      const prefillConfig = {
+        name: formData.name,
+        email: formData.email,
+        contact: formData.phone,
+      };
+
+      if (effectiveMethod) {
+        prefillConfig.method = effectiveMethod;
+        if (effectiveMethod === 'netbanking' && effectiveSubMethod && ['HDFC', 'SBIN', 'ICIC', 'UTIB'].includes(effectiveSubMethod)) {
+          prefillConfig.bank = effectiveSubMethod;
+        } else if (effectiveMethod === 'wallet' && effectiveSubMethod) {
+          prefillConfig.wallet = effectiveSubMethod;
+        }
+      }
+
       // Initialize Razorpay
       const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_1DP5mmOlF5G5ag', 
         amount: orderData.amount, 
         currency: orderData.currency || 'INR',
         name: 'Prabhukul Heritage',
-        description: 'Payment for your pure spices',
+        description: 'Pure Hathras Hing & Heritage Spices',
+        image: 'https://www.prabhukul.com/favicon.png',
         order_id: orderData.razorpayOrderId,
         handler: async function (response) {
           await finalizeOrderPlacement({
@@ -248,32 +283,20 @@ export default function Checkout() {
             paymentStatus: 'SUCCESS'
           });
         },
-        prefill: {
-          name: formData.name,
-          email: formData.email,
-          contact: formData.phone,
-          method: selectedMethod
+        prefill: prefillConfig,
+        theme: { 
+          color: '#8D1B1C',
+          backdrop_color: 'rgba(15, 17, 17, 0.70)'
         },
-        config: {
-          display: {
-            blocks: {
-              preferred: {
-                name: 'Pay using ' + (selectedMethod === 'upi' ? 'UPI' : selectedMethod === 'card' ? 'Card' : selectedMethod === 'netbanking' ? 'Net Banking' : 'Wallet'),
-                instruments: [
-                  {
-                    method: selectedMethod
-                  }
-                ]
-              }
-            },
-            sequence: ['block.preferred'],
-            preferences: {
-              show_default_blocks: true
-            }
-          }
-        },
-        theme: { color: '#8D1B1C' }
+        modal: {
+          confirm_close: true,
+          animation: true
+        }
       };
+
+      if (typeof window.Razorpay !== 'function') {
+        throw new Error('Razorpay secure checkout is loading. Please check your internet connection or retry in a few seconds.');
+      }
 
       const rzp = new window.Razorpay(options);
       rzp.on('payment.failed', function (response){
@@ -504,218 +527,314 @@ export default function Checkout() {
                   </div>
 
                   {/* Payment Methods Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                     <button
                       type="button"
                       onClick={() => setSelectedMethod(selectedMethod === 'upi' ? null : 'upi')}
-                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`p-3 rounded-xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-2 shadow-2xs hover:shadow-xs ${
                         selectedMethod === 'upi'
-                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
-                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                          ? 'border-[#8D1B1C] bg-gradient-to-br from-[#8D1B1C]/8 to-amber-500/5 ring-2 ring-[#8D1B1C]/25'
+                          : 'border-[#D5D9D9] bg-white hover:border-[#8D1B1C]/40'
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <Smartphone className={`w-4 h-4 shrink-0 ${selectedMethod === 'upi' ? 'text-[#8D1B1C]' : 'text-[#007185]'}`} />
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          selectedMethod === 'upi' ? 'bg-[#8D1B1C] text-white shadow-xs' : 'bg-emerald-50 text-emerald-700 border border-emerald-100'
+                        }`}>
+                          <Smartphone className="w-4 h-4" />
+                        </div>
                         <div>
-                          <p className={`font-bold text-[11px] ${selectedMethod === 'upi' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>UPI</p>
-                          <p className="text-[9.5px] text-[#565959]">GPay, PhonePe, Paytm</p>
+                          <div className="flex items-center gap-1.5">
+                            <p className={`font-bold text-xs ${selectedMethod === 'upi' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>UPI</p>
+                            <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100/70 px-1.5 py-0.2 rounded-full">FAST</span>
+                          </div>
+                          <p className="text-[10px] text-[#565959] leading-tight mt-0.5">GPay, PhonePe, Paytm</p>
                         </div>
                       </div>
-                      <span className={`text-[10px] font-bold transition-transform ${selectedMethod === 'upi' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
+                      <span className={`text-[11px] font-bold transition-transform duration-200 ${selectedMethod === 'upi' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedMethod(selectedMethod === 'card' ? null : 'card')}
-                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`p-3 rounded-xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-2 shadow-2xs hover:shadow-xs ${
                         selectedMethod === 'card'
-                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
-                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                          ? 'border-[#8D1B1C] bg-gradient-to-br from-[#8D1B1C]/8 to-amber-500/5 ring-2 ring-[#8D1B1C]/25'
+                          : 'border-[#D5D9D9] bg-white hover:border-[#8D1B1C]/40'
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <CreditCard className="w-4 h-4 text-[#8D1B1C] shrink-0" />
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          selectedMethod === 'card' ? 'bg-[#8D1B1C] text-white shadow-xs' : 'bg-blue-50 text-blue-700 border border-blue-100'
+                        }`}>
+                          <CreditCard className="w-4 h-4" />
+                        </div>
                         <div>
-                          <p className={`font-bold text-[11px] ${selectedMethod === 'card' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Cards</p>
-                          <p className="text-[9.5px] text-[#565959]">Visa, Master, RuPay</p>
+                          <p className={`font-bold text-xs ${selectedMethod === 'card' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Cards</p>
+                          <p className="text-[10px] text-[#565959] leading-tight mt-0.5">Visa, Master, RuPay</p>
                         </div>
                       </div>
-                      <span className={`text-[10px] font-bold transition-transform ${selectedMethod === 'card' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
+                      <span className={`text-[11px] font-bold transition-transform duration-200 ${selectedMethod === 'card' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedMethod(selectedMethod === 'netbanking' ? null : 'netbanking')}
-                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`p-3 rounded-xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-2 shadow-2xs hover:shadow-xs ${
                         selectedMethod === 'netbanking'
-                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
-                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                          ? 'border-[#8D1B1C] bg-gradient-to-br from-[#8D1B1C]/8 to-amber-500/5 ring-2 ring-[#8D1B1C]/25'
+                          : 'border-[#D5D9D9] bg-white hover:border-[#8D1B1C]/40'
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <Building className={`w-4 h-4 shrink-0 ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C]' : 'text-amber-700'}`} />
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          selectedMethod === 'netbanking' ? 'bg-[#8D1B1C] text-white shadow-xs' : 'bg-amber-50 text-amber-700 border border-amber-100'
+                        }`}>
+                          <Building className="w-4 h-4" />
+                        </div>
                         <div>
-                          <p className={`font-bold text-[11px] ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Net Banking</p>
-                          <p className="text-[9.5px] text-[#565959]">50+ Indian Banks</p>
+                          <p className={`font-bold text-xs ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Net Banking</p>
+                          <p className="text-[10px] text-[#565959] leading-tight mt-0.5">50+ Indian Banks</p>
                         </div>
                       </div>
-                      <span className={`text-[10px] font-bold transition-transform ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
+                      <span className={`text-[11px] font-bold transition-transform duration-200 ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedMethod(selectedMethod === 'wallet' ? null : 'wallet')}
-                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`p-3 rounded-xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-2 shadow-2xs hover:shadow-xs ${
                         selectedMethod === 'wallet'
-                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
-                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                          ? 'border-[#8D1B1C] bg-gradient-to-br from-[#8D1B1C]/8 to-amber-500/5 ring-2 ring-[#8D1B1C]/25'
+                          : 'border-[#D5D9D9] bg-white hover:border-[#8D1B1C]/40'
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <Wallet className={`w-4 h-4 shrink-0 ${selectedMethod === 'wallet' ? 'text-[#8D1B1C]' : 'text-purple-700'}`} />
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                          selectedMethod === 'wallet' ? 'bg-[#8D1B1C] text-white shadow-xs' : 'bg-purple-50 text-purple-700 border border-purple-100'
+                        }`}>
+                          <Wallet className="w-4 h-4" />
+                        </div>
                         <div>
-                          <p className={`font-bold text-[11px] ${selectedMethod === 'wallet' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Wallets &amp; EMI</p>
-                          <p className="text-[9.5px] text-[#565959]">Amazon Pay, Mobikwik</p>
+                          <p className={`font-bold text-xs ${selectedMethod === 'wallet' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Wallets</p>
+                          <p className="text-[10px] text-[#565959] leading-tight mt-0.5">Amazon Pay, Mobikwik</p>
                         </div>
                       </div>
-                      <span className={`text-[10px] font-bold transition-transform ${selectedMethod === 'wallet' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
+                      <span className={`text-[11px] font-bold transition-transform duration-200 ${selectedMethod === 'wallet' ? 'text-[#8D1B1C] rotate-180' : 'text-gray-400'}`}>▼</span>
                     </button>
                   </div>
 
                   {/* Dynamic Dropdown Accordion Panel for Selected Method */}
                   {selectedMethod && (
-                    <div className="p-3.5 bg-gradient-to-r from-stone-50 via-white to-stone-50 rounded-xl border border-stone-200 shadow-2xs space-y-2.5 animate-fadeIn">
+                    <div className="p-4 bg-gradient-to-br from-amber-50/40 via-white to-stone-50 rounded-2xl border border-amber-200/60 shadow-xs space-y-3 animate-fadeIn">
                       {selectedMethod === 'upi' && (
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
-                              <Smartphone className="w-3.5 h-3.5 text-[#8D1B1C]" />
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between border-b border-stone-200/70 pb-2">
+                            <span className="text-xs font-bold text-[#2D0B0C] flex items-center gap-1.5">
+                              <Smartphone className="w-4 h-4 text-[#8D1B1C]" />
                               Fast UPI &amp; Instant QR Scan
                             </span>
-                            <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                              0% Gateway Fee
+                            <span className="text-[10px] text-emerald-800 font-bold bg-emerald-100/80 px-2.5 py-0.5 rounded-full border border-emerald-300/60">
+                              0% Gateway Surcharge
                             </span>
                           </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#4285F4] transition-colors">
-                              <GPayIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-xs">Google Pay</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#5F259F] transition-colors">
-                              <PhonePeIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-xs">PhonePe</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#002970] transition-colors">
-                              <PaytmIcon className="w-7 h-5 shrink-0" />
-                              <span className="font-semibold text-xs">Paytm UPI</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#007600] transition-colors">
-                              <UpiGenericIcon className="w-6 h-5 shrink-0" />
-                              <span className="font-semibold text-xs">Any UPI / QR</span>
-                            </div>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px]">
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'upi', 'google_pay'); }}
+                              className="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-3 text-stone-800 shadow-3xs hover:border-[#4285F4] hover:shadow-xs hover:bg-blue-50/30 transition-all cursor-pointer text-left active:scale-[0.98] group"
+                            >
+                              <div className="w-8 h-8 rounded-lg bg-stone-50 border border-stone-100 flex items-center justify-center shrink-0 group-hover:bg-white">
+                                <GPayIcon className="w-5 h-5 shrink-0" />
+                              </div>
+                              <div>
+                                <span className="font-bold text-xs text-stone-900 block">Google Pay</span>
+                                <span className="text-[9.5px] text-stone-500">Tap to Pay</span>
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'upi', 'phonepe'); }}
+                              className="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-3 text-stone-800 shadow-3xs hover:border-[#5F259F] hover:shadow-xs hover:bg-purple-50/30 transition-all cursor-pointer text-left active:scale-[0.98] group"
+                            >
+                              <div className="w-8 h-8 rounded-lg bg-stone-50 border border-stone-100 flex items-center justify-center shrink-0 group-hover:bg-white">
+                                <PhonePeIcon className="w-5 h-5 shrink-0" />
+                              </div>
+                              <div>
+                                <span className="font-bold text-xs text-stone-900 block">PhonePe</span>
+                                <span className="text-[9.5px] text-stone-500">Tap to Pay</span>
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'upi', 'paytm'); }}
+                              className="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#002970] hover:shadow-xs hover:bg-sky-50/30 transition-all cursor-pointer text-left active:scale-[0.98] group"
+                            >
+                              <div className="h-8 px-1 rounded-lg bg-stone-50 border border-stone-100 flex items-center justify-center shrink-0 group-hover:bg-white">
+                                <PaytmIcon className="w-8 h-5 shrink-0" />
+                              </div>
+                              <div>
+                                <span className="font-bold text-xs text-stone-900 block">Paytm UPI</span>
+                                <span className="text-[9.5px] text-stone-500">Tap to Pay</span>
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'upi', 'upi_generic'); }}
+                              className="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#007600] hover:shadow-xs hover:bg-emerald-50/30 transition-all cursor-pointer text-left active:scale-[0.98] group"
+                            >
+                              <div className="h-8 px-1 rounded-lg bg-stone-50 border border-stone-100 flex items-center justify-center shrink-0 group-hover:bg-white">
+                                <UpiGenericIcon className="w-7 h-5 shrink-0" />
+                              </div>
+                              <div>
+                                <span className="font-bold text-xs text-stone-900 block">Any UPI / QR</span>
+                                <span className="text-[9.5px] text-emerald-700 font-semibold">Scan QR Code</span>
+                              </div>
+                            </button>
                           </div>
-                          <p className="text-[10px] text-stone-500 italic">
-                            Clicking the Pay button below will open the official Razorpay UPI screen or generate an instant QR to scan from your mobile app.
+                          <p className="text-[10.5px] text-stone-600 flex items-center gap-1.5 bg-stone-100/70 p-2 rounded-lg">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span>Click any option above to launch Razorpay UPI directly or scan the live QR code on your phone.</span>
                           </p>
                         </div>
                       )}
 
                       {selectedMethod === 'card' && (
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
-                              <CreditCard className="w-3.5 h-3.5 text-[#8D1B1C]" />
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between border-b border-stone-200/70 pb-2">
+                            <span className="text-xs font-bold text-[#2D0B0C] flex items-center gap-1.5">
+                              <CreditCard className="w-4 h-4 text-[#8D1B1C]" />
                               Credit &amp; Debit Cards
                             </span>
-                            <span className="text-[10px] text-stone-500 font-medium">
-                              RBI 3D Secure 2.0
+                            <span className="text-[10px] text-stone-600 font-semibold bg-stone-100 px-2 py-0.5 rounded">
+                              RBI 3D Secure 2.0 Compliant
                             </span>
                           </div>
                           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-[10.5px]">
-                            <div className="p-1.5 rounded-lg bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
-                              <VisaIcon className="w-7 h-4" />
+                            <div className="p-2 rounded-xl bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
+                              <VisaIcon className="w-8 h-4.5" />
                             </div>
-                            <div className="p-1.5 rounded-lg bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
-                              <MastercardIcon className="w-6 h-4" />
+                            <div className="p-2 rounded-xl bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
+                              <MastercardIcon className="w-7 h-4.5" />
                             </div>
-                            <div className="p-1.5 rounded-lg bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
-                              <RuPayIcon className="w-7 h-4" />
+                            <div className="p-2 rounded-xl bg-white border border-stone-200 flex items-center justify-center gap-1.5 shadow-3xs">
+                              <RuPayIcon className="w-8 h-4.5" />
                             </div>
                             {['Amex', 'Diners', 'Corporate'].map((brand) => (
-                              <div key={brand} className="p-1.5 text-center rounded-lg bg-white border border-stone-200 font-bold text-stone-700 text-[10px] flex items-center justify-center shadow-3xs">
+                              <div key={brand} className="p-2 text-center rounded-xl bg-white border border-stone-200 font-bold text-stone-800 text-[11px] flex items-center justify-center shadow-3xs">
                                 {brand}
                               </div>
                             ))}
                           </div>
-                          <p className="text-[10px] text-stone-500 italic">
-                            All major Indian and international cards accepted with instant OTP verification.
+                          <p className="text-[10.5px] text-stone-600 bg-stone-100/70 p-2 rounded-lg">
+                            All major Indian and international Visa, MasterCard, RuPay cards accepted with instant banking OTP.
                           </p>
                         </div>
                       )}
 
                       {selectedMethod === 'netbanking' && (
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
-                              <Building className="w-3.5 h-3.5 text-[#8D1B1C]" />
-                              Supported Popular Banks
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between border-b border-stone-200/70 pb-2">
+                            <span className="text-xs font-bold text-[#2D0B0C] flex items-center gap-1.5">
+                              <Building className="w-4 h-4 text-[#8D1B1C]" />
+                              Select Bank for Instant Net Banking
                             </span>
-                            <span className="text-[10px] text-stone-500">50+ Banks via Razorpay</span>
+                            <span className="text-[10px] text-stone-600 font-semibold bg-stone-100 px-2 py-0.5 rounded">50+ Indian Banks</span>
                           </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#004C8F]">
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px]">
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'netbanking', 'HDFC'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#004C8F] hover:shadow-xs hover:bg-blue-50/20 transition-all cursor-pointer text-left active:scale-[0.98]"
+                            >
                               <HdfcIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-[11px] truncate">HDFC Bank</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#280071]">
+                              <span className="font-bold text-xs truncate">HDFC Bank</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'netbanking', 'SBIN'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#280071] hover:shadow-xs hover:bg-sky-50/20 transition-all cursor-pointer text-left active:scale-[0.98]"
+                            >
                               <SbiIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-[11px] truncate">State Bank of India</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#B02A30]">
+                              <span className="font-bold text-xs truncate">State Bank of India</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'netbanking', 'ICIC'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#B02A30] hover:shadow-xs hover:bg-red-50/20 transition-all cursor-pointer text-left active:scale-[0.98]"
+                            >
                               <IciciIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-[11px] truncate">ICICI Bank</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#97144D]">
+                              <span className="font-bold text-xs truncate">ICICI Bank</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'netbanking', 'UTIB'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#97144D] hover:shadow-xs hover:bg-pink-50/20 transition-all cursor-pointer text-left active:scale-[0.98]"
+                            >
                               <AxisIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-[11px] truncate">Axis Bank</span>
-                            </div>
+                              <span className="font-bold text-xs truncate">Axis Bank</span>
+                            </button>
                           </div>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
                             {['Kotak Mahindra Bank', 'Punjab National Bank', 'Bank of Baroda', 'All Other Indian Banks'].map((bank) => (
-                              <div key={bank} className="p-1.5 rounded-lg bg-white border border-stone-200 font-medium text-stone-600 text-[10px] truncate text-center shadow-3xs">
+                              <button
+                                key={bank}
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'netbanking', bank); }}
+                                className="p-2 rounded-xl bg-white border border-stone-200 font-semibold text-stone-700 text-[10.5px] truncate text-center shadow-3xs hover:border-stone-400 hover:bg-stone-50 transition-all cursor-pointer active:scale-[0.98]"
+                              >
                                 {bank}
-                              </div>
+                              </button>
                             ))}
                           </div>
                         </div>
                       )}
 
                       {selectedMethod === 'wallet' && (
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-[#2D0B0C] flex items-center gap-1.5">
-                              <Wallet className="w-3.5 h-3.5 text-[#8D1B1C]" />
-                              Digital Wallets &amp; PayLater
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between border-b border-stone-200/70 pb-2">
+                            <span className="text-xs font-bold text-[#2D0B0C] flex items-center gap-1.5">
+                              <Wallet className="w-4 h-4 text-[#8D1B1C]" />
+                              Select Digital Wallet
                             </span>
-                            <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                              Instant Checkout
+                            <span className="text-[10px] text-emerald-800 font-bold bg-emerald-100/80 px-2 py-0.5 rounded">
+                              Instant Direct Debit
                             </span>
                           </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#FF9900]">
-                              <AmazonPayIcon className="w-6 h-5 shrink-0" />
-                              <span className="font-semibold text-xs">Amazon Pay</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center gap-2 text-stone-800 shadow-3xs hover:border-[#00A0E3]">
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px]">
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'wallet', 'amazonpay'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#FF9900] hover:shadow-xs hover:bg-amber-50/20 transition-all cursor-pointer text-left active:scale-[0.98]"
+                            >
+                              <AmazonPayIcon className="w-7 h-5 shrink-0" />
+                              <span className="font-bold text-xs">Amazon Pay</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'wallet', 'mobikwik'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5 text-stone-800 shadow-3xs hover:border-[#00A0E3] hover:shadow-xs hover:bg-sky-50/20 transition-all cursor-pointer text-left active:scale-[0.98]"
+                            >
                               <MobikwikIcon className="w-5 h-5 shrink-0" />
-                              <span className="font-semibold text-xs">Mobikwik</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-800 shadow-3xs font-semibold text-xs text-[#0F1111]">
+                              <span className="font-bold text-xs">Mobikwik</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'wallet', 'freecharge'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-stone-800 shadow-3xs font-bold text-xs text-[#0F1111] hover:border-orange-400 hover:bg-orange-50/20 transition-all cursor-pointer active:scale-[0.98]"
+                            >
                               Freecharge
-                            </div>
-                            <div className="p-2 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-800 shadow-3xs font-semibold text-xs text-[#E40000]">
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); handleCheckoutSubmit(e, 'wallet', 'airtel'); }}
+                              className="p-2.5 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-stone-800 shadow-3xs font-bold text-xs text-[#E40000] hover:border-red-400 hover:bg-red-50/20 transition-all cursor-pointer active:scale-[0.98]"
+                            >
                               Airtel Money
-                            </div>
+                            </button>
                           </div>
                         </div>
                       )}
