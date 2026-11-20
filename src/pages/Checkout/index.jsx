@@ -18,6 +18,7 @@ export default function Checkout() {
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [applyCoins, setApplyCoins] = useState(false);
   const [offerEvaluation, setOfferEvaluation] = useState(null);
+  const [selectedMethod, setSelectedMethod] = useState('upi'); // 'upi', 'card', 'netbanking', 'wallet'
   
   const [formData, setFormData] = useState({
     name: customer?.name || '',
@@ -244,7 +245,26 @@ export default function Checkout() {
         prefill: {
           name: formData.name,
           email: formData.email,
-          contact: formData.phone
+          contact: formData.phone,
+          method: selectedMethod
+        },
+        config: {
+          display: {
+            blocks: {
+              preferred: {
+                name: 'Pay using ' + (selectedMethod === 'upi' ? 'UPI' : selectedMethod === 'card' ? 'Card' : selectedMethod === 'netbanking' ? 'Net Banking' : 'Wallet'),
+                instruments: [
+                  {
+                    method: selectedMethod
+                  }
+                ]
+              }
+            },
+            sequence: ['block.preferred'],
+            preferences: {
+              show_default_blocks: true
+            }
+          }
         },
         theme: { color: '#8D1B1C' }
       };
@@ -479,37 +499,69 @@ export default function Checkout() {
 
                   {/* Payment Methods Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
-                      <Smartphone className="w-4 h-4 text-[#007185] shrink-0" />
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMethod('upi')}
+                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2 ${
+                        selectedMethod === 'upi'
+                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
+                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                      }`}
+                    >
+                      <Smartphone className={`w-4 h-4 shrink-0 ${selectedMethod === 'upi' ? 'text-[#8D1B1C]' : 'text-[#007185]'}`} />
                       <div>
-                        <p className="font-bold text-[#0F1111] text-[11px]">UPI</p>
+                        <p className={`font-bold text-[11px] ${selectedMethod === 'upi' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>UPI</p>
                         <p className="text-[9.5px] text-[#565959]">GPay, PhonePe, Paytm</p>
                       </div>
-                    </div>
+                    </button>
 
-                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMethod('card')}
+                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2 ${
+                        selectedMethod === 'card'
+                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
+                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                      }`}
+                    >
                       <CreditCard className="w-4 h-4 text-[#8D1B1C] shrink-0" />
                       <div>
-                        <p className="font-bold text-[#0F1111] text-[11px]">Cards</p>
+                        <p className={`font-bold text-[11px] ${selectedMethod === 'card' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Cards</p>
                         <p className="text-[9.5px] text-[#565959]">Visa, Master, RuPay</p>
                       </div>
-                    </div>
+                    </button>
 
-                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
-                      <Building className="w-4 h-4 text-amber-700 shrink-0" />
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMethod('netbanking')}
+                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2 ${
+                        selectedMethod === 'netbanking'
+                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
+                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                      }`}
+                    >
+                      <Building className={`w-4 h-4 shrink-0 ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C]' : 'text-amber-700'}`} />
                       <div>
-                        <p className="font-bold text-[#0F1111] text-[11px]">Net Banking</p>
+                        <p className={`font-bold text-[11px] ${selectedMethod === 'netbanking' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Net Banking</p>
                         <p className="text-[9.5px] text-[#565959]">50+ Indian Banks</p>
                       </div>
-                    </div>
+                    </button>
 
-                    <div className="p-2.5 rounded-lg border border-[#D5D9D9] bg-[#FAFBFB] flex items-center gap-2">
-                      <Wallet className="w-4 h-4 text-purple-700 shrink-0" />
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMethod('wallet')}
+                      className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2 ${
+                        selectedMethod === 'wallet'
+                          ? 'border-[#8D1B1C] bg-[#8D1B1C]/5 ring-1 ring-[#8D1B1C]'
+                          : 'border-[#D5D9D9] bg-[#FAFBFB] hover:border-gray-400'
+                      }`}
+                    >
+                      <Wallet className={`w-4 h-4 shrink-0 ${selectedMethod === 'wallet' ? 'text-[#8D1B1C]' : 'text-purple-700'}`} />
                       <div>
-                        <p className="font-bold text-[#0F1111] text-[11px]">Wallets &amp; EMI</p>
+                        <p className={`font-bold text-[11px] ${selectedMethod === 'wallet' ? 'text-[#8D1B1C]' : 'text-[#0F1111]'}`}>Wallets &amp; EMI</p>
                         <p className="text-[9.5px] text-[#565959]">Amazon Pay, Mobikwik</p>
                       </div>
-                    </div>
+                    </button>
                   </div>
 
                   {/* Explicit COD Notice */}
@@ -526,7 +578,7 @@ export default function Checkout() {
                     disabled={loading}
                     className="w-full bg-[#FFD814] hover:bg-[#F7CA00] active:bg-[#F0B800] border border-[#FCD200] text-[#0F1111] py-3 rounded-full font-semibold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
-                    {loading ? 'Processing Order...' : `Pay ₹${totalAmount.toLocaleString('en-IN')} via Razorpay`}
+                    {loading ? 'Processing Order...' : `Pay ₹${totalAmount.toLocaleString('en-IN')} via ${selectedMethod === 'upi' ? 'UPI' : selectedMethod === 'card' ? 'Card' : selectedMethod === 'netbanking' ? 'Net Banking' : 'Wallet'} (Razorpay)`}
                   </button>
                   <p className="text-[11px] text-center text-[#565959] mt-2">
                     By placing your order, you agree to Prabhukul's privacy notice and terms of sale.
