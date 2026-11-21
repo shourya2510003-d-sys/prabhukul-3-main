@@ -16,7 +16,9 @@ export async function evaluateOffers({ items, customer, shippingState }) {
           quantity: Number(i.quantity) || 1,
           price: Number(i.price) || 0,
           title: i.title || i.name,
-          category: i.category
+          category: i.category,
+          isDealProduct: Boolean(i.isDealProduct),
+          dealTier: i.dealTier
         })),
         customer,
         shippingState
@@ -31,20 +33,32 @@ export async function evaluateOffers({ items, customer, shippingState }) {
   } catch (err) {
     console.warn('Backend offer evaluation fallback:', err);
     // Graceful offline fallback
-    const subtotal = (items || []).reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+    const normalItems = (items || []).filter(i => !i.isDealProduct);
+    const dealItems = (items || []).filter(i => i.isDealProduct);
+    const normalSubtotal = normalItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+    const dealsSubtotal = dealItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+    const subtotal = normalSubtotal + dealsSubtotal;
     const subtotalPaise = Math.round(subtotal * 100);
-    const shippingPaise = subtotal >= 399 ? 0 : 7900;
+    const eligiblePaise = Math.round(normalSubtotal * 100);
+    const shippingPaise = eligiblePaise >= 39900 ? 0 : 7900;
+    
     return {
+      eligibleThresholdSubtotalPaise: eligiblePaise,
+      normalMerchandisePaise: eligiblePaise,
+      promotionalDealsPaise: Math.round(dealsSubtotal * 100),
       originalSubtotalPaise: subtotalPaise,
       totalDiscountPaise: 0,
       shippingPaise,
       finalPayablePaise: subtotalPaise + shippingPaise,
+      activeTiers: eligiblePaise >= 99900 ? [1, 2, 3] : eligiblePaise >= 59900 ? [1, 2] : eligiblePaise >= 39900 ? [1] : [],
+      unlockedDeals: [],
+      lockedTiers: [],
       appliedOffers: [],
       unlockedGifts: [],
-      nextTier: subtotal < 500 ? {
-        neededAmountPaise: 50000 - subtotalPaise,
-        rewardDescription: '10% OFF Special Hathras Discount',
-        tierCode: 'TIER_10'
+      nextTier: eligiblePaise < 39900 ? {
+        neededAmountPaise: 39900 - eligiblePaise,
+        rewardDescription: 'Tier 1 Exclusive Deals & Free Delivery',
+        tierCode: 'TIER_1'
       } : null
     };
   }

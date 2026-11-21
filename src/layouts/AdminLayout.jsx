@@ -13,12 +13,13 @@ import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestor
 import logoImg from '../assets/images/logo-transparent.png';
 
 const menuItems = [
-  { name: 'Dashboard',           path: '/admin/dashboard',     icon: LayoutDashboard, badgeKey: null, category: 'CORE' },
-  { name: 'Orders',              path: '/admin/orders',        icon: Package,         badgeKey: 'orders', category: 'SALES' },
-  { name: 'Smart Offers & Promos', path: '/admin/offers',      icon: Sparkles,        badgeKey: null, category: 'SALES' },
-  { name: 'Enquiries / Leads',   path: '/admin/leads',         icon: Users,           badgeKey: 'leads', category: 'SALES' },
-  { name: 'Customers & Loyalty', path: '/admin/customers',     icon: UserCheck,       badgeKey: 'customers', category: 'SALES' },
-  { name: 'Products Catalog',    path: '/admin/products',      icon: ShoppingBag,     badgeKey: null, category: 'CATALOG' },
+  { name: 'Dashboard',             path: '/admin/dashboard',      icon: LayoutDashboard, badgeKey: null, category: 'CORE' },
+  { name: 'Orders',                path: '/admin/orders',         icon: Package,         badgeKey: 'orders', category: 'SALES' },
+  { name: 'Smart Offers & Promos', path: '/admin/offers',         icon: Sparkles,        badgeKey: null, category: 'MARKETING' },
+  { name: 'Unlockable Deals & VIP', path: '/admin/growth',        icon: Flame,           badgeKey: null, category: 'MARKETING' },
+  { name: 'Enquiries / Leads',     path: '/admin/leads',          icon: Users,           badgeKey: 'leads', category: 'SALES' },
+  { name: 'Customers & Loyalty',   path: '/admin/customers',      icon: UserCheck,       badgeKey: 'customers', category: 'SALES' },
+  { name: 'Products Catalog',      path: '/admin/products',       icon: ShoppingBag,     badgeKey: null, category: 'CATALOG' },
   { name: 'Categories',          path: '/admin/categories',     icon: FolderHeart,     badgeKey: null, category: 'CATALOG' },
   { name: 'Homepage Sections',   path: '/admin/homepage',       icon: Home,            badgeKey: null, category: 'STOREFRONT' },
   { name: 'Search Console & SEO', path: '/admin/search-console', icon: Globe,           badgeKey: null, category: 'STOREFRONT' },

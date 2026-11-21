@@ -49,16 +49,20 @@ model CMSBlock {
 }
 
 model Customer {
-  id          Int               @id @default(autoincrement())
-  name        String
-  email       String
-  phone       String
-  address     String
-  city        String
-  state       String
-  pincode     String
-  orders      Order[]
-  redemptions OfferRedemption[]
+  id              Int                  @id @default(autoincrement())
+  name            String
+  email           String
+  phone           String
+  address         String
+  city            String
+  state           String
+  pincode         String
+  orders          Order[]
+  redemptions     OfferRedemption[]
+  wallet          GoldCoinWallet?
+  loyaltyCard     LoyaltyCard?
+  referralCode    ReferralCode?
+  referralRecord  ReferralAttribution? @relation("ReferredCustomer")
 }
 
 model Order {
@@ -76,16 +80,20 @@ model Order {
   items             OrderItem[]
   offerSnapshot     OrderOfferSnapshot?
   redemptions       OfferRedemption[]
+  coinTransactions  GoldCoinTransaction[]
+  loyaltyStamp      LoyaltyStamp?
 }
 
 model OrderItem {
-  id        Int    @id @default(autoincrement())
-  orderId   Int
-  order     Order  @relation(fields: [orderId], references: [id])
-  productId Int
-  name      String
-  price     Float
-  quantity  Int
+  id            Int     @id @default(autoincrement())
+  orderId       Int
+  order         Order   @relation(fields: [orderId], references: [id])
+  productId     Int
+  name          String
+  price         Float
+  quantity      Int
+  isDealProduct Boolean @default(false)
+  dealTier      Int?
 }
 
 model Product {
@@ -107,6 +115,7 @@ model Product {
   offerProducts         OfferProduct[]
   bundleItems           OfferBundleItem[]
   giftOffers            OfferGift[]
+  campaignDeals         CampaignDealProduct[]
   createdAt             DateTime            @default(now())
   updatedAt             DateTime            @updatedAt
 }
@@ -264,4 +273,121 @@ model OfferEvent {
   createdAt DateTime @default(now())
 
   @@index([offerId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// THRESHOLD-BASED UNLOCKABLE DEALS & GROWTH ENGINE MODELS
+// ─────────────────────────────────────────────────────────────
+
+model CampaignTier {
+  id                  Int                   @id @default(autoincrement())
+  tierNumber          Int                   @unique // 1, 2, 3
+  name                String                // e.g. "Bronze Delight", "Silver Feast", "Gold Heritage"
+  minSubtotalPaise    Int                   // 39900, 59900, 99900
+  benefitsDescription String                // "Free Pan-India Delivery + Exclusive Deals"
+  freeShipping        Boolean               @default(true)
+  coinsRedeemEligible Boolean               @default(false) // true for Tier 3 (₹999)
+  isActive            Boolean               @default(true)
+  dealProducts        CampaignDealProduct[]
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+}
+
+model CampaignDealProduct {
+  id                    Int          @id @default(autoincrement())
+  tierId                Int
+  tier                  CampaignTier @relation(fields: [tierId], references: [id], onDelete: Cascade)
+  productId             Int
+  product               Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  promotionalPricePaise Int          // 100 (₹1), 900 (₹9), or any custom price in paise
+  campaignStock         Int          @default(100)
+  claimedCount          Int          @default(0)
+  maxPerCustomer        Int          @default(1)
+  maxPerOrder           Int          @default(1)
+  isActive              Boolean      @default(true)
+  startDate             DateTime?
+  endDate               DateTime?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  @@index([tierId])
+  @@index([productId])
+  @@index([isActive])
+}
+
+model GoldCoinWallet {
+  id            Int                   @id @default(autoincrement())
+  customerId    Int                   @unique
+  customer      Customer              @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  balance       Int                   @default(0) // Integer coins balance
+  pendingCoins  Int                   @default(0) // Coins to be credited on order delivery
+  totalEarned   Int                   @default(0)
+  totalRedeemed Int                   @default(0)
+  transactions  GoldCoinTransaction[]
+  updatedAt     DateTime              @updatedAt
+}
+
+model GoldCoinTransaction {
+  id          Int            @id @default(autoincrement())
+  walletId    Int
+  wallet      GoldCoinWallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  type        String         // EARN, REDEEM, WELCOME_BONUS, REFERRAL_BONUS, ORDER_REVERSAL, ADMIN_ADJUSTMENT
+  coins       Int            // Positive for credit, negative for debit
+  orderId     Int?
+  order       Order?         @relation(fields: [orderId], references: [id])
+  description String
+  createdAt   DateTime       @default(now())
+
+  @@index([walletId])
+  @@index([orderId])
+}
+
+model LoyaltyCard {
+  id                   Int            @id @default(autoincrement())
+  customerId           Int            @unique
+  customer             Customer       @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  stampsEarned         Int            @default(0) // Max 5 stamps
+  cumulativeSpendPaise Int            @default(0) // Must reach 199900 paise (₹1,999)
+  rewardClaimed        Boolean        @default(false)
+  rewardClaimedAt      DateTime?
+  stamps               LoyaltyStamp[]
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+}
+
+model LoyaltyStamp {
+  id         Int         @id @default(autoincrement())
+  cardId     Int
+  card       LoyaltyCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  orderId    Int         @unique
+  order      Order       @relation(fields: [orderId], references: [id])
+  spendPaise Int
+  stampedAt  DateTime    @default(now())
+
+  @@index([cardId])
+}
+
+model ReferralCode {
+  id                Int                   @id @default(autoincrement())
+  customerId        Int                   @unique
+  customer          Customer              @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  code              String                @unique // e.g. "PRABHU-SHOURYA10"
+  totalClicks       Int                   @default(0)
+  successfulSignups Int                   @default(0)
+  attributions      ReferralAttribution[]
+  createdAt         DateTime              @default(now())
+}
+
+model ReferralAttribution {
+  id                 Int          @id @default(autoincrement())
+  referralCodeId     Int
+  referralCode       ReferralCode @relation(fields: [referralCodeId], references: [id], onDelete: Cascade)
+  referredCustomerId Int          @unique
+  referredCustomer   Customer     @relation("ReferredCustomer", fields: [referredCustomerId], references: [id], onDelete: Cascade)
+  status             String       // PENDING, QUALIFIED, REWARDED, CANCELLED
+  qualifyingOrderId  Int?
+  rewardPaidAt       DateTime?
+  createdAt          DateTime     @default(now())
+
+  @@index([referralCodeId])
 }

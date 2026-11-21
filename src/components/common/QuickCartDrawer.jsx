@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, CheckCircle2, ShieldCheck, Zap, Sparkles, Gift } from 'lucide-react';
-import { getCart, updateQuantity, removeFromCart } from '../../services/cart';
+import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, CheckCircle2, ShieldCheck, Zap, Sparkles, Gift, Lock, Flame } from 'lucide-react';
+import { getCart, updateQuantity, removeFromCart, addToCart } from '../../services/cart';
 import { evaluateOffers } from '../../services/offerApi';
 
 export default function QuickCartDrawer({ isOpen, onClose }) {
@@ -42,7 +42,26 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
 
+  const handleAddDealProduct = (deal) => {
+    addToCart({
+      id: deal.productId,
+      productId: deal.productId,
+      title: deal.name,
+      price: Math.round(deal.promotionalPricePaise / 100),
+      originalPrice: Math.round(deal.originalPricePaise / 100),
+      image: deal.image,
+      isDealProduct: true,
+      dealTier: deal.tierNumber
+    }, 1);
+  };
+
   if (!isOpen) return null;
+
+  const eligibleThresholdRupees = offerEval ? Math.round(offerEval.eligibleThresholdSubtotalPaise / 100) : totalAmount;
+  const targetThresholdRupees = offerEval?.lockedTiers?.[0]?.minSubtotalPaise 
+    ? Math.round(offerEval.lockedTiers[0].minSubtotalPaise / 100)
+    : 999;
+  const progressPercent = Math.min(100, Math.round((eligibleThresholdRupees / targetThresholdRupees) * 100));
 
   return (
     <div className="fixed inset-0 z-[9999] overflow-hidden">
@@ -78,31 +97,119 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
             </button>
           </div>
 
-          {/* Delivery perk banner */}
-          <div className="bg-[#163728] text-white px-4 py-2 text-xs flex items-center justify-between">
-            <span className="flex items-center gap-1.5 font-medium">
-              <Zap className="w-3.5 h-3.5 text-[#E6B747]" /> Free Delivery pan-India on orders above ₹399
-            </span>
-            <span className="text-[10px] text-[#E6B747] font-bold uppercase tracking-wider">Fast dispatch</span>
+          {/* Blinkit-Inspired Multi-Tier Unlock Progress Bar */}
+          <div className="bg-gradient-to-b from-[#FAF6F0] to-white p-3.5 border-b border-[#E8DDD0] space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-[#2D0B0C] flex items-center gap-1.5">
+                <Flame className="w-4 h-4 text-orange-500 fill-orange-400" />
+                {eligibleThresholdRupees >= 999 
+                  ? 'All 3 Tiers Unlocked! (Free Delivery + VIP Deals)' 
+                  : eligibleThresholdRupees >= 599 
+                  ? 'Tier 2 Unlocked! (Add items for Tier 3)' 
+                  : eligibleThresholdRupees >= 399 
+                  ? 'Tier 1 Unlocked! (Free Delivery pan-India)' 
+                  : `Add ₹${399 - eligibleThresholdRupees} more for Free Delivery & ₹1 Deals`}
+              </span>
+              <span className="text-[10.5px] font-extrabold text-[#8D1B1C] bg-amber-100 px-2 py-0.5 rounded-full">
+                ₹{eligibleThresholdRupees} / ₹{targetThresholdRupees}
+              </span>
+            </div>
+
+            {/* Visual Step Progress Bar */}
+            <div className="relative w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+              <div 
+                className="bg-gradient-to-r from-amber-500 via-orange-500 to-[#8D1B1C] h-2 rounded-full transition-all duration-500"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+
+            <div className="flex justify-between items-center text-[10px] text-gray-500 font-semibold px-0.5 pt-0.5">
+              <span className={eligibleThresholdRupees >= 399 ? 'text-[#8D1B1C] font-bold' : ''}>₹399 (Tier 1)</span>
+              <span className={eligibleThresholdRupees >= 599 ? 'text-[#8D1B1C] font-bold' : ''}>₹599 (Tier 2)</span>
+              <span className={eligibleThresholdRupees >= 999 ? 'text-[#8D1B1C] font-bold' : ''}>₹999 (VIP Gold)</span>
+            </div>
           </div>
 
-          {/* Smart Offers Unlock Progress Banner */}
-          {offerEval?.nextTier && (
-            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200 px-4 py-2.5 text-xs text-[#8D1B1C]">
-              <div className="flex items-center justify-between font-semibold">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D4A64A]" />
-                  Add ₹{Math.round(offerEval.nextTier.neededAmountPaise / 100)} more to unlock {offerEval.nextTier.rewardDescription}!
+          {/* Blinkit-Style Unlocked Deals Shelf (Exclusive ₹1 & ₹9 Products) */}
+          {offerEval?.unlockedDeals && offerEval.unlockedDeals.length > 0 && (
+            <div className="p-3 bg-gradient-to-r from-emerald-50 via-teal-50/40 to-white border-b border-emerald-200 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                  Exclusive Deals Unlocked For You
+                </span>
+                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  Special Price
                 </span>
               </div>
-              <div className="w-full bg-amber-200/60 rounded-full h-1.5 mt-2 overflow-hidden">
-                <div 
-                  className="bg-[#8D1B1C] h-1.5 rounded-full transition-all duration-500"
-                  style={{
-                    width: `${Math.min(100, Math.max(10, (totalAmount / (totalAmount + (offerEval.nextTier.neededAmountPaise / 100))) * 100))}%`
-                  }}
-                />
+
+              <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none">
+                {offerEval.unlockedDeals.map((deal) => {
+                  const isInCart = cart.some(i => i.id === deal.productId && i.isDealProduct);
+                  return (
+                    <div 
+                      key={deal.id}
+                      className="w-40 shrink-0 bg-white rounded-xl border border-emerald-300/80 p-2 shadow-2xs flex flex-col justify-between"
+                    >
+                      <div className="w-full h-18 bg-[#FAF6F0] rounded-lg p-1 flex items-center justify-center overflow-hidden relative">
+                        <img src={deal.image} alt={deal.name} className="w-full h-full object-contain" />
+                        <span className="absolute top-1 left-1 bg-[#8D1B1C] text-white text-[9px] font-black px-1.5 py-0.2 rounded">
+                          Save ₹{Math.round(deal.savingsPaise / 100)}
+                        </span>
+                      </div>
+                      <div className="mt-1.5">
+                        <p className="text-[11px] font-bold text-gray-900 truncate leading-tight">{deal.name}</p>
+                        <div className="flex items-baseline gap-1.5 mt-0.5">
+                          <span className="text-xs font-black text-[#8D1B1C]">₹{Math.round(deal.promotionalPricePaise / 100)}</span>
+                          <span className="text-[10px] text-gray-400 line-through">₹{Math.round(deal.originalPricePaise / 100)}</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={isInCart}
+                        onClick={() => handleAddDealProduct(deal)}
+                        className={`w-full mt-2 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          isInCart 
+                            ? 'bg-emerald-100 text-emerald-800 cursor-default' 
+                            : 'bg-[#FFD814] hover:bg-[#F7CA00] text-gray-900 active:scale-95 shadow-2xs'
+                        }`}
+                      >
+                        {isInCart ? 'Added ✓' : '+ Add Deal'}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
+            </div>
+          )}
+
+          {/* Locked Tiers Preview Shelf */}
+          {offerEval?.lockedTiers && offerEval.lockedTiers.length > 0 && (
+            <div className="p-3 bg-stone-50 border-b border-stone-200">
+              <div className="flex items-center justify-between text-xs text-stone-700 font-semibold mb-2">
+                <span className="flex items-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 text-stone-500" />
+                  {offerEval.lockedTiers[0].name}
+                </span>
+                <span className="text-[10.5px] text-[#8D1B1C] font-bold">
+                  Add ₹{Math.round(offerEval.lockedTiers[0].neededAmountPaise / 100)} to unlock
+                </span>
+              </div>
+              {offerEval.lockedTiers[0].previewDeals.length > 0 && (
+                <div className="flex gap-2 opacity-75">
+                  {offerEval.lockedTiers[0].previewDeals.slice(0, 2).map((pd) => (
+                    <div key={pd.productId} className="flex-1 bg-white p-2 rounded-lg border border-stone-200 flex items-center gap-2">
+                      <div className="w-8 h-8 rounded bg-stone-100 shrink-0 overflow-hidden">
+                        <img src={pd.image} alt={pd.name} className="w-full h-full object-contain" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-bold text-stone-800 truncate">{pd.name}</p>
+                        <p className="text-[10px] text-[#8D1B1C] font-extrabold">₹{Math.round(pd.promotionalPricePaise / 100)} Special</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

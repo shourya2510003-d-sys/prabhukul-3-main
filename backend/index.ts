@@ -2,9 +2,12 @@ import express from 'express';
 import cors from 'cors';
 import { PrismaClient } from '@prisma/client';
 import { createOfferRoutes, createAdminOfferRoutes } from './src/routes/offerRoutes';
+import { createGrowthRoutes } from './src/routes/growthRoutes';
 import { OfferEvaluationService } from './src/services/OfferEvaluationService';
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  datasources: { db: { url: process.env.DATABASE_URL ? (process.env.DATABASE_URL.includes('connect_timeout') ? process.env.DATABASE_URL : process.env.DATABASE_URL + '&connect_timeout=30') : undefined } }
+});
 const app = express();
 const PORT = process.env.PORT || 4000;
 const offerEvaluationService = new OfferEvaluationService(prisma);
@@ -12,9 +15,10 @@ const offerEvaluationService = new OfferEvaluationService(prisma);
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
-// Mount Smart Offers Engine Routes
+// Mount Smart Offers & Growth Engine Routes
 app.use('/api/offers', createOfferRoutes(prisma));
 app.use('/api/admin/offers', createAdminOfferRoutes(prisma));
+app.use('/api/growth', createGrowthRoutes(prisma));
 
 // Helper function to format product with string images array for frontend compatibility
 function formatProduct(p: any) {
@@ -407,7 +411,9 @@ app.post('/api/payment/create-order', async (req, res) => {
             productId: Number(item.productId || item.id),
             name: item.name || item.title || 'Prabhukul Product',
             price: Number(item.price) || 0,
-            quantity: Number(item.quantity) || 1
+            quantity: Number(item.quantity) || 1,
+            isDealProduct: Boolean(item.isDealProduct),
+            dealTier: item.dealTier ? Number(item.dealTier) : null
           }))
         }
       }
@@ -509,6 +515,102 @@ app.post('/api/payment/verify', async (req, res) => {
         razorpaySignature: razorpay_signature
       }
     });
+
+    // ─────────────────────────────────────────────────────────────
+    // GROWTH ENGINE REWARD HOOKS (GOLD COINS & LOYALTY STAMPS)
+    // ─────────────────────────────────────────────────────────────
+    const completedOrder = await prisma.order.findUnique({
+      where: { id: dbOrderId },
+      include: { customer: true }
+    });
+
+    if (completedOrder && completedOrder.customerId) {
+      const custId = completedOrder.customerId;
+      const orderAmount = completedOrder.totalAmount;
+
+      // 1. Credit Gold Coins (1 Coin per ₹1 spent)
+      const earnedCoins = Math.max(0, Math.floor(orderAmount));
+      if (earnedCoins > 0) {
+        let wallet = await prisma.goldCoinWallet.findUnique({ where: { customerId: custId } });
+        if (!wallet) {
+          wallet = await prisma.goldCoinWallet.create({
+            data: { customerId: custId, balance: 2000, totalEarned: 2000 }
+          });
+        }
+
+        await prisma.goldCoinWallet.update({
+          where: { customerId: custId },
+          data: {
+            balance: { increment: earnedCoins },
+            totalEarned: { increment: earnedCoins },
+            transactions: {
+              create: {
+                type: 'EARN',
+                coins: earnedCoins,
+                orderId: dbOrderId,
+                description: `Earned +${earnedCoins} Gold Coins for Order #${dbOrderId}`
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Add Digital Loyalty Stamp
+      let card = await prisma.loyaltyCard.findUnique({ where: { customerId: custId } });
+      if (!card) {
+        card = await prisma.loyaltyCard.create({ data: { customerId: custId } });
+      }
+
+      const spendPaise = Math.round(orderAmount * 100);
+      await prisma.loyaltyCard.update({
+        where: { customerId: custId },
+        data: {
+          stampsEarned: { increment: 1 },
+          cumulativeSpendPaise: { increment: spendPaise },
+          stamps: {
+            create: {
+              orderId: dbOrderId,
+              spendPaise
+            }
+          }
+        }
+      });
+
+      // 3. Check for qualified referral attribution
+      const attribution = await prisma.referralAttribution.findUnique({
+        where: { referredCustomerId: custId }
+      });
+      if (attribution && attribution.status === 'PENDING') {
+        await prisma.referralAttribution.update({
+          where: { referredCustomerId: custId },
+          data: {
+            status: 'QUALIFIED',
+            qualifyingOrderId: dbOrderId,
+            rewardPaidAt: new Date()
+          }
+        });
+
+        // Credit 500 referral bonus coins to referrer
+        const refCode = await prisma.referralCode.findUnique({ where: { id: attribution.referralCodeId } });
+        if (refCode) {
+          await prisma.goldCoinWallet.update({
+            where: { customerId: refCode.customerId },
+            data: {
+              balance: { increment: 500 },
+              totalEarned: { increment: 500 },
+              transactions: {
+                create: {
+                  type: 'REFERRAL_BONUS',
+                  coins: 500,
+                  orderId: dbOrderId,
+                  description: `Earned +500 Gold Coins for referring ${completedOrder.customer.name}`
+                }
+              }
+            }
+          });
+        }
+      }
+    }
     res.json({ success: true, message: 'Payment verified' });
   } catch (error) {
     console.error(error);

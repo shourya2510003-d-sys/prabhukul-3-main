@@ -432,35 +432,76 @@ export default function CustomerProfile() {
               </div>
             </div>
 
-            {/* 3. Items Purchased Tracker */}
-            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#D5D9D9] shadow-2xs flex flex-col justify-between">
+            {/* 3. Digital Loyalty Stamp Card (5 Purchases + ₹1,999 Spend) */}
+            <div className="bg-gradient-to-br from-[#FAF6F0] to-[#F5ECE1] rounded-2xl p-5 sm:p-6 border border-[#ECCF87] shadow-2xs flex flex-col justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#565959] block mb-2">
-                  Products You Love &amp; Buy
-                </span>
-                {customer.purchasedItems && customer.purchasedItems.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
-                    {customer.purchasedItems.map((item, idx) => (
-                      <span key={idx} className="bg-[#F0F2F2] text-[#0F1111] border border-[#D5D9D9] text-[11px] font-medium px-2.5 py-1 rounded-md">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-xs text-[#565959] italic bg-[#F7F7F7] p-2.5 rounded-lg">
-                    No past purchases yet. First order unlocks 2,000 welcome bonus coins!
-                  </p>
-                )}
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#8D1B1C] flex items-center gap-1.5">
+                    <Award className="w-4 h-4 text-[#8D1B1C]" /> Digital Loyalty Card
+                  </span>
+                  <span className="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-amber-300">
+                    5 Stamps + ₹1,999
+                  </span>
+                </div>
+                
+                <h4 className="font-bold text-sm text-[#2D0B0C] mt-1">
+                  Complimentary 2-Pack Gift Box
+                </h4>
+                <p className="text-[11px] text-[#565959] mt-0.5">
+                  Complete 5 qualifying purchases &amp; ₹1,999 spend to claim your heritage gift.
+                </p>
+
+                {/* 5-Stamp Visual Progress */}
+                <div className="flex items-center justify-between gap-1.5 mt-3 pt-2 border-t border-[#ECCF87]/60">
+                  {[1, 2, 3, 4, 5].map((stampNum) => {
+                    const isEarned = (customer.ordersCount || 0) >= stampNum;
+                    return (
+                      <div 
+                        key={stampNum}
+                        className={`flex-1 h-9 rounded-lg border flex flex-col items-center justify-center transition-all ${
+                          isEarned 
+                            ? 'bg-[#8D1B1C] border-[#8D1B1C] text-white shadow-3xs' 
+                            : 'bg-white/80 border-dashed border-[#C8922A]/60 text-gray-400'
+                        }`}
+                      >
+                        <span className="text-[10px] font-black">{isEarned ? '✓' : stampNum}</span>
+                        <span className="text-[8px] uppercase tracking-tighter">{isEarned ? 'STAMP' : 'ORDER'}</span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E7E7E7]">
-                <Link to="/shop" className="text-xs font-bold text-[#007185] hover:text-[#C7511F] hover:underline flex items-center justify-between">
-                  <span>Explore Hathras Hing Range</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
+              <div className="mt-4 pt-2 flex items-center justify-between text-[11px] text-[#565959]">
+                <span>Progress: <strong className="text-[#8D1B1C]">{Math.min(5, customer.ordersCount || 0)} / 5 Stamps</strong></span>
+                <span>Spend: <strong className="text-[#8D1B1C]">₹{customer.lifetimeSpent || 0} / ₹1,999</strong></span>
               </div>
             </div>
 
+          </div>
+
+          {/* Refer & Earn Shareable Card */}
+          <div className="bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-white rounded-2xl p-5 sm:p-6 border border-blue-200/80 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="space-y-1 text-center sm:text-left">
+              <span className="inline-flex items-center gap-1.5 text-blue-800 text-[11px] font-bold uppercase tracking-wider bg-blue-100/80 px-2.5 py-0.5 rounded-full border border-blue-200">
+                <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Refer &amp; Earn +500 Gold Coins
+              </span>
+              <h3 className="text-lg font-bold text-gray-900">Invite Friends to Taste Pure Hathras Hing</h3>
+              <p className="text-xs text-gray-600 max-w-lg">
+                Share your unique invite link. When your friend completes their first order, you both get rewarded with 500 bonus coins!
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <a
+                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Try pure authentic Hathras Hing from Prabhukul! Use my link to get a special discount on your first order: https://prabhukul.com?ref=PK-${(customer.name || 'FRIEND').toUpperCase().slice(0, 4)}`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-2"
+              >
+                <span>Share on WhatsApp</span>
+              </a>
+            </div>
           </div>
 
           {/* Interactive Spin & Win Section */}

@@ -6,6 +6,8 @@ export interface CartItemInput {
   price?: number; // client reported price (will be strictly overridden by DB in authoritative mode)
   title?: string;
   category?: string;
+  isDealProduct?: boolean;
+  dealTier?: number;
 }
 
 export interface CustomerContext {
@@ -45,14 +47,53 @@ export interface NextTierSuggestion {
   tierCode: string;
 }
 
+export interface UnlockedDealItem {
+  id: number;
+  productId: number;
+  name: string;
+  image: string;
+  originalPricePaise: number;
+  promotionalPricePaise: number;
+  savingsPaise: number;
+  tierNumber: number;
+  campaignStock: number;
+  maxPerCustomer: number;
+}
+
+export interface LockedTierPreview {
+  tierNumber: number;
+  name: string;
+  minSubtotalPaise: number;
+  neededAmountPaise: number;
+  benefitsDescription: string;
+  previewDeals: Array<{
+    productId: number;
+    name: string;
+    image: string;
+    originalPricePaise: number;
+    promotionalPricePaise: number;
+    savingsPaise: number;
+  }>;
+}
+
 export interface PricingEvaluationResult {
+  eligibleThresholdSubtotalPaise: number;
+  normalMerchandisePaise: number;
+  promotionalDealsPaise: number;
   originalSubtotalPaise: number;
   totalDiscountPaise: number;
   shippingPaise: number;
   finalPayablePaise: number;
+  activeTiers: number[];
+  unlockedDeals: UnlockedDealItem[];
+  lockedTiers: LockedTierPreview[];
   appliedOffers: AppliedOfferSummary[];
   unlockedGifts: UnlockedGift[];
   nextTier?: NextTierSuggestion | null;
+  coinsEligibility?: {
+    isEligible: boolean;
+    reason: string;
+  };
   validationErrors?: string[];
 }
 
@@ -71,13 +112,51 @@ export class OfferEvaluationService {
     const now = new Date();
 
     if (!items || items.length === 0) {
+      // Fetch default active tiers for previews even if cart is empty
+      const campaignTiers = await this.prisma.campaignTier.findMany({
+        where: { isActive: true },
+        include: {
+          dealProducts: {
+            where: { isActive: true },
+            include: { product: true }
+          }
+        },
+        orderBy: { tierNumber: 'asc' }
+      });
+
+      const emptyLockedTiers: LockedTierPreview[] = campaignTiers.map((t) => ({
+        tierNumber: t.tierNumber,
+        name: t.name,
+        minSubtotalPaise: t.minSubtotalPaise,
+        neededAmountPaise: t.minSubtotalPaise,
+        benefitsDescription: t.benefitsDescription,
+        previewDeals: t.dealProducts.map((dp) => ({
+          productId: dp.productId,
+          name: dp.product.title,
+          image: dp.product.image || '',
+          originalPricePaise: Math.round(dp.product.price * 100),
+          promotionalPricePaise: dp.promotionalPricePaise,
+          savingsPaise: Math.max(0, Math.round(dp.product.price * 100) - dp.promotionalPricePaise)
+        }))
+      }));
+
       return {
+        eligibleThresholdSubtotalPaise: 0,
+        normalMerchandisePaise: 0,
+        promotionalDealsPaise: 0,
         originalSubtotalPaise: 0,
         totalDiscountPaise: 0,
         shippingPaise: 0,
         finalPayablePaise: 0,
+        activeTiers: [],
+        unlockedDeals: [],
+        lockedTiers: emptyLockedTiers,
         appliedOffers: [],
-        unlockedGifts: []
+        unlockedGifts: [],
+        coinsEligibility: {
+          isEligible: false,
+          reason: 'Unlock at ₹999 cart threshold'
+        }
       };
     }
 
@@ -92,7 +171,11 @@ export class OfferEvaluationService {
     dbProducts.forEach((p) => productMap.set(p.id, p));
 
     // Calculate authoritative original subtotal in integer paise
+    // STRICT RULE: Separate normal merchandise from promotional threshold deal products
+    let normalMerchandisePaise = 0;
+    let promotionalDealsPaise = 0;
     let originalSubtotalPaise = 0;
+
     const resolvedItems: Array<{
       productId: number;
       title: string;
@@ -100,25 +183,39 @@ export class OfferEvaluationService {
       quantity: number;
       category: string;
       itemTotalPaise: number;
+      isDealProduct: boolean;
+      dealTier?: number;
     }> = [];
 
     for (const item of items) {
       const dbProd = productMap.get(item.productId);
-      const priceInRupees = isAuthoritative && dbProd ? dbProd.price : (item.price ?? dbProd?.price ?? 0);
+      const isDealProduct = Boolean(item.isDealProduct);
+      const priceInRupees = (isAuthoritative && dbProd && !isDealProduct) ? dbProd.price : (item.price ?? dbProd?.price ?? 0);
       const unitPricePaise = Math.round(priceInRupees * 100);
       const qty = Math.max(1, item.quantity || 1);
       const itemTotalPaise = unitPricePaise * qty;
 
       originalSubtotalPaise += itemTotalPaise;
+      if (isDealProduct) {
+        promotionalDealsPaise += itemTotalPaise;
+      } else {
+        normalMerchandisePaise += itemTotalPaise;
+      }
+
       resolvedItems.push({
         productId: item.productId,
         title: dbProd?.title || item.title || `Product #${item.productId}`,
         unitPricePaise,
         quantity: qty,
         category: dbProd?.category || item.category || 'General',
-        itemTotalPaise
+        itemTotalPaise,
+        isDealProduct,
+        dealTier: item.dealTier
       });
     }
+
+    // Eligible threshold subtotal is STRICTLY normal merchandise subtotal
+    const eligibleThresholdSubtotalPaise = normalMerchandisePaise;
 
     // 2. Fetch Customer Order History for First-Order & Repeat-Customer rules
     let isFirstOrder = true;
@@ -479,7 +576,70 @@ export class OfferEvaluationService {
 
     // Collect all unlocked gifts and free shipping benefits
     const finalGifts: UnlockedGift[] = [];
-    let isShippingFree = originalSubtotalPaise >= 39900; // standard rule
+    
+    // Evaluate Campaign Tiers (Blinkit-inspired Threshold Deals)
+    const campaignTiers = await this.prisma.campaignTier.findMany({
+      where: { isActive: true },
+      include: {
+        dealProducts: {
+          where: { isActive: true },
+          include: { product: true }
+        }
+      },
+      orderBy: { tierNumber: 'asc' }
+    });
+
+    const activeTiers: number[] = [];
+    const unlockedDeals: UnlockedDealItem[] = [];
+    const lockedTiers: LockedTierPreview[] = [];
+    let isShippingFreeByTier = false;
+    let coinsEligibleByTier = false;
+
+    // Check each tier against the eligibleThresholdSubtotalPaise
+    for (const tier of campaignTiers) {
+      if (eligibleThresholdSubtotalPaise >= tier.minSubtotalPaise) {
+        activeTiers.push(tier.tierNumber);
+        if (tier.freeShipping) isShippingFreeByTier = true;
+        if (tier.coinsRedeemEligible) coinsEligibleByTier = true;
+
+        tier.dealProducts.forEach((dp) => {
+          if (dp.campaignStock > dp.claimedCount) {
+            const prodPricePaise = Math.round(dp.product.price * 100);
+            unlockedDeals.push({
+              id: dp.id,
+              productId: dp.productId,
+              name: dp.product.title,
+              image: dp.product.image || '',
+              originalPricePaise: prodPricePaise,
+              promotionalPricePaise: dp.promotionalPricePaise,
+              savingsPaise: Math.max(0, prodPricePaise - dp.promotionalPricePaise),
+              tierNumber: tier.tierNumber,
+              campaignStock: dp.campaignStock - dp.claimedCount,
+              maxPerCustomer: dp.maxPerCustomer
+            });
+          }
+        });
+      } else {
+        // Locked Tier
+        lockedTiers.push({
+          tierNumber: tier.tierNumber,
+          name: tier.name,
+          minSubtotalPaise: tier.minSubtotalPaise,
+          neededAmountPaise: tier.minSubtotalPaise - eligibleThresholdSubtotalPaise,
+          benefitsDescription: tier.benefitsDescription,
+          previewDeals: tier.dealProducts.map((dp) => ({
+            productId: dp.productId,
+            name: dp.product.title,
+            image: dp.product.image || '',
+            originalPricePaise: Math.round(dp.product.price * 100),
+            promotionalPricePaise: dp.promotionalPricePaise,
+            savingsPaise: Math.max(0, Math.round(dp.product.price * 100) - dp.promotionalPricePaise)
+          }))
+        });
+      }
+    }
+
+    let isShippingFree = (eligibleThresholdSubtotalPaise >= 39900) || isShippingFreeByTier;
 
     // Check free gift candidates
     eligibleCandidates.forEach((c) => {
@@ -503,34 +663,49 @@ export class OfferEvaluationService {
       description: c.offer.description
     }));
 
-    // If free shipping was applied via a specific offer, add it to applied list
-    const shippingOffer = eligibleCandidates.find((c) => c.offer.offerType === 'FREE_SHIPPING' && c.freeShipping);
-    if (shippingOffer && !appliedOfferSummaries.some((a) => a.id === shippingOffer.offer.id)) {
+    // If free shipping was applied via a specific offer or tier, add it to applied list
+    if (isShippingFree && standardShippingPaise > 0) {
       appliedOfferSummaries.push({
-        id: shippingOffer.offer.id,
-        code: shippingOffer.offer.code,
-        name: shippingOffer.offer.name,
+        id: 9999,
+        code: 'TIER_FREE_SHIPPING',
+        name: 'Free Pan-India Delivery',
         offerType: 'FREE_SHIPPING',
         discountPaise: standardShippingPaise,
-        description: 'Free Shipping unlocked'
+        description: 'Unlocked on eligible cart above ₹399'
       });
     }
 
-    // Get closest next tier suggestion if available
+    // Determine next unlockable tier
     let nextTierResult: NextTierSuggestion | null = null;
-    const tierCandidate = eligibleCandidates.find((c) => c.tierSuggestion);
-    if (tierCandidate) {
-      nextTierResult = tierCandidate.tierSuggestion || null;
+    if (lockedTiers.length > 0) {
+      const nearestLocked = lockedTiers[0];
+      nextTierResult = {
+        neededAmountPaise: nearestLocked.neededAmountPaise,
+        rewardDescription: `${nearestLocked.name} (${nearestLocked.benefitsDescription})`,
+        tierCode: `TIER_${nearestLocked.tierNumber}`
+      };
     }
 
     return {
+      eligibleThresholdSubtotalPaise,
+      normalMerchandisePaise,
+      promotionalDealsPaise,
       originalSubtotalPaise,
       totalDiscountPaise: maxMonetaryDiscount,
       shippingPaise: finalShippingPaise,
       finalPayablePaise,
+      activeTiers,
+      unlockedDeals,
+      lockedTiers,
       appliedOffers: appliedOfferSummaries,
       unlockedGifts: finalGifts,
-      nextTier: nextTierResult
+      nextTier: nextTierResult,
+      coinsEligibility: {
+        isEligible: coinsEligibleByTier,
+        reason: coinsEligibleByTier 
+          ? 'Eligible to redeem up to 2,000 Gold Coins (-₹200)'
+          : 'Unlock at ₹999 cart threshold'
+      }
     };
   }
 }
