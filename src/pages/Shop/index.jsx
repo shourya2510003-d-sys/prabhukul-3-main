@@ -395,10 +395,16 @@ function ProductCard({ product }) {
       <div className="w-[calc(100%-16px)] aspect-square bg-[#FAF6F0] rounded-[10px] overflow-hidden relative flex items-center justify-center mt-2 mx-2 shrink-0">
         <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center p-1.5 sm:p-2">
           <img
-            src={product.image}
+            src={product.image || '/assets/images/logo.png'}
             alt={product.title}
             className="w-full h-full object-contain transition-transform duration-[220ms] ease-in-out group-hover:scale-105"
             loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
+                e.target.src = '/assets/images/logo.png';
+              }
+            }}
           />
         </Link>
       </div>

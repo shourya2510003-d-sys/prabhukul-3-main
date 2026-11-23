@@ -998,7 +998,18 @@ export default function Checkout() {
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <div className="w-12 h-12 bg-[#F7F7F7] rounded border border-[#E7E7E7] overflow-hidden shrink-0 flex items-center justify-center">
                         {item.image ? (
-                          <img loading="lazy" decoding="async" src={item.image} alt={item.name || item.title} className="w-full h-full object-cover" />
+                          <img
+                            loading="lazy"
+                            decoding="async"
+                            src={item.image}
+                            alt={item.name || item.title}
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
+                                e.target.src = '/assets/images/logo.png';
+                              }
+                            }}
+                          />
                         ) : (
                           <Package className="w-5 h-5 text-gray-400" />
                         )}

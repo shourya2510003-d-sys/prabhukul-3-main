@@ -105,10 +105,11 @@ export function initDB() {
   let needsHomepageReset = false;
   
   // Enforce fresh synchronization with accurate canonical catalog product images
-  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v7');
+  // Bump version to v8 to ensure all devices and browsers immediately receive correct product images
+  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v8');
   if (!canonicalImagesEnforced) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-    localStorage.setItem('pk_canonical_images_locked_v7', 'true');
+    localStorage.setItem('pk_canonical_images_locked_v8', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
@@ -286,26 +287,35 @@ export function getProducts() {
   if (!stored || !Array.isArray(stored) || stored.length === 0) {
     return initialProducts;
   }
-  // If the product was manually edited by admin (isImageManuallyEdited), respect user's custom images
+  // If the product was manually edited by admin in admin panel (isImageManuallyEdited), respect custom images
   // Otherwise, use canonical catalog images as baseline
   return stored.map((p) => {
     const canonical = initialProducts.find((ip) => Number(ip.id) === Number(p.id));
-    // If admin explicitly updated the image, prioritize the stored image
-    if (p.isImageManuallyEdited && (p.image || (p.images && p.images.length > 0))) {
+    const canonicalImg = canonical?.image || canonical?.images?.[0] || '';
+    
+    // Check if stored image is valid (non-empty string and not broken idb:// reference)
+    const storedImg = p.image || p.images?.[0] || '';
+    const isStoredImgValid = Boolean(storedImg && !storedImg.startsWith('idb://'));
+
+    if (p.isImageManuallyEdited && isStoredImgValid) {
       return {
         ...p,
-        image: p.image || p.images[0],
-        images: p.images && p.images.length > 0 ? p.images : (p.image ? [p.image] : [])
+        image: storedImg || canonicalImg,
+        images: (p.images && p.images.length > 0) ? p.images : [storedImg || canonicalImg]
       };
     }
     if (canonical && canonical.image) {
       return {
         ...p,
-        image: p.image || canonical.image,
-        images: (p.images && p.images.length > 0) ? p.images : (canonical.images && canonical.images.length > 0 ? canonical.images : [canonical.image])
+        image: canonical.image,
+        images: (canonical.images && canonical.images.length > 0) ? canonical.images : [canonical.image]
       };
     }
-    return p;
+    return {
+      ...p,
+      image: isStoredImgValid ? storedImg : canonicalImg,
+      images: (p.images && p.images.length > 0) ? p.images : (canonicalImg ? [canonicalImg] : [])
+    };
   });
 }
 

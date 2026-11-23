@@ -88,10 +88,15 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
           <div className="absolute w-40 h-40 bg-gradient-to-tr from-[#E6B747]/20 via-[#FCE49E]/30 to-transparent rounded-full blur-2xl opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out pointer-events-none" />
 
           <img
-            src={product.image}
+            src={product.image || '/assets/images/logo.png'}
             alt={product.title}
             loading="lazy"
             decoding="async"
+            onError={(e) => {
+              if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
+                e.target.src = '/assets/images/logo.png';
+              }
+            }}
             className="relative z-10 w-full h-full max-h-[220px] sm:max-h-[240px] object-contain filter drop-shadow-[0_8px_18px_rgba(45,11,12,0.14)] group-hover:scale-108 group-hover:-translate-y-1.5 transition-all duration-500 ease-out"
           />
         </div>

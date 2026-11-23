@@ -236,9 +236,14 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                 <div key={item.id} className="pt-3.5 first:pt-0 flex gap-3 sm:gap-4 items-center">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#FAF6F0] rounded-xl border border-[#E8DDD0] p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
                     <img
-                      src={item.image}
+                      src={item.image || '/assets/images/logo.png'}
                       alt={item.title}
                       className="w-full h-full object-contain"
+                      onError={(e) => {
+                        if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
+                          e.target.src = '/assets/images/logo.png';
+                        }
+                      }}
                     />
                   </div>
 

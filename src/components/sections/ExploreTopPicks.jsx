@@ -161,10 +161,16 @@ export default function ExploreTopPicks() {
 
                     <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center">
                       <img
-                        src={product.image}
+                        src={product.image || '/assets/images/logo.png'}
                         alt={product.title}
                         className="max-h-[210px] sm:max-h-[220px] w-auto max-w-[90%] object-contain filter drop-shadow-[0_6px_14px_rgba(45,11,12,0.12)] transition-transform duration-300 group-hover:scale-108"
                         loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
+                            e.target.src = '/assets/images/logo.png';
+                          }
+                        }}
                       />
                     </Link>
                   </div>
