@@ -154,12 +154,12 @@ export default function ExploreTopPicks() {
                   return (
                     <div
                       key={product.id}
-                      className="w-[52vw] shrink-0 snap-start bg-white rounded-2xl border border-[#E8DDD0] shadow-sm flex flex-col justify-between overflow-hidden"
+                      className="w-[52vw] shrink-0 snap-start bg-white rounded-2xl border border-[#E8DDD0] shadow-sm flex flex-col justify-between overflow-hidden relative"
                     >
-                      {/* Image Stage */}
-                      <div className="relative p-3 bg-gradient-to-b from-[#FAF6F0] to-white flex items-center justify-center h-40">
+                      {/* Image Stage: Full width without awkward padding/margin */}
+                      <div className="relative w-full h-44 bg-gradient-to-b from-[#FAF6F0] to-white flex items-center justify-center p-2 overflow-hidden">
                         {isBestSeller && (
-                          <span className="absolute top-2 left-2 bg-[#8D1B1C] text-[#E6B747] text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full shadow-xs">
+                          <span className="absolute top-2 left-2 z-10 bg-[#8D1B1C] text-[#E6B747] text-[8.5px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full shadow-md border border-[#E6B747]/40 leading-normal">
                             BEST SELLER
                           </span>
                         )}
@@ -167,7 +167,7 @@ export default function ExploreTopPicks() {
                           <img
                             src={product.image || '/assets/images/logo.png'}
                             alt={product.title}
-                            className="max-h-32 w-auto object-contain filter drop-shadow-sm"
+                            className="w-full h-full object-cover object-center filter drop-shadow-sm"
                             loading="lazy"
                           />
                         </Link>

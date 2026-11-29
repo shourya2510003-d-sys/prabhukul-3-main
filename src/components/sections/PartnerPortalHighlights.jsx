@@ -70,34 +70,41 @@ export default function PartnerPortalHighlights() {
           </p>
         </div>
 
-        {/* 6 Grid Partner Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        {/* 6 Partner Pillars:
+            - Mobile (<md): Fast 2-row horizontal swipe carousel (Compact & zero vertical drag)
+            - Tablet & Desktop: Clean 3-column grid */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto md:overflow-visible pb-3 md:pb-0 snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
           {PARTNER_POINTS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E8DDD0] shadow-xs hover:border-[#C8922A] hover:shadow-md transition-all duration-200 group flex flex-col justify-between"
+                className="w-[75vw] sm:w-[45vw] md:w-auto shrink-0 snap-start bg-white rounded-2xl p-4 sm:p-6 border border-[#E8DDD0] shadow-xs hover:border-[#C8922A] hover:shadow-md transition-all duration-200 group flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0] border border-[#E8DDD0] flex items-center justify-center text-[#8D1B1C] group-hover:bg-[#8D1B1C] group-hover:text-white transition-colors duration-200">
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FAF6F0] border border-[#E8DDD0] flex items-center justify-center text-[#8D1B1C] group-hover:bg-[#8D1B1C] group-hover:text-white transition-colors duration-200">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8D1B1C] bg-[#8D1B1C]/8 px-2.5 py-1 rounded-full border border-[#8D1B1C]/15">
+                    <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#8D1B1C] bg-[#8D1B1C]/8 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border border-[#8D1B1C]/15">
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors mb-1.5">
+                  <h3 className="font-serif text-sm sm:text-base lg:text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors mb-1">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#5C534E] leading-relaxed">
+                  <p className="text-[11.5px] sm:text-xs text-[#5C534E] leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {item.desc}
                   </p>
                 </div>
               </div>
             );
           })}
+        </div>
+        <div className="md:hidden text-center pt-1.5 pb-2">
+          <span className="text-[10px] text-[#C8922A] font-semibold tracking-wider uppercase">
+            👉 Swipe to explore B2B opportunities
+          </span>
         </div>
 
         {/* CTA Bar */}

@@ -87,6 +87,19 @@ export default function ValueCombosSection() {
 
               {/* Combo Info */}
               <div className="space-y-3">
+                {/* Combo Image Preview Banner */}
+                <div className="relative w-full h-36 sm:h-44 rounded-xl overflow-hidden bg-gradient-to-b from-[#FAF6F0] to-white border border-[#E8DDD0] flex items-center justify-center p-3">
+                  <img
+                    src={combo.image}
+                    alt={combo.title}
+                    className="w-full h-full object-contain filter drop-shadow-md hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                  <span className="absolute bottom-2 right-2 bg-black/60 backdrop-blur-xs text-white text-[9px] px-2 py-0.5 rounded-full font-medium">
+                    {combo.items.length} Products Pack
+                  </span>
+                </div>
+
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D0B0C] leading-snug">
                   {combo.title}
                 </h3>
