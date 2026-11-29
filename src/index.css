@@ -44,45 +44,85 @@ h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
   font-weight: 700;
 }
 
-/* Atmospheric Sunlight & Window Shadow Architecture */
+/* Realistic Architectural Window Light & Ambient Room Shadow */
 .sunlight-window-effect {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: 
-    /* Soft warm morning sun glow beam */
-    radial-gradient(ellipse 90% 60% at 75% 15%, rgba(255, 238, 194, 0.55), transparent 70%),
-    /* Angled Window Pane Cast Shadow Pattern */
-    repeating-linear-gradient(
-      -42deg,
-      rgba(62, 15, 18, 0.032) 0px,
-      rgba(62, 15, 18, 0.032) 55px,
-      rgba(255, 252, 245, 0.45) 55px,
-      rgba(255, 252, 245, 0.45) 120px,
-      rgba(62, 15, 18, 0.04) 120px,
-      rgba(62, 15, 18, 0.04) 145px,
-      rgba(255, 250, 240, 0.5) 145px,
-      rgba(255, 250, 240, 0.5) 240px
-    ),
-    /* Window Pane Cross-Mullion Shadow Slats */
-    linear-gradient(
-      135deg,
-      rgba(0, 0, 0, 0.025) 0%,
-      rgba(212, 166, 74, 0.06) 40%,
-      transparent 75%
-    );
-  mix-blend-mode: multiply;
-  opacity: 0.95;
+  overflow: hidden;
 }
 
-.window-blind-lines {
-  background-image: repeating-linear-gradient(
-    -35deg,
-    transparent 0px,
-    transparent 28px,
-    rgba(62, 15, 18, 0.02) 28px,
-    rgba(62, 15, 18, 0.02) 32px
-  );
+.sunlight-window-effect::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 140%;
+  height: 140%;
+  pointer-events: none;
+  /* Authentic soft daylight beam coming through a large window */
+  background: 
+    radial-gradient(ellipse 70% 50% at 80% 20%, rgba(255, 244, 222, 0.75) 0%, rgba(255, 248, 235, 0.35) 45%, transparent 75%),
+    radial-gradient(circle at 10% 90%, rgba(141, 27, 28, 0.02) 0%, transparent 60%);
+}
+
+/* Subtle, organic architectural window frame & leaf/dappled shadow */
+.real-window-shadow {
+  position: absolute;
+  top: -15%;
+  right: -5%;
+  width: 110%;
+  height: 120%;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  filter: blur(32px);
+  transform: rotate(-14deg) skewX(-12deg);
+  background:
+    /* Horizontal & vertical window crossbars / mullions */
+    linear-gradient(90deg, 
+      transparent 0%, 
+      transparent 22%, 
+      rgba(50, 20, 15, 0.045) 22%, 
+      rgba(50, 20, 15, 0.07) 25%, 
+      transparent 26%, 
+      transparent 55%, 
+      rgba(50, 20, 15, 0.05) 55%, 
+      rgba(50, 20, 15, 0.08) 58%, 
+      transparent 60%, 
+      transparent 100%
+    ),
+    linear-gradient(0deg, 
+      transparent 0%, 
+      transparent 35%, 
+      rgba(50, 20, 15, 0.04) 35%, 
+      rgba(50, 20, 15, 0.075) 39%, 
+      transparent 41%, 
+      transparent 72%, 
+      rgba(50, 20, 15, 0.045) 72%, 
+      rgba(50, 20, 15, 0.08) 76%, 
+      transparent 78%, 
+      transparent 100%
+    ),
+    /* Soft corner vignette simulating room wall depth */
+    radial-gradient(circle at 85% 15%, transparent 35%, rgba(60, 25, 20, 0.04) 75%);
+}
+
+/* Gentle organic branch/dappled silhouette accents */
+.real-window-dapple {
+  position: absolute;
+  top: -10%;
+  right: 5%;
+  width: 60%;
+  height: 70%;
+  pointer-events: none;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+  filter: blur(42px);
+  background: 
+    radial-gradient(ellipse 35% 25% at 45% 35%, rgba(45, 15, 10, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 25% 40% at 75% 55%, rgba(45, 15, 10, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 20% at 30% 65%, rgba(45, 15, 10, 0.05) 0%, transparent 70%);
 }
 
 :where(h1, h2, h3, h4, h5, h6):not([class*="text-"]) {

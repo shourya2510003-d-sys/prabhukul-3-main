@@ -311,9 +311,11 @@ export default function About() {
 
       <div className="relative w-full min-h-screen bg-[#FAF6F0] text-[#2D0B0C] font-sans antialiased overflow-x-hidden">
         
-        {/* Natural Sun Light & Angled Window Shadow Backdrop */}
-        <div className="sunlight-window-effect z-0" />
-        <div className="window-blind-lines absolute inset-0 opacity-40 pointer-events-none z-0" />
+        {/* Natural Architectural Daylight & Window Shadow Backdrop */}
+        <div className="sunlight-window-effect z-0">
+          <div className="real-window-shadow" />
+          <div className="real-window-dapple" />
+        </div>
 
         {/* ─────────────────────────────────────────────────────────────
             RICH EDITORIAL HERO SECTION (Fills laptop screen handsomely)
