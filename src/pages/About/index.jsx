@@ -311,6 +311,12 @@ export default function About() {
 
       <div className="relative w-full min-h-screen bg-[#FAF6F0] text-[#2D0B0C] font-sans antialiased overflow-x-hidden">
         
+        {/* Heritage Mandala Watercolor Texture Backdrop */}
+        <div 
+          className="fixed inset-0 pointer-events-none z-0 opacity-40 bg-repeat bg-[length:550px_auto] mix-blend-multiply"
+          style={{ backgroundImage: "url('/assets/mandala-heritage-bg.jpg')" }}
+        />
+
         {/* Natural Architectural Daylight & Window Shadow Backdrop */}
         <div className="sunlight-window-effect z-0">
           <div className="real-window-shadow" />
