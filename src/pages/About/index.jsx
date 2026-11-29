@@ -24,17 +24,43 @@ import teaDiamondImg from '../../assets/images/uploaded-tea-diamond.jpg';
 import teaPremiumImg from '../../assets/images/uploaded-tea-premium.jpg';
 
 const timelineMilestones = [
-  { year: '1985', title: 'The Genesis', desc: 'Prabhukul was established in Hathras, Uttar Pradesh—the historic capital of asafoetida. We began with a micro-facility committed to absolute Hing purity.' },
-  { year: '1998', title: 'Perfecting Blends', desc: 'Introduced traditional compounding methods to align with age-old recipes, locking in the essential volatile oils that define raw hing.' },
-  { year: '2012', title: 'Standard Expansion', desc: 'Extended our distribution network across Northern India and established certified quality controls for sourcing raw organic resins.' },
-  { year: '2022', title: 'National Legacy', desc: 'Serving millions of culinary tables and professional kitchens nationwide as a multi-generational household staple.' },
+  { 
+    year: '1965', 
+    title: 'The Foundation: Gopal Hing Store', 
+    desc: 'Our journey began in 1965 when our grandfather, Late Shri Ram Gopal Ji, laid the foundation of the family business with Gopal Hing Store. His hard work, values and understanding of the trade created the foundation on which the next generations would build.' 
+  },
+  { 
+    year: '1985', 
+    title: 'Ram Gopal & Sons: Taking the Legacy Forward', 
+    desc: 'In 1985, the family took the next step by establishing Ram Gopal & Sons. This chapter marked the beginning of a more structured journey in Hing trading, strengthening industry presence and lasting relationships.' 
+  },
+  { 
+    year: '2000', 
+    title: 'From Trading to Manufacturing', 
+    desc: 'In 2000, the family set up its own manufacturing unit led by Shri Bhagwan Agrawal Ji and Late Shri Dharmendra Kumar Agrawal Ji. Moving into manufacturing gave the business direct control over product craftsmanship and quality.' 
+  },
+  { 
+    year: '2020', 
+    title: 'A Personal Loss & Resolve', 
+    desc: 'During the COVID-19 pandemic, the family lost Late Shri Dharmendra Kumar Agrawal Ji. His passing was deeply personal, yet the dedication and values he brought to the family business remain an enduring source of inspiration.' 
+  },
+  { 
+    year: 'APR 2021', 
+    title: 'Dharmendra Kumar & Sons & Shree Prabhukul Hing', 
+    desc: 'In April 2021, Nakul Singhal established Dharmendra Kumar & Sons in memory of his father, introducing Shree Prabhukul Hing as the family’s brand identity—taking generational heritage to modern kitchens.' 
+  },
+  { 
+    year: 'TODAY', 
+    title: 'Carrying The Legacy Forward', 
+    desc: 'Continuing a 60-year journey with the experience of three generations, expanding manufacturing and bringing pure Hathras Hing to households across India and international markets.' 
+  },
 ];
 
 const brandValues = [
-  { title: 'Pure Integrity', desc: 'We do not add artificial colors, chemical preservatives, or synthetic compounding agents to any batch.' },
-  { title: 'Time-Honored Craft', desc: 'We preserve original Hathras compounding methods, curing raw hing materials slowly to maximize flavor.' },
-  { title: 'Uncompromising Quality', desc: 'As an ISO certified company, every batch undergoes lab testing before leaving our packaging plant.' },
-  { title: 'Legacy of Trust', desc: 'Building relationships with traders and consumers since 1985 through consistency and sourcing clarity.' },
+  { title: 'Quality First', desc: 'Sourcing the finest raw Ferula asafoetida resin and compounding with strict purity standards—no synthetic dyes or artificial enhancers.' },
+  { title: 'Enduring Trust', desc: 'Over three generations of continuous relationships with spice traders, chefs, and families across India since 1965.' },
+  { title: 'Generational Commitment', desc: 'Honoring our forefathers’ dedication and craftsmanship with authentic slow-curing Hathras compounding techniques.' },
+  { title: 'Deep Relationships', desc: 'Treating every customer, retailer, and partner as part of our extended family legacy.' },
 ];
 
 const processSteps = [
@@ -135,17 +161,21 @@ export default function About() {
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#8D1B1C]/8 border border-[#D4A64A]/35 text-[#8D1B1C] text-[11px] font-bold uppercase tracking-[0.22em] shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#E6B747]" />
-              <span>Est. 1985 • Hathras Heritage</span>
+              <span>Three Generations of Trust • One Legacy of Excellence • Since 1965</span>
             </div>
 
             {/* Main Header Title */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-wide text-[#2D0B0C]">
-              {content.heroTitle || 'About Us'}
+              Three Generations. One Legacy.
             </h1>
 
             {/* Subtitle description */}
             <p className="text-sm sm:text-base text-[#5C534E] max-w-2xl mx-auto leading-relaxed">
-              {content.heroSubtitle || 'Rooted in the historic Hing capital of Hathras, Uttar Pradesh — dedicated to preserving authentic asafoetida craftsmanship for over 4 decades.'}
+              A journey of trust, dedication and a passion for Hing — since 1965.
+            </p>
+
+            <p className="text-xs sm:text-sm text-[#8D1B1C] font-semibold italic max-w-xl mx-auto leading-relaxed">
+              &ldquo;Some businesses are built in a day. A legacy is built over generations. Our story began with a small family venture and grew through years of hard work, industry experience and an enduring commitment to quality.&rdquo;
             </p>
 
             <div className="pt-2 flex justify-center items-center gap-3">
@@ -215,31 +245,28 @@ export default function About() {
                   <div className="inline-flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#8D1B1C]" />
                     <span className="text-[11px] uppercase tracking-[0.25em] text-[#C8922A] font-bold">
-                      Hathras Production House
+                      Family Journey Since 1965
                     </span>
                   </div>
 
                   <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-[#2D0B0C] leading-tight">
-                    Home Sweet Legacy
+                    The Shree Prabhukul Story
                   </h2>
 
                   <h3 className="text-base sm:text-lg font-bold text-[#8D1B1C]">
-                    {content.storySubtitle || 'खाने का असली स्वाद, प्रभुकुल हींग के साथ।'}
+                    More than a business, it is our family&apos;s legacy.
                   </h3>
 
                   <div className="text-xs sm:text-sm text-[#5C534E] leading-relaxed space-y-3 font-arimo">
-                    {content.storyBody ? content.storyBody.split('\n\n').map((paragraph, idx) => (
-                      <p key={idx}>{paragraph}</p>
-                    )) : (
-                      <>
-                        <p>
-                          For nearly four decades, Prabhukul has been a household name in authentic asafoetida. Born in Hathras, the compounding capital of India, we preserve the traditional processing techniques that give our hing its highly aromatic profile and strong flavor.
-                        </p>
-                        <p>
-                          We believe that pure food leads to robust wellness. From hand-selecting raw Ferula resin crystals to gentle blending and vacuum packaging, every jar carries standard quality and authentic Indian taste.
-                        </p>
-                      </>
-                    )}
+                    <p>
+                      <strong>Shree Prabhukul Hing</strong> carries forward a family journey that began in <strong>1965</strong>. Across three generations, our family has remained connected by one shared purpose: to build a trusted name in the Hing industry through dedication, experience, and lasting relationships.
+                    </p>
+                    <p>
+                      From our grandfather <strong>Late Shri Ram Gopal Ji</strong> establishing <em>Gopal Hing Store</em> in 1965, to founding <em>Ram Gopal &amp; Sons</em> in 1985, and advancing into complete modern manufacturing in 2000 under <strong>Shri Bhagwan Agrawal Ji</strong> and <strong>Late Shri Dharmendra Kumar Agrawal Ji</strong>, our family has nurtured the pure essence of Hathras Hing.
+                    </p>
+                    <p>
+                      In April 2021, <strong>Nakul Singhal</strong> established <em>Dharmendra Kumar &amp; Sons</em> in revered memory of his father and launched <strong>Shree Prabhukul Hing</strong> as our family&apos;s modern hallmark. As we grow across India and global markets, our core compass remains unchanged: <strong>quality, trust, commitment, and relationships</strong>.
+                    </p>
                   </div>
 
                   {/* Operational & Support Timings (matching layout card) */}
@@ -441,31 +468,63 @@ export default function About() {
           </section>
 
           {/* ─────────────────────────────────────────────────────────────
-              SECTION 4: TIMELINE & HERITAGE MILESTONES (1985 -> Present)
-              Preserved all milestone content with modern timeline UI
+              SECTION 4: TIMELINE & HERITAGE MILESTONES (1965 -> Present)
+              Approved Story Source: 3 Generations, One Legacy
           ───────────────────────────────────────────────────────────── */}
           <section className="relative pt-6">
             <div className="text-center mb-12 space-y-2">
               <span className="text-[11px] uppercase tracking-[0.25em] text-[#C8922A] font-bold block">
-                Generational Heritage
+                Generational Heritage • 1965 to Present
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-[#2D0B0C]">
-                {content.storyTitle || 'Heritage & Milestones'}
+                Six Decades of Heritage &amp; Milestones
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C534E] max-w-xl mx-auto">
+                How a small family venture in Hathras grew through years of dedication into a trusted national brand.
+              </p>
+              <div className="w-12 h-[1px] bg-[#D4A64A] mx-auto mt-2" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {milestones.map((m) => (
+                <div 
+                  key={m.year} 
+                  className="p-6 bg-white border border-[#E8DDD0] rounded-2xl shadow-xs hover:shadow-lg hover:border-[#D4A64A] transition-all duration-300 relative pt-12 flex flex-col justify-between"
+                >
+                  <div className="absolute top-4 left-6 bg-gradient-to-r from-[#8D1B1C] to-[#5C1112] text-[#FAF6F0] text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-xs border border-[#E6B747]/40">
+                    {m.year}
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-[#2D0B0C] tracking-wide mt-1">{m.title}</h3>
+                    <p className="text-xs text-[#5C534E] leading-relaxed mt-2.5 font-arimo">{m.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ─────────────────────────────────────────────────────────────
+              PILLARS OF OUR LEGACY (The 4 Guiding Values)
+          ───────────────────────────────────────────────────────────── */}
+          <section className="relative pt-6">
+            <div className="text-center mb-10 space-y-2">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[#C8922A] font-bold block">
+                Our Compass
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-[#2D0B0C]">
+                Guiding Principles
               </h2>
               <div className="w-12 h-[1px] bg-[#D4A64A] mx-auto mt-2" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {milestones.map((m) => (
-                <div 
-                  key={m.year} 
-                  className="p-6 bg-white border border-[#E8DDD0] rounded-2xl shadow-xs hover:shadow-lg hover:border-[#D4A64A] transition-all duration-300 relative pt-10"
-                >
-                  <div className="absolute top-4 left-6 bg-[#8D1B1C] text-[#FAF6F0] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-xs">
-                    {m.year}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {brandValues.map((v) => (
+                <div key={v.title} className="p-6 bg-[#FFFDF9] border border-[#E8DDD0] rounded-2xl text-left shadow-xs hover:border-[#D4A64A] transition-all">
+                  <div className="w-8 h-8 rounded-full bg-[#8D1B1C]/10 text-[#8D1B1C] flex items-center justify-center font-bold text-xs mb-3">
+                    ❖
                   </div>
-                  <h3 className="text-base font-bold text-[#2D0B0C] uppercase tracking-wider mt-2">{m.title}</h3>
-                  <p className="text-xs text-[#5C534E] leading-relaxed mt-2.5">{m.desc}</p>
+                  <h4 className="text-sm font-bold text-[#2D0B0C] uppercase tracking-wide">{v.title}</h4>
+                  <p className="text-xs text-[#5C534E] leading-relaxed mt-2">{v.desc}</p>
                 </div>
               ))}
             </div>

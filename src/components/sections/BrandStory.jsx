@@ -63,7 +63,7 @@ export default function BrandStory() {
                 aboutContent.storyBody.split('\n\n')[0]
               ) : (
                 <>
-                  <strong>खाने का असली स्वाद, प्रभुकुल हींग के साथ।</strong> शुद्धता की पहचान और स्वाद का मिठास, प्रभुकुल हींग हर रसोई की जान है। Since 1985, we have been delivering uncompromised quality, unmatched aroma, and natural goodness in every single pack.
+                  <strong>Three Generations. One Legacy.</strong> Shree Prabhukul Hing carries forward a journey that began in 1965 with Gopal Hing Store. From trading to established manufacturing in 2000, and the launch of Shree Prabhukul Hing in 2021 by Nakul Singhal, our family delivers uncompromised quality, aroma, and trust in every pack.
                 </>
               )}
             </p>

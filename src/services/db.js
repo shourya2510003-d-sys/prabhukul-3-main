@@ -166,18 +166,18 @@ export function initDB() {
       finalCTA: initialHomeData.finalCTA || {},
       footerData: initialHomeData.footerData || {},
       aboutContent: {
-        heroTitle: "About Prabhukul",
-        heroSubtitle: "Rooted in Hathras, Uttar Pradesh — Dedicated to Culinary Purity & Legacy.",
+        heroTitle: "Three Generations. One Legacy.",
+        heroSubtitle: "A journey of trust, dedication and a passion for Hing — since 1965.",
         stats: [
-          { value: "35+", label: "Years Experience" },
-          { value: "100%", label: "Pure & Authentic" },
-          { value: "50k+", label: "Happy Customers" }
+          { value: "60+", label: "Years Family Legacy" },
+          { value: "3", label: "Generations of Trust" },
+          { value: "100%", label: "Pure & Authentic" }
         ],
-        storyText: "Founded in 1985 in Hathras, Prabhukul started with a simple vision: to bring the most authentic and unadulterated spices to Indian kitchens. Hathras, known historically as the heart of India's Hing (Asafoetida) trade, provides us with the perfect environment and generational expertise to process this sacred spice.",
-        missionTitle: "Our Mission",
-        missionText: "To preserve the rich culinary heritage of India by delivering premium quality Hing, Digestives, and Tea that enhance every meal and promote well-being.",
+        storyText: "Shree Prabhukul Hing carries forward a family journey that began in 1965 with Gopal Hing Store, founded by Late Shri Ram Gopal Ji. Led into structured trading with Ram Gopal & Sons in 1985 and full-scale manufacturing in 2000 under Shri Bhagwan Agrawal Ji and Late Shri Dharmendra Kumar Agrawal Ji, today Nakul Singhal carries this heritage forward with Dharmendra Kumar & Sons under the brand Shree Prabhukul Hing.",
+        missionTitle: "Our Guiding Values",
+        missionText: "Quality, trust, commitment, and relationships. To deliver authentic Hathras Hing and traditional digestives that honor our forefathers' integrity.",
         visionTitle: "Our Vision",
-        visionText: "To be the most trusted household name globally for pure Indian spices, blending traditional processing with modern safety standards."
+        visionText: "To expand three generations of Hathras craftsmanship across India and international markets, remaining the undisputed gold standard for pure asafoetida."
       },
       hero: {
         title: "Pure Taste, Timeless Tradition",
