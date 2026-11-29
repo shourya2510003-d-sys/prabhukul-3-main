@@ -154,10 +154,10 @@ export const products = [
     "title": "Select Hing (Granular / Powder) 100 GM",
     "rating": 4.9,
     "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
     "price": 387,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png"
     ],
     "isImageManuallyEdited": true,
     "id": 11,
