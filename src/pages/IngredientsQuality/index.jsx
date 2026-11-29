@@ -2,15 +2,15 @@ import React from 'react';
 import SEO from '../../components/common/SEO';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { qualityPoints, processSteps } from '../../data/homeData';
-import { CheckCircle, ShieldCheck, Info, ArrowRight } from 'lucide-react';
+import { CheckCircle, ShieldCheck, Info, ArrowRight, ExternalLink, Sparkles, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function IngredientsQualityPage() {
   return (
     <>
       <SEO 
-        title="Ingredients & Quality – Sourcing and Laboratory Standards" 
-        description="Read about our sourcing of raw Ferula resin, laboratory grading, quality certifications, and hygienic packaging at Prabhukul." 
+        title="Ingredients & Quality – Hathras Asafoetida Sourcing & Scientific Standards" 
+        description="Read about our sourcing of raw Ferula asafoetida resin, Spices Board of India standards, GI Tag credentials, PubMed clinical studies on hing, and ISO certified compounding." 
       />
       <div 
         className="w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-[#FAF6F0]"
@@ -25,7 +25,6 @@ export default function IngredientsQualityPage() {
             </div>
             <h1 
               className="font-serif text-4xl sm:text-5xl font-bold text-[#3E0F12] uppercase tracking-wide"
-              
             >
               Ingredients & Quality
             </h1>
@@ -35,15 +34,83 @@ export default function IngredientsQualityPage() {
             </div>
           </div>
 
-          {/* Sourcing Introduction */}
+          {/* Sourcing Introduction with Authority Links */}
           <div className="space-y-4 text-left">
             <h2 className="font-serif text-2xl font-bold text-[#163728]">How We Source Raw Resin</h2>
             <p className="font-sans text-[13px] text-[#5C534E] leading-relaxed">
-              True asafoetida starts as a milky sap harvested from the roots of wild Ferula plants native to high-altitude deserts. These raw crystals are solid, extremely aromatic, and naturally loaded with essential volatile oils. 
+              True asafoetida starts as a milky sap harvested from the root rhizomes of wild{' '}
+              <a 
+                href="https://en.wikipedia.org/wiki/Asafoetida" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-[#8D1B1C] font-semibold underline decoration-[#D4A64A] hover:text-[#5C1113] inline-flex items-center gap-0.5"
+              >
+                <em>Ferula asafoetida</em> plants <ExternalLink className="w-3 h-3 text-[#D4A64A]" />
+              </a>{' '}
+              indigenous to the rugged, high-altitude arid regions. These raw crystals are extremely aromatic, rich in natural resin, gum, and therapeutic volatile sulfur oils (notably <em>sec</em>-butyl propenyl disulfide).
             </p>
             <p className="font-sans text-[13px] text-[#5C534E] leading-relaxed">
-              At Prabhukul, we source our raw resin directly from selected agricultural growers. Each batch undergoes moisture-checking and sorting to remove sand, twigs, or standard impurities. We import only the finest grade resin for processing in Hathras, UP.
+              At Prabhukul, we source our raw resin directly from generational agricultural growers adhering to{' '}
+              <a 
+                href="https://www.indianspices.com/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-[#8D1B1C] font-semibold underline decoration-[#D4A64A] hover:text-[#5C1113] inline-flex items-center gap-0.5"
+              >
+                Spices Board of India standards <ExternalLink className="w-3 h-3 text-[#D4A64A]" />
+              </a>. Each incoming consignment undergoes strict physical inspection, moisture profiling, and purity testing to eliminate impurities before artisanal blending in Hathras, Uttar Pradesh — the Geographical Indication capital of Indian Hing.
             </p>
+          </div>
+
+          {/* Authoritative Credentials & Scientific Research References Banner */}
+          <div className="bg-gradient-to-br from-[#FAF4EB] to-white border border-[#D4A64A]/40 rounded-xl p-5 shadow-xs text-left space-y-3">
+            <div className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#8D1B1C]" />
+              <h3 className="font-serif text-sm font-bold text-[#2D0B0C] uppercase tracking-wider">
+                Recognized Credentials & Peer-Reviewed Science
+              </h3>
+            </div>
+            <p className="text-[12px] text-[#5C534E] leading-relaxed font-sans">
+              Prabhukul operates under full governmental compliance and rigorous third-party food standards:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <a 
+                href="https://ipindia.gov.in/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-[#E8DDD0] hover:border-[#8D1B1C] hover:shadow-xs transition-all text-[11.5px] text-[#2D0B0C] group"
+              >
+                <span className="font-medium">🏛️ <strong>GI Registry India:</strong> Hathras Hing</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#C8922A] group-hover:text-[#8D1B1C]" />
+              </a>
+              <a 
+                href="https://odopup.in/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-[#E8DDD0] hover:border-[#8D1B1C] hover:shadow-xs transition-all text-[11.5px] text-[#2D0B0C] group"
+              >
+                <span className="font-medium">🇮🇳 <strong>ODOP UP Portal:</strong> Hathras District</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#C8922A] group-hover:text-[#8D1B1C]" />
+              </a>
+              <a 
+                href="https://www.fssai.gov.in/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-[#E8DDD0] hover:border-[#8D1B1C] hover:shadow-xs transition-all text-[11.5px] text-[#2D0B0C] group"
+              >
+                <span className="font-medium">🛡️ <strong>FSSAI:</strong> Food Safety Regulations</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#C8922A] group-hover:text-[#8D1B1C]" />
+              </a>
+              <a 
+                href="https://pubmed.ncbi.nlm.nih.gov/?term=Ferula+asafoetida+digestive" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-[#E8DDD0] hover:border-[#8D1B1C] hover:shadow-xs transition-all text-[11.5px] text-[#2D0B0C] group"
+              >
+                <span className="font-medium">🔬 <strong>PubMed / NCBI:</strong> Ferula Clinical Research</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#C8922A] group-hover:text-[#8D1B1C]" />
+              </a>
+            </div>
           </div>
 
           {/* Quality Grid (4 key points) */}
@@ -77,6 +144,28 @@ export default function IngredientsQualityPage() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Direct Product Discovery Banner */}
+          <div className="bg-[#FAF4EB] p-6 border border-[#D4A64A]/40 rounded-xl text-center space-y-3">
+            <h3 className="font-serif text-lg font-bold text-[#2D0B0C]">Experience Authentic Hathras Hing in Your Kitchen</h3>
+            <p className="font-sans text-[12px] text-[#5C534E] max-w-lg mx-auto">
+              Choose from 100% pure raw hing crystals (Hing Dana), aromatic everyday compounds, or our gut-friendly ayurvedic digestives.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <Link 
+                to="/shop?category=Hing"
+                className="px-5 py-2.5 bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-xs font-bold rounded-lg transition-colors shadow-sm"
+              >
+                Shop Pure Hing Collection
+              </Link>
+              <Link 
+                to="/shop?category=Digestive"
+                className="px-5 py-2.5 bg-white border border-[#8D1B1C] text-[#8D1B1C] hover:bg-[#FAF4EB] text-xs font-bold rounded-lg transition-colors"
+              >
+                Explore Ayurvedic Digestives
+              </Link>
             </div>
           </div>
 

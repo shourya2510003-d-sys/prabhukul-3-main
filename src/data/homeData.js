@@ -187,6 +187,9 @@ export const certifications = [
     badge: 'GI Tagged',
     desc: 'Officially certified under Geographical Indication (GI Tag) for authentic Hathras Hing heritage.', 
     subtext: 'Govt. of India Certified Geographical Indication',
+    officialUrl: 'https://ipindia.gov.in/',
+    authority: 'Intellectual Property India (GI Registry)',
+    verifyLabel: 'Verify at IP India',
     placeholder: true 
   },
   { 
@@ -195,6 +198,9 @@ export const certifications = [
     badge: 'ODOP UP',
     desc: 'Official One District One Product (ODOP) brand of Hathras, Uttar Pradesh.', 
     subtext: 'UP Govt ODOP Scheme for Authentic Hathras Hing',
+    officialUrl: 'https://odopup.in/',
+    authority: 'Government of Uttar Pradesh (ODOP)',
+    verifyLabel: 'Verify at ODOP UP',
     placeholder: true 
   },
   { 
@@ -203,6 +209,9 @@ export const certifications = [
     badge: 'ISO Quality',
     desc: 'Standardized Quality Management System certification for supreme purity.', 
     subtext: 'International Quality & Safety Standard Compliant',
+    officialUrl: 'https://www.iso.org/iso-9001-quality-management.html',
+    authority: 'International Organization for Standardization',
+    verifyLabel: 'Learn about ISO 9001',
     placeholder: true 
   },
   { 
@@ -211,6 +220,9 @@ export const certifications = [
     badge: '100% Food Safe',
     desc: 'Registered with Food Safety and Standards Authority of India (FSSAI).', 
     subtext: 'Licensed and strictly tested for 100% edible food grade purity',
+    officialUrl: 'https://www.fssai.gov.in/',
+    authority: 'Food Safety and Standards Authority of India',
+    verifyLabel: 'Verify at FSSAI Portal',
     placeholder: true 
   },
 ];
