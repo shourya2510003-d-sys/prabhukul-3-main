@@ -142,7 +142,7 @@ export default function PopularHings() {
             </div>
 
             {/* Mobile/Tablet horizontally scrollable pills */}
-            <div className="lg:hidden w-full overflow-x-auto scrollbar-none flex gap-2.5 pb-2 mb-6 -mx-4 px-4">
+            <div className="lg:hidden w-full overflow-x-auto scrollbar-none flex gap-2 pb-2 mb-4 -mx-4 px-4">
               {categories.map((cat) => {
                 const isSelected = selectedCategory === cat;
                 return (
@@ -151,10 +151,10 @@ export default function PopularHings() {
                     onClick={() => setSelectedCategory(cat)}
                     role="tab"
                     aria-selected={isSelected}
-                    className={`shrink-0 px-5 py-2.5 text-[10px] uppercase font-bold tracking-wider rounded-[8px] transition-all duration-[200ms] border ${
+                    className={`shrink-0 px-4 py-2 text-[11px] uppercase font-bold tracking-wider rounded-full transition-all duration-[200ms] border shadow-xs ${
                       isSelected
-                        ? 'bg-[#163728] text-white border-[#163728]'
-                        : 'bg-white text-[#5C534E] border-black/[0.05] hover:border-[#163728] hover:text-[#163728]'
+                        ? 'bg-[#8D1B1C] text-white border-[#8D1B1C]'
+                        : 'bg-white text-[#5C534E] border-[#E8DDD0] hover:border-[#8D1B1C] hover:text-[#8D1B1C]'
                     }`}
                   >
                     {cat}
@@ -164,7 +164,7 @@ export default function PopularHings() {
             </div>
           </div>
 
-          {/* Right Product Grid / Mobile Focused Card */}
+          {/* Right Product Grid / Mobile High-Speed 2-Card Horizontal Swipe Showcase */}
           <div className="w-full lg:w-[76%] flex-1">
             {displayedProducts.length === 0 ? (
               <div className="bg-white border border-black/[0.05] rounded-[14px] p-12 text-center text-xs text-[#5C534E]">
@@ -172,51 +172,21 @@ export default function PopularHings() {
               </div>
             ) : (
               <>
-                {/* Mobile: Clean 1-Card Centered Slider with Left/Right Controls (<sm) */}
-                {currentMobileProduct && (
-                  <div className="sm:hidden relative max-w-[280px] mx-auto pb-2">
-                    <div className="relative">
-                      <ProductCard product={currentMobileProduct} />
-
-                      {/* Navigation buttons */}
-                      {displayedProducts.length > 1 && (
-                        <>
-                          <button
-                            onClick={handleMobilePrev}
-                            aria-label="Previous Product"
-                            className="absolute -left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#2D0B0C] active:scale-90 transition-transform z-20 cursor-pointer"
-                          >
-                            <ChevronLeft className="w-4 h-4" />
-                          </button>
-
-                          <button
-                            onClick={handleMobileNext}
-                            aria-label="Next Product"
-                            className="absolute -right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#2D0B0C] active:scale-90 transition-transform z-20 cursor-pointer"
-                          >
-                            <ChevronRight className="w-4 h-4" />
-                          </button>
-                        </>
-                      )}
-                    </div>
-
-                    {/* Dots indicator */}
-                    {displayedProducts.length > 1 && (
-                      <div className="flex items-center justify-center gap-1.5 mt-3">
-                        {displayedProducts.map((_, i) => (
-                          <button
-                            key={i}
-                            onClick={() => setActiveMobileIdx(i)}
-                            aria-label={`Go to product ${i + 1}`}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              i === activeMobileIdx ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#C8922A]/40'
-                            }`}
-                          />
-                        ))}
+                {/* Mobile Phone (<sm): Fast 2-Card Horizontal Swipe Carousel (Minimal scrolling, max sales view) */}
+                <div className="sm:hidden -mx-4 px-4">
+                  <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-3">
+                    {filteredProducts.slice(0, 8).map((product) => (
+                      <div key={product.id} className="w-[52vw] shrink-0 snap-start">
+                        <ProductCard product={product} />
                       </div>
-                    )}
+                    ))}
                   </div>
-                )}
+                  <div className="text-center pt-1 pb-1">
+                    <span className="text-[10px] text-[#C8922A] font-semibold tracking-wider uppercase">
+                      👉 Swipe to explore {selectedCategory === 'All' ? 'more bestsellers' : selectedCategory}
+                    </span>
+                  </div>
+                </div>
 
                 {/* Tablet & Desktop Grid (>=sm) */}
                 <div 
