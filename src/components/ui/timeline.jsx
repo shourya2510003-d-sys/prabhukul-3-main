@@ -45,7 +45,13 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
       ref={containerRef}
     >
       {(headerTitle || headerCategory) && (
-        <div className="max-w-7xl mx-auto pt-16 pb-8 px-4 md:px-8 lg:px-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+          className="max-w-7xl mx-auto pt-16 pb-8 px-4 md:px-8 lg:px-10"
+        >
           {headerCategory && (
             <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#8D1B1C] block mb-2">
               {headerCategory}
@@ -61,7 +67,7 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
               {headerSubtitle}
             </p>
           )}
-        </div>
+        </motion.div>
       )}
 
       <div ref={ref} className="relative max-w-7xl mx-auto pb-24">
@@ -70,18 +76,30 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
             key={item.title || index}
             className="flex justify-start pt-10 md:pt-20 md:gap-8 lg:gap-12"
           >
-            {/* Sticky Year Marker for Desktop & Tablet */}
-            <div className="sticky flex flex-col md:flex-row z-30 items-center top-28 self-start max-w-xs md:w-56 lg:w-72 shrink-0">
+            {/* Sticky Year Marker with Hide-to-Unhide Scroll Reveal */}
+            <motion.div 
+              initial={{ opacity: 0, x: -25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="sticky flex flex-col md:flex-row z-30 items-center top-28 self-start max-w-xs md:w-56 lg:w-72 shrink-0"
+            >
               <div className="h-9 w-9 absolute left-3.5 md:left-3.5 rounded-full bg-white flex items-center justify-center border-2 border-[#E8DDD0] shadow-sm">
                 <div className="h-3 w-3 rounded-full bg-[#8D1B1C] ring-2 ring-[#E6B747]/60" />
               </div>
               <h3 className="hidden md:block text-2xl lg:text-3xl md:pl-16 lg:pl-20 font-serif font-bold text-[#2D0B0C] tracking-tight">
                 {item.title}
               </h3>
-            </div>
+            </motion.div>
 
-            {/* Content Column */}
-            <div className="relative pl-14 sm:pl-16 md:pl-4 pr-4 w-full min-w-0">
+            {/* Content Column with Hide-to-Unhide Fade Up Animation */}
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+              className="relative pl-14 sm:pl-16 md:pl-4 pr-4 w-full min-w-0"
+            >
               <div className="md:hidden flex items-center gap-2 mb-3">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2D0B0C]">
                   {item.title}
@@ -90,7 +108,7 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
               <div className="w-full text-left">
                 {item.content}
               </div>
-            </div>
+            </motion.div>
           </div>
         ))}
 

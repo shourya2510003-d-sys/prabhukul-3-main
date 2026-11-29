@@ -1,6 +1,7 @@
 import React from 'react';
 import SEO from '../../components/common/SEO';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Timeline } from '../../components/ui/timeline';
 import { ArrowRight, Sparkles, Award, ShieldCheck, HeartHandshake, CheckCircle2, MapPin } from 'lucide-react';
 
@@ -323,7 +324,13 @@ export default function About() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               
               {/* Left Column: Heading, Subtitle & Family Quote Card */}
-              <div className="lg:col-span-7 space-y-6 text-left">
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                className="lg:col-span-7 space-y-6 text-left"
+              >
                 
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8D1B1C]/8 border border-[#D4A64A]/35 text-[#8D1B1C] text-[11px] font-bold uppercase tracking-[0.22em] shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#E6B747]" />
@@ -366,10 +373,16 @@ export default function About() {
                   </div>
                 </div>
 
-              </div>
+              </motion.div>
 
               {/* Right Column: High-Impact Visual Showcase filling the laptop screen */}
-              <div className="lg:col-span-5 relative">
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
+                className="lg:col-span-5 relative"
+              >
                 <div className="relative rounded-3xl overflow-hidden border-2 border-[#E8DDD0] bg-white p-3.5 shadow-[0_16px_40px_rgba(45,11,12,0.08)]">
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-stone-100">
                     <img 
@@ -392,7 +405,7 @@ export default function About() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
             </div>
 
