@@ -44,6 +44,47 @@ h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
   font-weight: 700;
 }
 
+/* Atmospheric Sunlight & Window Shadow Architecture */
+.sunlight-window-effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    /* Soft warm morning sun glow beam */
+    radial-gradient(ellipse 90% 60% at 75% 15%, rgba(255, 238, 194, 0.55), transparent 70%),
+    /* Angled Window Pane Cast Shadow Pattern */
+    repeating-linear-gradient(
+      -42deg,
+      rgba(62, 15, 18, 0.032) 0px,
+      rgba(62, 15, 18, 0.032) 55px,
+      rgba(255, 252, 245, 0.45) 55px,
+      rgba(255, 252, 245, 0.45) 120px,
+      rgba(62, 15, 18, 0.04) 120px,
+      rgba(62, 15, 18, 0.04) 145px,
+      rgba(255, 250, 240, 0.5) 145px,
+      rgba(255, 250, 240, 0.5) 240px
+    ),
+    /* Window Pane Cross-Mullion Shadow Slats */
+    linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.025) 0%,
+      rgba(212, 166, 74, 0.06) 40%,
+      transparent 75%
+    );
+  mix-blend-mode: multiply;
+  opacity: 0.95;
+}
+
+.window-blind-lines {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    transparent 0px,
+    transparent 28px,
+    rgba(62, 15, 18, 0.02) 28px,
+    rgba(62, 15, 18, 0.02) 32px
+  );
+}
+
 :where(h1, h2, h3, h4, h5, h6):not([class*="text-"]) {
   color: #2D0B0C;
 }
