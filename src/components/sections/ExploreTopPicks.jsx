@@ -131,105 +131,188 @@ export default function ExploreTopPicks() {
           })}
         </div>
 
-        {/* Product Cards Grid */}
+        {/* Product Cards Layout:
+            - Mobile (<sm): High-converting 2-Card Horizontal Swipe Grid (snap-x, 2 rows or swipeable)
+            - Tablet & Desktop: Standard responsive grid */}
         {visibleProducts.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center text-sm text-[#5C534E] border border-[#E8DDD0]">
             No products found in this category.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-            {visibleProducts.map((product) => {
-              const baseTitle = getBaseName(product.title);
-              const isBestSeller = Boolean(
-                product.isBestseller ||
-                product.badge === 'bestseller' ||
-                (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(product.id)))
-              );
+          <>
+            {/* Mobile View: High-Speed 2-Column Swipe Carousel */}
+            <div className="sm:hidden -mx-4 px-4">
+              <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-3">
+                {uniqueProducts.slice(0, 10).map((product) => {
+                  const baseTitle = getBaseName(product.title);
+                  const isBestSeller = Boolean(
+                    product.isBestseller ||
+                    product.badge === 'bestseller' ||
+                    (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(product.id)))
+                  );
 
-              return (
-                <div
-                  key={product.id}
-                  className="bg-white rounded-2xl border border-[#E8DDD0] hover:border-[#C8922A] shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-[0_12px_32px_rgba(45,11,12,0.12)] transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5"
-                >
-                  {/* Top Image Stage: Spacious & Large image display */}
-                  <div className="relative p-6 pt-9 bg-gradient-to-b from-[#FAF6F0] via-[#FAF6F0]/60 to-white flex items-center justify-center min-h-[260px] sm:min-h-[280px]">
-                    {isBestSeller && (
-                      <span className="absolute top-3 left-1/2 -translate-x-1/2 bg-[#8D1B1C] text-[#E6B747] text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm border border-[#E6B747]/40 whitespace-nowrap">
-                        BEST SELLER
-                      </span>
-                    )}
-
-                    <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center">
-                      <img
-                        src={product.image || '/assets/images/logo.png'}
-                        alt={product.title}
-                        className="max-h-[210px] sm:max-h-[220px] w-auto max-w-[90%] object-contain filter drop-shadow-[0_6px_14px_rgba(45,11,12,0.12)] transition-transform duration-300 group-hover:scale-108"
-                        loading="lazy"
-                        decoding="async"
-                        onError={(e) => {
-                          if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
-                            e.target.src = '/assets/images/logo.png';
-                          }
-                        }}
-                      />
-                    </Link>
-                  </div>
-
-                  {/* Product Details */}
-                  <div className="p-5 pt-3 flex flex-col flex-1 justify-between text-left">
-                    <div>
-                      <Link to={getProductUrl(product)}>
-                        <h3 className="font-serif text-base sm:text-[17px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors line-clamp-1">
-                          {baseTitle}
-                        </h3>
-                      </Link>
-
-                      <p className="text-[11px] text-[#5C534E] line-clamp-1 mt-1 font-sans">
-                        {product.description || "100% authentic Hathras hing for authentic aroma."}
-                      </p>
-
-                      <div className="mt-3 flex items-baseline gap-2">
-                        <span className="font-sans text-base sm:text-xl font-extrabold text-[#8D1B1C]">
-                          ₹{product.price}.00
-                        </span>
-                        {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
-                          <span className="text-xs text-[#9E9087] line-through">
-                            ₹{product.originalPrice}.00
+                  return (
+                    <div
+                      key={product.id}
+                      className="w-[52vw] shrink-0 snap-start bg-white rounded-2xl border border-[#E8DDD0] shadow-sm flex flex-col justify-between overflow-hidden"
+                    >
+                      {/* Image Stage */}
+                      <div className="relative p-3 bg-gradient-to-b from-[#FAF6F0] to-white flex items-center justify-center h-40">
+                        {isBestSeller && (
+                          <span className="absolute top-2 left-2 bg-[#8D1B1C] text-[#E6B747] text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full shadow-xs">
+                            BEST SELLER
                           </span>
                         )}
+                        <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center">
+                          <img
+                            src={product.image || '/assets/images/logo.png'}
+                            alt={product.title}
+                            className="max-h-32 w-auto object-contain filter drop-shadow-sm"
+                            loading="lazy"
+                          />
+                        </Link>
+                      </div>
+
+                      {/* Content & Quick Add */}
+                      <div className="p-3 flex flex-col flex-1 justify-between text-left">
+                        <div>
+                          <Link to={getProductUrl(product)}>
+                            <h3 className="font-serif text-[13px] font-bold text-[#2D0B0C] line-clamp-1 leading-tight">
+                              {baseTitle}
+                            </h3>
+                          </Link>
+                          <div className="mt-1.5 flex items-baseline gap-1.5">
+                            <span className="font-sans text-sm font-black text-[#8D1B1C]">
+                              ₹{product.price}
+                            </span>
+                            {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
+                              <span className="text-[10px] text-[#9E9087] line-through">
+                                ₹{product.originalPrice}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            addToCart(product, 1);
+                            window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
+                          }}
+                          className="mt-2.5 w-full py-2 rounded-xl bg-[#8D1B1C] active:bg-[#6E1415] text-white text-[10.5px] font-bold tracking-wider uppercase flex items-center justify-center gap-1 shadow-xs"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <span>Add to Bag</span>
+                        </button>
                       </div>
                     </div>
+                  );
+                })}
+              </div>
+              <div className="text-center pt-1">
+                <span className="text-[10px] text-[#C8922A] font-semibold tracking-wider uppercase">
+                  👉 Swipe to see all products in {activeCategory}
+                </span>
+              </div>
+            </div>
 
-                    {/* Actions: View Product & Add to Cart Drawer */}
-                    <div className="mt-4 pt-3 border-t border-[#E8DDD0]/70 flex items-center gap-2">
-                      <Link
-                        to={getProductUrl(product)}
-                        className="flex-1 py-2 sm:py-2.5 px-3 rounded-xl bg-[#8D1B1C] hover:bg-[#6E1415] text-white text-[11px] sm:text-xs font-bold text-center tracking-wider uppercase transition-all shadow-xs active:scale-98"
-                      >
-                        View Product
+            {/* Desktop & Tablet: Standard Grid (Unchanged) */}
+            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+              {visibleProducts.map((product) => {
+                const baseTitle = getBaseName(product.title);
+                const isBestSeller = Boolean(
+                  product.isBestseller ||
+                  product.badge === 'bestseller' ||
+                  (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(product.id)))
+                );
+
+                return (
+                  <div
+                    key={product.id}
+                    className="bg-white rounded-2xl border border-[#E8DDD0] hover:border-[#C8922A] shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-[0_12px_32px_rgba(45,11,12,0.12)] transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5"
+                  >
+                    {/* Top Image Stage: Spacious & Large image display */}
+                    <div className="relative p-6 pt-9 bg-gradient-to-b from-[#FAF6F0] via-[#FAF6F0]/60 to-white flex items-center justify-center min-h-[260px] sm:min-h-[280px]">
+                      {isBestSeller && (
+                        <span className="absolute top-3 left-1/2 -translate-x-1/2 bg-[#8D1B1C] text-[#E6B747] text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm border border-[#E6B747]/40 whitespace-nowrap">
+                          BEST SELLER
+                        </span>
+                      )}
+
+                      <Link to={getProductUrl(product)} className="w-full h-full flex items-center justify-center">
+                        <img
+                          src={product.image || '/assets/images/logo.png'}
+                          alt={product.title}
+                          className="max-h-[210px] sm:max-h-[220px] w-auto max-w-[90%] object-contain filter drop-shadow-[0_6px_14px_rgba(45,11,12,0.12)] transition-transform duration-300 group-hover:scale-108"
+                          loading="lazy"
+                          decoding="async"
+                          onError={(e) => {
+                            if (e.target.src !== window.location.origin + '/assets/images/logo.png') {
+                              e.target.src = '/assets/images/logo.png';
+                            }
+                          }}
+                        />
                       </Link>
-                      
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          addToCart(product, 1);
-                          window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
-                        }}
-                        className="p-2 sm:p-2.5 rounded-xl border border-[#D5C2AF] bg-[#FAF6F0] hover:bg-[#8D1B1C] hover:text-white text-[#3E0F12] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
-                        title="Add to Cart"
-                        aria-label="Add to cart"
-                      >
-                        <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-                      </button>
                     </div>
 
+                    {/* Product Details */}
+                    <div className="p-5 pt-3 flex flex-col flex-1 justify-between text-left">
+                      <div>
+                        <Link to={getProductUrl(product)}>
+                          <h3 className="font-serif text-base sm:text-[17px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors line-clamp-1">
+                            {baseTitle}
+                          </h3>
+                        </Link>
+
+                        <p className="text-[11px] text-[#5C534E] line-clamp-1 mt-1 font-sans">
+                          {product.description || "100% authentic Hathras hing for authentic aroma."}
+                        </p>
+
+                        <div className="mt-3 flex items-baseline gap-2">
+                          <span className="font-sans text-base sm:text-xl font-extrabold text-[#8D1B1C]">
+                            ₹{product.price}.00
+                          </span>
+                          {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
+                            <span className="text-xs text-[#9E9087] line-through">
+                              ₹{product.originalPrice}.00
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Actions: View Product & Add to Cart Drawer */}
+                      <div className="mt-4 pt-3 border-t border-[#E8DDD0]/70 flex items-center gap-2">
+                        <Link
+                          to={getProductUrl(product)}
+                          className="flex-1 py-2 sm:py-2.5 px-3 rounded-xl bg-[#8D1B1C] hover:bg-[#6E1415] text-white text-[11px] sm:text-xs font-bold text-center tracking-wider uppercase transition-all shadow-xs active:scale-98"
+                        >
+                          View Product
+                        </Link>
+                        
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            addToCart(product, 1);
+                            window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
+                          }}
+                          className="p-2 sm:p-2.5 rounded-xl border border-[#D5C2AF] bg-[#FAF6F0] hover:bg-[#8D1B1C] hover:text-white text-[#3E0F12] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
+                          title="Add to Cart"
+                          aria-label="Add to cart"
+                        >
+                          <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                        </button>
+                      </div>
+
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </>
         )}
 
       </div>

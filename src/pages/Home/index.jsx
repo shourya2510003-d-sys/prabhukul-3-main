@@ -23,6 +23,7 @@ import FinalCTA from '../../components/sections/FinalCTA';
 import ContactPreview from '../../components/sections/ContactPreview';
 import Newsletter from '../../components/sections/Newsletter';
 import SocialFeed from '../../components/sections/SocialFeed';
+import ValueCombosSection from '../../components/sections/ValueCombosSection';
 import { useSearchParams } from 'react-router-dom';
 import { getBlocks, getAdminSettings, getHomeData } from '../../services/db';
 
@@ -96,6 +97,7 @@ export default function Home() {
           case 'hero': return <Hero key={blockKey} />;
           case 'trustStatsStrip': return <ScrollReveal key={blockKey} variant="scale-up" delay={0.1}><TrustStatsStrip /></ScrollReveal>;
           case 'exploreTopPicks': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ExploreTopPicks /></ScrollReveal></div>;
+          case 'valueCombos': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ValueCombosSection /></ScrollReveal></div>;
           case 'shopBestsellersCarousel': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ShopBestsellersCarousel /></ScrollReveal></div>;
 
           case 'shopByCategory': return <ScrollReveal key={blockKey} variant="fade-up"><ShopByCategory /></ScrollReveal>;

@@ -506,6 +506,7 @@ export function getBlocks(previewDraft = false) {
     'hero',
     'trustStatsStrip',
     'exploreTopPicks',
+    'valueCombos',
     'shopBestsellersCarousel',
     'brandStory',
     'whyChoose',
@@ -537,13 +538,14 @@ export function getBlocks(previewDraft = false) {
   });
 
   // Force-apply streamlined strategic order for existing visits as well
-  if (!localStorage.getItem('pk_layout_streamlined_v3')) {
+  if (!localStorage.getItem('pk_layout_streamlined_v4')) {
     blocks.layoutOrder = defaultOrder;
+    if (!blocks.valueCombos) blocks.valueCombos = { enabled: true };
     // Set secondary duplicate blocks to false
     secondaryBlocks.forEach(key => {
       if (blocks[key]) blocks[key].enabled = false;
     });
-    localStorage.setItem('pk_layout_streamlined_v3', 'true');
+    localStorage.setItem('pk_layout_streamlined_v4', 'true');
     saveHomeData({ ...getHomeData(previewDraft), blocks });
   } else if (!blocks.layoutOrder) {
     blocks.layoutOrder = defaultOrder;
