@@ -18,13 +18,12 @@ export default function Certifications() {
 
   return (
     <section 
-      className="w-full py-20 lg:py-24 relative overflow-hidden bg-[#FAF6F0]" 
+      className="w-full py-16 lg:py-24 relative overflow-hidden bg-[#FAF6F0]" 
       id="certifications" 
       style={{ 
         backgroundImage: `url(${bgImg})`, 
         backgroundSize: 'cover', 
-        backgroundPosition: 'center', 
-        backgroundAttachment: 'fixed' 
+        backgroundPosition: 'center' 
       }}
     >
       {/* Refined gradient overlay for readability and heritage feel */}

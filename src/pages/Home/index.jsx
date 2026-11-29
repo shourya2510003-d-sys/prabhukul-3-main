@@ -114,7 +114,7 @@ export default function Home() {
           case 'ingredientsQuality': return <ScrollReveal key={blockKey} variant="fade-up"><IngredientsQuality /></ScrollReveal>;
           case 'manufacturingProcess': return <ScrollReveal key={blockKey} variant="fade-up"><ManufacturingProcess /></ScrollReveal>;
           case 'testimonials': return <ScrollReveal key={blockKey} variant="scale-up"><Testimonials /></ScrollReveal>;
-          case 'certifications': return <ScrollReveal key={blockKey} variant="stamp-pop"><Certifications /></ScrollReveal>;
+          case 'certifications': return <ScrollReveal key={blockKey} variant="fade-up"><Certifications /></ScrollReveal>;
           case 'faqs': return <ScrollReveal key={blockKey} variant="fade-up"><FAQPreview /></ScrollReveal>;
           case 'blogs': return <ScrollReveal key={blockKey} variant="fade-up"><BlogSection /></ScrollReveal>;
           case 'finalCTA': return <ScrollReveal key={blockKey} variant="scale-up"><FinalCTA /></ScrollReveal>;

@@ -83,10 +83,14 @@ export default function SocialFeed() {
           </a>
         </div>
 
-        {/* 4 Cards Grid - Responsive 9:16 Cards with Instant Hover Autoplay */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 max-w-6xl mx-auto">
+        {/* Reels Showcase:
+            - Mobile: Horizontal Instagram Reels Swipe Carousel (snap-x snap-mandatory, hide scrollbar)
+            - Tablet & Desktop: Clean 4-column Grid */}
+        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 max-w-6xl mx-auto">
           {items.map((item, index) => (
-            <CleanReelCard key={index} item={item} />
+            <div key={index} className="w-[72vw] sm:w-[48vw] md:w-auto shrink-0 snap-center">
+              <CleanReelCard item={item} />
+            </div>
           ))}
         </div>
 

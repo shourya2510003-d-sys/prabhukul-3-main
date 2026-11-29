@@ -323,12 +323,23 @@ export default function Footer() {
           <p className="font-semibold text-gray-300">
             © {year} SHREE PRABHUKUL HING. All Rights Reserved.
           </p>
-          <p>
-            Powered by{' '}
-            <a href={footerData.poweredBy.href} target="_blank" rel="noopener noreferrer" className="text-[#E6B747] hover:underline">
-              {footerData.poweredBy.label}
-            </a>
-          </p>
+          <div className="flex items-center justify-center gap-2">
+            <p>
+              Powered by{' '}
+              <a href={footerData.poweredBy.href} target="_blank" rel="noopener noreferrer" className="text-[#E6B747] hover:underline">
+                {footerData.poweredBy.label}
+              </a>
+            </p>
+            {/* Discreet Admin Login Icon for Mobile (Chota sa icon) */}
+            <Link
+              to="/admin/login"
+              aria-label="Admin Portal"
+              title="Admin Portal"
+              className="text-gray-500 hover:text-[#E6B747] transition-all p-1 rounded inline-flex items-center justify-center"
+            >
+              <Shield className="w-3.5 h-3.5" />
+            </Link>
+          </div>
           <p className="text-[10px] text-gray-400 pt-1">
             {contactInfo.address}
           </p>
