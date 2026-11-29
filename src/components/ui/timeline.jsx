@@ -134,12 +134,12 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
           </div>
         ))}
 
-        {/* Central Vertical Timeline Track Line */}
+        {/* Central Vertical Timeline Track Line - Hidden/Seamless under the vehicle as requested ("line nhi dikhni chahiye") */}
         <div
           style={{
             height: height > 0 ? `${height}px` : "100%",
           }}
-          className="absolute left-8 top-4 overflow-hidden w-[2px] bg-gradient-to-b from-transparent via-[#E8DDD0] to-transparent [mask-image:linear-gradient(to_bottom,transparent_0%,black_5%,black_95%,transparent_100%)] pointer-events-none"
+          className="absolute left-8 top-4 overflow-hidden w-[2px] bg-gradient-to-b from-transparent via-[#E8DDD0]/30 to-transparent [mask-image:linear-gradient(to_bottom,transparent_0%,black_5%,black_95%,transparent_100%)] pointer-events-none opacity-0"
         >
           {/* Animated Scroll Beam */}
           <motion.div
@@ -152,14 +152,14 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
         </div>
 
         {/* ─────────────────────────────────────────────────────────────
-            REALISTIC 3D ANIMATED TRAVELER ALONG THE TIMELINE
-            - Directly aligned on the vertical timeline line (no circle pod / no fake border)
-            - Facing front/forward as if stepping & driving down towards the viewer
-            - Realistic soft drop shadow under the vehicle/person
-            - 1965 to 1985: 🚶 3D Walking Merchant
-            - 1985 to 2000: 🛵 3D Delivery Bike / Scooter
-            - 2000 to 2020: 🚗 3D Delivery Vehicle
-            - 2020+ to Today: ✈️ 3D Commercial Passenger Jet
+            USER-PROVIDED AUTHENTIC OBJECTS ALONG THE TIMELINE
+            - Exactly aligned straight on the vertical track line ("ek dam line ke upar straight align")
+            - Line is hidden so the object smoothly floats and glides along the journey
+            - Smooth Fade In/Out Transition when year milestone arrives ("jese hi year aye fade animation se dusri image aa jaye")
+            - 1965 to 1985: 🚶 Indian Gentleman (Kurta & Turban)
+            - 1985 to 2000: 🏍️ Classic Orange Heritage Motorbike
+            - 2000 to 2020: 🚗 Classic Green Automobile Car
+            - 2020+ to Today: ✈️ Commercial Passenger Jet Airplane
         ───────────────────────────────────────────────────────────── */}
         <motion.div
           style={{
@@ -170,64 +170,65 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
         >
           <div className="relative flex flex-col items-center justify-center">
             
-            {/* Soft Ambient Contact Shadow Under the 3D Model */}
-            <span className="absolute -bottom-1 w-16 h-3 rounded-full bg-[#2D0B0C]/30 blur-[6px] pointer-events-none" />
+            {/* Soft Ambient Contact Shadow Under the Object */}
+            <span className="absolute -bottom-2 w-20 h-4 rounded-full bg-[#2D0B0C]/25 blur-[8px] pointer-events-none" />
 
-            {/* Glowing Accent Marker Dot on the Track */}
-            <span className="absolute -top-1 w-3.5 h-3.5 rounded-full bg-[#8D1B1C] ring-4 ring-[#E6B747]/60 shadow-[0_0_12px_rgba(230,183,71,0.8)]" />
-
-            {/* Free-Floating 3D Model Aligned Directly to the Timeline Track */}
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center pointer-events-none">
+            {/* Free-Floating Seamless Object Aligned Directly Straight */}
+            <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center pointer-events-none overflow-visible">
               
-              {/* Stage 1 (1965–1985): 3D Walking Person */}
+              {/* Stage 1 (1965–1985): Indian Gentleman in Kurta & Turban */}
               {currentStage === "walk" && (
                 <motion.img
-                  key="walk-3d"
-                  src="/assets/timeline-3d/walk-3d.png"
-                  alt="3D Walking Indian Merchant"
-                  initial={{ scale: 0.8, y: -10, opacity: 0 }}
-                  animate={{ scale: 1, y: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="w-full h-full max-h-24 object-contain filter drop-shadow-[0_10px_16px_rgba(45,11,12,0.32)]"
+                  key="user-man"
+                  src="/assets/timeline-3d/man-user.png"
+                  alt="Traditional Founder"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  className="w-full h-full max-h-28 object-contain filter drop-shadow-[0_12px_18px_rgba(45,11,12,0.28)]"
                 />
               )}
 
-              {/* Stage 2 (1985–2000): 3D Delivery Bike */}
+              {/* Stage 2 (1985–2000): Classic Heritage Motorbike */}
               {currentStage === "bike" && (
                 <motion.img
-                  key="bike-3d"
-                  src="/assets/timeline-3d/bike-3d.png"
-                  alt="3D Delivery Bike"
-                  initial={{ scale: 0.8, y: -10, opacity: 0 }}
-                  animate={{ scale: 1, y: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="w-full h-full max-h-24 object-contain filter drop-shadow-[0_10px_16px_rgba(45,11,12,0.32)]"
+                  key="user-bike"
+                  src="/assets/timeline-3d/bike-user.png"
+                  alt="Heritage Delivery Motorbike"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  className="w-full h-full max-h-28 object-contain filter drop-shadow-[0_12px_18px_rgba(45,11,12,0.30)]"
                 />
               )}
 
-              {/* Stage 3 (2000–2020): 3D Delivery Car */}
+              {/* Stage 3 (2000–2020): Classic Automobile Car */}
               {currentStage === "car" && (
                 <motion.img
-                  key="car-3d"
-                  src="/assets/timeline-3d/car-3d.png"
-                  alt="3D Delivery Car"
-                  initial={{ scale: 0.8, y: -10, opacity: 0 }}
-                  animate={{ scale: 1, y: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="w-full h-full max-h-24 object-contain filter drop-shadow-[0_10px_16px_rgba(45,11,12,0.32)]"
+                  key="user-car"
+                  src="/assets/timeline-3d/car-user.png"
+                  alt="Classic Automobile Delivery Car"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  className="w-full h-full max-h-28 object-contain filter drop-shadow-[0_12px_18px_rgba(45,11,12,0.32)]"
                 />
               )}
 
-              {/* Stage 4 (After 2020): 3D Airplane */}
+              {/* Stage 4 (After 2020): Commercial Jet Airplane */}
               {currentStage === "plane" && (
                 <motion.img
-                  key="plane-3d"
-                  src="/assets/timeline-3d/plane-3d.png"
-                  alt="3D Commercial Jet"
-                  initial={{ scale: 0.8, y: -10, opacity: 0 }}
-                  animate={{ scale: 1, y: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="w-full h-full max-h-24 object-contain filter drop-shadow-[0_12px_20px_rgba(45,11,12,0.35)]"
+                  key="user-plane"
+                  src="/assets/timeline-3d/plane-user.png"
+                  alt="Commercial Passenger Jet"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  className="w-full h-full max-h-28 object-contain filter drop-shadow-[0_14px_22px_rgba(45,11,12,0.35)]"
                 />
               )}
             </div>
@@ -235,10 +236,10 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
             {/* Floating Milestone Era Pill */}
             <div className="hidden sm:flex absolute left-20 whitespace-nowrap items-center gap-2 px-3 py-1 rounded-full bg-[#2D0B0C]/90 backdrop-blur-md text-[#FAF6F0] text-[11px] font-bold uppercase tracking-wider border border-[#E6B747]/40 shadow-lg">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E6B747] animate-ping" />
-              {currentStage === "walk" && "1965–1985 • Walking Footprints"}
-              {currentStage === "bike" && "1985–2000 • Two-Wheeler Trading"}
+              {currentStage === "walk" && "1965–1985 • The Foundation"}
+              {currentStage === "bike" && "1985–2000 • Two-Wheeler Expansion"}
               {currentStage === "car" && "2000–2020 • Automotive Logistics"}
-              {currentStage === "plane" && "2020+ • Global Jet Flight"}
+              {currentStage === "plane" && "2020+ • Global Jet Horizons"}
             </div>
           </div>
         </motion.div>
