@@ -26,8 +26,8 @@ export const categories = [
   { id: 5, name: 'All Products', slug: '/shop', image: allProductsCatImg },
 ];
 
-// 3. Best Sellers – ids from catalog (using high variants: 100 GM / 25 GM / 250 GM)
-export const bestSellerIds = [11, 4, 16, 20, 31, 26];
+// 3. Best Sellers – Curated flagship bestsellers (Select Hing 100G, Special Compound 25G, Hing Goli 100G, Hing Peda 100G, Anardana 100G, Pure Hing Dana 10G, Pathar Hajam 100G, Premium Tea 250G)
+export const bestSellerIds = [11, 16, 4, 23, 27, 20, 26, 31];
 
 // 4. Promotional Banners
 export const promoBanners = [

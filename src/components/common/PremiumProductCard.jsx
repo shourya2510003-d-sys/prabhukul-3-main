@@ -14,6 +14,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
   const weight = product.title.match(/\d+\s*[gG]m?/)?.[0] ?? 'Standard Pack';
   const isBestSeller = Boolean(
     product.isBestseller || 
+    product.isBestSeller || 
     product.badge === 'bestseller' || 
     (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(product.id)))
   );

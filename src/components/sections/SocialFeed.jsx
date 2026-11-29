@@ -156,7 +156,7 @@ function CleanReelCard({ item }) {
         loop
         muted={isMuted}
         playsInline
-        preload="auto"
+        preload="metadata"
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
 

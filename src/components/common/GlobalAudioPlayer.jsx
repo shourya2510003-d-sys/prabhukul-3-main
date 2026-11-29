@@ -77,11 +77,10 @@ export default function GlobalAudioPlayer() {
     <audio 
       ref={audioRef}
       loop
-      preload="auto"
+      preload="none"
     >
       <source src="/heritage_bg.mp3" type="audio/mpeg" />
       <source src="/heritage_bg.m4a" type="audio/mp4" />
-      <source src="/heritage_bg.wav" type="audio/wav" />
     </audio>
   );
 }

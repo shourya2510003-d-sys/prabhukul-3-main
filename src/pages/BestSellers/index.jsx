@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SEO from '../../components/common/SEO';
 import { getProducts, getBestSellerIds } from '../../services/db';
-import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
-import { Star, Heart, ShoppingCart } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { bestSellerIds as fallbackBestSellerIds } from '../../data/homeData';
 import PremiumProductCard from '../../components/common/PremiumProductCard';
 
 export default function BestSellersPage() {
@@ -12,8 +10,10 @@ export default function BestSellersPage() {
   useEffect(() => {
     const loadItems = () => {
       const products = getProducts();
-      const ids = getBestSellerIds();
+      const rawIds = getBestSellerIds();
+      const ids = Array.isArray(rawIds) && rawIds.length > 0 ? rawIds : fallbackBestSellerIds;
       const loaded = ids.map((id) => products.find((p) => p.id === Number(id))).filter(Boolean);
+      // Ensure only visible genuine best sellers are rendered
       setItems(loaded.filter(p => p.visible !== false));
     };
 
@@ -29,8 +29,7 @@ export default function BestSellersPage() {
         description="Browse the most popular, high-rating, and best-selling organic hing and digestives at Prabhukul." 
       />
       <div 
-        className="w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-[#FAF6F0]"
-        style={{ backgroundImage: `url(${bgImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+        className="w-full min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FAF6F0] via-[#FDFBF7] to-[#FAF6F0]"
       >
         <div className="max-w-7xl mx-auto space-y-10">
           

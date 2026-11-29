@@ -67,26 +67,51 @@ export function initImageInterceptor() {
     }
   };
 
+  let debounceTimer = null;
+  const pendingImages = new Set();
+
+  const processPendingImages = () => {
+    pendingImages.forEach((img) => resolveImage(img));
+    pendingImages.clear();
+  };
+
   const observer = new MutationObserver((mutations) => {
+    let hasNew = false;
     for (let i = 0; i < mutations.length; i++) {
       const mutation = mutations[i];
       if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
-        resolveImage(mutation.target);
+        const src = mutation.target.getAttribute('src');
+        if (src && (src.startsWith('idb://') || src.startsWith('fbd://'))) {
+          pendingImages.add(mutation.target);
+          hasNew = true;
+        }
       } else if (mutation.type === 'childList') {
         for (let j = 0; j < mutation.addedNodes.length; j++) {
           const node = mutation.addedNodes[j];
-          if (node.tagName === 'IMG') resolveImage(node);
-          else if (node.querySelectorAll) {
-            const nested = node.querySelectorAll('img');
-            for (let k = 0; k < nested.length; k++) resolveImage(nested[k]);
+          if (node.tagName === 'IMG') {
+            const src = node.getAttribute('src');
+            if (src && (src.startsWith('idb://') || src.startsWith('fbd://'))) {
+              pendingImages.add(node);
+              hasNew = true;
+            }
+          } else if (node.querySelectorAll) {
+            const nested = node.querySelectorAll('img[src^="idb://"], img[src^="fbd://"]');
+            for (let k = 0; k < nested.length; k++) {
+              pendingImages.add(nested[k]);
+              hasNew = true;
+            }
           }
         }
       }
     }
+    if (hasNew) {
+      if (debounceTimer) cancelAnimationFrame(debounceTimer);
+      debounceTimer = requestAnimationFrame(processPendingImages);
+    }
   });
 
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
-  document.querySelectorAll('img').forEach(resolveImage);
+  document.querySelectorAll('img[src^="idb://"], img[src^="fbd://"]').forEach(resolveImage);
 }
 
 // Initialize localStorage with initial data if not already set
@@ -110,6 +135,16 @@ export function initDB() {
   if (!canonicalImagesEnforced) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
     localStorage.setItem('pk_canonical_images_locked_v10', 'true');
+  }
+
+  // Ensure curated flagship best sellers are consistently enforced across all devices
+  if (!localStorage.getItem('pk_bestsellers_curated_v4')) {
+    const existingHome = getFromStorage(STORAGE_KEYS.HOMEPAGE);
+    if (existingHome) {
+      existingHome.bestSellerIds = initialHomeData.bestSellerIds || [11, 16, 4, 23, 27, 20, 26, 31];
+      saveToStorage(STORAGE_KEYS.HOMEPAGE, existingHome);
+    }
+    localStorage.setItem('pk_bestsellers_curated_v4', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
@@ -536,7 +571,9 @@ export function saveCategories(categories) {
 
 // Sub-getters & setters for best seller IDs
 export function getBestSellerIds() {
-  return getHomeData().bestSellerIds || [];
+  const ids = getHomeData().bestSellerIds;
+  if (Array.isArray(ids) && ids.length > 0) return ids;
+  return initialHomeData.bestSellerIds || [11, 16, 4, 23, 27, 20, 26, 31];
 }
 
 export function saveBestSellerIds(ids) {
