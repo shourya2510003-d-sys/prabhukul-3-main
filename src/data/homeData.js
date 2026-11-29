@@ -26,8 +26,16 @@ export const categories = [
   { id: 5, name: 'All Products', slug: '/shop', image: allProductsCatImg },
 ];
 
-// 3. Best Sellers – Curated flagship bestsellers (Select Hing 100G, Special Compound 25G, Hing Goli 100G, Hing Peda 100G, Anardana 100G, Pure Hing Dana 10G, Pathar Hajam 100G, Premium Tea 250G)
-export const bestSellerIds = [11, 16, 4, 23, 27, 20, 26, 31];
+// 3. Best Sellers – Curated flagship sequence with highest variants:
+// 1. Select Hing (100 GM) [11]
+// 2. Special Compound Hing (25 GM) [16]
+// 3. Pure Hing Dana (10 GM) [20]
+// 4. Premium Hing Goli (100 GM) [4]
+// 5. Special Pathar Hajam Churan (100 GM) [26]
+// 6. Premium Hing Peda (100 GM) [23]
+// 7. Premium Anardana (100 GM) [27]
+// 8. Diamond Tea (250 GM) [32]
+export const bestSellerIds = [11, 16, 20, 4, 26, 23, 27, 32];
 
 // 4. Promotional Banners
 export const promoBanners = [

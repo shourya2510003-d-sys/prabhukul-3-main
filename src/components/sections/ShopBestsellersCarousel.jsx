@@ -15,20 +15,16 @@ export default function ShopBestsellersCarousel() {
     const loadData = () => {
       const all = getProducts().filter(p => p.visible !== false);
       
-      // Match best sellers by ID or flag, and group by unique base name (selecting highest gram variant)
-      const filtered = all.filter(p => 
-        (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id))) ||
-        p.isBestseller === true ||
-        p.badge === 'bestseller'
-      );
-      
-      const list = filtered.length > 0 ? filtered : all;
-      const uniqueList = getHighestVariantProducts(list);
-      // Prioritize Hing & Digestive before Tea
-      const catOrder = { 'Hing': 1, 'Digestive': 2, 'Hing Dana': 3, 'Tea': 4 };
-      uniqueList.sort((a, b) => (catOrder[a.category] || 99) - (catOrder[b.category] || 99));
+      // Match best sellers by ID according to curated order
+      const targetIds = Array.isArray(bestSellerIds) && bestSellerIds.length > 0
+        ? bestSellerIds
+        : [11, 16, 20, 4, 26, 23, 27, 32];
 
-      setBestsellers(uniqueList);
+      const orderedList = targetIds
+        .map(id => all.find(p => Number(p.id) === Number(id)))
+        .filter(Boolean);
+
+      setBestsellers(orderedList);
     };
 
     loadData();

@@ -138,13 +138,13 @@ export function initDB() {
   }
 
   // Ensure curated flagship best sellers are consistently enforced across all devices
-  if (!localStorage.getItem('pk_bestsellers_curated_v4')) {
+  if (!localStorage.getItem('pk_bestsellers_curated_v5')) {
     const existingHome = getFromStorage(STORAGE_KEYS.HOMEPAGE);
     if (existingHome) {
-      existingHome.bestSellerIds = initialHomeData.bestSellerIds || [11, 16, 4, 23, 27, 20, 26, 31];
+      existingHome.bestSellerIds = initialHomeData.bestSellerIds || [11, 16, 20, 4, 26, 23, 27, 32];
       saveToStorage(STORAGE_KEYS.HOMEPAGE, existingHome);
     }
-    localStorage.setItem('pk_bestsellers_curated_v4', 'true');
+    localStorage.setItem('pk_bestsellers_curated_v5', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
@@ -573,7 +573,7 @@ export function saveCategories(categories) {
 export function getBestSellerIds() {
   const ids = getHomeData().bestSellerIds;
   if (Array.isArray(ids) && ids.length > 0) return ids;
-  return initialHomeData.bestSellerIds || [11, 16, 4, 23, 27, 20, 26, 31];
+  return initialHomeData.bestSellerIds || [11, 16, 20, 4, 26, 23, 27, 32];
 }
 
 export function saveBestSellerIds(ids) {
