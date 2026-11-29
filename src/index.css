@@ -55,74 +55,74 @@ h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
 .sunlight-window-effect::before {
   content: "";
   position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 140%;
-  height: 140%;
-  pointer-events: none;
-  /* Authentic soft daylight beam coming through a large window */
-  background: 
-    radial-gradient(ellipse 70% 50% at 80% 20%, rgba(255, 244, 222, 0.75) 0%, rgba(255, 248, 235, 0.35) 45%, transparent 75%),
-    radial-gradient(circle at 10% 90%, rgba(141, 27, 28, 0.02) 0%, transparent 60%);
-}
-
-/* Subtle, organic architectural window frame & leaf/dappled shadow */
-.real-window-shadow {
-  position: absolute;
-  top: -15%;
+  top: -10%;
   right: -5%;
-  width: 110%;
+  width: 120%;
   height: 120%;
   pointer-events: none;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
-  filter: blur(32px);
-  transform: rotate(-14deg) skewX(-12deg);
-  background:
-    /* Horizontal & vertical window crossbars / mullions */
-    linear-gradient(90deg, 
-      transparent 0%, 
-      transparent 22%, 
-      rgba(50, 20, 15, 0.045) 22%, 
-      rgba(50, 20, 15, 0.07) 25%, 
-      transparent 26%, 
-      transparent 55%, 
-      rgba(50, 20, 15, 0.05) 55%, 
-      rgba(50, 20, 15, 0.08) 58%, 
-      transparent 60%, 
-      transparent 100%
-    ),
-    linear-gradient(0deg, 
-      transparent 0%, 
-      transparent 35%, 
-      rgba(50, 20, 15, 0.04) 35%, 
-      rgba(50, 20, 15, 0.075) 39%, 
-      transparent 41%, 
-      transparent 72%, 
-      rgba(50, 20, 15, 0.045) 72%, 
-      rgba(50, 20, 15, 0.08) 76%, 
-      transparent 78%, 
-      transparent 100%
-    ),
-    /* Soft corner vignette simulating room wall depth */
-    radial-gradient(circle at 85% 15%, transparent 35%, rgba(60, 25, 20, 0.04) 75%);
+  /* Authentic warm golden sunlight wash coming through a large window */
+  background: 
+    radial-gradient(ellipse 75% 55% at 80% 20%, rgba(255, 236, 204, 0.9) 0%, rgba(255, 245, 225, 0.5) 45%, transparent 75%),
+    radial-gradient(circle at 15% 85%, rgba(141, 27, 28, 0.03) 0%, transparent 60%);
 }
 
-/* Gentle organic branch/dappled silhouette accents */
-.real-window-dapple {
+/* Clear, genuine architectural window shadow (soft blurred window panes) */
+.real-window-shadow {
   position: absolute;
   top: -10%;
-  right: 5%;
-  width: 60%;
-  height: 70%;
+  right: 0%;
+  width: 100%;
+  height: 110%;
   pointer-events: none;
-  opacity: 0.38;
+  opacity: 0.85;
   mix-blend-mode: multiply;
-  filter: blur(42px);
+  filter: blur(18px);
+  transform: rotate(-16deg) skewX(-14deg);
+  background:
+    /* Vertical window frame mullions */
+    linear-gradient(90deg, 
+      transparent 0%, 
+      transparent 24%, 
+      rgba(45, 18, 12, 0.12) 24%, 
+      rgba(45, 18, 12, 0.15) 28%, 
+      transparent 28.5%, 
+      transparent 58%, 
+      rgba(45, 18, 12, 0.13) 58%, 
+      rgba(45, 18, 12, 0.16) 62%, 
+      transparent 62.5%, 
+      transparent 100%
+    ),
+    /* Horizontal window frame transoms */
+    linear-gradient(0deg, 
+      transparent 0%, 
+      transparent 32%, 
+      rgba(45, 18, 12, 0.12) 32%, 
+      rgba(45, 18, 12, 0.15) 36%, 
+      transparent 36.5%, 
+      transparent 68%, 
+      rgba(45, 18, 12, 0.13) 68%, 
+      rgba(45, 18, 12, 0.16) 72%, 
+      transparent 72.5%, 
+      transparent 100%
+    );
+}
+
+/* Organic tree branch/leaves silhouette passing in front of the sunlit window */
+.real-window-dapple {
+  position: absolute;
+  top: -5%;
+  right: 8%;
+  width: 55%;
+  height: 65%;
+  pointer-events: none;
+  opacity: 0.65;
+  mix-blend-mode: multiply;
+  filter: blur(24px);
   background: 
-    radial-gradient(ellipse 35% 25% at 45% 35%, rgba(45, 15, 10, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 25% 40% at 75% 55%, rgba(45, 15, 10, 0.06) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 20% at 30% 65%, rgba(45, 15, 10, 0.05) 0%, transparent 70%);
+    radial-gradient(ellipse 40% 30% at 50% 35%, rgba(45, 15, 10, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 45% at 75% 55%, rgba(45, 15, 10, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 25% at 35% 65%, rgba(45, 15, 10, 0.12) 0%, transparent 70%),
+    radial-gradient(circle at 65% 25%, rgba(45, 15, 10, 0.15) 0%, transparent 60%);
 }
 
 :where(h1, h2, h3, h4, h5, h6):not([class*="text-"]) {
