@@ -217,9 +217,9 @@ export const products = [
     "title": "Special Compound Hing Powder 10 GM",
     "id": 15,
     "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png"
     ],
     "visible": true,
     "originalPrice": 152
@@ -228,9 +228,9 @@ export const products = [
     "rating": 5,
     "category": "Hing",
     "price": 333,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png"
     ],
     "isImageManuallyEdited": true,
     "id": 16,

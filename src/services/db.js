@@ -105,11 +105,11 @@ export function initDB() {
   let needsHomepageReset = false;
   
   // Enforce fresh synchronization with accurate canonical catalog product images
-  // Bump version to v8 to ensure all devices and browsers immediately receive correct product images
-  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v8');
+  // Bump version to v9 to ensure all devices and browsers immediately receive correct product images
+  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v9');
   if (!canonicalImagesEnforced) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-    localStorage.setItem('pk_canonical_images_locked_v8', 'true');
+    localStorage.setItem('pk_canonical_images_locked_v9', 'true');
   }
 
   if (!localStorage.getItem(STORAGE_KEYS.HOMEPAGE)) {
