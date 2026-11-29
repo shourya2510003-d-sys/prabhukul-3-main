@@ -67,47 +67,62 @@ export default function Footer() {
       
       {/* ─────────────────────────────────────────────────────────────
           PHONE VIEW ONLY (md:hidden) — Inspired by the user reference
-          - Centered brand circular badge
-          - "Subscribe to our email alerts!" newsletter form
+          - Centered brand logo + PRABHUKUL brand text side-by-side
+          - "Subscribe to our email alerts!" newsletter form (Full width with arrow inside)
           - Clean expandable accordion menus with "+" and "−"
           - LET'S GET SOCIAL icons row
-          - Brand copyright and registered details
+          - Brand copyright and registered details without extra bottom gap
       ───────────────────────────────────────────────────────────── */}
-      <div className="block md:hidden px-5 pt-10 pb-8 text-center">
+      <div className="block md:hidden px-4 pt-10 pb-20 text-center">
         
-        {/* Brand Circular Badge */}
-        <div className="flex justify-center mb-4">
-          <Link to="/" className="w-20 h-20 rounded-full bg-white p-2 flex items-center justify-center shadow-lg border-2 border-[#E6B747]/40">
-            <img 
-              src={logoImg} 
-              alt="Prabhukul" 
-              className="w-full h-full object-contain"
-            />
+        {/* Brand Logo with Name Side-by-Side as requested */}
+        <div className="flex justify-center mb-6">
+          <Link to="/" className="inline-flex items-center gap-3 group focus:outline-none" aria-label="Prabhukul Home">
+            <div className="w-14 h-14 rounded-full bg-white p-1.5 flex items-center justify-center shadow-lg border-2 border-[#E6B747]/50 shrink-0">
+              <img 
+                src={logoImg} 
+                alt="Prabhukul Logo" 
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col text-left justify-center">
+              <div className="flex items-baseline">
+                <span className="font-serif text-2xl font-extrabold tracking-wider text-[#FAF6F0] leading-none">
+                  PRABHUKUL
+                </span>
+                <span className="text-[#E6B747] text-[10px] font-bold leading-none ml-0.5">®</span>
+              </div>
+              <span className="font-sans text-[9px] font-bold tracking-[0.25em] text-[#E6B747] mt-1 uppercase leading-none">
+                HATHRAS (U.P.) INDIA
+              </span>
+            </div>
           </Link>
         </div>
 
         {/* Subscribe Heading */}
-        <h3 className="font-serif font-black text-2xl text-[#FAF6F0] tracking-tight mb-5">
+        <h3 className="font-serif font-black text-2xl text-[#FAF6F0] tracking-tight mb-4">
           Subscribe to our email alerts!
         </h3>
 
-        {/* Newsletter Pill Input */}
-        <form onSubmit={handleSubscribe} className="relative max-w-sm mx-auto mb-8">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email address"
-            className="w-full h-13 pl-5 pr-14 rounded-full bg-white text-[#2D0B0C] placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#E6B747] shadow-inner"
-            required
-          />
-          <button
-            type="submit"
-            aria-label="Subscribe"
-            className="absolute right-1.5 top-1.5 bottom-1.5 w-10 h-10 rounded-full bg-[#8D1B1C] hover:bg-[#A32021] text-white flex items-center justify-center transition-all shadow-md active:scale-95"
-          >
-            {subscribed ? <CheckCircle2 className="w-5 h-5 text-[#E6B747]" /> : <ArrowRight className="w-5 h-5" />}
-          </button>
+        {/* Newsletter Pill Input (Full Width & Arrow Button Inside) */}
+        <form onSubmit={handleSubscribe} className="relative w-full max-w-md mx-auto mb-8 px-1">
+          <div className="relative flex items-center w-full">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email address"
+              className="w-full h-12 sm:h-13 pl-5 pr-14 rounded-full bg-white text-[#2D0B0C] placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#E6B747] shadow-inner"
+              required
+            />
+            <button
+              type="submit"
+              aria-label="Subscribe"
+              className="absolute right-1 top-1 bottom-1 w-10 sm:w-11 h-10 sm:h-11 rounded-full bg-[#8D1B1C] hover:bg-[#A32021] text-white flex items-center justify-center transition-all shadow-md active:scale-95 shrink-0"
+            >
+              {subscribed ? <CheckCircle2 className="w-5 h-5 text-[#E6B747]" /> : <ArrowRight className="w-5 h-5" />}
+            </button>
+          </div>
           {subscribed && (
             <p className="text-xs text-[#E6B747] font-medium mt-2">
               🎉 Thank you for subscribing to Prabhukul alerts!
