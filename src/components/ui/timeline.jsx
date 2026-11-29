@@ -1,33 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { cn } from "../../utils/cn";
-import { Bike, Car, Plane } from "lucide-react";
-
-// Custom Animated Walking Person SVG Icon
-function WalkingPersonIcon({ className }) {
-  return (
-    <svg 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2.2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-      className={className}
-    >
-      {/* Head */}
-      <circle cx="12" cy="4" r="2.2" fill="currentColor" />
-      {/* Torso */}
-      <path d="M12 6.5v6" />
-      {/* Arms (walking stride) */}
-      <path d="M8.5 10l3.5-1.5 3 2.5" />
-      {/* Left Leg */}
-      <path d="M12 12.5l-2.5 5.5-2 .5" />
-      {/* Right Leg */}
-      <path d="M12 12.5l2.8 4.5 2.2 2" />
-    </svg>
-  );
-}
 
 export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) => {
   const ref = useRef(null);
@@ -67,11 +40,11 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
   const opacityTransform = useTransform(scrollYProgress, [0, 0.08], [0, 1]);
 
   // ─────────────────────────────────────────────────────────────
-  // Dynamic Evolution Stages along Timeline:
-  // 1965 -> 1985 (0 to ~0.22): Walking Person (शुरुआती पैदल संघर्ष व मेहनत)
-  // 1985 -> 2000 (~0.22 to ~0.44): Bike (ट्रेडिंग व दोपहिया से विस्तार)
-  // 2000 -> 2020 (~0.44 to ~0.66): Car (मैन्युफैक्चरिंग व गाड़ी से क्षेत्रीय विस्तार)
-  // After 2020 (0.66 to 1.0): Airplane (नई पीढ़ी, Shree Prabhukul Hing, नेशनल व इंटरनेशनल उड़ान)
+  // 4 Evolution Eras along Timeline:
+  // 1965 -> 1985 (0 to ~0.22): 3D Walking Indian Merchant
+  // 1985 -> 2000 (~0.22 to ~0.44): 3D Vintage Delivery Scooter/Bike
+  // 2000 -> 2020 (~0.44 to ~0.66): 3D Classic Delivery Car
+  // After 2020 (0.66 to 1.0): 3D Commercial Jet Passenger Airplane
   // ─────────────────────────────────────────────────────────────
   const stage = useTransform(scrollYProgress, (val) => {
     if (val < 0.22) return "walk";
@@ -179,11 +152,11 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
         </div>
 
         {/* ─────────────────────────────────────────────────────────────
-            ANIMATED TRAVELER ICON ALONG THE LINE (1965 -> Today)
-            - 1965 to 1985: Walking Person (Late Shri Ram Gopal Ji foundation)
-            - 1985 to 2000: Motorbike (Ram Gopal & Sons trading expansion)
-            - 2000 to 2020: Car (Direct manufacturing & regional growth)
-            - After 2020: Airplane (Dharmendra Kumar & Sons, Shree Prabhukul Hing national & global flight)
+            REALISTIC 3D ANIMATED TRAVELER ALONG THE TIMELINE
+            - 1965 to 1985: Real 3D Walking Indian Merchant Character
+            - 1985 to 2000: Real 3D Vintage Classic Delivery Scooter / Motorbike
+            - 2000 to 2020: Real 3D Classic Delivery Vehicle Car
+            - After 2020: Real 3D Commercial Passenger Jet Airplane
         ───────────────────────────────────────────────────────────── */}
         <motion.div
           style={{
@@ -192,75 +165,79 @@ export const Timeline = ({ data, headerTitle, headerSubtitle, headerCategory }) 
           }}
           className="absolute left-8 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center justify-center transition-opacity duration-300"
         >
-          {/* Glowing Aura Ring around Traveler */}
           <div className="relative flex items-center justify-center">
-            {/* Pulsing Glow Background */}
-            <span className="absolute w-12 h-12 rounded-full bg-[#E6B747]/30 blur-md animate-pulse" />
+            
+            {/* Ambient 3D Depth Ground Shadow */}
+            <span className="absolute -bottom-2 w-14 h-4 rounded-full bg-[#2D0B0C]/25 blur-md" />
 
-            {/* Traveler Badge Container */}
-            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#8D1B1C] to-[#5C1112] text-[#FAF6F0] flex items-center justify-center shadow-[0_4px_16px_rgba(141,27,28,0.45)] border-2 border-[#E6B747]">
+            {/* Glowing Golden Ring Backing */}
+            <span className="absolute w-16 h-16 rounded-full bg-[#E6B747]/25 blur-lg animate-pulse" />
+
+            {/* 3D Model Display Pod */}
+            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b from-white via-[#FAF6F0] to-[#EFE7DC] border-2 border-[#D4A64A] shadow-[0_8px_24px_rgba(45,11,12,0.18)] flex items-center justify-center p-1.5 overflow-hidden">
               
-              {/* Stage 1 (1965 - 1985): Walking Person */}
+              {/* Stage 1 (1965–1985): 3D Walking Person */}
               {currentStage === "walk" && (
-                <motion.div
-                  key="walk"
-                  initial={{ scale: 0.5, rotate: -20, opacity: 0 }}
-                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex flex-col items-center justify-center"
-                >
-                  <WalkingPersonIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFDF9]" />
-                </motion.div>
+                <motion.img
+                  key="walk-3d"
+                  src="/assets/timeline-3d/walk-3d.png"
+                  alt="3D Walking Merchant"
+                  initial={{ scale: 0.6, y: 10, opacity: 0 }}
+                  animate={{ scale: 1, y: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_8px_rgba(45,11,12,0.22)]"
+                />
               )}
 
-              {/* Stage 2 (1985 - 2000): Bike */}
+              {/* Stage 2 (1985–2000): 3D Delivery Bike */}
               {currentStage === "bike" && (
-                <motion.div
-                  key="bike"
-                  initial={{ scale: 0.5, rotate: -20, opacity: 0 }}
-                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex flex-col items-center justify-center"
-                >
-                  <Bike className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFDF9]" />
-                </motion.div>
+                <motion.img
+                  key="bike-3d"
+                  src="/assets/timeline-3d/bike-3d.png"
+                  alt="3D Delivery Bike"
+                  initial={{ scale: 0.6, y: 10, opacity: 0 }}
+                  animate={{ scale: 1, y: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_8px_rgba(45,11,12,0.22)]"
+                />
               )}
 
-              {/* Stage 3 (2000 - 2020): Car */}
+              {/* Stage 3 (2000–2020): 3D Delivery Car */}
               {currentStage === "car" && (
-                <motion.div
-                  key="car"
-                  initial={{ scale: 0.5, rotate: -20, opacity: 0 }}
-                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex flex-col items-center justify-center"
-                >
-                  <Car className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFDF9]" />
-                </motion.div>
+                <motion.img
+                  key="car-3d"
+                  src="/assets/timeline-3d/car-3d.png"
+                  alt="3D Delivery Car"
+                  initial={{ scale: 0.6, y: 10, opacity: 0 }}
+                  animate={{ scale: 1, y: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_8px_rgba(45,11,12,0.22)]"
+                />
               )}
 
-              {/* Stage 4 (After 2020): Airplane */}
+              {/* Stage 4 (After 2020): 3D Airplane */}
               {currentStage === "plane" && (
-                <motion.div
-                  key="plane"
-                  initial={{ scale: 0.5, rotate: -35, opacity: 0 }}
-                  animate={{ scale: 1, rotate: 45, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex flex-col items-center justify-center"
-                >
-                  <Plane className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFFDF9]" />
-                </motion.div>
+                <motion.img
+                  key="plane-3d"
+                  src="/assets/timeline-3d/plane-3d.png"
+                  alt="3D Airplane"
+                  initial={{ scale: 0.6, rotate: -25, opacity: 0 }}
+                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_8px_rgba(45,11,12,0.22)]"
+                />
               )}
             </div>
 
-            {/* Floating Vehicle Stage Tooltip / Pill (shown cleanly on the right of the traveler) */}
-            <div className="hidden sm:flex absolute left-12 whitespace-nowrap items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2D0B0C]/90 backdrop-blur-md text-[#FAF6F0] text-[10px] font-bold uppercase tracking-wider border border-[#E6B747]/40 shadow-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E6B747]" />
-              {currentStage === "walk" && "1965–1985 • On Foot Era"}
-              {currentStage === "bike" && "1985–2000 • Trading by Bike"}
-              {currentStage === "car" && "2000–2020 • Manufacturing Drive"}
-              {currentStage === "plane" && "2020+ • Global Flight"}
+            {/* Floating Luxury Stage Indicator Pill */}
+            <div className="hidden sm:flex absolute left-20 whitespace-nowrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#2D0B0C]/95 backdrop-blur-md text-[#FAF6F0] text-[11px] font-bold uppercase tracking-wider border border-[#E6B747]/40 shadow-xl">
+              <span className="w-2 h-2 rounded-full bg-[#E6B747] animate-ping" />
+              {currentStage === "walk" && "1965–1985 • On Foot Footprints"}
+              {currentStage === "bike" && "1985–2000 • Two-Wheeler Trading"}
+              {currentStage === "car" && "2000–2020 • Manufacturing Automobile"}
+              {currentStage === "plane" && "2020+ • Global Jet Flight"}
             </div>
+
           </div>
         </motion.div>
 
