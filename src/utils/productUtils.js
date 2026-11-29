@@ -37,17 +37,24 @@ export function getHighestVariantProducts(products = []) {
     }
   });
 
-  // Re-sort to enforce priority: Hing & Hing Goli on top, followed by other Digestives, Hing Dana, then Tea
+  // Re-sort to enforce priority: Select Hing, Special Compound Hing, Hing Peda, Anardana on top
   const getProductPriority = (p) => {
     const title = (p.title || '').toLowerCase();
-    // Hing Goli is customer's top choice right alongside or above Compound Hing
-    if (title.includes('hing goli')) return 1.5;
-    // Hide or demote basic 'Compound Hing Powder' if user wants Hing Goli in its place
-    if (title === 'compound hing powder 25 gm' || title.startsWith('compound hing powder')) return 5;
-    if (p.category === 'Hing') return 1;
-    if (p.category === 'Digestive') return 2;
-    if (p.category === 'Hing Dana') return 3;
-    if (p.category === 'Tea') return 4;
+    // Top 4 picks specifically requested: Select Hing, Special Compound, Hing Peda, Anardana
+    if (title.includes('select hing')) return 1;
+    if (title.includes('special compound hing')) return 2;
+    if (title.includes('hing peda')) return 3;
+    if (title.includes('anardana')) return 4;
+    // Hing Goli right after top highlights
+    if (title.includes('hing goli')) return 5;
+    // Demote Super Compound & Local Hing
+    if (title.includes('super compound')) return 12;
+    if (title.includes('local hing')) return 13;
+    if (title === 'compound hing powder 25 gm' || title.startsWith('compound hing powder')) return 14;
+    if (p.category === 'Hing') return 6;
+    if (p.category === 'Digestive') return 7;
+    if (p.category === 'Hing Dana') return 8;
+    if (p.category === 'Tea') return 9;
     return 99;
   };
 
