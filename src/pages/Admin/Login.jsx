@@ -28,15 +28,41 @@ export default function Login() {
 
     setLoading(true);
 
-    setTimeout(() => {
+    setTimeout(async () => {
       const success = login(username.trim(), password.trim());
-      setLoading(false);
 
-      if (success) {
-        navigate('/admin/dashboard');
-      } else {
+      if (!success) {
+        setLoading(false);
         setError('Invalid username or password. Please try again.');
+        return;
       }
+
+      // Enforce max 4 devices login limit via backend session tracker
+      try {
+        let deviceId = localStorage.getItem('pk_admin_device_id');
+        if (!deviceId) {
+          deviceId = `dev-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+          localStorage.setItem('pk_admin_device_id', deviceId);
+        }
+        const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+        const res = await fetch(`${apiBase}/api/admin/session/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deviceId, userAgent: navigator.userAgent }),
+        });
+        const data = await res.json();
+        if (res.status === 403 || data.allowed === false) {
+          localStorage.removeItem('pk_admin_auth');
+          setLoading(false);
+          setError(data.error || 'Maximum 4 devices login limit reached. Please logout from another device first.');
+          return;
+        }
+      } catch {
+        // Allow offline/fallback if backend is unreachable
+      }
+
+      setLoading(false);
+      navigate('/admin/dashboard');
     }, 600); // Small delay for premium feedback feel
   };
 

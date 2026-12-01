@@ -708,7 +708,7 @@ const FALLBACK_GOOGLE_REVIEWS = {
   isLiveApi: false,
   businessName: 'Shree Prabhukul Hing',
   rating: 4.9,
-  totalReviews: 259,
+  totalReviews: 9,
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shree+Prabhukul+Hing+Hathras',
   reviews: [
     {
@@ -792,6 +792,62 @@ app.get('/api/google-reviews', async (_req, res) => {
     console.error('Google reviews fetch error:', err);
     return res.json(FALLBACK_GOOGLE_REVIEWS);
   }
+});
+
+// Admin Multi-Device Session Limit (Max 4 devices)
+const MAX_ADMIN_DEVICES = 4;
+const ADMIN_SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+let adminActiveSessions: { deviceId: string; userAgent: string; loginAt: number; lastSeen: number }[] = [];
+
+function pruneExpiredAdminSessions() {
+  const now = Date.now();
+  adminActiveSessions = adminActiveSessions.filter((s) => now - s.lastSeen < ADMIN_SESSION_TTL_MS);
+}
+
+app.post('/api/admin/session/login', (req, res) => {
+  pruneExpiredAdminSessions();
+  const { deviceId, userAgent } = req.body || {};
+  if (!deviceId) {
+    return res.status(400).json({ allowed: false, error: 'Device ID is required.' });
+  }
+
+  const existing = adminActiveSessions.find((s) => s.deviceId === deviceId);
+  if (existing) {
+    existing.lastSeen = Date.now();
+    return res.json({ allowed: true, activeDevices: adminActiveSessions.length, maxDevices: MAX_ADMIN_DEVICES });
+  }
+
+  if (adminActiveSessions.length >= MAX_ADMIN_DEVICES) {
+    return res.status(403).json({
+      allowed: false,
+      error: `Maximum ${MAX_ADMIN_DEVICES} devices login limit reached. Please logout from another device first.`,
+      activeDevices: adminActiveSessions.length,
+      maxDevices: MAX_ADMIN_DEVICES,
+    });
+  }
+
+  const now = Date.now();
+  adminActiveSessions.push({
+    deviceId,
+    userAgent: userAgent || 'Unknown Device',
+    loginAt: now,
+    lastSeen: now,
+  });
+
+  return res.json({ allowed: true, activeDevices: adminActiveSessions.length, maxDevices: MAX_ADMIN_DEVICES });
+});
+
+app.post('/api/admin/session/logout', (req, res) => {
+  const { deviceId } = req.body || {};
+  if (deviceId) {
+    adminActiveSessions = adminActiveSessions.filter((s) => s.deviceId !== deviceId);
+  }
+  return res.json({ success: true, activeDevices: adminActiveSessions.length, maxDevices: MAX_ADMIN_DEVICES });
+});
+
+app.get('/api/admin/session/status', (_req, res) => {
+  pruneExpiredAdminSessions();
+  return res.json({ activeDevices: adminActiveSessions.length, maxDevices: MAX_ADMIN_DEVICES });
 });
 
 app.listen(PORT, () => {
