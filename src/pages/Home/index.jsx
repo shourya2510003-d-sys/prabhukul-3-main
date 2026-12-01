@@ -122,7 +122,7 @@ export default function Home() {
           case 'finalCTA': return <ScrollReveal key={blockKey} variant="scale-up"><FinalCTA /></ScrollReveal>;
           case 'contactPreview': return <ScrollReveal key={blockKey} variant="fade-up"><ContactPreview /></ScrollReveal>;
           case 'socialFeed': return <ScrollReveal key={blockKey} variant="fade-up"><SocialFeed /></ScrollReveal>;
-          case 'newsletter': return <ScrollReveal key={blockKey} variant="fade-up"><Newsletter /></ScrollReveal>;
+          case 'newsletter': return null;
           default: return null;
         }
       })}
