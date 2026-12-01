@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
+import GoogleReviews from '../components/sections/GoogleReviews';
 import Footer from '../components/layout/Footer';
 import ScrollToTop from '../components/common/ScrollToTop';
 import GlobalAudioPlayer from '../components/common/GlobalAudioPlayer';
@@ -59,6 +60,7 @@ export default function RootLayout() {
       >
         <Outlet />
       </main>
+      <GoogleReviews />
       <Footer />
       <MobileAppBottomBar />
       <WebsiteAIAssistant />
