@@ -86,17 +86,20 @@ export default function NewArrivals() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Background Video (Phone View Only) */}
-      <video
-        ref={mobileVideoRef}
-        loop
-        muted
-        playsInline
-        preload="none"
-        className="block md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
-      >
-        <source src="/assets/videos/new-arrivals-mobile-bg.mp4" type="video/mp4" />
-      </video>
+      {/* Background Video (Phone View Only, GPU-accelerated) */}
+      {typeof window !== 'undefined' && window.innerWidth < 768 && (
+        <video
+          ref={mobileVideoRef}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        >
+          <source src="/assets/videos/new-arrivals-mobile-bg.mp4" type="video/mp4" />
+        </video>
+      )}
       <div className="block md:hidden absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

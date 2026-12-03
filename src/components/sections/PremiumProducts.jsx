@@ -94,29 +94,32 @@ export default function PremiumProducts() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Background Video (Desktop Only) */}
-      <video
-        ref={desktopVideoRef}
-        loop
-        muted
-        playsInline
-        preload="none"
-        className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
-      >
-        <source src="/assets/videos/premium-products-bg.mp4" type="video/mp4" />
-      </video>
-
-      {/* Background Video (Phone View Only) */}
-      <video
-        ref={mobileVideoRef}
-        loop
-        muted
-        playsInline
-        preload="none"
-        className="block md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
-      >
-        <source src="/assets/videos/premium-products-mobile-bg.mp4" type="video/mp4" />
-      </video>
+      {/* Background Video (Only mount active breakpoint video for zero-lag GPU playback) */}
+      {typeof window !== 'undefined' && window.innerWidth >= 768 ? (
+        <video
+          ref={desktopVideoRef}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        >
+          <source src="/assets/videos/premium-products-bg.mp4" type="video/mp4" />
+        </video>
+      ) : (
+        <video
+          ref={mobileVideoRef}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        >
+          <source src="/assets/videos/premium-products-mobile-bg.mp4" type="video/mp4" />
+        </video>
+      )}
 
       <div className="absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
 
