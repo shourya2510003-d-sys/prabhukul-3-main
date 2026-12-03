@@ -103,7 +103,7 @@ export default function ValueCombosSection() {
   return (
     <div id="value-combos">
       {/* ── SECTION 1: VALUE FOR MONEY COMBOS ── */}
-      <section className="w-full py-10 sm:py-14 bg-[#FAF6F0] border-y border-[#E8DDD0]">
+      <section className="w-full py-10 sm:py-14 bg-white border-y border-[#E8DDD0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-7 sm:mb-9">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold uppercase tracking-wider mb-2">

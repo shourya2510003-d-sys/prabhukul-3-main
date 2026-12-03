@@ -1,0 +1,122 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
+import { getProducts } from '../../services/db';
+import { addToCart } from '../../services/cart';
+
+export default function NewArrivals() {
+  const [products, setProducts] = useState([]);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    const all = getProducts();
+    setProducts(all.slice(0, 8));
+  }, []);
+
+  const scroll = (dir) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: dir * 300, behavior: 'smooth' });
+  };
+
+  const handleAdd = (e, product) => {
+    e.preventDefault();
+    addToCart(product, 1);
+    window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
+  };
+
+  if (products.length === 0) return null;
+
+  return (
+    <section className="w-full py-10 sm:py-14 bg-[#F7F3EC] border-t border-[#E8DDD0]" id="new-arrivals">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
+          New Arrivals
+        </h2>
+
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => scroll(-1)}
+            aria-label="Previous new arrivals"
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -left-3 top-[42%] -translate-y-1/2 z-10 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div
+            ref={scrollRef}
+            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 -mx-4 px-4 md:mx-0 md:px-0"
+          >
+            {products.map((product) => (
+              <div
+                key={product.id}
+                className="shrink-0 w-[64vw] sm:w-[240px] md:w-[calc(25%-15px)] snap-center bg-white rounded-xl border border-[#E8DDD0] shadow-xs hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
+              >
+                <Link to={`/product/${product.slug || product.id}`} className="block">
+                  <div className="w-full aspect-square bg-white overflow-hidden p-3">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                </Link>
+
+                <div className="p-3.5 sm:p-4 text-center flex flex-col gap-2.5 border-t border-[#F4ECE1]">
+                  <Link to={`/product/${product.slug || product.id}`}>
+                    <h3 className="text-xs sm:text-[13.5px] font-bold text-[#2D0B0C] line-clamp-2 min-h-[36px] hover:text-[#8D1B1C] transition-colors">
+                      {product.title}
+                    </h3>
+                  </Link>
+
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className="text-sm font-extrabold text-[#2D0B0C]">
+                      ₹{Number(product.price || 0).toFixed(2)}
+                    </span>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={(e) => handleAdd(e, product)}
+                        className="px-3 py-1.5 rounded-md bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-[11px] font-bold transition-colors cursor-pointer"
+                      >
+                        Add to cart
+                      </button>
+                      <Link
+                        to={`/product/${product.slug || product.id}`}
+                        aria-label="View product"
+                        className="p-1.5 rounded-md bg-[#8D1B1C]/10 text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white transition-colors"
+                      >
+                        <Heart className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scroll(1)}
+            aria-label="Next new arrivals"
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -right-3 top-[42%] -translate-y-1/2 z-10 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="mt-7 text-center">
+          <Link
+            to="/shop"
+            className="inline-block px-6 py-2 rounded-md border border-[#2D0B0C]/40 text-xs font-bold text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white hover:border-[#8D1B1C] transition-colors"
+          >
+            View All
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
