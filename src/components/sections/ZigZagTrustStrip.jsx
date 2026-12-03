@@ -1,9 +1,28 @@
 import React from 'react';
+import { Truck, Clock, ShieldCheck } from 'lucide-react';
 
 export default function ZigZagTrustStrip() {
+  const pillars = [
+    {
+      icon: Truck,
+      title: 'Free Shipping & Return',
+      desc: 'Free shipping for all orders over ₹500.',
+    },
+    {
+      icon: Clock,
+      title: 'Customer Support 24/7',
+      desc: 'Instant access to perfect support everyday.',
+    },
+    {
+      icon: ShieldCheck,
+      title: '100% Secure Payment',
+      desc: 'We ensure secure payment for customers.',
+    },
+  ];
+
   return (
-    <div className="w-full relative overflow-hidden bg-transparent" id="zigzag-trust" aria-hidden="true">
-      {/* Seamless Top Zig-Zag Teeth (transparent above, #3E0F12 below) */}
+    <section className="w-full relative overflow-hidden bg-transparent" id="zigzag-trust">
+      {/* Top Zig-Zag Sawtooth Edge */}
       <div
         className="w-full h-3.5 sm:h-4"
         style={{
@@ -14,25 +33,43 @@ export default function ZigZagTrustStrip() {
         }}
       />
 
-      {/* Slim Royal Maroon Band + Wavy Bottom */}
-      <div className="bg-[#3E0F12] h-3 sm:h-4" />
+      {/* Main Royal Maroon Band (No icon boxes, clean icons + text) */}
+      <div className="bg-[#3E0F12] text-[#FAF6F0] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-10">
+          {pillars.map((p, idx) => {
+            const Icon = p.icon;
+            return (
+              <div key={idx} className="flex items-start gap-3.5 text-left">
+                <Icon className="w-7 h-7 text-[#E6B747] shrink-0 mt-0.5" strokeWidth={1.75} />
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-white">{p.title}</h3>
+                  <p className="text-xs text-[#E8DDD0]/80 mt-1 leading-relaxed">{p.desc}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Layered Wavy Edge */}
       <div className="w-full leading-none bg-transparent">
         <svg
-          viewBox="0 0 1440 56"
-          className="w-full h-8 sm:h-11 block"
+          viewBox="0 0 1440 64"
+          className="w-full h-10 sm:h-14 block"
           preserveAspectRatio="none"
+          aria-hidden="true"
         >
           <path
-            d="M0,0 L1440,0 L1440,26 C1200,54 960,6 720,30 C480,54 240,6 0,26 Z"
+            d="M0,0 L1440,0 L1440,34 C1200,62 960,10 720,38 C480,62 240,10 0,34 Z"
             fill="#3E0F12"
-            fillOpacity="0.25"
+            fillOpacity="0.28"
           />
           <path
-            d="M0,0 L1440,0 L1440,18 C1200,48 960,0 720,24 C480,48 240,0 0,18 Z"
+            d="M0,0 L1440,0 L1440,22 C1200,52 960,2 720,28 C480,52 240,2 0,22 Z"
             fill="#3E0F12"
           />
         </svg>
       </div>
-    </div>
+    </section>
   );
 }
