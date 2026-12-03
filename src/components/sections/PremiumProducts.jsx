@@ -93,7 +93,7 @@ export default function PremiumProducts() {
         <source src="/assets/videos/premium-products-mobile-bg.mp4" type="video/mp4" />
       </video>
 
-      <div className="absolute inset-0 bg-[#FAF6F0]/45 pointer-events-none" />
+      <div className="absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-7 sm:mb-9">

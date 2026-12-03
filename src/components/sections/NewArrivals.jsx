@@ -56,17 +56,32 @@ export default function NewArrivals() {
 
   return (
     <section
-      className="w-full py-10 sm:py-14 bg-[#F7F3EC] border-t border-[#E8DDD0]"
+      className="w-full py-10 sm:py-14 bg-[#F7F3EC] border-t border-[#E8DDD0] relative overflow-hidden"
       id="new-arrivals"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
-          New Arrivals
-        </h2>
+      {/* Background Video (Phone View Only) */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="block md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
+      >
+        <source src="/assets/videos/new-arrivals-mobile-bg.mp4" type="video/mp4" />
+      </video>
+      <div className="block md:hidden absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-7 sm:mb-9">
+          <h2 className="inline-block font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm border border-[#E8DDD0]">
+            New Arrivals
+          </h2>
+        </div>
 
         <div className="relative group/slider">
           <button
