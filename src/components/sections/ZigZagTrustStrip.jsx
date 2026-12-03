@@ -21,7 +21,7 @@ export default function ZigZagTrustStrip() {
   ];
 
   return (
-    <section className="w-full relative z-10 overflow-hidden bg-transparent -mt-3 sm:-mt-4 -mb-4 sm:-mb-6" id="zigzag-trust">
+    <section className="w-full relative z-20 overflow-hidden bg-transparent -mt-10 sm:-mt-12 -mb-12 sm:-mb-16" id="zigzag-trust">
       {/* Top Zig-Zag Sawtooth Edge */}
       <div
         className="w-full h-3.5 sm:h-4"
