@@ -89,12 +89,21 @@ export default function PremiumProducts() {
             ref={scrollRef}
             className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 -mx-4 px-4 md:mx-0 md:px-0"
           >
-            {products.map((product) => (
+            {products.map((product) => {
+              const price = Number(product.price || 0);
+              const mrp = Number(product.originalPrice || Math.round(price * 1.12));
+              const discountPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+              return (
               <div
                 key={product.id}
                 className="group shrink-0 w-[56vw] sm:w-[220px] md:w-[calc(25%-15px)] snap-center bg-white rounded-2xl border border-[#E8DDD0] shadow-xs hover:shadow-lg hover:border-[#D4A64A] transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
                 <Link to={`/product/${product.slug || product.id}`} className="block relative">
+                  {discountPct > 0 && (
+                    <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold tracking-wide shadow-xs">
+                      {discountPct}% OFF
+                    </span>
+                  )}
                   <div className="w-full aspect-square bg-white overflow-hidden p-3">
                     <img
                       src={product.image}
@@ -125,9 +134,16 @@ export default function PremiumProducts() {
                     </h3>
                   </Link>
 
-                  <p className="text-sm font-extrabold text-[#8D1B1C]">
-                    ₹{Number(product.price || 0).toFixed(0)}
-                  </p>
+                  <div className="flex items-baseline justify-center gap-2">
+                    <span className="text-sm font-extrabold text-[#8D1B1C]">
+                      ₹{price.toFixed(0)}
+                    </span>
+                    {mrp > price && (
+                      <span className="text-xs text-stone-400 line-through">
+                        ₹{mrp.toFixed(0)}
+                      </span>
+                    )}
+                  </div>
 
                   {/* Buy Now + Add to Cart */}
                   <div className="flex items-center gap-1.5 pt-0.5">
@@ -150,7 +166,8 @@ export default function PremiumProducts() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Right Arrow (Auto-hide, visible on hover) */}
