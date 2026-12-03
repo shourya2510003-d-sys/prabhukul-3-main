@@ -6,7 +6,7 @@ import Hero from '../../components/sections/Hero';
 import TrustStatsStrip from '../../components/sections/TrustStatsStrip';
 import PremiumProducts from '../../components/sections/PremiumProducts';
 import NewArrivals from '../../components/sections/NewArrivals';
-import ValueCombosSection from '../../components/sections/ValueCombosSection';
+import { BudgetCombosSection, PremiumCombosSection } from '../../components/sections/ValueCombosSection';
 import ShopBestsellersCarousel from '../../components/sections/ShopBestsellersCarousel';
 import ZigZagTrustStrip from '../../components/sections/ZigZagTrustStrip';
 
@@ -78,14 +78,17 @@ export default function Home() {
       <Hero />
       <TrustStatsStrip />
 
-      {/* 2. Premium Products (Categories) */}
+      {/* 2. Premium Products */}
       <PremiumProducts />
 
-      {/* 3. White Background Combo Packs + Premium Combos */}
-      <ValueCombosSection />
+      {/* 3. Budget & Family Combos (White Background) */}
+      <BudgetCombosSection />
 
       {/* 4. New Arrivals */}
       <NewArrivals />
+
+      {/* 5. Premium Hathras Combos */}
+      <PremiumCombosSection />
 
       {/* 5. Best Sellers */}
       <ShopBestsellersCarousel />

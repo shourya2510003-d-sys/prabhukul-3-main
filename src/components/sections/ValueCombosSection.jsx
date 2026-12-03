@@ -83,7 +83,7 @@ const PREMIUM_COMBOS = [
   },
 ];
 
-export default function ValueCombosSection() {
+export function BudgetCombosSection() {
   const handleAddCombo = (combo) => {
     addToCart(
       {
@@ -101,9 +101,7 @@ export default function ValueCombosSection() {
   };
 
   return (
-    <div id="value-combos">
-      {/* ── SECTION 1: VALUE FOR MONEY COMBOS ── */}
-      <section className="w-full py-10 sm:py-14 bg-white border-y border-[#E8DDD0]">
+      <section className="w-full py-10 sm:py-14 bg-white border-y border-[#E8DDD0]" id="value-combos">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-7 sm:mb-9">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold uppercase tracking-wider mb-2">
@@ -198,8 +196,27 @@ export default function ValueCombosSection() {
           </div>
         </div>
       </section>
+  );
+}
 
-      {/* ── SECTION 2: PREMIUM COMBOS ── */}
+export function PremiumCombosSection() {
+  const handleAddCombo = (combo) => {
+    addToCart(
+      {
+        id: combo.id,
+        title: combo.title,
+        price: combo.price,
+        originalPrice: combo.originalPrice,
+        image: combo.image,
+        category: 'Combo Pack',
+        stock: 50,
+      },
+      1
+    );
+    window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
+  };
+
+  return (
       <section
         id="premium-combos"
         className="w-full py-10 sm:py-14 bg-[#2D0B0C] text-[#FAF6F0]"
@@ -285,6 +302,14 @@ export default function ValueCombosSection() {
           </div>
         </div>
       </section>
-    </div>
+  );
+}
+
+export default function ValueCombosSection() {
+  return (
+    <>
+      <BudgetCombosSection />
+      <PremiumCombosSection />
+    </>
   );
 }
