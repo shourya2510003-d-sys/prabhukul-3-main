@@ -10,7 +10,18 @@ export default function NewArrivals() {
 
   useEffect(() => {
     const all = getProducts();
-    setProducts(all.slice(0, 8));
+    // Pick 1 representative product per distinct product family/title prefix
+    const seen = new Set();
+    const diverse = [];
+    for (const p of all) {
+      const base = (p.title || '').split('(')[0].replace(/\d+\s*(GM|G|KG)/i, '').trim().toLowerCase();
+      if (!seen.has(base)) {
+        seen.add(base);
+        diverse.push(p);
+      }
+      if (diverse.length >= 8) break;
+    }
+    setProducts(diverse.length > 0 ? diverse : all.slice(0, 8));
   }, []);
 
   const scroll = (dir) => {

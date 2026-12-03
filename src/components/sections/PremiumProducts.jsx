@@ -1,30 +1,73 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ArrowRightCircle } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ShoppingBag, Heart, Zap } from 'lucide-react';
 import { getProducts } from '../../services/db';
 import { bestSellerIds } from '../../data/homeData';
+import { addToCart } from '../../services/cart';
 
 export default function PremiumProducts() {
   const [products, setProducts] = useState([]);
+  const [isPaused, setIsPaused] = useState(false);
+  const [wishlist, setWishlist] = useState({});
   const scrollRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const all = getProducts();
     const curated = bestSellerIds
       .map((id) => all.find((p) => p.id === id))
       .filter(Boolean);
-    setProducts(curated.length > 0 ? curated : all.slice(0, 6));
+    setProducts(curated.length > 0 ? curated : all.slice(0, 8));
   }, []);
+
+  // Auto-sliding animation
+  useEffect(() => {
+    if (isPaused || products.length === 0) return;
+    const interval = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 10) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: 260, behavior: 'smooth' });
+      }
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isPaused, products]);
 
   const scroll = (dir) => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollBy({ left: dir * 280, behavior: 'smooth' });
   };
 
+  const handleAddToCart = (e, product) => {
+    e.preventDefault();
+    addToCart(product, 1);
+    window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
+  };
+
+  const handleBuyNow = (e, product) => {
+    e.preventDefault();
+    addToCart(product, 1);
+    navigate('/checkout');
+  };
+
+  const toggleWishlist = (e, id) => {
+    e.preventDefault();
+    setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   if (products.length === 0) return null;
 
   return (
-    <section className="w-full py-10 sm:py-14 bg-[#FAF6F0] relative overflow-hidden" id="premium-products">
+    <section
+      className="w-full py-10 sm:py-14 bg-[#FAF6F0] relative overflow-hidden"
+      id="premium-products"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
           Premium Products
@@ -41,35 +84,72 @@ export default function PremiumProducts() {
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          {/* Horizontal Cards */}
+          {/* Horizontal Auto-Sliding Cards */}
           <div
             ref={scrollRef}
             className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 -mx-4 px-4 md:mx-0 md:px-0"
           >
             {products.map((product) => (
-              <Link
+              <div
                 key={product.id}
-                to={`/product/${product.slug || product.id}`}
-                className="group shrink-0 w-[44vw] sm:w-[200px] md:w-[calc(20%-16px)] snap-center flex flex-col items-center text-center"
+                className="group shrink-0 w-[56vw] sm:w-[220px] md:w-[calc(25%-15px)] snap-center bg-white rounded-2xl border border-[#E8DDD0] shadow-xs hover:shadow-lg hover:border-[#D4A64A] transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
-                <div className="w-full aspect-square rounded-2xl overflow-hidden bg-white border border-[#E8DDD0] shadow-xs group-hover:shadow-lg group-hover:border-[#D4A64A] transition-all duration-300 p-2">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
+                <Link to={`/product/${product.slug || product.id}`} className="block relative">
+                  <div className="w-full aspect-square bg-white overflow-hidden p-3">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => toggleWishlist(e, product.id)}
+                    aria-label="Add to wishlist"
+                    className={`absolute top-2.5 right-2.5 p-1.5 rounded-full border shadow-xs transition-colors cursor-pointer ${
+                      wishlist[product.id]
+                        ? 'bg-[#8D1B1C] text-white border-[#8D1B1C]'
+                        : 'bg-white/90 text-[#8D1B1C] border-[#E8DDD0] hover:bg-[#8D1B1C] hover:text-white'
+                    }`}
+                  >
+                    <Heart className={`w-3.5 h-3.5 ${wishlist[product.id] ? 'fill-current' : ''}`} />
+                  </button>
+                </Link>
+
+                <div className="p-3.5 flex flex-col gap-2.5 border-t border-[#F4ECE1] text-center">
+                  <Link to={`/product/${product.slug || product.id}`}>
+                    <h3 className="text-xs sm:text-[13.5px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors line-clamp-2 min-h-[36px]">
+                      {product.title}
+                    </h3>
+                  </Link>
+
+                  <p className="text-sm font-extrabold text-[#8D1B1C]">
+                    ₹{Number(product.price || 0).toFixed(0)}
+                  </p>
+
+                  {/* Buy Now + Add to Cart */}
+                  <div className="flex items-center gap-1.5 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={(e) => handleBuyNow(e, product)}
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#2D0B0C] hover:bg-[#3E0F12] text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <Zap className="w-3 h-3 text-[#E6B747]" />
+                      <span>Buy Now</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => handleAddToCart(e, product)}
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <ShoppingBag className="w-3 h-3" />
+                      <span>Add</span>
+                    </button>
+                  </div>
                 </div>
-                <h3 className="mt-3 text-xs sm:text-[14px] font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] flex items-center justify-center gap-1 transition-colors line-clamp-1">
-                  <span>{product.title}</span>
-                  <ArrowRightCircle className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[#8D1B1C]" />
-                </h3>
-                <p className="text-[11px] font-semibold text-[#8D1B1C] mt-0.5">
-                  ₹{Number(product.price || 0).toFixed(0)}
-                  {product.variants?.length > 1 ? ` • ${product.variants.length} Packs` : ''}
-                </p>
-              </Link>
+              </div>
             ))}
           </div>
 
