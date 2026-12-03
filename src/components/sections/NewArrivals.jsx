@@ -7,6 +7,7 @@ import { addToCart } from '../../services/cart';
 export default function NewArrivals() {
   const [products, setProducts] = useState([]);
   const [isPaused, setIsPaused] = useState(false);
+  const [activeDot, setActiveDot] = useState(0);
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -79,7 +80,13 @@ export default function NewArrivals() {
 
           <div
             ref={scrollRef}
-            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 -mx-4 px-4 md:mx-0 md:px-0"
+            onScroll={() => {
+              const el = scrollRef.current;
+              if (!el) return;
+              const max = el.scrollWidth - el.clientWidth;
+              if (max > 0) setActiveDot(Math.round((el.scrollLeft / max) * 3));
+            }}
+            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {products.map((product) => {
               const price = Number(product.price || 0);
@@ -159,7 +166,27 @@ export default function NewArrivals() {
           </button>
         </div>
 
-        <div className="mt-7 text-center">
+        {/* Minimal Dots */}
+        <div className="flex items-center justify-center gap-1.5 mt-4">
+          {[0, 1, 2, 3].map((dot) => (
+            <button
+              key={dot}
+              type="button"
+              aria-label={`Slide ${dot + 1}`}
+              onClick={() => {
+                const el = scrollRef.current;
+                if (!el) return;
+                const max = el.scrollWidth - el.clientWidth;
+                el.scrollTo({ left: (max / 3) * dot, behavior: 'smooth' });
+              }}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                activeDot === dot ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#8D1B1C]/25'
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="mt-5 text-center">
           <Link
             to="/shop"
             className="inline-block px-6 py-2 rounded-md border border-[#2D0B0C]/40 text-xs font-bold text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white hover:border-[#8D1B1C] transition-colors"
