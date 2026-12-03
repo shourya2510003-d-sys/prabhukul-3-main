@@ -1,39 +1,36 @@
 import React from 'react';
-import { Sparkles, ShoppingBag, Check, Crown, Tag, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Check, Crown, Tag, Sparkles } from 'lucide-react';
 import { addToCart } from '../../services/cart';
 
-// 1. Value For Money Combos (Combos 3 & 4)
-const VALUE_FOR_MONEY_COMBOS = [
+// 1. Value For Money Combos (Simple, easy-to-understand)
+const VALUE_COMBOS = [
   {
     id: 'combo-trial-pack',
     title: 'Trial Pack',
-    tagline: 'First-Timer Favourite • 3 Essentials',
-    subtitle: 'Experience authentic Hathras aroma & digestive goodness in a starter bundle.',
-    discountRibbon: 'FLAT ₹50 OFF',
+    subtitle: 'Pehli baar try karne ke liye best pack',
+    badge: 'FLAT ₹50 OFF',
     price: 255,
     originalPrice: 305,
-    saveAmount: 50,
-    rating: 4.9,
-    reviews: 128,
+    saveText: '₹50 ki seedhi bachat',
     image: '/assets/images/super-compound-hing.png',
     items: [
       '25gm Select Hing',
       '50gm Hing Peda',
       '50gm Hing Goli',
     ],
-    isPopular: false,
+    highlights: [
+      '100% Pure Hathras Hing',
+      'Khane ke baad hazme ke liye best',
+    ],
   },
   {
     id: 'combo-family-pack',
     title: 'Family Combo',
-    tagline: 'Best Value • Complete 7-in-1 Box',
-    subtitle: 'Everything your kitchen & family digestion needs for a full month.',
-    discountRibbon: 'FLAT ₹100 OFF',
+    subtitle: 'Poore parivar ke liye 7-in-1 complete pack',
+    badge: 'FLAT ₹100 OFF • BESTSELLER',
     price: 499,
     originalPrice: 599,
-    saveAmount: 100,
-    rating: 4.9,
-    reviews: 214,
+    saveText: '₹100 ki seedhi bachat',
     image: '/assets/images/about-digestives.jpg',
     items: [
       '25gm Select Hing',
@@ -44,23 +41,20 @@ const VALUE_FOR_MONEY_COMBOS = [
       '50gm Mouth Freshner',
       '50gm Anardana',
     ],
-    isPopular: true,
+    highlights: [],
   },
 ];
 
-// 2. Premium Combos (Combos 1 & 2)
+// 2. Premium Combos (Big packs)
 const PREMIUM_COMBOS = [
   {
     id: 'combo-premium-499',
-    title: 'Royal Heritage Pack',
-    tagline: 'Signature 4-Pack • Full-Size Jars',
-    subtitle: 'Generous 50gm & 100gm jars of our bestselling Hing & Ayurvedic digestives.',
-    discountRibbon: 'SAVE ₹100',
+    title: 'Premium 4-Pack Combo',
+    subtitle: 'Bade 50gm & 100gm packs — rozana kitchen ke liye',
+    badge: 'PREMIUM PACK',
     price: 499,
     originalPrice: 599,
-    saveAmount: 100,
-    rating: 4.9,
-    reviews: 165,
+    saveText: '₹100 ki bachat',
     image: '/assets/images/about-hing-2.jpg',
     items: [
       '50gm Select Hing',
@@ -68,19 +62,15 @@ const PREMIUM_COMBOS = [
       '100gm Hing Peda',
       '100gm Anardana',
     ],
-    isPopular: false,
   },
   {
     id: 'combo-premium-699',
-    title: 'Grand Signature Pack',
-    tagline: 'Ultimate 6-Pack • With Pure Hing Dana',
-    subtitle: 'All Royal Heritage items + 100gm Pathar Hajam Churan & 2gm Pure Hing Dana.',
-    discountRibbon: 'BESTSELLER • SAVE ₹150',
+    title: 'Grand 6-Pack Combo',
+    subtitle: '499/- ke saare items + Pathar Hajam Churan & Pure Hing Dana',
+    badge: 'MOST POPULAR • 6 ITEMS',
     price: 699,
     originalPrice: 849,
-    saveAmount: 150,
-    rating: 5.0,
-    reviews: 192,
+    saveText: '₹150 ki bachat',
     image: '/assets/images/about-hing-1.jpg',
     items: [
       '50gm Select Hing',
@@ -90,7 +80,6 @@ const PREMIUM_COMBOS = [
       '100gm Pathar Hajam Churan',
       '2gm Hing Dana',
     ],
-    isPopular: true,
   },
 ];
 
@@ -113,127 +102,95 @@ export default function ValueCombosSection() {
 
   return (
     <div id="value-combos">
-      {/* ── SECTION 1: VALUE FOR MONEY COMBOS (Tassyam-Inspired Editorial Cards) ── */}
-      <section className="w-full py-12 sm:py-16 bg-gradient-to-b from-[#FAF6F0] via-[#F7EFE4] to-[#FAF6F0] border-y border-[#E8DDD0] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Editorial Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div className="text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8D1B1C]/10 border border-[#8D1B1C]/20 text-[#8D1B1C] text-[10.5px] font-extrabold uppercase tracking-widest mb-2.5">
-                <Tag className="w-3.5 h-3.5 text-[#8D1B1C]" />
-                <span>Value For Money • Flat Discounts</span>
-              </div>
-              <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-[#2D0B0C] tracking-tight">
-                Curated Value Combos
-              </h2>
-              <p className="text-xs sm:text-sm text-[#5C534E] mt-1.5 font-sans max-w-xl">
-                Handpicked everyday kitchen &amp; digestive bundles with instant flat savings.
-              </p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#163728] bg-white/80 px-3.5 py-2 rounded-full border border-[#D4A64A]/30 shadow-2xs">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>100% Pure Hathras Origin • Free Shipping ₹500+</span>
-            </div>
+      {/* ── SECTION 1: VALUE FOR MONEY COMBOS ── */}
+      <section className="w-full py-10 sm:py-14 bg-[#FAF6F0] border-y border-[#E8DDD0]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-7 sm:mb-9">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold uppercase tracking-wider mb-2">
+              <Tag className="w-3.5 h-3.5" />
+              Value For Money
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C]">
+              Budget &amp; Family Combos
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
+              ₹255 Trial Pack se shuru karein ya Family Combo par ₹100/- bachayein
+            </p>
           </div>
 
-          {/* 2-Column Rich Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            {VALUE_FOR_MONEY_COMBOS.map((combo) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {VALUE_COMBOS.map((combo) => (
               <div
                 key={combo.id}
-                className={`group rounded-2xl bg-white overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between border ${
-                  combo.isPopular
-                    ? 'border-[#C8922A] ring-2 ring-[#C8922A]/20'
-                    : 'border-[#E8DDD0]'
-                }`}
+                className="bg-white rounded-2xl border border-[#E8DDD0] shadow-sm hover:shadow-lg transition-all p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
-                  {/* Full-Bleed Top Visual Banner */}
-                  <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#2D0B0C]">
-                    <img
-                      src={combo.image}
-                      alt={combo.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-95"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-
-                    {/* Top-Left Discount Ribbon */}
-                    <div className="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-emerald-600 text-white text-[10.5px] font-extrabold uppercase tracking-wider shadow-lg">
-                      {combo.discountRibbon}
+                  {/* Top Row: Image + Title & Price */}
+                  <div className="flex gap-4 items-center pb-4 border-b border-[#F2EAE0]">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#FAF6F0] border border-[#E8DDD0] shrink-0">
+                      <img
+                        src={combo.image}
+                        alt={combo.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
                     </div>
-
-                    {/* Top-Right Rating Pill */}
-                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#2D0B0C] text-[11px] font-bold shadow-md flex items-center gap-1">
-                      <span>⭐ {combo.rating}</span>
-                      <span className="text-stone-400 font-normal">({combo.reviews})</span>
-                    </div>
-
-                    {/* Bottom Overlay Title */}
-                    <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
-                      <div>
-                        <span className="text-[10px] uppercase tracking-widest text-[#E6B747] font-bold block">
-                          {combo.tagline}
-                        </span>
-                        <h3 className="font-serif text-xl sm:text-2xl font-extrabold leading-tight">
-                          {combo.title}
-                        </h3>
-                      </div>
-                      <span className="shrink-0 bg-white/20 backdrop-blur-md border border-white/30 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-                        {combo.items.length} Items
+                    <div className="min-w-0 flex-1 text-left">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[9.5px] font-extrabold uppercase tracking-wider mb-1.5">
+                        {combo.badge}
                       </span>
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D0B0C] leading-tight">
+                        {combo.title}
+                      </h3>
+                      <p className="text-xs text-[#5C534E] mt-0.5">{combo.subtitle}</p>
                     </div>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6 space-y-4">
-                    <p className="text-xs sm:text-[13px] text-[#5C534E] leading-relaxed">
-                      {combo.subtitle}
+                  {/* Items List */}
+                  <div className="py-3.5 text-left">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8D1B1C] mb-2">
+                      Is pack me kya-kya milega ({combo.items.length} items):
                     </p>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                      {combo.items.map((it, idx) => (
+                        <div key={idx} className="flex items-center gap-1.5 text-xs text-[#2D0B0C]">
+                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" strokeWidth={2.5} />
+                          <span className="truncate">{it}</span>
+                        </div>
+                      ))}
+                    </div>
 
-                    {/* Item Pills Grid */}
-                    <div>
-                      <span className="text-[10px] uppercase font-extrabold tracking-wider text-[#8D1B1C] block mb-2">
-                        What&apos;s Inside This Pack:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                        {combo.items.map((it, idx) => (
+                    {combo.highlights && combo.highlights.length > 0 && (
+                      <div className="mt-3 pt-2.5 border-t border-dashed border-[#E8DDD0] flex flex-wrap gap-2">
+                        {combo.highlights.map((h, i) => (
                           <span
-                            key={idx}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E8DDD0] text-[11px] sm:text-xs font-medium text-[#2D0B0C]"
+                            key={i}
+                            className="text-[10.5px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"
                           >
-                            <Check className="w-3 h-3 text-emerald-600 shrink-0" strokeWidth={2.5} />
-                            {it}
+                            ✓ {h}
                           </span>
                         ))}
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Sticky-Feel Footer CTA */}
-                <div className="px-5 sm:px-6 py-4 bg-[#FAF6F0]/80 border-t border-[#E8DDD0] flex items-center justify-between gap-4">
-                  <div>
+                {/* Bottom Price & Add Button */}
+                <div className="pt-3 border-t border-[#F2EAE0] flex items-center justify-between gap-3">
+                  <div className="text-left">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-extrabold text-[#8D1B1C]">
-                        ₹{combo.price}
-                      </span>
-                      <span className="text-xs sm:text-sm text-stone-400 line-through">
-                        ₹{combo.originalPrice}
-                      </span>
+                      <span className="text-2xl font-extrabold text-[#8D1B1C]">₹{combo.price}</span>
+                      <span className="text-xs text-stone-400 line-through">₹{combo.originalPrice}</span>
                     </div>
-                    <span className="inline-block text-[10.5px] font-bold text-emerald-700">
-                      You save ₹{combo.saveAmount}/- instantly
-                    </span>
+                    <p className="text-[11px] font-bold text-emerald-700">{combo.saveText}</p>
                   </div>
 
                   <button
                     onClick={() => handleAddCombo(combo)}
-                    className="px-5 sm:px-6 py-3 rounded-xl bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-xs sm:text-[13px] font-bold uppercase tracking-wider shadow-lg hover:shadow-xl flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>Add Combo</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -242,127 +199,85 @@ export default function ValueCombosSection() {
         </div>
       </section>
 
-      {/* ── SECTION 2: PREMIUM HATHRAS COMBOS (Luxury Royal Maroon & Gold) ── */}
+      {/* ── SECTION 2: PREMIUM COMBOS ── */}
       <section
         id="premium-combos"
-        className="w-full py-12 sm:py-16 bg-gradient-to-b from-[#2D0B0C] via-[#3E0F12] to-[#240809] text-[#FAF6F0] relative overflow-hidden"
+        className="w-full py-10 sm:py-14 bg-[#2D0B0C] text-[#FAF6F0]"
       >
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[220px] bg-[#E6B747]/10 blur-3xl pointer-events-none rounded-full" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div className="text-left">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6B747]/15 border border-[#E6B747]/40 text-[#E6B747] text-[10.5px] font-extrabold uppercase tracking-widest mb-2.5">
-                <Crown className="w-3.5 h-3.5 text-[#E6B747]" />
-                <span>Signature Collection • Full-Size Jars</span>
-              </div>
-              <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Premium Hathras Combos
-              </h2>
-              <p className="text-xs sm:text-sm text-[#E8DDD0]/85 mt-1.5 font-sans max-w-xl">
-                Generous 50gm &amp; 100gm packs crafted for connoisseurs of authentic Hathras Hing.
-              </p>
-            </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-7 sm:mb-9">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6B747]/15 border border-[#E6B747]/40 text-[#E6B747] text-[10.5px] font-bold uppercase tracking-wider mb-2">
+              <Crown className="w-3.5 h-3.5" />
+              Premium Packs
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-white">
+              Premium Hathras Combos
+            </h2>
+            <p className="text-xs sm:text-sm text-[#E8DDD0]/80 mt-1">
+              Bade 50gm aur 100gm jars ke saath poore mahine ka stock
+            </p>
           </div>
 
-          {/* 2-Column Luxury Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {PREMIUM_COMBOS.map((combo) => (
               <div
                 key={combo.id}
-                className={`group rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 flex flex-col justify-between border backdrop-blur-sm ${
-                  combo.isPopular
-                    ? 'bg-white/[0.08] border-[#E6B747] ring-2 ring-[#E6B747]/30'
-                    : 'bg-white/[0.05] border-[#E6B747]/35'
-                }`}
+                className="bg-white/[0.06] rounded-2xl border border-[#E6B747]/35 shadow-xl p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
-                  {/* Full-Bleed Top Visual Banner */}
-                  <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#1D0708]">
-                    <img
-                      src={combo.image}
-                      alt={combo.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#240809] via-black/25 to-transparent" />
-
-                    {/* Top-Left Gold Ribbon */}
-                    <div className="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#E6B747] to-[#C8922A] text-[#2D0B0C] text-[10.5px] font-extrabold uppercase tracking-wider shadow-lg">
-                      {combo.discountRibbon}
+                  {/* Top Row: Image + Title */}
+                  <div className="flex gap-4 items-center pb-4 border-b border-white/10">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-black/25 border border-[#E6B747]/30 shrink-0">
+                      <img
+                        src={combo.image}
+                        alt={combo.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
                     </div>
-
-                    {/* Top-Right Rating Pill */}
-                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs border border-[#E6B747]/40 text-[#E6B747] text-[11px] font-bold shadow-md flex items-center gap-1">
-                      <span>⭐ {combo.rating}</span>
-                      <span className="text-white/60 font-normal">({combo.reviews})</span>
-                    </div>
-
-                    {/* Bottom Overlay Title */}
-                    <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
-                      <div>
-                        <span className="text-[10px] uppercase tracking-widest text-[#E6B747] font-bold block">
-                          {combo.tagline}
-                        </span>
-                        <h3 className="font-serif text-xl sm:text-2xl font-extrabold leading-tight">
-                          {combo.title}
-                        </h3>
-                      </div>
-                      <span className="shrink-0 bg-[#E6B747] text-[#2D0B0C] text-[10px] font-extrabold px-2.5 py-1 rounded-full">
-                        {combo.items.length} Packs
+                    <div className="min-w-0 flex-1 text-left">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6B747] text-[#2D0B0C] text-[9.5px] font-extrabold uppercase tracking-wider mb-1.5">
+                        {combo.badge}
                       </span>
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-tight">
+                        {combo.title}
+                      </h3>
+                      <p className="text-xs text-[#E8DDD0]/80 mt-0.5">{combo.subtitle}</p>
                     </div>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6 space-y-4">
-                    <p className="text-xs sm:text-[13px] text-[#E8DDD0]/85 leading-relaxed">
-                      {combo.subtitle}
+                  {/* Items List */}
+                  <div className="py-3.5 text-left">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#E6B747] mb-2">
+                      Is pack me kya-kya milega ({combo.items.length} items):
                     </p>
-
-                    <div>
-                      <span className="text-[10px] uppercase font-extrabold tracking-wider text-[#E6B747] block mb-2">
-                        Included in this Royal Box:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                        {combo.items.map((it, idx) => (
-                          <span
-                            key={idx}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/30 border border-[#E6B747]/25 text-[11px] sm:text-xs font-medium text-[#FAF6F0]"
-                          >
-                            <Sparkles className="w-3 h-3 text-[#E6B747] shrink-0" />
-                            {it}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                      {combo.items.map((it, idx) => (
+                        <div key={idx} className="flex items-center gap-1.5 text-xs text-[#FAF6F0]">
+                          <Sparkles className="w-3 h-3 text-[#E6B747] shrink-0" />
+                          <span className="truncate">{it}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
 
-                {/* Footer CTA */}
-                <div className="px-5 sm:px-6 py-4 bg-black/25 border-t border-white/10 flex items-center justify-between gap-4">
-                  <div>
+                {/* Bottom Price & Add Button */}
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="text-left">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-extrabold text-[#E6B747]">
-                        ₹{combo.price}
-                      </span>
-                      <span className="text-xs sm:text-sm text-white/50 line-through">
-                        ₹{combo.originalPrice}
-                      </span>
+                      <span className="text-2xl font-extrabold text-[#E6B747]">₹{combo.price}</span>
+                      <span className="text-xs text-white/50 line-through">₹{combo.originalPrice}</span>
                     </div>
-                    <span className="inline-block text-[10.5px] font-semibold text-emerald-300">
-                      Save ₹{combo.saveAmount}/- on bundle
-                    </span>
+                    <p className="text-[11px] font-semibold text-emerald-300">{combo.saveText}</p>
                   </div>
 
                   <button
                     onClick={() => handleAddCombo(combo)}
-                    className="px-5 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-[#E6B747] to-[#C8922A] hover:from-[#f0c558] hover:to-[#d69e32] text-[#2D0B0C] text-xs sm:text-[13px] font-extrabold uppercase tracking-wider shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#E6B747] to-[#C8922A] hover:from-[#f0c558] hover:to-[#d69e32] text-[#2D0B0C] text-xs font-extrabold uppercase tracking-wider shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>Add Combo</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
