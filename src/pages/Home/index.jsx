@@ -96,7 +96,14 @@ export default function Home() {
         switch (blockKey) {
           case 'hero': return <Hero key={blockKey} />;
           case 'trustStatsStrip': return <ScrollReveal key={blockKey} variant="scale-up" delay={0.1}><TrustStatsStrip /></ScrollReveal>;
-          case 'exploreTopPicks': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ExploreTopPicks /></ScrollReveal></div>;
+          case 'exploreTopPicks': return (
+            <React.Fragment key={blockKey}>
+              <div className="overflow-hidden"><ScrollReveal variant="fade-up"><ExploreTopPicks /></ScrollReveal></div>
+              {!(blocks._order || []).includes('valueCombos') && (
+                <div className="overflow-hidden"><ScrollReveal variant="fade-up"><ValueCombosSection /></ScrollReveal></div>
+              )}
+            </React.Fragment>
+          );
           case 'valueCombos': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ValueCombosSection /></ScrollReveal></div>;
           case 'shopBestsellersCarousel': return <div key={blockKey} className="overflow-hidden"><ScrollReveal variant="fade-up"><ShopBestsellersCarousel /></ScrollReveal></div>;
 
