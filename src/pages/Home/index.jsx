@@ -12,7 +12,6 @@ import ZigZagTrustStrip from '../../components/sections/ZigZagTrustStrip';
 
 // Lazy-load below-the-fold sections for fast initial page speed
 const BrandStory = lazy(() => import('../../components/sections/BrandStory'));
-const WhyChooseUs = lazy(() => import('../../components/sections/WhyChooseUs'));
 const Testimonials = lazy(() => import('../../components/sections/Testimonials'));
 const Certifications = lazy(() => import('../../components/sections/Certifications'));
 const PartnerPortalHighlights = lazy(() => import('../../components/sections/PartnerPortalHighlights'));
@@ -97,7 +96,6 @@ export default function Home() {
       {/* 7. Remaining Below-the-Fold Sections (Lazy Loaded for Speed) */}
       <Suspense fallback={null}>
         <BrandStory />
-        <WhyChooseUs />
         <Testimonials />
         <Certifications />
         <PartnerPortalHighlights />
