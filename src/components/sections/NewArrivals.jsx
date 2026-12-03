@@ -6,6 +6,7 @@ import { addToCart } from '../../services/cart';
 
 export default function NewArrivals() {
   const [products, setProducts] = useState([]);
+  const [isPaused, setIsPaused] = useState(false);
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -24,6 +25,21 @@ export default function NewArrivals() {
     setProducts(diverse.length > 0 ? diverse : all.slice(0, 8));
   }, []);
 
+  // Auto-sliding animation
+  useEffect(() => {
+    if (isPaused || products.length === 0) return;
+    const interval = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 10) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: 260, behavior: 'smooth' });
+      }
+    }, 3200);
+    return () => clearInterval(interval);
+  }, [isPaused, products]);
+
   const scroll = (dir) => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollBy({ left: dir * 300, behavior: 'smooth' });
@@ -38,18 +54,25 @@ export default function NewArrivals() {
   if (products.length === 0) return null;
 
   return (
-    <section className="w-full py-10 sm:py-14 bg-[#F7F3EC] border-t border-[#E8DDD0]" id="new-arrivals">
+    <section
+      className="w-full py-10 sm:py-14 bg-[#F7F3EC] border-t border-[#E8DDD0]"
+      id="new-arrivals"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
           New Arrivals
         </h2>
 
-        <div className="relative">
+        <div className="relative group/slider">
           <button
             type="button"
             onClick={() => scroll(-1)}
             aria-label="Previous new arrivals"
-            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -left-3 top-[42%] -translate-y-1/2 z-10 cursor-pointer"
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -left-3 top-[42%] -translate-y-1/2 z-10 cursor-pointer opacity-0 group-hover/slider:opacity-100 transition-opacity duration-200"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -113,7 +136,7 @@ export default function NewArrivals() {
             type="button"
             onClick={() => scroll(1)}
             aria-label="Next new arrivals"
-            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -right-3 top-[42%] -translate-y-1/2 z-10 cursor-pointer"
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -right-3 top-[42%] -translate-y-1/2 z-10 cursor-pointer opacity-0 group-hover/slider:opacity-100 transition-opacity duration-200"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

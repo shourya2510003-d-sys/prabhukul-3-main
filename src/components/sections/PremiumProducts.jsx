@@ -73,13 +73,13 @@ export default function PremiumProducts() {
           Premium Products
         </h2>
 
-        <div className="relative">
-          {/* Left Arrow */}
+        <div className="relative group/slider">
+          {/* Left Arrow (Auto-hide, visible on hover) */}
           <button
             type="button"
             onClick={() => scroll(-1)}
             aria-label="Previous premium products"
-            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -left-3 top-[40%] -translate-y-1/2 z-10 cursor-pointer"
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -left-3 top-[40%] -translate-y-1/2 z-10 cursor-pointer opacity-0 group-hover/slider:opacity-100 transition-opacity duration-200"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -153,12 +153,12 @@ export default function PremiumProducts() {
             ))}
           </div>
 
-          {/* Right Arrow */}
+          {/* Right Arrow (Auto-hide, visible on hover) */}
           <button
             type="button"
             onClick={() => scroll(1)}
             aria-label="Next premium products"
-            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -right-3 top-[40%] -translate-y-1/2 z-10 cursor-pointer"
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-[#8D1B1C] text-white shadow-md hover:bg-[#6c1415] absolute -right-3 top-[40%] -translate-y-1/2 z-10 cursor-pointer opacity-0 group-hover/slider:opacity-100 transition-opacity duration-200"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
