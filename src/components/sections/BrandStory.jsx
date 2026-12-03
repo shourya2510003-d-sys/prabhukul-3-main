@@ -34,7 +34,7 @@ export default function BrandStory() {
   if (!config || !config.enabled) return null;
 
   return (
-    <section className="w-full bg-[#F5EDE0] py-16" id="brand-story">
+    <section className="w-full bg-[#F5EDE0] pt-6 sm:pt-8 pb-14 sm:pb-16" id="brand-story">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
