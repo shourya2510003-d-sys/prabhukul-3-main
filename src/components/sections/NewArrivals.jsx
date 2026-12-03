@@ -9,6 +9,28 @@ export default function NewArrivals() {
   const [isPaused, setIsPaused] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
   const scrollRef = useRef(null);
+  const sectionRef = useRef(null);
+  const mobileVideoRef = useRef(null);
+
+  // Pause background video when off-screen to prevent scroll lag
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const vid = mobileVideoRef.current;
+        if (!vid || window.innerWidth >= 768) return;
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const all = getProducts();
@@ -56,6 +78,7 @@ export default function NewArrivals() {
 
   return (
     <section
+      ref={sectionRef}
       className="w-full py-10 sm:py-14 bg-[#F7F3EC] border-t border-[#E8DDD0] relative overflow-hidden"
       id="new-arrivals"
       onMouseEnter={() => setIsPaused(true)}
@@ -65,11 +88,11 @@ export default function NewArrivals() {
     >
       {/* Background Video (Phone View Only) */}
       <video
-        autoPlay
+        ref={mobileVideoRef}
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         className="block md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
         <source src="/assets/videos/new-arrivals-mobile-bg.mp4" type="video/mp4" />

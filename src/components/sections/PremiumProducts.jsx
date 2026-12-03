@@ -11,7 +11,31 @@ export default function PremiumProducts() {
   const [wishlist, setWishlist] = useState({});
   const [activeDot, setActiveDot] = useState(0);
   const scrollRef = useRef(null);
+  const sectionRef = useRef(null);
+  const desktopVideoRef = useRef(null);
+  const mobileVideoRef = useRef(null);
   const navigate = useNavigate();
+
+  // Pause background videos when off-screen to prevent scroll lag
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const isDesktop = window.innerWidth >= 768;
+        const vid = isDesktop ? desktopVideoRef.current : mobileVideoRef.current;
+        if (!vid) return;
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const all = getProducts();
@@ -62,6 +86,7 @@ export default function PremiumProducts() {
 
   return (
     <section
+      ref={sectionRef}
       className="w-full py-10 sm:py-14 bg-[#FAF6F0] relative overflow-hidden"
       id="premium-products"
       onMouseEnter={() => setIsPaused(true)}
@@ -71,11 +96,11 @@ export default function PremiumProducts() {
     >
       {/* Background Video (Desktop Only) */}
       <video
-        autoPlay
+        ref={desktopVideoRef}
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
         <source src="/assets/videos/premium-products-bg.mp4" type="video/mp4" />
@@ -83,11 +108,11 @@ export default function PremiumProducts() {
 
       {/* Background Video (Phone View Only) */}
       <video
-        autoPlay
+        ref={mobileVideoRef}
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         className="block md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
         <source src="/assets/videos/premium-products-mobile-bg.mp4" type="video/mp4" />
