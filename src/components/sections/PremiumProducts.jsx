@@ -96,11 +96,9 @@ export default function PremiumProducts() {
       <div className="absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-7 sm:mb-9">
-          <h2 className="inline-block font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm border border-[#E8DDD0]">
-            Premium Products
-          </h2>
-        </div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
+          Premium Products
+        </h2>
 
         <div className="relative group/slider">
           {/* Left Arrow (Auto-hide, visible on hover) */}
@@ -237,10 +235,10 @@ export default function PremiumProducts() {
         </div>
 
         {/* View All Button */}
-        <div className="mt-7 text-center">
+        <div className="mt-5 text-center">
           <Link
             to="/shop"
-            className="inline-block px-7 py-2.5 rounded-full bg-[#8D1B1C] text-white text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-[#6c1415] border border-[#E6B747]/40 transition-all"
+            className="inline-block px-6 py-2 rounded-md border border-[#2D0B0C]/40 bg-white/80 text-xs font-bold text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white hover:border-[#8D1B1C] transition-colors"
           >
             View All
           </Link>

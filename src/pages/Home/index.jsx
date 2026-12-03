@@ -81,11 +81,11 @@ export default function Home() {
       {/* 2. Premium Products (Categories) */}
       <PremiumProducts />
 
-      {/* 3. New Arrivals */}
-      <NewArrivals />
-
-      {/* 4. White Background Combo Packs + Premium Combos */}
+      {/* 3. White Background Combo Packs + Premium Combos */}
       <ValueCombosSection />
+
+      {/* 4. New Arrivals */}
+      <NewArrivals />
 
       {/* 5. Best Sellers */}
       <ShopBestsellersCarousel />

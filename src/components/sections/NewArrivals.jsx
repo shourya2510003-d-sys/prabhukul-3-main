@@ -77,11 +77,9 @@ export default function NewArrivals() {
       <div className="block md:hidden absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-7 sm:mb-9">
-          <h2 className="inline-block font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm border border-[#E8DDD0]">
-            New Arrivals
-          </h2>
-        </div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
+          New Arrivals
+        </h2>
 
         <div className="relative group/slider">
           <button
