@@ -69,18 +69,18 @@ export default function PremiumProducts() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Background Video */}
+      {/* Background Video (Desktop Only) */}
       <video
         autoPlay
         loop
         muted
         playsInline
         preload="metadata"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
         <source src="/assets/videos/premium-products-bg.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-[#FAF6F0]/45 pointer-events-none" />
+      <div className="hidden md:block absolute inset-0 bg-[#FAF6F0]/45 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C] text-center mb-7 sm:mb-9">
