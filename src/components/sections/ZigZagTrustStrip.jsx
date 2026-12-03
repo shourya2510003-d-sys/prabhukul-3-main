@@ -1,43 +1,38 @@
 import React from 'react';
-import { Truck, Clock, ShieldCheck } from 'lucide-react';
 
 export default function ZigZagTrustStrip() {
-  const pillars = [
-    {
-      icon: Truck,
-      title: 'Free Shipping & Return',
-      desc: 'Free shipping for all orders over ₹500.',
-    },
-    {
-      icon: Clock,
-      title: 'Customer Support 24/7',
-      desc: 'Instant access to dedicated support every day.',
-    },
-    {
-      icon: ShieldCheck,
-      title: '100% Secure Payment',
-      desc: 'We ensure safe & encrypted payment for customers.',
-    },
-  ];
-
   return (
-    <section className="w-full relative overflow-hidden bg-transparent py-8 sm:py-10" id="zigzag-trust">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8">
-        {pillars.map((p, idx) => {
-          const Icon = p.icon;
-          return (
-            <div key={idx} className="flex items-start gap-4 text-left">
-              <div className="w-11 h-11 rounded-full bg-[#8D1B1C]/10 border border-[#8D1B1C]/25 flex items-center justify-center shrink-0">
-                <Icon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={2} />
-              </div>
-              <div>
-                <h3 className="text-sm sm:text-base font-bold text-[#2D0B0C]">{p.title}</h3>
-                <p className="text-xs text-[#5C534E] mt-1 leading-relaxed">{p.desc}</p>
-              </div>
-            </div>
-          );
-        })}
+    <div className="w-full relative overflow-hidden bg-transparent" id="zigzag-trust" aria-hidden="true">
+      {/* Seamless Top Zig-Zag Teeth (transparent above, #3E0F12 below) */}
+      <div
+        className="w-full h-3.5 sm:h-4"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpolygon points='0,14 12,0 24,14' fill='%233E0F12'/%3E%3C/svg%3E")`,
+          backgroundRepeat: 'repeat-x',
+          backgroundSize: '24px 14px',
+          backgroundPosition: 'bottom left',
+        }}
+      />
+
+      {/* Slim Royal Maroon Band + Wavy Bottom */}
+      <div className="bg-[#3E0F12] h-3 sm:h-4" />
+      <div className="w-full leading-none bg-transparent">
+        <svg
+          viewBox="0 0 1440 56"
+          className="w-full h-8 sm:h-11 block"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,0 L1440,0 L1440,26 C1200,54 960,6 720,30 C480,54 240,6 0,26 Z"
+            fill="#3E0F12"
+            fillOpacity="0.25"
+          />
+          <path
+            d="M0,0 L1440,0 L1440,18 C1200,48 960,0 720,24 C480,48 240,0 0,18 Z"
+            fill="#3E0F12"
+          />
+        </svg>
       </div>
-    </section>
+    </div>
   );
 }
