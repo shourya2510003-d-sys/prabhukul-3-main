@@ -152,7 +152,7 @@ export default function PremiumProducts() {
           >
             {products.map((product) => {
               const price = Number(product.price || 0);
-              const mrp = Number(product.originalPrice || Math.round(price * 1.12));
+              const mrp = Number(product.originalPrice || 0);
               const discountPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
               return (
               <div

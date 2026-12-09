@@ -26,6 +26,10 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
     return () => window.removeEventListener('cartUpdated', refreshCart);
   }, []);
 
+  useEffect(() => {
+    if (isOpen) refreshCart();
+  }, [isOpen]);
+
   const totalAmount = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (item.quantity || 1), 0);
   const totalOriginal = cart.reduce((sum, item) => {
     const orig = Number(item.originalPrice) || Number(item.price) || 0;
