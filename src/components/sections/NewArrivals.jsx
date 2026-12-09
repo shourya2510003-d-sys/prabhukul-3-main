@@ -45,18 +45,36 @@ export default function NewArrivals() {
 
   useEffect(() => {
     const all = getProducts();
-    // Pick 1 representative product per distinct product family/title prefix
-    const seen = new Set();
-    const diverse = [];
-    for (const p of all) {
-      const base = (p.title || '').split('(')[0].replace(/\d+\s*(GM|G|KG)/i, '').trim().toLowerCase();
-      if (!seen.has(base)) {
-        seen.add(base);
-        diverse.push(p);
+    const sequenceMatchers = [
+      (t) => t.includes('ideal hing'),
+      (t) => t.includes('choice hing'),
+      (t) => t.includes('prime hing'),
+      (t) => t.includes('special candy') || t.includes('candy'),
+      (t) => t.includes('pudhina') || t.includes('pudina'),
+      (t) => t.includes('soodhi') || t.includes('soodh') || t.includes('haar'),
+      (t) => t.includes('aam papad') && (t.includes('meetha') || t.includes('sweet')),
+      (t) => t.includes('aam papad') && t.includes('masala'),
+    ];
+    const ordered = [];
+    const usedIds = new Set();
+    for (const match of sequenceMatchers) {
+      const found = all.find((p) => !usedIds.has(p.id) && match((p.title || '').toLowerCase()));
+      if (found) {
+        usedIds.add(found.id);
+        ordered.push(found);
       }
-      if (diverse.length >= 8) break;
     }
-    setProducts(diverse.length > 0 ? diverse : all.slice(0, 8));
+    // Fill remaining slots if any product in sequence is not yet in catalog
+    if (ordered.length < 7) {
+      for (const p of all) {
+        if (!usedIds.has(p.id)) {
+          usedIds.add(p.id);
+          ordered.push(p);
+        }
+        if (ordered.length >= 8) break;
+      }
+    }
+    setProducts(ordered);
   }, []);
 
   // Auto-sliding animation
