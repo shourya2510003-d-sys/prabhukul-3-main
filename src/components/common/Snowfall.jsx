@@ -16,11 +16,11 @@ export default function Snowfall() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Snow accumulation heightmap along the bottom edge (every 6px)
+    // Snow accumulation heightmap along the bottom edge (every 6px), capped at ~3mm (11px)
     const binSize = 6;
     let bins = Math.ceil(width / binSize) + 1;
-    let snowPile = new Float32Array(bins).map((_, i) => 4 + Math.sin(i * 0.25) * 2.5);
-    const maxPileHeight = 26; // Visible organic snowbank along bottom edge
+    let snowPile = new Float32Array(bins);
+    const maxPileHeight = 11; // ~3mm max height, auto-cleans when full
 
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
@@ -64,11 +64,15 @@ export default function Snowfall() {
 
         if (f.y >= groundY) {
           // Accumulate snow gently in this bin and neighbors
-          if (snowPile[binIdx] < maxPileHeight) {
-            snowPile[binIdx] = Math.min(maxPileHeight, snowPile[binIdx] + 1.6);
-            if (binIdx > 0) snowPile[binIdx - 1] = Math.min(maxPileHeight, snowPile[binIdx - 1] + 0.8);
-            if (binIdx < bins - 1) snowPile[binIdx + 1] = Math.min(maxPileHeight, snowPile[binIdx + 1] + 0.8);
+          snowPile[binIdx] = Math.min(maxPileHeight, snowPile[binIdx] + 1.4);
+          if (binIdx > 0) snowPile[binIdx - 1] = Math.min(maxPileHeight, snowPile[binIdx - 1] + 0.7);
+          if (binIdx < bins - 1) snowPile[binIdx + 1] = Math.min(maxPileHeight, snowPile[binIdx + 1] + 0.7);
+
+          // Once snow reaches 3mm (~11px) across, clean and restart fresh
+          if (snowPile[binIdx] >= maxPileHeight) {
+            snowPile.fill(0);
           }
+
           f.y = -5;
           f.x = Math.random() * width;
         }
