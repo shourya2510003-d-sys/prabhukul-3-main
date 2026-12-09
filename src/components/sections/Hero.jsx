@@ -29,9 +29,13 @@ import banner5HdWebp from '../../assets/images/hero-banner-new-5-hd.webp';
 import banner5Jpg from '../../assets/images/hero-banner-new-5.jpg';
 import banner5HdJpg from '../../assets/images/hero-banner-new-5-hd.jpg';
 
-// Dedicated Mobile Banner (1000 x 1500 px ratio 2:3 from 'hero banner prabhukul mobile view')
-import mobileBannerJpg from '../../assets/images/mobile-hero/prabhukul-hing-heritage.jpg';
-import mobileBannerPng from '../../assets/images/mobile-hero/prabhukul-hing-heritage.png';
+// Dedicated Mobile Banners (from 'hero banner prabhukul mobile view' 1.jpeg - 4.jpeg)
+import mobileBanner1 from '../../assets/images/mobile-hero/1.jpeg';
+import mobileBanner2 from '../../assets/images/mobile-hero/2.jpeg';
+import mobileBanner3 from '../../assets/images/mobile-hero/3.jpeg';
+import mobileBanner4 from '../../assets/images/mobile-hero/4.jpeg';
+
+const MOBILE_SLIDES = [mobileBanner1, mobileBanner2, mobileBanner3, mobileBanner4];
 
 const SLIDES = [
   {
@@ -152,7 +156,7 @@ export default function Hero() {
           aria-label="Shop Prabhukul Pure Hathras Hing"
         >
           <img
-            src={mobileBannerJpg || mobileBannerPng}
+            src={MOBILE_SLIDES[currentIndex % MOBILE_SLIDES.length]}
             alt="Prabhukul Hing - Heritage in Every Pinch"
             width="1000"
             height="1500"
