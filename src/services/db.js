@@ -730,8 +730,10 @@ export function updateAdminActivity() {
 }
 
 export function login(username, password) {
-  const config = getHomeData().settings || { adminUsername: 'admin', adminPassword: 'prabhukul1985' };
-  if (username === config.adminUsername && password === config.adminPassword) {
+  const settings = getHomeData()?.settings || {};
+  const validUser = settings.adminUsername || 'admin';
+  const validPass = settings.adminPassword || 'prabhukul1985';
+  if (username === validUser && password === validPass) {
     // Stored in sessionStorage so browser/tab close automatically clears session!
     sessionStorage.setItem(STORAGE_KEYS.AUTH, 'true');
     sessionStorage.setItem('pk_admin_last_activity', Date.now().toString());
