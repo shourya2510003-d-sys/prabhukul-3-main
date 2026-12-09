@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Lightweight, GPU-friendly falling snow overlay (Antigravity-style gentle snowfall).
- * Uses a single fixed canvas with pointer-events-none so it never blocks clicks or causes scroll lag.
+ * Lightweight, GPU-friendly falling snow with organic bottom snow accumulation.
  */
 export default function Snowfall() {
   const canvasRef = useRef(null);
@@ -17,21 +16,28 @@ export default function Snowfall() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
+    // Snow accumulation heightmap along the bottom edge (every 6px)
+    const binSize = 6;
+    let bins = Math.ceil(width / binSize) + 1;
+    let snowPile = new Float32Array(bins);
+    const maxPileHeight = 14; // Subtle, realistic snowbank that never blocks UI
+
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      bins = Math.ceil(width / binSize) + 1;
+      snowPile = new Float32Array(bins);
     };
     window.addEventListener('resize', handleResize);
 
-    // Keep particle count light on mobile for 60fps smoothness
-    const flakeCount = window.innerWidth < 768 ? 38 : 70;
+    const flakeCount = window.innerWidth < 768 ? 40 : 75;
     const flakes = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.4 + 1.1,
+      r: Math.random() * 2.2 + 1.0,
       speedY: Math.random() * 0.85 + 0.35,
-      speedX: (Math.random() - 0.5) * 0.45,
-      opacity: Math.random() * 0.55 + 0.3,
+      speedX: (Math.random() - 0.5) * 0.4,
+      opacity: Math.random() * 0.55 + 0.35,
       swayPhase: Math.random() * Math.PI * 2,
     }));
 
@@ -43,26 +49,48 @@ export default function Snowfall() {
 
       ctx.clearRect(0, 0, width, height);
 
+      // 1. Draw falling snowflakes
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.swayPhase += 0.015;
         f.y += f.speedY;
         f.x += f.speedX + Math.sin(f.swayPhase) * 0.25;
 
-        if (f.y > height + 5) {
+        if (f.x > width + 5) f.x = -5;
+        if (f.x < -5) f.x = width + 5;
+
+        const binIdx = Math.min(bins - 1, Math.max(0, Math.floor(f.x / binSize)));
+        const groundY = height - snowPile[binIdx];
+
+        if (f.y >= groundY) {
+          // Accumulate snow gently in this bin and neighbors
+          if (snowPile[binIdx] < maxPileHeight) {
+            snowPile[binIdx] = Math.min(maxPileHeight, snowPile[binIdx] + 0.45);
+            if (binIdx > 0) snowPile[binIdx - 1] = Math.min(maxPileHeight, snowPile[binIdx - 1] + 0.2);
+            if (binIdx < bins - 1) snowPile[binIdx + 1] = Math.min(maxPileHeight, snowPile[binIdx + 1] + 0.2);
+          }
           f.y = -5;
           f.x = Math.random() * width;
         }
-        if (f.x > width + 5) f.x = -5;
-        if (f.x < -5) f.x = width + 5;
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-        ctx.shadowColor = 'rgba(186, 230, 253, 0.7)';
-        ctx.shadowBlur = 4;
         ctx.fill();
       }
+
+      // 2. Draw accumulated snowbank along the bottom edge
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      for (let b = 0; b < bins; b++) {
+        const x = b * binSize;
+        const y = height - snowPile[b];
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fill();
 
       animationFrameId = requestAnimationFrame(render);
     };
