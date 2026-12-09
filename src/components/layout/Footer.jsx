@@ -40,7 +40,12 @@ export default function Footer() {
 
   useEffect(() => {
     setFooterData(getFooterSettings());
-    setContactInfo(getContactInfo());
+    const info = getContactInfo() || {};
+    const newAddress = 'Dharmendra Kumar & Sons, Basant View Colony, Aligarh Road, Hathras, Uttar Pradesh – 204101, India';
+    setContactInfo({
+      ...info,
+      address: !info.address || info.address.includes('Prabhukul Hing, Hathras') ? newAddress : info.address,
+    });
   }, []);
 
   const handleSubscribe = (e) => {
