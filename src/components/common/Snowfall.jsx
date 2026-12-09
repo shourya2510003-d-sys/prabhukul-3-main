@@ -79,7 +79,8 @@ export default function Snowfall() {
         ctx.fill();
       }
 
-      // 2. Draw accumulated snowbank along the bottom edge
+      // 2. Draw accumulated snowbank along the bottom edge with icy-blue contrast
+      ctx.save();
       ctx.beginPath();
       ctx.moveTo(0, height);
       for (let b = 0; b < bins; b++) {
@@ -89,8 +90,27 @@ export default function Snowfall() {
       }
       ctx.lineTo(width, height);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+
+      const grad = ctx.createLinearGradient(0, height - maxPileHeight, 0, height);
+      grad.addColorStop(0, 'rgba(224, 242, 254, 0.95)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+      ctx.shadowColor = 'rgba(14, 165, 233, 0.35)';
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = grad;
       ctx.fill();
+
+      // Subtle icy-blue top rim so snowbank stands out on white/cream backgrounds
+      ctx.beginPath();
+      for (let b = 0; b < bins; b++) {
+        const x = b * binSize;
+        const y = height - snowPile[b];
+        if (b === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
 
       animationFrameId = requestAnimationFrame(render);
     };
