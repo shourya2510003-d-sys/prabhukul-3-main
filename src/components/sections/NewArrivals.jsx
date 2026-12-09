@@ -90,10 +90,11 @@ export default function NewArrivals() {
       {typeof window !== 'undefined' && window.innerWidth < 768 && (
         <video
           ref={mobileVideoRef}
+          autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           style={{ transform: 'translateZ(0)', willChange: 'transform' }}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         >
