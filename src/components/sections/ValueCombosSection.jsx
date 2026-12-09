@@ -7,11 +7,11 @@ const VALUE_COMBOS = [
   {
     id: 'combo-trial-pack',
     title: 'Trial Pack',
-    subtitle: 'Pehli baar try karne ke liye best pack',
+    subtitle: 'Best starter pack for first-time buyers',
     badge: 'FLAT ₹50 OFF',
     price: 255,
     originalPrice: 305,
-    saveText: '₹50 ki seedhi bachat',
+    saveText: 'Save ₹50/- instantly',
     image: '/assets/images/super-compound-hing.png',
     items: [
       '25gm Select Hing',
@@ -20,17 +20,17 @@ const VALUE_COMBOS = [
     ],
     highlights: [
       '100% Pure Hathras Hing',
-      'Khane ke baad hazme ke liye best',
+      'Great for post-meal digestion',
     ],
   },
   {
     id: 'combo-family-pack',
     title: 'Family Combo',
-    subtitle: 'Poore parivar ke liye 7-in-1 complete pack',
+    subtitle: 'Complete 7-in-1 pack for the whole family',
     badge: 'FLAT ₹100 OFF • BESTSELLER',
     price: 499,
     originalPrice: 599,
-    saveText: '₹100 ki seedhi bachat',
+    saveText: 'Save ₹100/- instantly',
     image: '/assets/images/about-digestives.jpg',
     items: [
       '25gm Select Hing',
@@ -50,11 +50,11 @@ const PREMIUM_COMBOS = [
   {
     id: 'combo-premium-499',
     title: 'Premium 4-Pack Combo',
-    subtitle: 'Bade 50gm & 100gm packs — rozana kitchen ke liye',
+    subtitle: 'Large 50gm & 100gm packs for daily kitchen use',
     badge: 'PREMIUM PACK',
     price: 499,
     originalPrice: 599,
-    saveText: '₹100 ki bachat',
+    saveText: 'Save ₹100/-',
     image: '/assets/images/about-hing-2.jpg',
     items: [
       '50gm Select Hing',
@@ -66,11 +66,11 @@ const PREMIUM_COMBOS = [
   {
     id: 'combo-premium-699',
     title: 'Grand 6-Pack Combo',
-    subtitle: '499/- ke saare items + Pathar Hajam Churan & Pure Hing Dana',
+    subtitle: 'All ₹499 pack items + Pathar Hajam Churan & Pure Hing Dana',
     badge: 'MOST POPULAR • 6 ITEMS',
     price: 699,
     originalPrice: 849,
-    saveText: '₹150 ki bachat',
+    saveText: 'Save ₹150/-',
     image: '/assets/images/about-hing-1.jpg',
     items: [
       '50gm Select Hing',
@@ -112,7 +112,7 @@ export function BudgetCombosSection() {
               Budget &amp; Family Combos
             </h2>
             <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
-              ₹255 Trial Pack se shuru karein ya Family Combo par ₹100/- bachayein
+              Start with our ₹255 Trial Pack or save ₹100/- on the Family Combo
             </p>
           </div>
 
@@ -147,7 +147,7 @@ export function BudgetCombosSection() {
                   {/* Items List */}
                   <div className="py-3.5 text-left">
                     <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8D1B1C] mb-2">
-                      Is pack me kya-kya milega ({combo.items.length} items):
+                      What&apos;s inside ({combo.items.length} items):
                     </p>
                     <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                       {combo.items.map((it, idx) => (
@@ -231,7 +231,7 @@ export function PremiumCombosSection() {
               Premium Hathras Combos
             </h2>
             <p className="text-xs sm:text-sm text-[#E8DDD0]/80 mt-1">
-              Bade 50gm aur 100gm jars ke saath poore mahine ka stock
+              Full-size 50gm &amp; 100gm jars for your monthly kitchen stock
             </p>
           </div>
 
@@ -266,7 +266,7 @@ export function PremiumCombosSection() {
                   {/* Items List */}
                   <div className="py-3.5 text-left">
                     <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#E6B747] mb-2">
-                      Is pack me kya-kya milega ({combo.items.length} items):
+                      What&apos;s inside ({combo.items.length} items):
                     </p>
                     <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                       {combo.items.map((it, idx) => (
