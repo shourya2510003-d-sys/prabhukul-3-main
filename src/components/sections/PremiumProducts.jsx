@@ -205,44 +205,40 @@ export default function PremiumProducts() {
                     </h3>
                   </Link>
 
-                  <div className="flex items-baseline justify-center gap-2">
-                    <span className="text-sm font-extrabold text-[#8D1B1C]">
-                      ₹{price.toFixed(0)}
-                    </span>
-                    {mrp > price && (
-                      <span className="text-xs text-stone-400 line-through">
-                        ₹{mrp.toFixed(0)}
+                  <div className="flex items-center justify-between gap-2 px-1">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-sm font-extrabold text-[#8D1B1C]">
+                        ₹{price.toFixed(0)}
                       </span>
+                      {mrp > price && (
+                        <span className="text-[11px] text-stone-400 line-through">
+                          ₹{mrp.toFixed(0)}
+                        </span>
+                      )}
+                    </div>
+
+                    {baseProd._variants && baseProd._variants.length > 1 && (
+                      <select
+                        value={product.id}
+                        onChange={(e) => {
+                          const found = baseProd._variants.find((v) => String(v.id) === e.target.value);
+                          if (found) setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: found }));
+                        }}
+                        aria-label="Select pack weight"
+                        className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF6F0] text-[#2D0B0C] border border-[#E8DDD0] focus:outline-none cursor-pointer"
+                      >
+                        {baseProd._variants.map((v) => {
+                          const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
+                          const label = weightMatch ? weightMatch[0].toUpperCase() : 'Pack';
+                          return (
+                            <option key={v.id} value={v.id}>
+                              {label}
+                            </option>
+                          );
+                        })}
+                      </select>
                     )}
                   </div>
-
-                  {/* Weight Variants */}
-                  {baseProd._variants && baseProd._variants.length > 1 && (
-                    <div className="flex flex-wrap items-center justify-center gap-1">
-                      {baseProd._variants.slice(0, 4).map((v) => {
-                        const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
-                        const label = weightMatch ? weightMatch[0].toUpperCase() : 'Pack';
-                        const isSelected = v.id === product.id;
-                        return (
-                          <button
-                            key={v.id}
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: v }));
-                            }}
-                            className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold border transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-[#8D1B1C] text-white border-[#8D1B1C]'
-                                : 'bg-[#FAF6F0] text-[#2D0B0C] border-[#E8DDD0] hover:border-[#8D1B1C]'
-                            }`}
-                          >
-                            {label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
 
                   {/* Buy Now + Add to Cart */}
                   <div className="flex items-center gap-1.5 pt-0.5">
