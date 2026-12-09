@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import GoogleReviews from '../components/sections/GoogleReviews';
 import Footer from '../components/layout/Footer';
 import ScrollToTop from '../components/common/ScrollToTop';
+import Snowfall from '../components/common/Snowfall';
 import GlobalAudioPlayer from '../components/common/GlobalAudioPlayer';
 import MobileAppBottomBar from '../components/layout/MobileAppBottomBar';
 import AppUpdateNotifier from '../components/common/AppUpdateNotifier';
@@ -46,6 +47,7 @@ export default function RootLayout() {
 
   return (
     <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800">
+      <Snowfall />
       <ScrollToTop />
       <GlobalAudioPlayer />
       <Navbar />

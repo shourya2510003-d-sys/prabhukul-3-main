@@ -1,38 +1,28 @@
-import React, { useState, useEffect } from 'react';
-import { Flame, ArrowRight, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Snowflake, ArrowRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { fireDiwaliCrackers } from '../../utils/confetti';
 
 export default function DiwaliDhamakaBanner() {
   const [isVisible, setIsVisible] = useState(true);
 
-  // Trigger celebration cracker fireworks on initial website load
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      fireDiwaliCrackers();
-    }, 600);
-    return () => clearTimeout(timer);
-  }, []);
-
   if (!isVisible) return null;
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-r from-[#2A0508] via-[#651014] to-[#200305] text-[#FAF6F0] border-b border-[#D4A64A]/60 shadow-[0_4px_16px_rgba(42,5,8,0.35)] z-50">
-      
-      {/* Royal Indian Festive Gold Filigree & Ambient Lantern Glow */}
-      <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#FFD700_1px,transparent_1px)] [background-size:16px_16px]" />
-      <div className="absolute -top-10 left-1/4 w-36 h-36 bg-[#FFD700]/15 rounded-full blur-2xl pointer-events-none animate-pulse" />
-      <div className="absolute -bottom-10 right-1/4 w-36 h-36 bg-[#FF8C00]/15 rounded-full blur-2xl pointer-events-none animate-pulse" />
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#FFD700] to-transparent opacity-70" />
+    <div className="relative w-full overflow-hidden bg-gradient-to-r from-[#0B1D3A] via-[#1B3B6F] to-[#0F2747] text-[#F8FAFC] border-b border-sky-300/40 shadow-[0_4px_16px_rgba(11,29,58,0.35)] z-50">
+      {/* Frosty Winter Sparkle & Ambient Snow Glow */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#BAE6FD_1px,transparent_1px)] [background-size:16px_16px]" />
+      <div className="absolute -top-10 left-1/4 w-36 h-36 bg-sky-300/20 rounded-full blur-2xl pointer-events-none animate-pulse" />
+      <div className="absolute -bottom-10 right-1/4 w-36 h-36 bg-cyan-300/15 rounded-full blur-2xl pointer-events-none animate-pulse" />
+      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-sky-300 to-transparent opacity-70" />
 
       {/* MOBILE COMPACT SLEEK VIEW (<sm) */}
       <div className="sm:hidden px-3 py-1 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0 flex-1">
-          <span className="text-xs shrink-0">🪔</span>
-          <span className="bg-gradient-to-r from-[#FFD700] to-[#E69500] text-[#2A0508] font-black text-[8px] px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 shadow-xs">
-            DIWALI SALE
+          <span className="text-xs shrink-0">❄️</span>
+          <span className="bg-gradient-to-r from-[#E0F2FE] to-[#BAE6FD] text-[#0B1D3A] font-black text-[8px] px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 shadow-xs">
+            WINTER SALE
           </span>
-          <span className="text-[9.5px] font-bold text-amber-100 truncate">
+          <span className="text-[9.5px] font-bold text-sky-100 truncate">
             18% OFF Tea • 10% OFF Hing
           </span>
         </div>
@@ -40,15 +30,15 @@ export default function DiwaliDhamakaBanner() {
         <div className="flex items-center gap-1.5 shrink-0">
           <Link
             to="/shop"
-            className="bg-gradient-to-r from-[#FFD700] to-[#E5A823] text-[#2A0508] font-black text-[9px] py-1 px-2.5 rounded-full uppercase tracking-wider shadow-xs shrink-0 flex items-center gap-0.5"
+            className="bg-gradient-to-r from-[#E6B747] to-[#D4A64A] text-[#2D0B0C] font-black text-[9px] py-1 px-2.5 rounded-full uppercase tracking-wider shadow-xs shrink-0 flex items-center gap-0.5"
           >
             <span>CLAIM</span>
             <ArrowRight className="w-2.5 h-2.5" />
           </Link>
           <button
             onClick={() => setIsVisible(false)}
-            aria-label="Close Diwali Banner"
-            className="text-amber-200 hover:text-white p-1 flex items-center justify-center cursor-pointer"
+            aria-label="Close Winter Sale Banner"
+            className="text-sky-200 hover:text-white p-1 flex items-center justify-center cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -57,82 +47,42 @@ export default function DiwaliDhamakaBanner() {
 
       {/* TABLET & DESKTOP VIEW (>=sm) */}
       <div className="hidden sm:flex max-w-[1440px] mx-auto px-4 lg:px-6 py-2 relative items-center justify-between gap-2.5">
-        
-        {/* Left: Traditional Golden Diya & Royal Auspicious Badge */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FFD700]/30 to-transparent border border-[#FFD700]/50 flex items-center justify-center shadow-inner text-base shadow-[0_0_12px_rgba(255,215,0,0.4)] animate-bounce">
-            🪔
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-serif text-[11px] font-bold text-[#FFD700] tracking-widest uppercase">
-                SHUBH DEEPAWALI
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-            </div>
-            <p className="text-[9px] text-[#F3E5D0] tracking-wider font-medium">Hathras Royal Heritage Offer</p>
-          </div>
-        </div>
-
-        {/* Center: Hero Announcement with Golden Shimmer Ribbon */}
-        <div className="flex-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
-          
-          <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#FFD700] via-[#F5B027] to-[#E69500] text-[#2A0508] font-black text-[10.5px] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-xs border border-[#FFF3B0] shrink-0">
-            <Flame className="w-3.5 h-3.5 fill-[#8D1B1C] text-[#8D1B1C] animate-pulse" />
-            <span>DIWALI DHAMAKA BUMPER SALE</span>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-amber-50">
-            <span className="inline-flex items-center gap-1">
-              <strong className="text-[#FFD700] font-black text-sm tracking-tight bg-black/30 px-2 py-0.5 rounded border border-[#FFD700]/30 shadow-xs">18% OFF</strong>
-              <span className="text-amber-100 font-bold">Digestive & Tea</span>
-            </span>
-            <span className="text-amber-200/60">•</span>
-            <span className="inline-flex items-center gap-1">
-              <strong className="text-[#FFD700] font-black text-sm tracking-tight bg-black/30 px-2 py-0.5 rounded border border-[#FFD700]/30 shadow-xs">10% OFF</strong>
-              <span className="text-amber-100 font-bold">Hathras Pure Hing</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={fireDiwaliCrackers}
-              title="Burst celebratory Diwali crackers!"
-              className="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-[#FFD700] text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#FFD700]/40 transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs shadow-xs"
-            >
-              <span>✨ Burst Crackers</span>
-            </button>
-
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-1 bg-gradient-to-r from-[#FFD700] to-[#E5A823] hover:from-[#FFE066] hover:to-[#FFD700] text-[#2A0508] font-extrabold text-xs px-3.5 py-1 rounded-full uppercase tracking-widest shadow-[0_4px_16px_rgba(255,215,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,215,0,0.5)] transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0 border border-[#FFF8D6]"
-            >
-              <span>Shop Sale</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-        </div>
-
-        {/* Right: Golden Diya & Dismiss Button */}
+        {/* Left: Winter Dhamaka Badge */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden lg:flex w-8 h-8 rounded-full bg-gradient-to-bl from-[#FFD700]/30 to-transparent border border-[#FFD700]/50 items-center justify-center shadow-inner text-base shadow-[0_0_12px_rgba(255,215,0,0.4)] animate-bounce">
-            🪔
-          </div>
+          <span className="text-sm animate-pulse">❄️</span>
+          <span className="bg-gradient-to-r from-[#E0F2FE] via-[#BAE6FD] to-[#7DD3FC] text-[#0B1D3A] font-black text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1">
+            <Snowflake className="w-3 h-3" />
+            <span>WINTER DHAMAKA SALE</span>
+          </span>
+        </div>
+
+        {/* Center: Offer Highlights */}
+        <div className="flex items-center gap-2 text-xs font-semibold text-sky-100 truncate">
+          <span>🔥 Flat 18% OFF on Royal Tea</span>
+          <span className="text-sky-300/60">•</span>
+          <span>10% OFF on Pure Hathras Hing</span>
+          <span className="hidden lg:inline text-sky-300/60">•</span>
+          <span className="hidden lg:inline text-[#E6B747] font-bold">Free Shipping ₹500+</span>
+        </div>
+
+        {/* Right: CTA + Close */}
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            to="/shop"
+            className="bg-gradient-to-r from-[#E6B747] to-[#D4A64A] hover:from-[#f0c558] hover:to-[#e0b254] text-[#2D0B0C] font-black text-[10px] py-1 px-3.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1 transition-all"
+          >
+            <span>Shop Winter Deals</span>
+            <ArrowRight className="w-3 h-3" />
+          </Link>
           <button
             onClick={() => setIsVisible(false)}
-            aria-label="Close Diwali Banner"
-            className="text-amber-200/70 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-            title="Dismiss Announcement"
+            aria-label="Close Winter Sale Banner"
+            className="text-sky-200 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
-
       </div>
-
-      <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#E6B747]/60 to-transparent" />
-
     </div>
   );
 }
