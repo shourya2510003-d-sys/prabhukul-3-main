@@ -7,6 +7,7 @@ import { addToCart } from '../../services/cart';
 
 export default function PremiumProducts() {
   const [products, setProducts] = useState([]);
+  const [selectedVariants, setSelectedVariants] = useState({});
   const [isPaused, setIsPaused] = useState(false);
   const [wishlist, setWishlist] = useState({});
   const [activeDot, setActiveDot] = useState(0);
@@ -53,7 +54,15 @@ export default function PremiumProducts() {
     const curated = bestSellerIds
       .map((id) => all.find((p) => p.id === id))
       .filter(Boolean);
-    setProducts(curated.length > 0 ? curated : all.slice(0, 8));
+    const list = (curated.length > 0 ? curated : all.slice(0, 8)).map((prod) => {
+      const baseName = (prod.title || '').split('(')[0].replace(/\d+\s*(GM|G|KG)/i, '').trim().toLowerCase();
+      const variants = all
+        .filter((p) => (p.title || '').split('(')[0].replace(/\d+\s*(GM|G|KG)/i, '').trim().toLowerCase() === baseName)
+        .sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      const highest = variants[0] || prod;
+      return { ...highest, _variants: variants.length > 1 ? variants : [highest] };
+    });
+    setProducts(list);
   }, []);
 
   // Auto-sliding animation
@@ -150,13 +159,14 @@ export default function PremiumProducts() {
             }}
             className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
-            {products.map((product) => {
+            {products.map((baseProd) => {
+              const product = selectedVariants[baseProd.id] || baseProd;
               const price = Number(product.price || 0);
               const mrp = Number(product.originalPrice || 0);
               const discountPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
               return (
               <div
-                key={product.id}
+                key={baseProd.id}
                 className="group shrink-0 w-[56vw] sm:w-[220px] md:w-[calc(25%-15px)] snap-center bg-white rounded-2xl border border-[#E8DDD0] shadow-xs hover:shadow-lg hover:border-[#D4A64A] transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
                 <Link to={`/product/${product.slug || product.id}`} className="block relative">
@@ -205,6 +215,34 @@ export default function PremiumProducts() {
                       </span>
                     )}
                   </div>
+
+                  {/* Weight Variants */}
+                  {baseProd._variants && baseProd._variants.length > 1 && (
+                    <div className="flex flex-wrap items-center justify-center gap-1">
+                      {baseProd._variants.slice(0, 4).map((v) => {
+                        const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
+                        const label = weightMatch ? weightMatch[0].toUpperCase() : 'Pack';
+                        const isSelected = v.id === product.id;
+                        return (
+                          <button
+                            key={v.id}
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: v }));
+                            }}
+                            className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold border transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#8D1B1C] text-white border-[#8D1B1C]'
+                                : 'bg-[#FAF6F0] text-[#2D0B0C] border-[#E8DDD0] hover:border-[#8D1B1C]'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {/* Buy Now + Add to Cart */}
                   <div className="flex items-center gap-1.5 pt-0.5">
