@@ -131,10 +131,10 @@ export function initDB() {
   
   // Enforce fresh synchronization with accurate canonical catalog product images
   // Bump version to v10 to ensure all devices and browsers immediately receive correct product images
-  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v10');
+  const canonicalImagesEnforced = localStorage.getItem('pk_canonical_images_locked_v11');
   if (!canonicalImagesEnforced) {
     saveToStorage(STORAGE_KEYS.PRODUCTS, initialProducts);
-    localStorage.setItem('pk_canonical_images_locked_v10', 'true');
+    localStorage.setItem('pk_canonical_images_locked_v11', 'true');
   }
 
   // Ensure curated flagship best sellers are consistently enforced across all devices
