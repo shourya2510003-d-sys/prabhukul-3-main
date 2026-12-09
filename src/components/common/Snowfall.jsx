@@ -124,10 +124,21 @@ export default function Snowfall() {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none z-[60]"
-    />
+    <>
+      {/* Subtle Frozen Frost Vignette on Top & Bottom Edges */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-5 sm:h-7 pointer-events-none z-[59] bg-gradient-to-b from-[#E0F2FE]/55 via-[#BAE6FD]/20 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="fixed bottom-0 left-0 right-0 h-7 sm:h-9 pointer-events-none z-[59] bg-gradient-to-t from-[#E0F2FE]/65 via-[#BAE6FD]/25 to-transparent"
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="fixed inset-0 w-full h-full pointer-events-none z-[60]"
+      />
+    </>
   );
 }
