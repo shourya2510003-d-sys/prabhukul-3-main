@@ -113,7 +113,7 @@ export default function PremiumProducts() {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         style={{ transform: 'translateZ(0)', willChange: 'transform' }}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       >

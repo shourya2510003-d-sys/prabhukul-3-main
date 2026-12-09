@@ -94,8 +94,6 @@ export default function Snowfall() {
       const grad = ctx.createLinearGradient(0, height - maxPileHeight, 0, height);
       grad.addColorStop(0, 'rgba(224, 242, 254, 0.95)');
       grad.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
-      ctx.shadowColor = 'rgba(14, 165, 233, 0.35)';
-      ctx.shadowBlur = 8;
       ctx.fillStyle = grad;
       ctx.fill();
 

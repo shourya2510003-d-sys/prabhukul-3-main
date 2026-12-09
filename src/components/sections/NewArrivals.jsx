@@ -105,7 +105,7 @@ export default function NewArrivals() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           style={{ transform: 'translateZ(0)', willChange: 'transform' }}
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         >
