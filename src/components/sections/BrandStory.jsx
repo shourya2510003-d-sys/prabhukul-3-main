@@ -6,7 +6,7 @@ import { getBlocks, getAboutContent } from '../../services/db';
 import ScrollReveal from '../common/ScrollReveal';
 
 const trustPillars = [
-  { icon: Leaf,        label: '100% Pure',        sub: 'No Additives' },
+  { icon: Leaf,        label: '100% Pure + Best Compounded Hing', sub: 'No Additives' },
   { icon: Users,       label: 'Trusted by',        sub: 'Millions' },
   { icon: Wind,        label: 'Strong Aroma',      sub: 'Great Taste' },
   { icon: ShieldCheck, label: 'Quality You Can',   sub: 'Trust Every Time' },
