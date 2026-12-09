@@ -42,6 +42,70 @@ export async function evaluateOffers({ items, customer, shippingState }) {
     const eligiblePaise = Math.round(normalSubtotal * 100);
     const shippingPaise = eligiblePaise >= 39900 ? 0 : 7900;
     
+    const tierCatalog = [
+      {
+        tierNumber: 1,
+        name: 'Tier 1: Bronze Delight',
+        minSubtotalPaise: 39900,
+        deals: [
+          {
+            productId: 1,
+            tierNumber: 1,
+            name: 'Premium Hing Goli (Pellets) 10 GM',
+            promotionalPricePaise: 100,
+            originalPricePaise: 2000,
+            image: 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052400/prabhukul/product_images/1.png',
+          },
+        ],
+      },
+      {
+        tierNumber: 2,
+        name: 'Tier 2: Silver Feast',
+        minSubtotalPaise: 59900,
+        deals: [
+          {
+            productId: 23,
+            tierNumber: 2,
+            name: 'Premium Hing Peda 100 GM',
+            promotionalPricePaise: 4900,
+            originalPricePaise: 10000,
+            image: 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/23.png',
+          },
+        ],
+      },
+      {
+        tierNumber: 3,
+        name: 'Tier 3: Royal Gold',
+        minSubtotalPaise: 99900,
+        deals: [
+          {
+            productId: 32,
+            tierNumber: 3,
+            name: 'Diamond Tea 250 GM',
+            promotionalPricePaise: 5900,
+            originalPricePaise: 12000,
+            image: 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052445/prabhukul/product_images/32.png',
+          },
+        ],
+      },
+    ];
+
+    const unlockedDeals = [];
+    const lockedTiers = [];
+    for (const t of tierCatalog) {
+      if (eligiblePaise >= t.minSubtotalPaise) {
+        unlockedDeals.push(...t.deals);
+      } else {
+        lockedTiers.push({
+          tierNumber: t.tierNumber,
+          name: t.name,
+          minSubtotalPaise: t.minSubtotalPaise,
+          neededAmountPaise: t.minSubtotalPaise - eligiblePaise,
+          previewDeals: t.deals,
+        });
+      }
+    }
+
     return {
       eligibleThresholdSubtotalPaise: eligiblePaise,
       normalMerchandisePaise: eligiblePaise,
@@ -51,15 +115,17 @@ export async function evaluateOffers({ items, customer, shippingState }) {
       shippingPaise,
       finalPayablePaise: subtotalPaise + shippingPaise,
       activeTiers: eligiblePaise >= 99900 ? [1, 2, 3] : eligiblePaise >= 59900 ? [1, 2] : eligiblePaise >= 39900 ? [1] : [],
-      unlockedDeals: [],
-      lockedTiers: [],
+      unlockedDeals,
+      lockedTiers,
       appliedOffers: [],
       unlockedGifts: [],
-      nextTier: eligiblePaise < 39900 ? {
-        neededAmountPaise: 39900 - eligiblePaise,
-        rewardDescription: 'Tier 1 Exclusive Deals & Free Delivery',
-        tierCode: 'TIER_1'
-      } : null
+      nextTier: lockedTiers[0]
+        ? {
+            neededAmountPaise: lockedTiers[0].neededAmountPaise,
+            rewardDescription: `${lockedTiers[0].name} Exclusive Deals`,
+            tierCode: `TIER_${lockedTiers[0].tierNumber}`,
+          }
+        : null,
     };
   }
 }
