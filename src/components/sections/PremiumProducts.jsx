@@ -10,11 +10,22 @@ export default function PremiumProducts() {
   const [isPaused, setIsPaused] = useState(false);
   const [wishlist, setWishlist] = useState({});
   const [activeDot, setActiveDot] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const scrollRef = useRef(null);
   const sectionRef = useRef(null);
   const desktopVideoRef = useRef(null);
   const mobileVideoRef = useRef(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Pause background videos when off-screen to prevent scroll lag
   useEffect(() => {
@@ -94,34 +105,23 @@ export default function PremiumProducts() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Background Video (Only mount active breakpoint video for zero-lag GPU playback) */}
-      {typeof window !== 'undefined' && window.innerWidth >= 768 ? (
-        <video
-          ref={desktopVideoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        >
-          <source src="/assets/videos/premium-products-bg.mp4" type="video/mp4" />
-        </video>
-      ) : (
-        <video
-          ref={mobileVideoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        >
-          <source src="/assets/videos/premium-products-mobile-bg.mp4" type="video/mp4" />
-        </video>
-      )}
+      {/* Background Video (Reactive to viewport resize/DevTools) */}
+      <video
+        key={isMobile ? 'mobile-vid' : 'desktop-vid'}
+        ref={isMobile ? mobileVideoRef : desktopVideoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      >
+        <source
+          src={isMobile ? '/assets/videos/premium-products-mobile-bg.mp4' : '/assets/videos/premium-products-bg.mp4'}
+          type="video/mp4"
+        />
+      </video>
 
       <div className="absolute inset-0 bg-[#FAF6F0]/15 pointer-events-none" />
 

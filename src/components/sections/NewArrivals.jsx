@@ -8,9 +8,20 @@ export default function NewArrivals() {
   const [products, setProducts] = useState([]);
   const [isPaused, setIsPaused] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const scrollRef = useRef(null);
   const sectionRef = useRef(null);
   const mobileVideoRef = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Pause background video when off-screen to prevent scroll lag
   useEffect(() => {
@@ -86,8 +97,8 @@ export default function NewArrivals() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Background Video (Phone View Only, GPU-accelerated) */}
-      {typeof window !== 'undefined' && window.innerWidth < 768 && (
+      {/* Background Video (Phone View Only, reactive to resize/DevTools) */}
+      {isMobile && (
         <video
           ref={mobileVideoRef}
           autoPlay
