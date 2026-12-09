@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Home, ShoppingBag, Gift, User, ShieldCheck, Menu } from 'lucide-react';
 import { getCart } from '../../services/cart';
 import { checkAuth } from '../../services/db';
@@ -8,8 +8,24 @@ export default function MobileAppBottomBar() {
   const [cartCount, setCartCount] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
   const location = useLocation();
+
+  const bottomLinks = [
+    { label: 'Home', to: '/home' },
+    { label: 'Shop All', to: '/shop' },
+    { label: 'Pure Hing', to: '/shop?category=Hing' },
+    { label: 'Digestives', to: '/shop?category=Digestive' },
+    { label: 'Hing Dana', to: '/shop?category=Hing%20Dana' },
+    { label: 'Royal Tea', to: '/shop?category=Tea' },
+    { label: 'Our Story', to: '/about-us' },
+    { label: 'Ingredients & Quality', to: '/ingredients-quality' },
+    { label: 'Blog & Journal', to: '/blog' },
+    { label: 'Bulk / Partner', to: '/bulk-enquiry' },
+    { label: 'Contact Us', to: '/contact' },
+    { label: 'FAQs', to: '/faq' },
+  ];
 
   // Hide on admin routes because admin has its own dedicated navigation/sidebar
   // Also hide on product detail page so dedicated Buy Now / Add to Bag sticky bar gets full priority!
@@ -100,24 +116,7 @@ export default function MobileAppBottomBar() {
           const isActive = location.pathname === item.path || 
             (item.path === '/home' && (location.pathname === '/' || location.pathname === '/home'));
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const bottomLinks = [
-    { label: 'Home', to: '/home' },
-    { label: 'Shop All', to: '/shop' },
-    { label: 'Pure Hing', to: '/shop?category=Hing' },
-    { label: 'Digestives', to: '/shop?category=Digestive' },
-    { label: 'Hing Dana', to: '/shop?category=Hing%20Dana' },
-    { label: 'Royal Tea', to: '/shop?category=Tea' },
-    { label: 'Our Story', to: '/about-us' },
-    { label: 'Ingredients & Quality', to: '/ingredients-quality' },
-    { label: 'Blog & Journal', to: '/blog' },
-    { label: 'Bulk / Partner', to: '/bulk-enquiry' },
-    { label: 'Contact Us', to: '/contact' },
-    { label: 'FAQs', to: '/faq' },
-  ];
-
-  if (item.isMenuTrigger) {
+          if (item.isMenuTrigger) {
             return (
               <button
                 key={item.label}
