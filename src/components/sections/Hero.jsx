@@ -148,25 +148,28 @@ export default function Hero() {
     >
       <h1 className="sr-only">Prabhukul Pure Hathras Hing &amp; Artisanal Digestives</h1>
 
-      {/* ── MOBILE VIEW: Dedicated 1000 x 1500 px (ratio 2:3) Banner from mobile view folder ── */}
-      <div className="block sm:hidden w-full relative">
-        <Link
-          to="/shop"
-          className="relative block w-full aspect-[1000/1500] max-w-[500px] mx-auto overflow-hidden cursor-pointer focus:outline-none"
-          aria-label="Shop Prabhukul Pure Hathras Hing"
-        >
-          <img
-            src={MOBILE_SLIDES[currentIndex % MOBILE_SLIDES.length]}
-            alt="Prabhukul Hing - Heritage in Every Pinch"
-            width="1000"
-            height="1500"
-            className="w-full h-full object-cover block select-none"
-            loading="eager"
-            decoding="sync"
-            fetchPriority="high"
-            draggable={false}
-          />
-        </Link>
+      {/* ── MOBILE VIEW: Touch-Swipeable 4-Banner Carousel (Hidden Scrollbar) ── */}
+      <div className="flex sm:hidden w-full overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        {MOBILE_SLIDES.map((src, idx) => (
+          <Link
+            key={idx}
+            to="/shop"
+            className="relative block w-full min-w-full shrink-0 snap-center aspect-[1000/1500] overflow-hidden cursor-pointer focus:outline-none"
+            aria-label="Shop Prabhukul Pure Hathras Hing"
+          >
+            <img
+              src={src}
+              alt={`Prabhukul Hing - Heritage Banner ${idx + 1}`}
+              width="1000"
+              height="1500"
+              className="w-full h-full object-cover block select-none"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding={idx === 0 ? 'sync' : 'async'}
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              draggable={false}
+            />
+          </Link>
+        ))}
       </div>
 
       {/* ── DESKTOP & TABLET VIEW: Wide Multi-Slide Carousel ── */}
