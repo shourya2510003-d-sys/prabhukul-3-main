@@ -23,6 +23,7 @@ const menuItems = [
   { name: 'Categories',          path: '/admin/categories',     icon: FolderHeart,     badgeKey: null, category: 'CATALOG' },
   { name: 'Homepage Sections',   path: '/admin/homepage',       icon: Home,            badgeKey: null, category: 'STOREFRONT' },
   { name: 'Search Console & SEO', path: '/admin/search-console', icon: Globe,           badgeKey: null, category: 'STOREFRONT' },
+  { name: 'AI SEO Content Studio', path: '/admin/seo-studio',    icon: Sparkles,        badgeKey: null, category: 'STOREFRONT' },
   { name: 'Blogs & Articles',    path: '/admin/blogs',          icon: BookOpen,        badgeKey: null, category: 'STOREFRONT' },
   { name: 'Reviews & Feedback',  path: '/admin/testimonials',   icon: MessageSquare,   badgeKey: null, category: 'STOREFRONT' },
   { name: 'FAQs',                path: '/admin/faqs',           icon: HelpCircle,      badgeKey: null, category: 'STOREFRONT' },

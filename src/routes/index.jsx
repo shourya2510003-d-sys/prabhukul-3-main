@@ -144,6 +144,7 @@ const AdminInbox = withSuspense(lazyWithRetry(() => import('../pages/Admin/Inbox
 const AdminAIAssistant = withSuspense(lazyWithRetry(() => import('../pages/Admin/AIAssistant/index.jsx')));
 const AdminReports = withSuspense(lazyWithRetry(() => import('../pages/Admin/Reports/index.jsx')));
 const AdminSearchConsole = withSuspense(lazyWithRetry(() => import('../pages/Admin/SearchConsole.jsx')));
+const AdminSeoStudio = withSuspense(lazyWithRetry(() => import('../pages/Admin/SeoStudio/index.jsx')));
 const AdminOrders = withSuspense(lazyWithRetry(() => import('../pages/Admin/Orders/index.jsx')));
 const AdminLeads = withSuspense(lazyWithRetry(() => import('../pages/Admin/Leads/index.jsx')));
 const AdminCustomers = withSuspense(lazyWithRetry(() => import('../pages/Admin/Customers/index.jsx')));
@@ -308,6 +309,10 @@ export const router = createBrowserRouter([
       {
         path: 'search-console',
         element: <AdminSearchConsole />,
+      },
+      {
+        path: 'seo-studio',
+        element: <AdminSeoStudio />,
       },
       {
         path: 'categories',

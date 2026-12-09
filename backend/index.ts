@@ -3,6 +3,7 @@ import cors from 'cors';
 import { PrismaClient } from '@prisma/client';
 import { createOfferRoutes, createAdminOfferRoutes } from './src/routes/offerRoutes';
 import { createGrowthRoutes } from './src/routes/growthRoutes';
+import { createSeoRoutes } from './src/routes/seoRoutes';
 import { OfferEvaluationService } from './src/services/OfferEvaluationService';
 
 const prisma = new PrismaClient({
@@ -19,6 +20,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use('/api/offers', createOfferRoutes(prisma));
 app.use('/api/admin/offers', createAdminOfferRoutes(prisma));
 app.use('/api/growth', createGrowthRoutes(prisma));
+app.use('/api/seo', createSeoRoutes(prisma));
 
 // Helper function to format product with string images array for frontend compatibility
 function formatProduct(p: any) {

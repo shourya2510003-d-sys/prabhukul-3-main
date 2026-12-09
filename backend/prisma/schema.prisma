@@ -391,3 +391,161 @@ model ReferralAttribution {
 
   @@index([referralCodeId])
 }
+
+// ==========================================
+// AI SEO CONTENT STUDIO MODELS
+// ==========================================
+
+model SeoGeneration {
+  id              Int      @id @default(autoincrement())
+  productId       Int
+  productTitle    String
+  status          String   @default("DRAFT") // DRAFT, APPROVED, PUBLISHED, ARCHIVED
+  visionAnalysis  String?  // JSON string of verified image/product analysis
+  missingChecklist String? // JSON array of missing verified fields
+  strategyJson    String?  // JSON: primary/secondary/long-tail/semantic/entity keywords, intent, internal links, content gaps
+  schemaJsonLd    String?  // JSON-LD Product + Offer schema
+  activeVersionId Int?
+  createdBy       String   @default("admin")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  marketVersions  SeoMarketVersion[]
+  contentVersions SeoContentVersion[]
+  validationReports SeoValidationReport[]
+
+  @@index([productId])
+  @@map("seo_generations")
+}
+
+model SeoKeyword {
+  id            Int      @id @default(autoincrement())
+  productId     Int?
+  keyword       String
+  country       String   // India, United States, United Kingdom, UAE, Australia
+  language      String   @default("English")
+  searchVolume  Int?
+  competition   String?  // LOW, MEDIUM, HIGH or numeric string
+  cpc           Float?
+  searchIntent  String?  // COMMERCIAL, TRANSACTIONAL, INFORMATIONAL, NAVIGATIONAL
+  source        String   @default("DataForSEO")
+  isUnavailable Boolean  @default(false)
+  researchedAt  DateTime @default(now())
+
+  @@index([productId, country])
+  @@map("seo_keywords")
+}
+
+model SeoCompetitorResearch {
+  id               Int      @id @default(autoincrement())
+  productId        Int
+  country          String
+  keyword          String
+  competitorUrl    String
+  competitorTitle  String?
+  metaDescription  String?
+  contentStructure String?  // JSON summary of headings/sections
+  rankingKeywords  String?  // JSON array
+  contentGaps      String?  // JSON array of opportunities
+  source           String   @default("DataForSEO")
+  createdAt        DateTime @default(now())
+
+  @@index([productId, country])
+  @@map("seo_competitor_research")
+}
+
+model SeoMarketVersion {
+  id              Int      @id @default(autoincrement())
+  generationId    Int
+  generation      SeoGeneration @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  market          String   // India, USA, UK, UAE, Australia, Global
+  languageVariant String   // Indian English, American English, British English, etc.
+  seoTitle        String
+  metaTitle       String
+  metaDescription String
+  slug            String
+  shortDesc       String
+  detailedDesc    String
+  keyFeatures     String   // JSON array
+  benefits        String   // JSON array
+  usageInstructions String
+  specifications  String   // JSON object
+  ingredients     String?
+  usp             String   // JSON array
+  faqs            String   // JSON array of {q, a}
+  semanticKeywords String  // JSON array
+  imageAlt        String
+  imageTitle      String
+  imageCaption    String
+  ogTitle         String
+  ogDescription   String
+  canonicalUrl    String?
+  status          String   @default("DRAFT") // DRAFT, APPROVED, PUBLISHED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([generationId, market])
+  @@map("seo_market_versions")
+}
+
+model SeoContentVersion {
+  id            Int      @id @default(autoincrement())
+  generationId  Int
+  generation    SeoGeneration @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  versionNumber Int
+  snapshotJson  String   // Full editable snapshot for rollback & comparison
+  changeNote    String?
+  createdBy     String   @default("admin")
+  createdAt     DateTime @default(now())
+
+  @@index([generationId])
+  @@map("seo_content_versions")
+}
+
+model SeoValidationReport {
+  id                  Int      @id @default(autoincrement())
+  generationId        Int
+  generation          SeoGeneration @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  overallScore        Int
+  keywordRelevance    Int      // /20
+  productAccuracy     Int      // /20
+  contentQuality      Int      // /20
+  intentAlignment     Int      // /15
+  metadataScore       Int      // /10
+  imageSeoScore       Int      // /5
+  technicalSeoScore   Int      // /10
+  missingFieldsJson   String   // JSON array
+  warningsJson        String   // JSON array (stuffing, duplicate, unsupported claims, invalid schema)
+  suggestionsJson     String   // JSON array
+  createdAt           DateTime @default(now())
+
+  @@index([generationId])
+  @@map("seo_validation_reports")
+}
+
+model SeoApiUsage {
+  id          Int      @id @default(autoincrement())
+  provider    String   // DataForSEO, OpenAI, Gemini
+  endpoint    String
+  status      String   // SUCCESS, FAILED, UNAVAILABLE
+  costUsd     Float    @default(0)
+  tokensUsed  Int      @default(0)
+  latencyMs   Int      @default(0)
+  errorMsg    String?
+  createdAt   DateTime @default(now())
+
+  @@index([provider, createdAt])
+  @@map("seo_api_usage")
+}
+
+model SeoAuditLog {
+  id         Int      @id @default(autoincrement())
+  productId  Int?
+  action     String   // ANALYZE, KEYWORD_RESEARCH, COMPETITOR_RESEARCH, GENERATE, VALIDATE, SAVE_DRAFT, APPROVE, PUBLISH, ROLLBACK
+  actor      String   @default("admin")
+  details    String?
+  createdAt  DateTime @default(now())
+
+  @@index([productId, createdAt])
+  @@map("seo_audit_logs")
+}
