@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Heart, ShoppingBag, Zap } from 'lucide-react';
 import { getProducts } from '../../services/db';
 import { addToCart } from '../../services/cart';
 
 export default function NewArrivals() {
   const [products, setProducts] = useState([]);
+  const [selectedVariants, setSelectedVariants] = useState({});
   const [isPaused, setIsPaused] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
   const [isMobile, setIsMobile] = useState(() =>
@@ -14,6 +15,7 @@ export default function NewArrivals() {
   const scrollRef = useRef(null);
   const sectionRef = useRef(null);
   const mobileVideoRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -126,6 +128,12 @@ export default function NewArrivals() {
     window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
   };
 
+  const handleBuyNow = (e, product) => {
+    e.preventDefault();
+    addToCart(product, 1);
+    navigate('/checkout');
+  };
+
   if (products.length === 0) return null;
 
   return (
@@ -179,13 +187,19 @@ export default function NewArrivals() {
             }}
             className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
-            {products.map((product) => {
+            {products.map((baseProd) => {
+              const all = getProducts();
+              const baseName = (baseProd.title || '').split('(')[0].replace(/\d+\s*(GM|G|KG)/i, '').trim().toLowerCase();
+              const variants = all
+                .filter((p) => (p.title || '').split('(')[0].replace(/\d+\s*(GM|G|KG)/i, '').trim().toLowerCase() === baseName)
+                .sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+              const product = selectedVariants[baseProd.id] || baseProd;
               const price = Number(product.price || 0);
               const mrp = Number(product.originalPrice || 0);
               const discountPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
               return (
               <div
-                key={product.id}
+                key={baseProd.id}
                 className="shrink-0 w-[64vw] sm:w-[240px] md:w-[calc(25%-15px)] snap-center bg-white rounded-xl border border-[#E8DDD0] shadow-xs hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
               >
                 <Link to={`/product/${product.slug || product.id}`} className="block relative">
@@ -212,34 +226,69 @@ export default function NewArrivals() {
                     </h3>
                   </Link>
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-sm font-extrabold text-[#8D1B1C]">
-                        ₹{price.toFixed(0)}
+                  <div className="flex items-baseline justify-center gap-1.5">
+                    <span className="text-sm font-extrabold text-[#8D1B1C]">
+                      ₹{price.toFixed(0)}
+                    </span>
+                    {mrp > price && (
+                      <span className="text-[11px] text-stone-400 line-through">
+                        ₹{mrp.toFixed(0)}
                       </span>
-                      {mrp > price && (
-                        <span className="text-[11px] text-stone-400 line-through">
-                          ₹{mrp.toFixed(0)}
-                        </span>
-                      )}
-                    </div>
+                    )}
+                  </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={(e) => handleAdd(e, product)}
-                        className="px-3 py-1.5 rounded-md bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-[11px] font-bold transition-colors cursor-pointer"
-                      >
-                        Add to cart
-                      </button>
-                      <Link
-                        to={`/product/${product.slug || product.id}`}
-                        aria-label="View product"
-                        className="p-1.5 rounded-md bg-[#8D1B1C]/10 text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white transition-colors"
-                      >
-                        <Heart className="w-3.5 h-3.5" />
-                      </Link>
+                  {/* Size / Weight Variants */}
+                  {variants.length > 1 && (
+                    <div className="flex flex-wrap items-center justify-center gap-1">
+                      {variants.slice(0, 4).map((v) => {
+                        const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
+                        const label = weightMatch ? weightMatch[0].toUpperCase() : 'Pack';
+                        const isSelected = v.id === product.id;
+                        return (
+                          <button
+                            key={v.id}
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: v }));
+                            }}
+                            className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold border transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#8D1B1C] text-white border-[#8D1B1C]'
+                                : 'bg-[#FAF6F0] text-[#2D0B0C] border-[#E8DDD0] hover:border-[#8D1B1C]'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
                     </div>
+                  )}
+
+                  <div className="flex items-center gap-1.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={(e) => handleBuyNow(e, product)}
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#2D0B0C] hover:bg-[#3E0F12] text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <Zap className="w-3 h-3 text-[#E6B747]" />
+                      <span>Buy Now</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => handleAdd(e, product)}
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <ShoppingBag className="w-3 h-3" />
+                      <span>Add</span>
+                    </button>
+                    <Link
+                      to={`/product/${product.slug || product.id}`}
+                      aria-label="View product"
+                      className="p-1.5 rounded-lg bg-[#8D1B1C]/10 text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white transition-colors"
+                    >
+                      <Heart className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
               </div>
