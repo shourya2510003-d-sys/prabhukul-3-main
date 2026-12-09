@@ -45,33 +45,56 @@ export default function NewArrivals() {
 
   useEffect(() => {
     const all = getProducts();
-    const sequenceMatchers = [
-      (t) => t.includes('ideal hing'),
-      (t) => t.includes('choice hing'),
-      (t) => t.includes('prime hing'),
-      (t) => t.includes('special candy') || t.includes('candy'),
-      (t) => t.includes('pudhina') || t.includes('pudina'),
-      (t) => t.includes('soodhi') || t.includes('soodh') || t.includes('haar'),
-      (t) => t.includes('aam papad') && (t.includes('meetha') || t.includes('sweet')),
-      (t) => t.includes('aam papad') && t.includes('masala'),
+    const sequenceSpecs = [
+      {
+        match: (t) => t.includes('ideal hing'),
+        fallback: {
+          id: 'na-ideal-hing',
+          title: 'Ideal Hing',
+          price: 120,
+          originalPrice: 140,
+          image: '/assets/images/super-compound-hing.png',
+          slug: 'ideal-hing',
+        },
+      },
+      {
+        match: (t) => t.includes('choice hing'),
+        fallback: {
+          id: 'na-choice-hing',
+          title: 'Choice Hing',
+          price: 150,
+          originalPrice: 175,
+          image: '/assets/images/hero-pink-box.png',
+          slug: 'choice-hing',
+        },
+      },
+      {
+        match: (t) => t.includes('prime hing'),
+        fallback: {
+          id: 'na-prime-hing',
+          title: 'Prime Hing',
+          price: 180,
+          originalPrice: 210,
+          image: '/assets/images/super-compound-hing.png',
+          slug: 'prime-hing',
+        },
+      },
+      { match: (t) => t.includes('special candy') || t.includes('candy') },
+      { match: (t) => t.includes('pudhina') || t.includes('pudina') },
+      { match: (t) => t.includes('soodhi') || t.includes('soodh') || t.includes('haar') },
+      { match: (t) => t.includes('aam papad') && (t.includes('meetha') || t.includes('sweet')) },
+      { match: (t) => t.includes('aam papad') && t.includes('masala') },
     ];
+
     const ordered = [];
     const usedIds = new Set();
-    for (const match of sequenceMatchers) {
-      const found = all.find((p) => !usedIds.has(p.id) && match((p.title || '').toLowerCase()));
+    for (const spec of sequenceSpecs) {
+      const found = all.find((p) => !usedIds.has(p.id) && spec.match((p.title || '').toLowerCase()));
       if (found) {
         usedIds.add(found.id);
         ordered.push(found);
-      }
-    }
-    // Fill remaining slots if any product in sequence is not yet in catalog
-    if (ordered.length < 7) {
-      for (const p of all) {
-        if (!usedIds.has(p.id)) {
-          usedIds.add(p.id);
-          ordered.push(p);
-        }
-        if (ordered.length >= 8) break;
+      } else if (spec.fallback) {
+        ordered.push(spec.fallback);
       }
     }
     setProducts(ordered);
