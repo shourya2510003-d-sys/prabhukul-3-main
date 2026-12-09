@@ -30,7 +30,7 @@ export default function Snowfall() {
     };
     window.addEventListener('resize', handleResize);
 
-    const flakeCount = window.innerWidth < 768 ? 85 : 160;
+    const flakeCount = window.innerWidth < 768 ? 35 : 65;
     const flakes = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,

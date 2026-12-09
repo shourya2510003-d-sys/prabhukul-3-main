@@ -47,7 +47,7 @@ export default function RootLayout() {
 
   return (
     <div className="flex flex-col min-h-screen text-gray-900 selection:bg-primary-100 selection:text-primary-800">
-      <Snowfall />
+      {!location.pathname.startsWith('/admin') && <Snowfall />}
       <ScrollToTop />
       <GlobalAudioPlayer />
       <Navbar />
