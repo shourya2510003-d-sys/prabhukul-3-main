@@ -140,7 +140,7 @@ export const products = [
     ],
     "id": 10,
     "title": "Select Hing (Granular / Powder) 50 GM",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
     "category": "Hing",
     "isImageManuallyEdited": true,
     "price": 207,
