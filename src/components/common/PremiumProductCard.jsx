@@ -116,15 +116,14 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
       {/* Product Info Body */}
       <div className="p-2.5 sm:p-5 flex flex-col flex-1 justify-between text-left bg-white">
         <div>
-          {/* Weight & Rating Pill */}
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] mb-1.5 sm:mb-2">
-            <span className="font-semibold text-[#8D1B1C] bg-[#8D1B1C]/5 px-2 py-0.5 rounded-md border border-[#8D1B1C]/10">
+          {/* Weight & Rating Row */}
+          <div className="flex items-center justify-between text-[10px] sm:text-[11px] mb-1">
+            <span className="font-bold text-[#8D1B1C]">
               {weight}
             </span>
-            <div className="flex items-center gap-1 bg-[#FAF6F0] px-1.5 sm:px-2 py-0.5 rounded-md border border-[#E8DDD0]">
-              <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#E6B747] fill-[#E6B747]" />
-              <span className="font-bold text-[10px] text-[#2D0B0C]">{product.rating || '4.9'}</span>
-              <span className="hidden sm:inline text-[9px] text-gray-400">(48)</span>
+            <div className="flex items-center gap-0.5 text-[#2D0B0C]">
+              <Star className="w-3 h-3 text-[#E6B747] fill-[#E6B747]" />
+              <span className="font-bold text-[10px]">{product.rating || '4.9'}</span>
             </div>
           </div>
 
@@ -166,10 +165,10 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
         </div>
 
         {/* Pricing & Premium Action Bar */}
-        <div className="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-[#E8DDD0]/70 flex items-center justify-between gap-2">
+        <div className="pt-2 sm:pt-3.5 mt-2 sm:mt-3 border-t border-[#E8DDD0]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex flex-col">
-            <div className="flex items-baseline gap-1">
-              <span className="font-serif text-base sm:text-xl font-extrabold text-[#2D0B0C]">
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-serif text-[15px] sm:text-xl font-extrabold text-[#2D0B0C]">
                 ₹{product.price}
               </span>
               {Boolean(product.originalPrice && Number(product.originalPrice) > Number(product.price)) && (
@@ -187,7 +186,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
           <button
             type="button"
             onClick={handleAddToCart}
-            className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-1 sm:gap-1.5 transition-all duration-200 shadow-md active:scale-95 shrink-0 cursor-pointer ${
+            className={`w-full sm:w-auto justify-center px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-1.5 transition-all duration-200 shadow-sm active:scale-95 shrink-0 cursor-pointer ${
               added 
                 ? 'bg-emerald-700 text-white shadow-emerald-700/20' 
                 : 'bg-gradient-to-r from-[#163728] to-[#0D251B] text-white hover:from-[#8D1B1C] hover:to-[#6E1415] hover:shadow-[#8D1B1C]/25'
