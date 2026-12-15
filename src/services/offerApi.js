@@ -54,7 +54,7 @@ export async function evaluateOffers({ items, customer, shippingState }) {
             name: 'Premium Hing Goli (Pellets) 10 GM',
             promotionalPricePaise: 100,
             originalPricePaise: 2000,
-            image: 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052400/prabhukul/product_images/1.png',
+            image: 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png',
           },
         ],
       },
