@@ -104,7 +104,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
           </div>
 
           {/* Blinkit-Inspired Multi-Tier Unlock Progress Bar */}
-          <div className="bg-gradient-to-b from-[#FAF6F0] to-white p-3.5 border-b border-[#E8DDD0] space-y-2">
+          <div className="bg-gradient-to-b from-[#FAF6F0] to-white p-2.5 sm:p-3.5 border-b border-[#E8DDD0] space-y-1.5 shrink-0">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-[#2D0B0C] flex items-center gap-1.5">
                 <Flame className="w-4 h-4 text-orange-500 fill-orange-400" />
@@ -217,7 +217,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
           )}
 
           {/* Cart items list */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 divide-y divide-gray-100">
+          <div className="flex-1 min-h-[150px] overflow-y-auto p-3 sm:p-4 space-y-2.5 divide-y divide-gray-100">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-[#FAF6F0] flex items-center justify-center mb-3 text-[#8D1B1C]">
@@ -326,7 +326,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
 
           {/* Footer with instant Checkout button & Continue shopping */}
           {cart.length > 0 && (
-            <div className="p-4 sm:p-5 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-3">
+            <div className="p-3 sm:p-4 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-2 shrink-0">
               {/* Applied Smart Offers Badges */}
               {offerEval?.appliedOffers && offerEval.appliedOffers.length > 0 && (
                 <div className="space-y-1.5">
