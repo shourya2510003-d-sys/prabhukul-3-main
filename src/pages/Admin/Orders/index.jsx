@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Package, Truck, Search, CheckCircle, Clock, AlertCircle, RefreshCw, ExternalLink, Trash2, Edit3, X, Save, AlertTriangle } from 'lucide-react';
+import { Package, Truck, Search, CheckCircle, Clock, AlertCircle, RefreshCw, ExternalLink, Trash2, Edit3, X, Save, AlertTriangle, Eye, MapPin, Phone, Mail, Calendar } from 'lucide-react';
 import { db } from '../../../services/firebase';
 import { collection, getDocs, orderBy, query, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { getAdminSettings } from '../../../services/db';
@@ -25,6 +25,29 @@ export default function AdminOrders() {
     customerPincode: ''
   });
   const [savingEdit, setSavingEdit] = useState(false);
+  const [viewingOrder, setViewingOrder] = useState(null);
+
+  const formatOrderDate = (createdAt) => {
+    if (!createdAt) return 'Recent';
+    try {
+      const dateObj = createdAt?.seconds
+        ? new Date(createdAt.seconds * 1000)
+        : typeof createdAt?.toDate === 'function'
+          ? createdAt.toDate()
+          : new Date(createdAt);
+      if (isNaN(dateObj.getTime())) return 'Recent';
+      return dateObj.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+    } catch {
+      return 'Recent';
+    }
+  };
 
   const fetchOrders = async () => {
     setLoading(true);
@@ -222,9 +245,9 @@ export default function AdminOrders() {
             <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className="bg-[#FAF6F0] text-gray-600 text-xs uppercase font-semibold">
                 <tr>
-                  <th className="px-6 py-4">Order ID & Date</th>
-                  <th className="px-6 py-4">Customer Details</th>
-                  <th className="px-6 py-4">Order Total</th>
+                  <th className="px-6 py-4">Order ID & Date/Time</th>
+                  <th className="px-6 py-4">Customer & Location</th>
+                  <th className="px-6 py-4">Ordered Products & Qty</th>
                   <th className="px-6 py-4">Payment</th>
                   <th className="px-6 py-4">Shiprocket Logistics Status</th>
                   <th className="px-6 py-4 text-right">Actions & Controls</th>
@@ -235,33 +258,65 @@ export default function AdminOrders() {
                   const isShipped = order.shippingStatus === 'SHIPPED';
                   const isSyncing = syncingId === order.id;
                   const orderNumShort = (order.id || '').substring(0, 8).toUpperCase();
+                  const items = order.items || [];
 
                   return (
-                    <tr key={order.id} className="hover:bg-gray-50/70 transition-colors">
+                    <tr key={order.id} className="hover:bg-gray-50/70 transition-colors align-top">
                       <td className="px-6 py-4 font-mono text-xs">
                         <span className="font-bold text-[#2D0B0C] block">
                           #PRB-{orderNumShort}
                         </span>
-                        <span className="text-[10px] text-gray-400">
-                          {order.createdAt?.seconds 
-                            ? new Date(order.createdAt.seconds * 1000).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
-                            : 'Recent'}
+                        <span className="text-[11px] text-gray-500 font-sans block mt-0.5">
+                          {formatOrderDate(order.createdAt)}
                         </span>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 whitespace-normal min-w-[220px] max-w-[280px]">
                         <p className="font-semibold text-gray-900 text-xs">{order.customer?.name || 'Customer'}</p>
-                        <p className="text-[11px] text-gray-500">{order.customer?.phone} • {order.customer?.city || 'Hathras'}</p>
-                        <p className="text-[10px] text-gray-400 truncate max-w-xs">{order.customer?.address}</p>
+                        <p className="text-[11px] text-gray-600 mt-0.5">
+                          {order.customer?.phone || 'N/A'}
+                          {order.customer?.email ? ` • ${order.customer.email}` : ''}
+                        </p>
+                        <p className="text-[11px] text-gray-500 mt-1 leading-snug">
+                          {[order.customer?.address, order.customer?.city, order.customer?.state, order.customer?.pincode]
+                            .filter(Boolean)
+                            .join(', ') || 'No address provided'}
+                        </p>
                       </td>
 
-                      <td className="px-6 py-4">
-                        <span className="font-bold text-[#8D1B1C] text-sm">
-                          ₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}
-                        </span>
-                        <p className="text-[10px] text-gray-500">
-                          {(order.items || []).length} item{(order.items || []).length > 1 ? 's' : ''}
-                        </p>
+                      <td className="px-6 py-4 whitespace-normal min-w-[220px] max-w-[300px]">
+                        <div className="space-y-1 mb-1.5">
+                          {items.slice(0, 3).map((item, idx) => {
+                            const qty = item.quantity || item.qty || 1;
+                            const label = item.title || item.name || 'Product';
+                            const variant = item.weight || item.variant;
+                            return (
+                              <div key={idx} className="text-[11px] text-gray-800 flex items-start justify-between gap-2 bg-[#FAF6F0]/70 px-2 py-1 rounded">
+                                <span className="font-medium leading-tight">
+                                  {label}{variant ? ` (${variant})` : ''}
+                                </span>
+                                <span className="font-bold text-[#8D1B1C] shrink-0">× {qty}</span>
+                              </div>
+                            );
+                          })}
+                          {items.length > 3 && (
+                            <button
+                              type="button"
+                              onClick={() => setViewingOrder(order)}
+                              className="text-[10px] font-semibold text-[#8D1B1C] hover:underline cursor-pointer"
+                            >
+                              +{items.length - 3} more item(s) — View all
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between pt-1 border-t border-gray-100">
+                          <span className="text-[10px] text-gray-500">
+                            {items.length} item{items.length !== 1 ? 's' : ''}
+                          </span>
+                          <span className="font-bold text-[#8D1B1C] text-sm">
+                            ₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}
+                          </span>
+                        </div>
                       </td>
                       
                       {/* Payment Status */}
@@ -354,6 +409,15 @@ export default function AdminOrders() {
                               Track <ExternalLink className="w-3 h-3" />
                             </a>
                           )}
+
+                          {/* View Full Order Details */}
+                          <button
+                            onClick={() => setViewingOrder(order)}
+                            className="p-1.5 text-gray-600 hover:text-[#8D1B1C] bg-gray-100 hover:bg-[#8D1B1C]/10 rounded-lg transition-colors cursor-pointer"
+                            title="View Full Order Details"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </button>
 
                           {/* Edit Order Modal Trigger */}
                           <button
@@ -528,6 +592,113 @@ export default function AdminOrders() {
                 </div>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* View Full Order Details Modal */}
+      {viewingOrder && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl border border-[#F0E8DF] overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="bg-[#FAF6F0] px-6 py-4 border-b border-[#F0E8DF] flex items-center justify-between shrink-0">
+              <div>
+                <h2 className="font-bold text-[#2D0B0C] flex items-center gap-2 text-base">
+                  <Package className="w-4 h-4 text-[#8D1B1C]" />
+                  Order #PRB-{(viewingOrder.id || '').substring(0, 8).toUpperCase()}
+                </h2>
+                <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
+                  <Calendar className="w-3.5 h-3.5" />
+                  {formatOrderDate(viewingOrder.createdAt)}
+                </p>
+              </div>
+              <button onClick={() => setViewingOrder(null)} className="text-gray-400 hover:text-gray-700 cursor-pointer">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-5">
+              {/* Customer & Location */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-[#FAF6F0]/60 p-4 rounded-xl border border-[#F0E8DF] space-y-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#8D1B1C]">Customer & Contact</h3>
+                  <p className="text-sm font-bold text-gray-900">{viewingOrder.customer?.name || 'Customer'}</p>
+                  <p className="text-xs text-gray-700 flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-gray-400" />
+                    {viewingOrder.customer?.phone || 'N/A'}
+                  </p>
+                  {viewingOrder.customer?.email && (
+                    <p className="text-xs text-gray-700 flex items-center gap-1.5">
+                      <Mail className="w-3.5 h-3.5 text-gray-400" />
+                      {viewingOrder.customer.email}
+                    </p>
+                  )}
+                </div>
+
+                <div className="bg-[#FAF6F0]/60 p-4 rounded-xl border border-[#F0E8DF] space-y-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#8D1B1C]">Delivery Location</h3>
+                  <p className="text-xs text-gray-700 flex items-start gap-1.5 leading-relaxed">
+                    <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
+                    <span>
+                      {[
+                        viewingOrder.customer?.address,
+                        viewingOrder.customer?.city,
+                        viewingOrder.customer?.state,
+                        viewingOrder.customer?.pincode
+                      ].filter(Boolean).join(', ') || 'No address provided'}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Ordered Products */}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#8D1B1C] mb-2.5">
+                  Ordered Products ({(viewingOrder.items || []).length})
+                </h3>
+                <div className="border border-[#F0E8DF] rounded-xl divide-y divide-[#F0E8DF] overflow-hidden">
+                  {(viewingOrder.items || []).map((item, idx) => {
+                    const qty = item.quantity || item.qty || 1;
+                    const price = Number(item.price || 0);
+                    const label = item.title || item.name || 'Product';
+                    const variant = item.weight || item.variant;
+                    return (
+                      <div key={idx} className="p-3 flex items-center justify-between gap-3 bg-white">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {item.image && (
+                            <img
+                              src={item.image}
+                              alt={label}
+                              className="w-11 h-11 rounded-lg object-contain bg-[#FAF6F0] border border-[#F0E8DF] p-1 shrink-0"
+                            />
+                          )}
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-gray-900 truncate">
+                              {label}{variant ? ` (${variant})` : ''}
+                            </p>
+                            <p className="text-[11px] text-gray-500">
+                              ₹{price.toLocaleString('en-IN')} × <span className="font-bold text-[#8D1B1C]">{qty}</span>
+                            </p>
+                          </div>
+                        </div>
+                        <span className="text-xs font-bold text-gray-900 shrink-0">
+                          ₹{(price * qty).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Order Summary */}
+              <div className="flex items-center justify-between bg-[#FAF6F0] px-4 py-3 rounded-xl border border-[#F0E8DF]">
+                <div className="text-xs text-gray-600">
+                  Payment: <span className="font-bold text-gray-900">{viewingOrder.paymentStatus || 'PENDING'}</span>
+                  {viewingOrder.paymentMethod ? ` (${viewingOrder.paymentMethod})` : ''}
+                </div>
+                <div className="text-sm font-bold text-[#8D1B1C]">
+                  Total: ₹{Number(viewingOrder.totalAmount || 0).toLocaleString('en-IN')}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
