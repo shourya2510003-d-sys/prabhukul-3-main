@@ -55,7 +55,9 @@ export default function InvoiceModal({ order, onClose }) {
 
     const rowsHtml = items.map((item, idx) => {
       const qty = Number(item.quantity || item.qty || 1);
-      const price = Number(item.price || 0);
+      const inclPrice = Number(item.price || 0);
+      const baseRate = Number((inclPrice / 1.05).toFixed(2));
+      const itemGst = Number(((inclPrice - baseRate) * qty).toFixed(2));
       const title = item.title || item.name || 'Product';
       const variant = item.weight || item.variant;
       return `
@@ -63,8 +65,9 @@ export default function InvoiceModal({ order, onClose }) {
           <td style="padding:8px 10px;border-bottom:1px solid #eee;color:#666;">${idx + 1}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-weight:600;color:#111;">${title}${variant ? ` (${variant})` : ''}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:center;font-weight:700;">${qty}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;">₹${price.toLocaleString('en-IN')}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700;">₹${(price * qty).toLocaleString('en-IN')}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;">₹${baseRate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;color:#555;">₹${itemGst.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700;">₹${(inclPrice * qty).toLocaleString('en-IN')}</td>
         </tr>
       `;
     }).join('');
@@ -139,8 +142,9 @@ export default function InvoiceModal({ order, onClose }) {
                 <th>#</th>
                 <th>Product Description</th>
                 <th style="text-align:center;">Qty</th>
-                <th style="text-align:right;">Rate</th>
-                <th style="text-align:right;">Amount</th>
+                <th style="text-align:right;">Base Rate</th>
+                <th style="text-align:right;">GST (5%)</th>
+                <th style="text-align:right;">Total</th>
               </tr>
             </thead>
             <tbody>
@@ -267,14 +271,17 @@ export default function InvoiceModal({ order, onClose }) {
                   <th className="px-3 py-2.5">#</th>
                   <th className="px-3 py-2.5">Product</th>
                   <th className="px-2 py-2.5 text-center">Qty</th>
-                  <th className="px-2 py-2.5 text-right">Rate</th>
+                  <th className="px-2 py-2.5 text-right">Base Rate</th>
+                  <th className="px-2 py-2.5 text-right">GST (5%)</th>
                   <th className="px-3 py-2.5 text-right">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8DDD0]">
                 {items.map((item, idx) => {
                   const qty = Number(item.quantity || item.qty || 1);
-                  const price = Number(item.price || 0);
+                  const inclPrice = Number(item.price || 0);
+                  const baseRate = Number((inclPrice / 1.05).toFixed(2));
+                  const itemGst = Number(((inclPrice - baseRate) * qty).toFixed(2));
                   const title = item.title || item.name || 'Product';
                   const variant = item.weight || item.variant;
                   return (
@@ -284,8 +291,9 @@ export default function InvoiceModal({ order, onClose }) {
                         {title}{variant ? ` (${variant})` : ''}
                       </td>
                       <td className="px-2 py-2 text-center font-bold">{qty}</td>
-                      <td className="px-2 py-2 text-right whitespace-nowrap">₹{price.toLocaleString('en-IN')}</td>
-                      <td className="px-3 py-2 text-right font-bold whitespace-nowrap">₹{(price * qty).toLocaleString('en-IN')}</td>
+                      <td className="px-2 py-2 text-right whitespace-nowrap">₹{baseRate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                      <td className="px-2 py-2 text-right whitespace-nowrap text-gray-500">₹{itemGst.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                      <td className="px-3 py-2 text-right font-bold whitespace-nowrap">₹{(inclPrice * qty).toLocaleString('en-IN')}</td>
                     </tr>
                   );
                 })}
