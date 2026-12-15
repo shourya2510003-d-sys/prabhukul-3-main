@@ -222,7 +222,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
           )}
 
           {/* Cart items list */}
-          <div className="flex-1 min-h-[150px] overflow-y-auto p-3 sm:p-4 space-y-2.5 divide-y divide-gray-100">
+          <div className="flex-1 min-h-[110px] overflow-y-auto p-3 sm:p-4 space-y-2.5 divide-y divide-gray-100">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-[#FAF6F0] flex items-center justify-center mb-3 text-[#8D1B1C]">
@@ -331,7 +331,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
 
           {/* Footer with instant Checkout button & Continue shopping */}
           {cart.length > 0 && (
-            <div className="p-3 sm:p-4 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-2 shrink-0">
+            <div className="p-3 pb-5 sm:p-4 sm:pb-5 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-2 shrink-0">
               {/* Applied Smart Offers Badges */}
               {offerEval?.appliedOffers && offerEval.appliedOffers.length > 0 && (
                 <div className="space-y-1.5">
