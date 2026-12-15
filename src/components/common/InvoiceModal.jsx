@@ -35,6 +35,11 @@ export default function InvoiceModal({ order, onClose }) {
   const totalAmount = Number(order.totalAmount || itemsSubtotal);
   const shippingFee = totalAmount > itemsSubtotal ? totalAmount - itemsSubtotal : 0;
   const discountAmt = itemsSubtotal > totalAmount ? itemsSubtotal - totalAmount : 0;
+  const netProductAmount = Math.max(0, totalAmount - shippingFee);
+  const taxableValue = Number((netProductAmount / 1.05).toFixed(2));
+  const totalGst = Number((netProductAmount - taxableValue).toFixed(2));
+  const cgstAmt = Number((totalGst / 2).toFixed(2));
+  const sgstAmt = Number((totalGst - cgstAmt).toFixed(2));
   const formattedDate = formatDate(order.createdAt);
 
   const handlePrint = () => {
@@ -145,9 +150,11 @@ export default function InvoiceModal({ order, onClose }) {
 
           <div class="totals">
             <div class="row"><span>Items Subtotal</span><span>₹${itemsSubtotal.toLocaleString('en-IN')}</span></div>
-            ${shippingFee > 0 ? `<div class="row"><span>Shipping &amp; Handling</span><span>₹${shippingFee.toLocaleString('en-IN')}</span></div>` : ''}
-            ${discountAmt > 0 ? `<div class="row" style="color:#047857;font-weight:600;"><span>Discount / Coins</span><span>-₹${discountAmt.toLocaleString('en-IN')}</span></div>` : ''}
-            <div class="row" style="font-size:10.5px;color:#777;"><span>GST (Inclusive)</span><span>Included</span></div>
+            ${discountAmt > 0 ? `<div class="row" style="color:#047857;font-weight:600;"><span>Discount / Offer</span><span>-₹${discountAmt.toLocaleString('en-IN')}</span></div>` : ''}
+            <div class="row" style="border-top:1px dashed #ddd;padding-top:6px;margin-top:4px;"><span>Taxable Value (Excl. GST)</span><span>₹${taxableValue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
+            <div class="row"><span>+ CGST (2.5% - HSN 1301)</span><span>₹${cgstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
+            <div class="row"><span>+ SGST (2.5% - HSN 1301)</span><span>₹${sgstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
+            ${shippingFee > 0 ? `<div class="row"><span>+ Shipping &amp; Handling</span><span>₹${shippingFee.toLocaleString('en-IN')}</span></div>` : ''}
             <div class="row grand"><span>Grand Total</span><span>₹${totalAmount.toLocaleString('en-IN')}</span></div>
           </div>
 
@@ -288,27 +295,35 @@ export default function InvoiceModal({ order, onClose }) {
 
           {/* Totals */}
           <div className="flex justify-end">
-            <div className="w-full sm:w-64 space-y-1 text-xs border-t border-[#E8DDD0] pt-3">
+            <div className="w-full sm:w-72 space-y-1 text-xs border-t border-[#E8DDD0] pt-3">
               <div className="flex justify-between text-gray-600">
                 <span>Items Subtotal</span>
                 <span>₹{itemsSubtotal.toLocaleString('en-IN')}</span>
               </div>
-              {shippingFee > 0 && (
-                <div className="flex justify-between text-gray-600">
-                  <span>Shipping &amp; Handling</span>
-                  <span>₹{shippingFee.toLocaleString('en-IN')}</span>
-                </div>
-              )}
               {discountAmt > 0 && (
                 <div className="flex justify-between text-emerald-700 font-semibold">
-                  <span>Discount / Coins</span>
+                  <span>Discount / Offer</span>
                   <span>-₹{discountAmt.toLocaleString('en-IN')}</span>
                 </div>
               )}
-              <div className="flex justify-between text-[10.5px] text-gray-500">
-                <span>GST (Inclusive)</span>
-                <span>Included</span>
+              <div className="flex justify-between text-gray-600 border-t border-dashed border-[#E8DDD0] pt-1.5 mt-1">
+                <span>Taxable Value (Excl. GST)</span>
+                <span>₹{taxableValue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </div>
+              <div className="flex justify-between text-gray-600">
+                <span>+ CGST (2.5% • HSN 1301)</span>
+                <span>₹{cgstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+              </div>
+              <div className="flex justify-between text-gray-600">
+                <span>+ SGST (2.5% • HSN 1301)</span>
+                <span>₹{sgstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+              </div>
+              {shippingFee > 0 && (
+                <div className="flex justify-between text-gray-600">
+                  <span>+ Shipping &amp; Handling</span>
+                  <span>₹{shippingFee.toLocaleString('en-IN')}</span>
+                </div>
+              )}
               <div className="flex justify-between text-sm font-extrabold text-[#8D1B1C] border-t border-[#E8DDD0] pt-2">
                 <span>Grand Total</span>
                 <span>₹{totalAmount.toLocaleString('en-IN')}</span>
