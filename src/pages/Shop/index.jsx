@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import shopBannerImg from '../../assets/images/shop-banner-new.png';
 import PremiumProductCard from '../../components/common/PremiumProductCard';
 import { slugify, getCategoryUrl } from '../../utils/slugify';
+import { bestSellerIds } from '../../data/homeData';
 
 export default function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -110,6 +111,16 @@ export default function Shop() {
       groupedProducts.push(p);
     }
   });
+
+  if (sortBy === 'default') {
+    const isBest = (p) => Boolean(
+      p.isBestseller ||
+      p.isBestSeller ||
+      p.badge === 'bestseller' ||
+      (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id)))
+    );
+    groupedProducts.sort((a, b) => (isBest(b) ? 1 : 0) - (isBest(a) ? 1 : 0));
+  }
 
   filteredProducts = groupedProducts;
 
