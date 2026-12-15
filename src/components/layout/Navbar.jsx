@@ -12,6 +12,10 @@ import DiwaliDhamakaBanner from '../common/DiwaliDhamakaBanner';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
@@ -455,7 +459,7 @@ export default function Navbar() {
         {isOpen && (
           <div className="lg:hidden fixed inset-x-0 bottom-[64px] bg-white border-t-2 border-[#D4A64A] rounded-t-3xl shadow-2xl z-[65] py-4 animate-in slide-in-from-bottom duration-200">
             <div className="w-10 h-1 bg-stone-300 rounded-full mx-auto mb-3" />
-            <div className="px-4 space-y-1 max-h-[72vh] overflow-y-auto">
+            <div className="px-4 pb-4 space-y-1 max-h-[calc(100vh-140px)] overflow-y-auto">
               <form onSubmit={handleSearchSubmit} className="relative mb-4">
                 <input
                   type="text"

@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, CheckCircle2, ShieldCheck, Zap, Sparkles, Gift, Lock, Flame } from 'lucide-react';
 import { getCart, updateQuantity, removeFromCart, addToCart } from '../../services/cart';
 import { evaluateOffers } from '../../services/offerApi';
 
 export default function QuickCartDrawer({ isOpen, onClose }) {
+  const { pathname } = useLocation();
   const [cart, setCart] = useState([]);
   const [offerEval, setOfferEval] = useState(null);
+
+  useEffect(() => {
+    if (isOpen) onClose();
+  }, [pathname]);
 
   const refreshCart = () => {
     const currentCart = getCart();
