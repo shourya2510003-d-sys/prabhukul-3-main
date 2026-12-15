@@ -67,7 +67,7 @@ export default function NewArrivals() {
           title: 'Choice Hing',
           price: 150,
           originalPrice: 175,
-          image: '/assets/images/hero-pink-box.png',
+          image: '/assets/images/products/choice-hing-27.png',
           slug: 'choice-hing',
         },
       },
