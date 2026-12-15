@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Package, Truck, Search, CheckCircle, Clock, AlertCircle, RefreshCw, ExternalLink, Trash2, Edit3, X, Save, AlertTriangle, Eye, MapPin, Phone, Mail, Calendar, Printer } from 'lucide-react';
+import { Package, Truck, Search, CheckCircle, Clock, AlertCircle, RefreshCw, ExternalLink, Trash2, Edit3, X, Save, AlertTriangle, Eye, MapPin, Phone, Mail, Calendar, Printer, Tag } from 'lucide-react';
 import InvoiceModal from '../../../components/common/InvoiceModal';
+import ShippingLabelModal from '../../../components/common/ShippingLabelModal';
 import { db } from '../../../services/firebase';
 import { collection, getDocs, orderBy, query, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { getAdminSettings } from '../../../services/db';
@@ -28,6 +29,7 @@ export default function AdminOrders() {
   const [savingEdit, setSavingEdit] = useState(false);
   const [viewingOrder, setViewingOrder] = useState(null);
   const [invoiceOrder, setInvoiceOrder] = useState(null);
+  const [labelOrder, setLabelOrder] = useState(null);
 
   const formatOrderDate = (createdAt) => {
     if (!createdAt) return 'Recent';
@@ -412,6 +414,15 @@ export default function AdminOrders() {
                             </a>
                           )}
 
+                          {/* Print Parcel Address Label with Barcode */}
+                          <button
+                            onClick={() => setLabelOrder(order)}
+                            className="p-1.5 text-[#2D0B0C] bg-[#FAF6F0] hover:bg-[#2D0B0C] hover:text-white border border-[#E8DDD0] rounded-lg transition-colors cursor-pointer"
+                            title="Print Parcel Address Label (with Barcode)"
+                          >
+                            <Tag className="w-4 h-4" />
+                          </button>
+
                           {/* Print Customer Bill / Invoice */}
                           <button
                             onClick={() => setInvoiceOrder(order)}
@@ -715,6 +726,9 @@ export default function AdminOrders() {
       )}
       {invoiceOrder && (
         <InvoiceModal order={invoiceOrder} onClose={() => setInvoiceOrder(null)} />
+      )}
+      {labelOrder && (
+        <ShippingLabelModal order={labelOrder} onClose={() => setLabelOrder(null)} />
       )}
     </div>
   );
