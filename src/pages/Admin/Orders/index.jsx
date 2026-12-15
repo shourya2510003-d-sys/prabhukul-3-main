@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Package, Truck, Search, CheckCircle, Clock, AlertCircle, RefreshCw, ExternalLink, Trash2, Edit3, X, Save, AlertTriangle, Eye, MapPin, Phone, Mail, Calendar } from 'lucide-react';
+import { Package, Truck, Search, CheckCircle, Clock, AlertCircle, RefreshCw, ExternalLink, Trash2, Edit3, X, Save, AlertTriangle, Eye, MapPin, Phone, Mail, Calendar, Printer } from 'lucide-react';
+import InvoiceModal from '../../../components/common/InvoiceModal';
 import { db } from '../../../services/firebase';
 import { collection, getDocs, orderBy, query, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { getAdminSettings } from '../../../services/db';
@@ -26,6 +27,7 @@ export default function AdminOrders() {
   });
   const [savingEdit, setSavingEdit] = useState(false);
   const [viewingOrder, setViewingOrder] = useState(null);
+  const [invoiceOrder, setInvoiceOrder] = useState(null);
 
   const formatOrderDate = (createdAt) => {
     if (!createdAt) return 'Recent';
@@ -410,6 +412,15 @@ export default function AdminOrders() {
                             </a>
                           )}
 
+                          {/* Print Customer Bill / Invoice */}
+                          <button
+                            onClick={() => setInvoiceOrder(order)}
+                            className="p-1.5 text-[#8D1B1C] bg-[#FAF6F0] hover:bg-[#8D1B1C] hover:text-white border border-[#E8DDD0] rounded-lg transition-colors cursor-pointer"
+                            title="Print / View Customer Bill (Invoice)"
+                          >
+                            <Printer className="w-4 h-4" />
+                          </button>
+
                           {/* View Full Order Details */}
                           <button
                             onClick={() => setViewingOrder(order)}
@@ -701,6 +712,9 @@ export default function AdminOrders() {
             </div>
           </div>
         </div>
+      )}
+      {invoiceOrder && (
+        <InvoiceModal order={invoiceOrder} onClose={() => setInvoiceOrder(null)} />
       )}
     </div>
   );
