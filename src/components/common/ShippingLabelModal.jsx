@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Printer, Tag } from 'lucide-react';
+import logoImg from '../../assets/images/logo-transparent.png';
 
 // Pure SVG Code-style Barcode generator from any string (Order ID / AWB)
 function renderBarcodeSvg(codeText) {
@@ -91,7 +92,10 @@ export default function ShippingLabelModal({ order, onClose }) {
       <body>
         <div class="label">
           <div class="top">
-            <div class="brand">SHREE PRABHUKUL HING</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="${window.location.origin}/assets/images/logo.png" onerror="this.style.display='none'" alt="Prabhukul" style="height:28px;width:auto;object-fit:contain;" />
+              <div class="brand">SHREE PRABHUKUL HING</div>
+            </div>
             <div class="badge">${isPaid ? 'PREPAID' : `COD: ₹${totalAmount}`}</div>
           </div>
 
@@ -163,7 +167,10 @@ export default function ShippingLabelModal({ order, onClose }) {
         <div className="p-4 overflow-y-auto">
           <div className="border-2 border-gray-900 p-4 bg-white text-left space-y-3">
             <div className="flex items-center justify-between border-b-2 border-gray-900 pb-2">
-              <span className="font-black text-xs sm:text-sm text-[#8D1B1C] tracking-wide">SHREE PRABHUKUL HING</span>
+              <div className="flex items-center gap-2">
+                <img src={logoImg} alt="Prabhukul" className="h-7 w-auto object-contain shrink-0" />
+                <span className="font-black text-xs sm:text-sm text-[#8D1B1C] tracking-wide">SHREE PRABHUKUL HING</span>
+              </div>
               <span className="border-2 border-gray-900 px-2 py-0.5 text-[11px] font-black uppercase">
                 {isPaid ? 'PREPAID' : `COD: ₹${totalAmount}`}
               </span>
