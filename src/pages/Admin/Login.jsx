@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
-import { Lock, User, AlertCircle } from 'lucide-react';
+import { Lock, User, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { login, checkAuth } from '../../services/db';
 import logoImg from '../../assets/images/logo-transparent.png';
 
 export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -123,13 +124,21 @@ export default function Login() {
                 <input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="appearance-none block w-full pl-10 pr-3 py-2.5 border border-[#D4A64A]/30 text-[13px] text-[#2D0B0C] placeholder-[#9E9087] bg-white rounded-sm focus:outline-none focus:border-[#3E0F12] transition-colors"
+                  className="appearance-none block w-full pl-10 pr-10 py-2.5 border border-[#D4A64A]/30 text-[13px] text-[#2D0B0C] placeholder-[#9E9087] bg-white rounded-sm focus:outline-none focus:border-[#3E0F12] transition-colors"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9E9087] hover:text-[#3E0F12] transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
