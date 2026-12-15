@@ -117,7 +117,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                   : `Add ₹${399 - eligibleThresholdRupees} more for Free Delivery & ₹1 Deals`}
               </span>
               <span className="text-[10.5px] font-extrabold text-[#8D1B1C] bg-amber-100 px-2 py-0.5 rounded-full">
-                ₹{eligibleThresholdRupees} / ₹{targetThresholdRupees}
+                ₹{totalAmount} / ₹{targetThresholdRupees}
               </span>
             </div>
 
