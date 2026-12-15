@@ -259,25 +259,32 @@ const timelineData = [
         </p>
 
         {/* 4 Guiding Values Cards */}
-        <div className="p-6 sm:p-8 bg-white border border-[#E8DDD0] rounded-2xl max-w-3xl shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#8D1B1C] mb-4">Our Guiding Values</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
-            <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#E8DDD0]/80">
-              <span className="block text-sm font-bold text-[#2D0B0C]">Quality</span>
-              <span className="text-[11px] text-[#5C534E] mt-1 block">Pure Ferula resin without fillers</span>
-            </div>
-            <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#E8DDD0]/80">
-              <span className="block text-sm font-bold text-[#2D0B0C]">Trust</span>
-              <span className="text-[11px] text-[#5C534E] mt-1 block">60 years of customer honesty</span>
-            </div>
-            <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#E8DDD0]/80">
-              <span className="block text-sm font-bold text-[#2D0B0C]">Commitment</span>
-              <span className="text-[11px] text-[#5C534E] mt-1 block">Upholding family standards</span>
-            </div>
-            <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#E8DDD0]/80">
-              <span className="block text-sm font-bold text-[#2D0B0C]">Relationships</span>
-              <span className="text-[11px] text-[#5C534E] mt-1 block">Long-term customer care</span>
-            </div>
+        <div className="p-4 sm:p-7 bg-white border border-[#E8DDD0] rounded-2xl max-w-3xl shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#8D1B1C] mb-3.5 sm:mb-4">Our Guiding Values</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
+            {[
+              { title: 'Quality', desc: 'Pure Ferula resin without fillers' },
+              { title: 'Trust', desc: '60 years of customer honesty' },
+              { title: 'Commitment', desc: 'Upholding family standards' },
+              { title: 'Relationships', desc: 'Long-term customer care' },
+            ].map((val, idx) => (
+              <div
+                key={val.title}
+                className="bg-[#FAF6F0] p-3.5 sm:p-4 rounded-xl border border-[#E8DDD0]/90 border-t-2 border-t-[#8D1B1C]/75 hover:shadow-xs transition-shadow flex flex-col justify-between min-w-0"
+              >
+                <div>
+                  <span className="text-[10px] font-bold text-[#8D1B1C]/70 tracking-wider block mb-1">
+                    0{idx + 1}
+                  </span>
+                  <span className="block text-[13px] sm:text-sm font-extrabold text-[#2D0B0C] break-words leading-snug">
+                    {val.title}
+                  </span>
+                </div>
+                <span className="text-[11px] text-[#5C534E] mt-1.5 block leading-relaxed">
+                  {val.desc}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
