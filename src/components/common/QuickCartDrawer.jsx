@@ -77,11 +77,11 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
         onClick={onClose}
       />
 
-      <div className="fixed inset-0 flex items-start justify-end p-2.5 pt-3 sm:p-4 pointer-events-none">
-        <div className="pointer-events-auto w-full sm:w-[400px] max-h-[82vh] sm:max-h-[90vh] bg-white rounded-3xl shadow-[0_20px_60px_rgba(45,11,12,0.28)] flex flex-col border border-[#D4A64A]/40 overflow-hidden animate-in fade-in slide-in-from-top-4 sm:slide-in-from-right-6 duration-200">
+      <div className="fixed inset-0 flex items-start justify-end p-2.5 pt-3 pb-20 sm:p-4 pointer-events-none">
+        <div className="pointer-events-auto w-full sm:w-[400px] max-h-[calc(100vh-100px)] sm:max-h-[90vh] bg-white rounded-3xl shadow-[0_20px_60px_rgba(45,11,12,0.28)] flex flex-col border border-[#D4A64A]/40 overflow-hidden animate-in fade-in slide-in-from-top-4 sm:slide-in-from-right-6 duration-200">
           
           {/* Header */}
-          <div className="p-4 sm:p-5 bg-gradient-to-r from-[#FAF6F0] to-[#F5ECE1] border-b border-[#E8DDD0] flex items-center justify-between">
+          <div className="p-3 sm:p-4 bg-gradient-to-r from-[#FAF6F0] to-[#F5ECE1] border-b border-[#E8DDD0] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-[#8D1B1C] text-white flex items-center justify-center shadow-xs">
                 <ShoppingBag className="w-4 h-4" />
