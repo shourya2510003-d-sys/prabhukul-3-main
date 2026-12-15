@@ -324,7 +324,11 @@ export function getProducts() {
   }
   // If the product was manually edited by admin in admin panel (isImageManuallyEdited), respect custom images
   // Otherwise, use canonical catalog images as baseline
-  return stored.map((p) => {
+  const storedIds = new Set(stored.map((p) => Number(p.id)));
+  const missingCanonical = initialProducts.filter((ip) => !storedIds.has(Number(ip.id)));
+  const merged = [...stored, ...missingCanonical];
+
+  return merged.map((p) => {
     const canonical = initialProducts.find((ip) => Number(ip.id) === Number(p.id));
     const canonicalImg = canonical?.image || canonical?.images?.[0] || '';
     
