@@ -239,7 +239,11 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                 <div key={item.id} className="pt-3.5 first:pt-0 flex gap-3 sm:gap-4 items-center">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#FAF6F0] rounded-xl border border-[#E8DDD0] p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
                     <img
-                      src={item.image || '/assets/images/logo.png'}
+                      src={
+                        (item.title?.includes('Premium Hing Goli (Pellets) 10 GM') || (item.isDealProduct && Number(item.id) === 1)) && item.image?.includes('prabhukul/product_images/1.png')
+                          ? 'https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png'
+                          : (item.image || '/assets/images/logo.png')
+                      }
                       alt={item.title}
                       className="w-full h-full object-contain"
                       onError={(e) => {
