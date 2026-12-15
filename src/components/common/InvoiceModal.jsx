@@ -167,8 +167,8 @@ export default function InvoiceModal({ order, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl border border-[#E8DDD0] overflow-hidden max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 pb-20 sm:p-5">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl border border-[#E8DDD0] overflow-hidden max-h-[calc(100vh-100px)] sm:max-h-[90vh] flex flex-col">
         {/* Top Action Bar */}
         <div className="bg-[#FAF6F0] px-4 py-3 border-b border-[#E8DDD0] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
