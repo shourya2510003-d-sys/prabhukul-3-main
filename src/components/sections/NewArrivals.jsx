@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Heart, ShoppingBag, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, Minus, Plus, ShoppingBag, Zap } from 'lucide-react';
 import { getProducts } from '../../services/db';
 import { addToCart } from '../../services/cart';
 
 export default function NewArrivals() {
   const [products, setProducts] = useState([]);
   const [selectedVariants, setSelectedVariants] = useState({});
+  const [quantities, setQuantities] = useState({});
   const [isPaused, setIsPaused] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
   const [isMobile, setIsMobile] = useState(() =>
@@ -124,14 +125,25 @@ export default function NewArrivals() {
 
   const handleAdd = (e, product) => {
     e.preventDefault();
-    addToCart(product, 1);
+    const qty = quantities[product.id] || 1;
+    addToCart(product, qty);
     window.dispatchEvent(new CustomEvent('pk_open_cart_drawer'));
   };
 
   const handleBuyNow = (e, product) => {
     e.preventDefault();
-    addToCart(product, 1);
+    const qty = quantities[product.id] || 1;
+    addToCart(product, qty);
     navigate('/checkout');
+  };
+
+  const updateQty = (e, productId, delta) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setQuantities((prev) => {
+      const current = prev[productId] || 1;
+      return { ...prev, [productId]: Math.max(1, current + delta) };
+    });
   };
 
   if (products.length === 0) return null;
@@ -202,22 +214,31 @@ export default function NewArrivals() {
                 key={baseProd.id}
                 className="shrink-0 w-[64vw] sm:w-[240px] md:w-[calc(25%-15px)] snap-center bg-white rounded-xl border border-[#E8DDD0] shadow-xs hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
               >
-                <Link to={`/product/${product.slug || product.id}`} className="block relative">
-                  {discountPct > 0 && (
-                    <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold tracking-wide shadow-xs">
-                      {discountPct}% OFF
-                    </span>
-                  )}
-                  <div className="w-full aspect-square bg-white overflow-hidden p-3">
-                    <img
-                      src={product.image}
-                      alt={product.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                </Link>
+                <div className="relative">
+                  <Link to={`/product/${product.slug || product.id}`} className="block relative">
+                    {discountPct > 0 && (
+                      <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold tracking-wide shadow-xs">
+                        {discountPct}% OFF
+                      </span>
+                    )}
+                    <div className="w-full aspect-square bg-white overflow-hidden p-3">
+                      <img
+                        src={product.image}
+                        alt={product.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  </Link>
+                  <Link
+                    to={`/product/${product.slug || product.id}`}
+                    aria-label="Add to wishlist"
+                    className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-full bg-white/90 border border-[#E8DDD0] text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white shadow-xs transition-colors"
+                  >
+                    <Heart className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
 
                 <div className="p-3.5 sm:p-4 text-center flex flex-col gap-2.5 border-t border-[#F4ECE1]">
                   <Link to={`/product/${product.slug || product.id}`}>
@@ -261,7 +282,33 @@ export default function NewArrivals() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5 pt-1">
+                  {/* Quantity Selector */}
+                  <div className="flex items-center justify-between bg-[#FAF6F0] border border-[#E8DDD0] rounded-lg px-2 py-1">
+                    <span className="text-[10px] font-semibold text-gray-600">Qty</span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => updateQty(e, product.id, -1)}
+                        aria-label="Decrease quantity"
+                        className="w-5 h-5 rounded bg-white border border-[#E8DDD0] flex items-center justify-center text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Minus className="w-3 h-3" />
+                      </button>
+                      <span className="text-xs font-bold text-[#2D0B0C] min-w-[16px] text-center">
+                        {quantities[product.id] || 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => updateQty(e, product.id, 1)}
+                        aria-label="Increase quantity"
+                        className="w-5 h-5 rounded bg-white border border-[#E8DDD0] flex items-center justify-center text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Plus className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 pt-0.5">
                     <button
                       type="button"
                       onClick={(e) => handleBuyNow(e, product)}
@@ -278,13 +325,6 @@ export default function NewArrivals() {
                       <ShoppingBag className="w-3 h-3" />
                       <span>Add</span>
                     </button>
-                    <Link
-                      to={`/product/${product.slug || product.id}`}
-                      aria-label="View product"
-                      className="p-1.5 rounded-lg bg-[#8D1B1C]/10 text-[#8D1B1C] hover:bg-[#8D1B1C] hover:text-white transition-colors"
-                    >
-                      <Heart className="w-3.5 h-3.5" />
-                    </Link>
                   </div>
                 </div>
               </div>
