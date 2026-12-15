@@ -75,8 +75,8 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
         onClick={onClose}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out border-l border-[#E8DDD0]">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10 w-full sm:w-auto justify-end">
+        <div className="w-full sm:w-screen max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out border-l border-[#E8DDD0] overflow-x-hidden">
           
           {/* Header */}
           <div className="p-4 sm:p-5 bg-gradient-to-r from-[#FAF6F0] to-[#F5ECE1] border-b border-[#E8DDD0] flex items-center justify-between">
