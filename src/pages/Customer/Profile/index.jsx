@@ -2,8 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sparkles, Gift, Clock, ArrowRight, CheckCircle2, 
   ShoppingBag, LogOut, Coins, RotateCw, ShieldCheck, ChevronRight,
-  TrendingUp, Award, Zap, X, Camera, Loader2, Bell, BellRing
+  TrendingUp, Award, Zap, X, Camera, Loader2, Bell, BellRing, FileText
 } from 'lucide-react';
+import { db } from '../../../services/firebase';
+import { collection, getDocs } from 'firebase/firestore';
+import InvoiceModal from '../../../components/common/InvoiceModal';
 import confetti from 'canvas-confetti';
 import { getCurrentCustomer, customerLogout, claimSpinReward, trackCustomerHeartbeat, updateCustomerProfile } from '../../../services/customerAuth';
 import { compressAndOptimizeImage } from '../../../utils/mediaOptimizer';
@@ -88,6 +91,8 @@ const SPIN_SLICES = [
 export default function CustomerProfile() {
   const navigate = useNavigate();
   const [customer, setCustomer] = useState(null);
+  const [orderHistory, setOrderHistory] = useState([]);
+  const [selectedInvoiceOrder, setSelectedInvoiceOrder] = useState(null);
   const [spinning, setSpinning] = useState(false);
   const [spinDegree, setSpinDegree] = useState(0);
   const [wonPrize, setWonPrize] = useState(null);
@@ -133,6 +138,28 @@ export default function CustomerProfile() {
       return;
     }
     setCustomer(cust);
+
+    // Fetch live order history for this customer
+    (async () => {
+      try {
+        const snap = await getDocs(collection(db, 'orders'));
+        const allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const normPhone = (p) => String(p || '').replace(/\D/g, '').slice(-10);
+        const cPhone = normPhone(cust.phone);
+        const cEmail = String(cust.email || '').trim().toLowerCase();
+
+        const matched = allOrders.filter(o => {
+          const oPhone = normPhone(o.customer?.phone || o.phone);
+          const oEmail = String(o.customer?.email || o.email || '').trim().toLowerCase();
+          return (cPhone && oPhone && cPhone === oPhone) || (cEmail && oEmail && cEmail === oEmail);
+        });
+
+        matched.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        setOrderHistory(matched);
+      } catch (err) {
+        console.warn('Failed to fetch customer order history:', err);
+      }
+    })();
 
     // Heartbeat tracking every 60s
     const heartbeat = setInterval(() => {
@@ -723,8 +750,74 @@ export default function CustomerProfile() {
             )}
           </div>
 
+          {/* 📦 My Orders & Invoices */}
+          <div className="bg-white rounded-2xl border border-[#E8DDD0] p-5 sm:p-6 shadow-xs">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[#8D1B1C]/10 flex items-center justify-center">
+                  <ShoppingBag className="w-4 h-4 text-[#8D1B1C]" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#2D0B0C]">My Orders &amp; Invoices</h3>
+                  <p className="text-[11px] text-gray-500">View your complete order history and download invoices</p>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-[#8D1B1C] bg-[#FAF6F0] px-2.5 py-1 rounded-full border border-[#E8DDD0]">
+                {orderHistory.length} Order{orderHistory.length !== 1 ? 's' : ''}
+              </span>
+            </div>
+
+            {orderHistory.length > 0 ? (
+              <div className="space-y-3">
+                {orderHistory.map((ord) => {
+                  const shortId = String(ord.id || '').substring(0, 8).toUpperCase();
+                  const dateStr = ord.createdAt?.seconds
+                    ? new Date(ord.createdAt.seconds * 1000).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
+                    : 'Recent';
+                  const items = ord.items || [];
+                  return (
+                    <div key={ord.id} className="p-4 rounded-xl border border-[#E8DDD0] bg-[#FAF6F0]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-mono text-xs font-bold text-[#2D0B0C]">#PRB-{shortId}</span>
+                          <span className="text-[11px] text-gray-500">{dateStr}</span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            ord.paymentStatus === 'SUCCESS' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+                          }`}>
+                            {ord.paymentStatus === 'SUCCESS' ? 'Paid' : ord.paymentMethod || 'COD'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-700 truncate">
+                          {items.map((it) => `${it.title || it.name} × ${it.quantity || it.qty || 1}`).join(', ')}
+                        </p>
+                        <p className="text-sm font-extrabold text-[#8D1B1C]">
+                          ₹{Number(ord.totalAmount || 0).toLocaleString('en-IN')}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedInvoiceOrder(ord)}
+                        className="px-3.5 py-2 rounded-lg bg-[#2D0B0C] hover:bg-[#3E0F12] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shrink-0 cursor-pointer"
+                      >
+                        <FileText className="w-3.5 h-3.5 text-[#E6B747]" />
+                        View / Download Invoice
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-xs text-[#565959] italic py-3">No orders placed yet.</p>
+            )}
+          </div>
+
         </div>
       </div>
+
+      {selectedInvoiceOrder && (
+        <InvoiceModal order={selectedInvoiceOrder} onClose={() => setSelectedInvoiceOrder(null)} />
+      )}
 
       {/* 🎉 Celebratory Blast Winner Popup Modal */}
       {showBlastModal && wonPrize && (

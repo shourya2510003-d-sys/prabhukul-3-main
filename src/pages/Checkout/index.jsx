@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, Lock, CreditCard, Smartphone, Building, Wallet, AlertCircle } from 'lucide-react';
+import { Shield, Truck, CheckCircle, ShoppingCart, Package, Coins, Sparkles, Gift, Check, MessageCircle, Plus, Minus, Trash2, Lock, CreditCard, Smartphone, Building, Wallet, AlertCircle, FileText } from 'lucide-react';
+import InvoiceModal from '../../components/common/InvoiceModal';
 import { getCart, clearCart, updateQuantity, removeFromCart } from '../../services/cart';
 import { db } from '../../services/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -20,6 +21,8 @@ export default function Checkout() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState(null);
+  const [showInvoiceModal, setShowInvoiceModal] = useState(false);
   const [cartItems, setCartItems] = useState([]);
   const [customer, setCustomer] = useState(getCurrentCustomer());
   const [applyCoins, setApplyCoins] = useState(false);
@@ -193,6 +196,16 @@ export default function Checkout() {
       })
     }).catch(err => console.log('Order notification dispatch error:', err));
 
+    setConfirmedOrder({
+      id: newOrderId,
+      invoiceNumber: `INV-PRB-${String(newOrderId).substring(0, 8).toUpperCase()}`,
+      createdAt: new Date().toISOString(),
+      customer: { ...formData },
+      items: [...cartItems],
+      totalAmount,
+      paymentStatus,
+      paymentMethod: method
+    });
     clearCart();
     setSuccess(true);
     setLoading(false);
@@ -330,14 +343,32 @@ export default function Checkout() {
           </div>
         )}
 
-        <div className="flex gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {confirmedOrder && (
+            <button
+              onClick={() => setShowInvoiceModal(true)}
+              className="bg-[#2D0B0C] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#3E0F12] transition-all cursor-pointer shadow-md flex items-center gap-2"
+            >
+              <FileText className="w-4 h-4 text-[#E6B747]" /> View / Download Invoice
+            </button>
+          )}
+          <button
+            onClick={() => navigate('/profile')}
+            className="bg-white border border-[#8D1B1C] text-[#8D1B1C] px-6 py-3 rounded-xl font-bold hover:bg-[#FAF6F0] transition-all cursor-pointer"
+          >
+            My Orders & Invoices
+          </button>
           <button 
             onClick={() => navigate('/home')} 
-            className="bg-[#8D1B1C] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#6c1415] transition-all cursor-pointer shadow-md"
+            className="bg-[#8D1B1C] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#6c1415] transition-all cursor-pointer shadow-md"
           >
             Continue Shopping
           </button>
         </div>
+
+        {showInvoiceModal && (
+          <InvoiceModal order={confirmedOrder} onClose={() => setShowInvoiceModal(false)} />
+        )}
       </div>
     );
   }
