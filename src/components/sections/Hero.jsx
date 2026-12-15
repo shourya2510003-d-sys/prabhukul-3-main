@@ -69,14 +69,6 @@ const SLIDES = [
     fallbackSrcSet: `${banner4Jpg} 1920w, ${banner4HdJpg} 2560w`,
     alt: 'Prabhukul Special Offers & Premium Wellness Collection',
     link: '/shop'
-  },
-  {
-    id: 5,
-    webpSrcSet: `${banner5Webp} 1920w, ${banner5HdWebp} 2560w`,
-    fallbackSrc: banner5HdJpg,
-    fallbackSrcSet: `${banner5Jpg} 1920w, ${banner5HdJpg} 2560w`,
-    alt: 'Prabhukul Generational Heritage - Pure Hathras Asafoetida',
-    link: '/shop'
   }
 ];
 
