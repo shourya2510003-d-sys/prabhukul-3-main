@@ -277,18 +277,71 @@ export async function updateCustomerProfile({ avatarUrl, name }) {
   return cust;
 }
 export async function getAllCustomersForAdmin() {
+  let customersList = [];
   try {
     const q = query(collection(db, 'customers'), orderBy('lastActiveAt', 'desc'));
     const snapshot = await getDocs(q);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    customersList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (err) {
-    // Fallback without ordering
     try {
       const snap = await getDocs(collection(db, 'customers'));
-      return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      customersList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     } catch(e) {
       const current = getCurrentCustomer();
-      return current ? [current] : [];
+      customersList = current ? [current] : [];
     }
   }
+
+  // Also fetch live orders from 'orders' collection so all placed orders show up in Customers & Loyalty
+  try {
+    const ordersSnap = await getDocs(collection(db, 'orders'));
+    const allOrders = ordersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const normalizePhone = (p) => String(p || '').replace(/\D/g, '').slice(-10);
+
+    customersList = customersList.map(c => {
+      const cPhone = normalizePhone(c.phone);
+      const cEmail = String(c.email || '').trim().toLowerCase();
+
+      const matchedOrders = allOrders.filter(o => {
+        const oPhone = normalizePhone(o.customer?.phone || o.phone);
+        const oEmail = String(o.customer?.email || o.email || '').trim().toLowerCase();
+        return (cPhone && oPhone && cPhone === oPhone) || (cEmail && oEmail && cEmail === oEmail);
+      });
+
+      if (matchedOrders.length === 0) return c;
+
+      const existingIds = new Set((c.orders || []).map(o => o.id || o.orderId));
+      const mergedOrders = [...(c.orders || [])];
+      for (const mo of matchedOrders) {
+        if (!existingIds.has(mo.id)) {
+          mergedOrders.push({
+            id: mo.id,
+            totalAmount: Number(mo.totalAmount || 0),
+            items: mo.items || [],
+            createdAt: mo.createdAt
+          });
+        }
+      }
+
+      const totalSpent = mergedOrders.reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+      const itemSet = new Set(c.purchasedItems || []);
+      for (const o of mergedOrders) {
+        for (const it of (o.items || [])) {
+          const name = it.title || it.name;
+          if (name) itemSet.add(name);
+        }
+      }
+
+      return {
+        ...c,
+        orders: mergedOrders,
+        totalSpent,
+        purchasedItems: Array.from(itemSet)
+      };
+    });
+  } catch (err) {
+    console.warn('Could not merge live orders into customers CRM:', err);
+  }
+
+  return customersList;
 }
