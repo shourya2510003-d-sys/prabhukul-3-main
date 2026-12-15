@@ -95,8 +95,8 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
         className="relative block w-full pt-2 px-2 bg-gradient-to-b from-[#FAF6F0] to-white rounded-t-2xl overflow-hidden"
       >
         <div className="relative aspect-square w-full flex items-center justify-center p-1 sm:p-2">
-          {/* Scent & Aroma Golden Flare Pulse Glow */}
-          <div className="absolute w-40 h-40 bg-gradient-to-tr from-[#E6B747]/20 via-[#FCE49E]/30 to-transparent rounded-full blur-2xl opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out pointer-events-none" />
+          {/* Scent & Aroma Golden Flare Pulse Glow (desktop only for 60fps mobile scroll) */}
+          <div className="hidden md:block absolute w-40 h-40 bg-gradient-to-tr from-[#E6B747]/20 via-[#FCE49E]/30 to-transparent rounded-full blur-2xl opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out pointer-events-none" />
 
           <img
             src={product.image || '/assets/images/logo.png'}
@@ -108,7 +108,7 @@ export default function PremiumProductCard({ product, onQuickAdd }) {
                 e.target.src = '/assets/images/logo.png';
               }
             }}
-            className="relative z-10 w-full h-full max-h-[220px] sm:max-h-[240px] object-contain filter drop-shadow-[0_8px_18px_rgba(45,11,12,0.14)] group-hover:scale-108 group-hover:-translate-y-1.5 transition-all duration-500 ease-out"
+            className="relative z-10 w-full h-full max-h-[220px] sm:max-h-[240px] object-contain md:drop-shadow-[0_8px_18px_rgba(45,11,12,0.14)] group-hover:scale-105 transition-transform duration-300 ease-out"
           />
         </div>
       </Link>
