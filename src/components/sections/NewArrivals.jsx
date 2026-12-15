@@ -282,30 +282,28 @@ export default function NewArrivals() {
                     )}
                   </div>
 
-                  {/* Quantity Selector */}
-                  <div className="flex items-center justify-between bg-[#FAF6F0] border border-[#E8DDD0] rounded-lg px-2 py-1">
-                    <span className="text-[10px] font-semibold text-gray-600">Qty</span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={(e) => updateQty(e, product.id, -1)}
-                        aria-label="Decrease quantity"
-                        className="w-5 h-5 rounded bg-white border border-[#E8DDD0] flex items-center justify-center text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white transition-colors cursor-pointer"
-                      >
-                        <Minus className="w-3 h-3" />
-                      </button>
-                      <span className="text-xs font-bold text-[#2D0B0C] min-w-[16px] text-center">
-                        {quantities[product.id] || 1}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => updateQty(e, product.id, 1)}
-                        aria-label="Increase quantity"
-                        className="w-5 h-5 rounded bg-white border border-[#E8DDD0] flex items-center justify-center text-[#2D0B0C] hover:bg-[#8D1B1C] hover:text-white transition-colors cursor-pointer"
-                      >
-                        <Plus className="w-3 h-3" />
-                      </button>
-                    </div>
+                  {/* Variant / Pack Size Selector */}
+                  <div className="flex items-center justify-between bg-[#FAF6F0] border border-[#E8DDD0] rounded-lg px-2.5 py-1">
+                    <span className="text-[10px] font-semibold text-gray-600">Pack Size</span>
+                    <select
+                      value={product.id}
+                      onChange={(e) => {
+                        const found = variants.find((v) => String(v.id) === e.target.value);
+                        if (found) setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: found }));
+                      }}
+                      aria-label="Select pack size"
+                      className="bg-transparent text-[11px] font-bold text-[#2D0B0C] focus:outline-none cursor-pointer"
+                    >
+                      {(variants.length > 0 ? variants : [product]).map((v) => {
+                        const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
+                        const label = weightMatch ? weightMatch[0].toUpperCase() : (v.weight || 'Standard');
+                        return (
+                          <option key={v.id} value={v.id}>
+                            {label}
+                          </option>
+                        );
+                      })}
+                    </select>
                   </div>
 
                   <div className="flex items-center gap-1.5 pt-0.5">
