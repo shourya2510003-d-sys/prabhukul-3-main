@@ -147,21 +147,18 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                 </span>
               </div>
 
-              <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none">
+              <div className="flex gap-2 overflow-x-auto pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 {offerEval.unlockedDeals.map((deal) => {
                   const isInCart = cart.some(i => i.id === deal.productId && i.isDealProduct);
                   return (
                     <div 
-                      key={deal.id}
-                      className="w-40 shrink-0 bg-white rounded-xl border border-emerald-300/80 p-2 shadow-2xs flex flex-col justify-between"
+                      key={deal.id || deal.productId}
+                      className="w-64 shrink-0 bg-white rounded-xl border border-emerald-300/80 p-2 shadow-2xs flex items-center gap-2.5"
                     >
-                      <div className="w-full h-18 bg-[#FAF6F0] rounded-lg p-1 flex items-center justify-center overflow-hidden relative">
+                      <div className="w-11 h-11 bg-[#FAF6F0] rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0">
                         <img src={deal.image} alt={deal.name} className="w-full h-full object-contain" />
-                        <span className="absolute top-1 left-1 bg-[#8D1B1C] text-white text-[9px] font-black px-1.5 py-0.2 rounded">
-                          Save ₹{Math.round(deal.savingsPaise / 100)}
-                        </span>
                       </div>
-                      <div className="mt-1.5">
+                      <div className="min-w-0 flex-1">
                         <p className="text-[11px] font-bold text-gray-900 truncate leading-tight">{deal.name}</p>
                         <div className="flex items-baseline gap-1.5 mt-0.5">
                           <span className="text-xs font-black text-[#8D1B1C]">₹{Math.round(deal.promotionalPricePaise / 100)}</span>
@@ -172,13 +169,13 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                         type="button"
                         disabled={isInCart}
                         onClick={() => handleAddDealProduct(deal)}
-                        className={`w-full mt-2 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        className={`shrink-0 px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer ${
                           isInCart 
                             ? 'bg-emerald-100 text-emerald-800 cursor-default' 
                             : 'bg-[#FFD814] hover:bg-[#F7CA00] text-gray-900 active:scale-95 shadow-2xs'
                         }`}
                       >
-                        {isInCart ? 'Added ✓' : '+ Add Deal'}
+                        {isInCart ? 'Added ✓' : '+ Add'}
                       </button>
                     </div>
                   );
