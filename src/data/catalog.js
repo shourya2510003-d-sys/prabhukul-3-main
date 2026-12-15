@@ -478,5 +478,44 @@ export const products = [
     "isImageManuallyEdited": true,
     "visible": true,
     "originalPrice": 120
+  },
+  {
+    "id": 33,
+    "slug": "ideal-hing",
+    "title": "Ideal Hing",
+    "category": "Hing",
+    "price": 120,
+    "originalPrice": 140,
+    "image": "/assets/images/products/ideal-hing-23.png",
+    "images": ["/assets/images/products/ideal-hing-23.png"],
+    "description": "Authentic Hathras Ideal Hing with rich aroma and pure flavour for everyday cooking.",
+    "rating": 4.9,
+    "visible": true
+  },
+  {
+    "id": 34,
+    "slug": "choice-hing",
+    "title": "Choice Hing",
+    "category": "Hing",
+    "price": 150,
+    "originalPrice": 175,
+    "image": "/assets/images/products/choice-hing-27.png",
+    "images": ["/assets/images/products/choice-hing-27.png"],
+    "description": "Authentic Hathras Choice Hing crafted for strong aroma and traditional Indian tadka.",
+    "rating": 4.9,
+    "visible": true
+  },
+  {
+    "id": 35,
+    "slug": "prime-hing",
+    "title": "Prime Hing",
+    "category": "Hing",
+    "price": 180,
+    "originalPrice": 210,
+    "image": "/assets/images/products/prime-hing-24.png",
+    "images": ["/assets/images/products/prime-hing-24.png"],
+    "description": "Premium grade Hathras Prime Hing with intense aroma and unmatched purity.",
+    "rating": 4.9,
+    "visible": true
   }
 ];
