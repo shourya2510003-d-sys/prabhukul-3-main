@@ -259,32 +259,6 @@ export default function NewArrivals() {
                       )}
                     </div>
 
-                    {variants.length > 1 && (
-                      <select
-                        value={product.id}
-                        onChange={(e) => {
-                          const found = variants.find((v) => String(v.id) === e.target.value);
-                          if (found) setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: found }));
-                        }}
-                        aria-label="Select pack size"
-                        className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF6F0] text-[#2D0B0C] border border-[#E8DDD0] focus:outline-none cursor-pointer"
-                      >
-                        {variants.map((v) => {
-                          const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
-                          const label = weightMatch ? weightMatch[0].toUpperCase() : 'Pack';
-                          return (
-                            <option key={v.id} value={v.id}>
-                              {label}
-                            </option>
-                          );
-                        })}
-                      </select>
-                    )}
-                  </div>
-
-                  {/* Variant / Pack Size Selector */}
-                  <div className="flex items-center justify-between bg-[#FAF6F0] border border-[#E8DDD0] rounded-lg px-2.5 py-1">
-                    <span className="text-[10px] font-semibold text-gray-600">Pack Size</span>
                     <select
                       value={product.id}
                       onChange={(e) => {
@@ -292,7 +266,7 @@ export default function NewArrivals() {
                         if (found) setSelectedVariants((prev) => ({ ...prev, [baseProd.id]: found }));
                       }}
                       aria-label="Select pack size"
-                      className="bg-transparent text-[11px] font-bold text-[#2D0B0C] focus:outline-none cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF6F0] text-[#2D0B0C] border border-[#E8DDD0] focus:outline-none cursor-pointer"
                     >
                       {(variants.length > 0 ? variants : [product]).map((v) => {
                         const weightMatch = (v.title || '').match(/\d+\s*(GM|G|KG)/i);
@@ -306,7 +280,7 @@ export default function NewArrivals() {
                     </select>
                   </div>
 
-                  <div className="flex items-center gap-1.5 pt-0.5">
+                  <div className="flex items-center gap-1.5 pt-1">
                     <button
                       type="button"
                       onClick={(e) => handleBuyNow(e, product)}
