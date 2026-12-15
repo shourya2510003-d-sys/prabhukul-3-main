@@ -47,6 +47,8 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
   }, [isOpen, onClose]);
 
   const handleAddDealProduct = (deal) => {
+    const alreadyInCart = cart.some(i => i.id === deal.productId && i.isDealProduct);
+    if (alreadyInCart) return;
     addToCart({
       id: deal.productId,
       productId: deal.productId,
@@ -279,13 +281,28 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                         </span>
                         <button
                           type="button"
-                          onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
-                          className="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-[#FAF6F0] active:bg-[#F5ECE1] cursor-pointer"
+                          disabled={Boolean(item.isDealProduct)}
+                          onClick={() => {
+                            if (!item.isDealProduct) {
+                              updateQuantity(item.id, (item.quantity || 1) + 1);
+                            }
+                          }}
+                          className={`w-7 h-7 flex items-center justify-center ${
+                            item.isDealProduct
+                              ? 'text-gray-300 bg-gray-50 cursor-not-allowed'
+                              : 'text-gray-600 hover:bg-[#FAF6F0] active:bg-[#F5ECE1] cursor-pointer'
+                          }`}
                           aria-label="Increase quantity"
+                          title={item.isDealProduct ? 'Max 1 per unlocked tier deal' : 'Increase quantity'}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
+                      {item.isDealProduct && (
+                        <span className="text-[9.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                          Max 1 (Deal)
+                        </span>
+                      )}
 
                       <button
                         type="button"
