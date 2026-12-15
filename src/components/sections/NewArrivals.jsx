@@ -56,7 +56,7 @@ export default function NewArrivals() {
           title: 'Ideal Hing',
           price: 120,
           originalPrice: 140,
-          image: '/assets/images/super-compound-hing.png',
+          image: '/assets/images/products/ideal-hing-23.png',
           slug: 'ideal-hing',
         },
       },
