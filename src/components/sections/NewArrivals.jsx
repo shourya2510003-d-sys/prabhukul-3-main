@@ -78,7 +78,7 @@ export default function NewArrivals() {
           title: 'Prime Hing',
           price: 180,
           originalPrice: 210,
-          image: '/assets/images/super-compound-hing.png',
+          image: '/assets/images/products/prime-hing-25.png',
           slug: 'prime-hing',
         },
       },
