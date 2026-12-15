@@ -1,13 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Star } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { Star, ExternalLink, ShieldCheck } from 'lucide-react';
 
 const ELFSIGHT_SCRIPT_SRC = 'https://elfsightcdn.com/platform.js';
 
 export default function GoogleReviews() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === '/' || pathname === '/home';
   const widgetRef = useRef(null);
   const [showFallback, setShowFallback] = useState(false);
 
   useEffect(() => {
+    if (!isHomePage) return;
+
     if (!document.querySelector(`script[src="${ELFSIGHT_SCRIPT_SRC}"]`)) {
       const script = document.createElement('script');
       script.src = ELFSIGHT_SCRIPT_SRC;
@@ -22,7 +27,9 @@ export default function GoogleReviews() {
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isHomePage]);
+
+  if (!isHomePage) return null;
 
   return (
     <section
@@ -37,18 +44,31 @@ export default function GoogleReviews() {
         />
 
         {showFallback && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#FAF6F0]/70 border border-[#E8DDD0] rounded-xl p-4 sm:p-5">
-            <div className="flex items-center gap-3">
-              <div className="flex flex-col">
-                <span className="text-sm font-extrabold text-[#1F1F1F] uppercase tracking-wide">
-                  EXCELLENT — Shree Prabhukul Hing
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-[#FAF6F0] via-white to-[#FAF6F0] border border-[#E8DDD0] rounded-2xl p-5 sm:p-6 shadow-xs">
+            <div className="flex items-center gap-4 text-center sm:text-left">
+              <div className="hidden sm:flex w-12 h-12 rounded-xl bg-white border border-[#E8DDD0] shadow-xs items-center justify-center shrink-0">
+                <span className="text-xl font-black bg-gradient-to-r from-[#4285F4] via-[#EA4335] to-[#34A853] bg-clip-text text-transparent">
+                  G
                 </span>
-                <div className="flex items-center gap-1 mt-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-[#FBBC05] text-[#FBBC05]" />
-                  ))}
-                  <span className="text-xs text-[#5C534E] ml-1.5">
-                    Verified on <strong>Google Business</strong>
+              </div>
+              <div className="flex flex-col items-center sm:items-start">
+                <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+                  <span className="text-sm sm:text-base font-extrabold text-[#2D0B0C] tracking-tight">
+                    Shree Prabhukul Hing
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
+                    <ShieldCheck className="w-3 h-3" /> Verified Business
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 mt-1">
+                  <span className="text-xs font-extrabold text-[#2D0B0C]">EXCELLENT</span>
+                  <div className="flex items-center gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-[#FBBC05] text-[#FBBC05]" />
+                    ))}
+                  </div>
+                  <span className="text-xs text-[#5C534E]">
+                    on <strong>Google</strong>
                   </span>
                 </div>
               </div>
@@ -57,9 +77,10 @@ export default function GoogleReviews() {
               href="https://www.google.com/maps/search/?api=1&query=Shree+Prabhukul+Hing+Hathras"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-xs font-bold rounded-lg transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#8D1B1C] hover:bg-[#6c1415] text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0"
             >
-              View Google Reviews ↗
+              <span>View Google Reviews</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         )}
