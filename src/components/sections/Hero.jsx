@@ -35,7 +35,7 @@ import mobileBanner2 from '../../assets/images/mobile-hero/2.jpeg';
 import mobileBanner3 from '../../assets/images/mobile-hero/3-new.png';
 import mobileBanner4 from '../../assets/images/mobile-hero/4-new.png';
 
-const MOBILE_SLIDES = [mobileBanner1, mobileBanner2, mobileBanner3, mobileBanner4];
+const MOBILE_SLIDES = [mobileBanner1, mobileBanner4, mobileBanner3, mobileBanner2];
 
 const SLIDES = [
   {
