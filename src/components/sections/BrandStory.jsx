@@ -68,15 +68,18 @@ export default function BrandStory() {
               )}
             </p>
 
-            {/* Trust pillars strip (20-30% preview helper) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-3 bg-white border border-black/[0.05] px-4 py-4 rounded-xl shadow-[0_4px_16px_rgba(45,11,12,0.04)]">
+            {/* Trust pillars cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
               {trustPillars.map(({ icon: Icon, label, sub }) => (
-                <div key={label} className="flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-105">
-                  <div className="w-8 h-8 rounded-full bg-[#163728]/8 border border-[#163728]/15 flex items-center justify-center">
-                    <Icon className="w-3.5 h-3.5 text-[#163728]" strokeWidth={1.6} />
+                <div
+                  key={label}
+                  className="bg-white border border-[#E8DDD0] hover:border-[#D4A64A] rounded-xl p-3 flex flex-col items-center text-center gap-1.5 shadow-xs hover:shadow-md transition-all duration-200"
+                >
+                  <div className="w-9 h-9 rounded-full bg-[#FAF6F0] border border-[#E6B747]/40 flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-[#8D1B1C]" strokeWidth={1.75} />
                   </div>
-                  <p className="text-[10px] font-bold text-[#2D0B0C] leading-tight">{label}</p>
-                  <p className="text-[9px] text-[#5C534E] leading-tight">{sub}</p>
+                  <p className="text-[11px] font-bold text-[#2D0B0C] leading-snug">{label}</p>
+                  <p className="text-[9.5px] text-[#5C534E] leading-tight">{sub}</p>
                 </div>
               ))}
             </div>
