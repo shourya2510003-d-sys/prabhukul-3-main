@@ -115,6 +115,18 @@ export function BudgetCombosSection() {
           style={{ transform: 'translateZ(0)', willChange: 'transform' }}
           className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
         />
+        {/* Mobile Background Video (Always On) */}
+        <video
+          src="/assets/videos/combos-mobile-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
+          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+          className="md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+        />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-7 sm:mb-9">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold uppercase tracking-wider mb-2">
