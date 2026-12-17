@@ -278,21 +278,25 @@ export default function Navbar() {
                           </ul>
                         </div>
 
-                        <div className="bg-[#FAF6F0] rounded-xl p-3.5 border border-[#E8DDD0] flex flex-col justify-between">
+                        <div className="bg-[#FAF6F0] rounded-xl p-3 border border-[#E8DDD0] flex flex-col justify-between">
                           <div>
-                            <span className="inline-block px-2 py-0.5 rounded-full bg-[#8D1B1C] text-white text-[9px] font-bold uppercase mb-1.5">
+                            <div className="w-full h-24 rounded-lg overflow-hidden bg-white border border-[#E8DDD0] mb-2.5">
+                              <img
+                                src="/assets/images/products/combo-family.png"
+                                alt="Premium Combo & Gifting Packs"
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <span className="inline-block px-2 py-0.5 rounded-full bg-[#8D1B1C] text-white text-[9px] font-bold uppercase mb-1">
                               Value Offer
                             </span>
                             <p className="text-xs font-bold text-[#2D0B0C] leading-snug">
                               Save Flat ₹101/- on Family Combo
                             </p>
-                            <p className="text-[10.5px] text-gray-600 mt-1">
-                              7-in-1 Hathras kitchen &amp; digestive pack.
-                            </p>
                           </div>
                           <Link
-                            to="/shop"
-                            className="mt-3 inline-block text-center py-1.5 px-3 bg-[#2D0B0C] hover:bg-[#8D1B1C] text-white text-[10.5px] font-bold rounded-lg transition-colors"
+                            to="/combos"
+                            className="mt-2.5 inline-block text-center py-1.5 px-3 bg-[#2D0B0C] hover:bg-[#8D1B1C] text-white text-[10.5px] font-bold rounded-lg transition-colors"
                           >
                             Explore Combos →
                           </Link>

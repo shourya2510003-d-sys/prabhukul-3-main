@@ -102,6 +102,7 @@ const About = withSuspense(lazyWithRetry(() => import('../pages/About')));
 const OurStory = withSuspense(lazyWithRetry(() => import('../pages/OurStory')));
 const IngredientsQuality = withSuspense(lazyWithRetry(() => import('../pages/IngredientsQuality')));
 const BestSellersPage = withSuspense(lazyWithRetry(() => import('../pages/BestSellers')));
+const CombosPage = withSuspense(lazyWithRetry(() => import('../pages/Combos')));
 const WhyChooseUs = withSuspense(lazyWithRetry(() => import('../pages/WhyChooseUs')));
 const Recipes = withSuspense(lazyWithRetry(() => import('../pages/Recipes')));
 // Product is eagerly imported above to prevent chunk load errors on direct product links
@@ -190,6 +191,10 @@ export const router = createBrowserRouter([
       {
         path: 'best-sellers',
         element: <BestSellersPage />,
+      },
+      {
+        path: 'combos',
+        element: <CombosPage />,
       },
       {
         path: 'why-choose-us',
