@@ -12,7 +12,7 @@ const VALUE_COMBOS = [
     price: 205,
     originalPrice: 255,
     saveText: 'Save ₹50/- instantly',
-    image: '/assets/images/super-compound-hing.png',
+    image: '/assets/images/products/trial-pack-combo-34.png',
     items: [
       '25gm Select Hing',
       '50gm Hing Peda',
