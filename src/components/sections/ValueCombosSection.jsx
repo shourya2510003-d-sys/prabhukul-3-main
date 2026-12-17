@@ -55,7 +55,7 @@ const PREMIUM_COMBOS = [
     price: 499,
     originalPrice: 599,
     saveText: 'Save ₹100/-',
-    image: '/assets/images/about-hing-2.jpg',
+    image: '/assets/images/products/premium-4-pack-combo-33.png',
     items: [
       '50gm Select Hing',
       '100gm Hing Goli',
