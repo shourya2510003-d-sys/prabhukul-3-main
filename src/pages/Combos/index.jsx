@@ -1,6 +1,6 @@
 import React from 'react';
 import SEO from '../../components/common/SEO';
-import ValueCombosSection, { PremiumCombosSection } from '../../components/sections/ValueCombosSection';
+import ValueCombosSection from '../../components/sections/ValueCombosSection';
 
 export default function Combos() {
   return (
@@ -21,7 +21,6 @@ export default function Combos() {
         </p>
       </div>
       <ValueCombosSection />
-      <PremiumCombosSection />
     </>
   );
 }
