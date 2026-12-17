@@ -103,7 +103,7 @@ export function BudgetCombosSection() {
 
   return (
       <section className="w-full py-10 sm:py-14 bg-white border-y border-[#E8DDD0] relative overflow-hidden" id="value-combos">
-        {/* Desktop / Laptop Background Video (Always On) */}
+        {/* Desktop / Laptop Background Video (Always On, Slow & 60% Opacity) */}
         <video
           src="/assets/videos/combos-desktop-bg.mp4"
           autoPlay
@@ -111,11 +111,15 @@ export function BudgetCombosSection() {
           muted
           playsInline
           preload="auto"
-          onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
+          onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.4; }}
+          onCanPlay={(e) => {
+            e.currentTarget.playbackRate = 0.4;
+            e.currentTarget.play().catch(() => {});
+          }}
           style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-          className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none z-0 opacity-60"
         />
-        {/* Mobile Background Video (Always On) */}
+        {/* Mobile Background Video (Always On, Slow & 60% Opacity) */}
         <video
           src="/assets/videos/combos-mobile-bg.mp4"
           autoPlay
@@ -123,9 +127,13 @@ export function BudgetCombosSection() {
           muted
           playsInline
           preload="auto"
-          onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
+          onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.4; }}
+          onCanPlay={(e) => {
+            e.currentTarget.playbackRate = 0.4;
+            e.currentTarget.play().catch(() => {});
+          }}
           style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-          className="md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+          className="md:hidden absolute inset-0 w-full h-full object-cover pointer-events-none z-0 opacity-60"
         />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-7 sm:mb-9">
