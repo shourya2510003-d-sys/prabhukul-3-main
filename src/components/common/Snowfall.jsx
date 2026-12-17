@@ -140,6 +140,7 @@ export default function Snowfall() {
         ref={canvasRef}
         aria-hidden="true"
         className="fixed inset-0 w-full h-full pointer-events-none z-[60]"
+        style={{ transform: 'translate3d(0,0,0)', willChange: 'transform' }}
       />
     </>
   );

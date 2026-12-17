@@ -120,7 +120,7 @@ export function BudgetCombosSection() {
             {VALUE_COMBOS.map((combo) => (
               <div
                 key={combo.id}
-                className="bg-white rounded-2xl border border-[#E8DDD0] shadow-sm hover:shadow-lg transition-all p-4 sm:p-5 flex flex-col justify-between"
+                className="bg-white rounded-2xl border-2 border-[#E6B747]/45 hover:border-[#D4A64A] shadow-sm hover:shadow-[0_14px_34px_rgba(212,166,74,0.28)] hover:-translate-y-1.5 transition-all duration-300 ease-out p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
                   {/* Top: Large 1:1 Image + Badge & Title */}
@@ -239,7 +239,7 @@ export function PremiumCombosSection() {
             {PREMIUM_COMBOS.map((combo) => (
               <div
                 key={combo.id}
-                className="bg-white/[0.06] rounded-2xl border border-[#E6B747]/35 shadow-xl p-4 sm:p-5 flex flex-col justify-between"
+                className="bg-white/[0.06] rounded-2xl border-2 border-[#E6B747]/45 hover:border-[#E6B747] shadow-xl hover:shadow-[0_14px_36px_rgba(230,183,71,0.25)] hover:-translate-y-1.5 transition-all duration-300 ease-out p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
                   {/* Top: Large 1:1 Image + Badge & Title */}
