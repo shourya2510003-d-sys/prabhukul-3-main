@@ -102,8 +102,20 @@ export function BudgetCombosSection() {
   };
 
   return (
-      <section className="w-full py-10 sm:py-14 bg-white border-y border-[#E8DDD0]" id="value-combos">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="w-full py-10 sm:py-14 bg-white border-y border-[#E8DDD0] relative overflow-hidden" id="value-combos">
+        {/* Desktop / Laptop Background Video (Always On) */}
+        <video
+          src="/assets/videos/combos-desktop-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
+          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+          className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+        />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-7 sm:mb-9">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold uppercase tracking-wider mb-2">
               <Tag className="w-3.5 h-3.5" />
