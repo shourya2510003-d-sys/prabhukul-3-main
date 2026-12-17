@@ -54,8 +54,8 @@ export default function NewArrivals() {
         fallback: {
           id: 'na-ideal-hing',
           title: 'Ideal Hing',
-          price: 120,
-          originalPrice: 140,
+          price: 450,
+          originalPrice: 500,
           image: '/assets/images/products/ideal-hing-23.png',
           slug: 'ideal-hing',
         },
@@ -65,8 +65,8 @@ export default function NewArrivals() {
         fallback: {
           id: 'na-choice-hing',
           title: 'Choice Hing',
-          price: 150,
-          originalPrice: 175,
+          price: 250,
+          originalPrice: 300,
           image: '/assets/images/products/choice-hing-27.png',
           slug: 'choice-hing',
         },
@@ -76,8 +76,8 @@ export default function NewArrivals() {
         fallback: {
           id: 'na-prime-hing',
           title: 'Prime Hing',
-          price: 180,
-          originalPrice: 210,
+          price: 900,
+          originalPrice: 999,
           image: '/assets/images/products/prime-hing-24.png',
           slug: 'prime-hing',
         },
