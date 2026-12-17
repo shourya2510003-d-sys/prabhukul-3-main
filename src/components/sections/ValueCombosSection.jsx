@@ -256,8 +256,17 @@ export function PremiumCombosSection() {
   return (
       <section
         id="premium-combos"
-        className="w-full py-10 sm:py-14 bg-[#2D0B0C] text-[#FAF6F0] relative overflow-hidden"
+        className="w-full py-10 sm:py-14 bg-[#FAF6F0] text-[#2D0B0C] relative overflow-hidden border-t border-[#E8DDD0]"
       >
+        {/* Smooth Pentagon Texture Overlay */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none z-[1] opacity-[0.06]"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolygon points='28,4 50,20 42,46 14,46 6,20' fill='none' stroke='%23C8922A' stroke-width='1.2'/%3E%3C/svg%3E")`,
+            backgroundSize: '56px 56px'
+          }}
+        />
         {/* Desktop / Laptop Background Video (Always On, Slow & 60% Opacity) */}
         <video
           src="/assets/videos/combos-desktop-bg.mp4"
@@ -296,10 +305,10 @@ export function PremiumCombosSection() {
               <Crown className="w-3.5 h-3.5" />
               Premium Packs
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C]">
               Premium Hathras Combos
             </h2>
-            <p className="text-xs sm:text-sm text-[#E8DDD0]/80 mt-1">
+            <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
               Full-size 50gm &amp; 100gm jars for your monthly kitchen stock
             </p>
           </div>
@@ -312,7 +321,7 @@ export function PremiumCombosSection() {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: false, amount: 0.1 }}
                 transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-white/[0.06] rounded-2xl border-2 border-[#E6B747]/45 hover:border-[#E6B747] shadow-xl hover:shadow-[0_14px_36px_rgba(230,183,71,0.25)] hover:-translate-y-1.5 transition-all duration-300 ease-out p-4 sm:p-5 flex flex-col justify-between"
+                className="bg-white/95 rounded-2xl border-2 border-[#E6B747]/60 hover:border-[#D4A64A] shadow-md hover:shadow-[0_14px_36px_rgba(212,166,74,0.28)] hover:-translate-y-1.5 transition-all duration-300 ease-out p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
                   {/* Top: Large 1:1 Image + Badge & Title */}
