@@ -46,11 +46,20 @@ export default function BrandStory() {
               <span className="text-[#C8922A] text-sm">✦</span>
             </div>
 
-            <h2
-              className="font-serif text-4xl sm:text-5xl font-bold leading-[1.1] text-[#163728]"
-              
-            >
-              {config.heading || 'Rooted in Tradition. Committed to Purity.'}
+            <h2 className="font-serif text-3xl sm:text-5xl font-black leading-[1.12] tracking-tight text-[#2D0B0C]">
+              {config.heading && config.heading !== 'Rooted in Tradition. Committed to Purity.' ? (
+                config.heading
+              ) : (
+                <>
+                  Rooted in{' '}
+                  <span className="italic text-[#8D1B1C] underline decoration-[#E6B747]/70 decoration-2 underline-offset-4">
+                    Tradition.
+                  </span>
+                  <br className="hidden sm:block" />{' '}
+                  Committed to{' '}
+                  <span className="text-[#163728]">Purity.</span>
+                </>
+              )}
             </h2>
             <div className="flex items-center gap-2">
               <div className="w-8 h-[1px] bg-[#D4A64A]" />
