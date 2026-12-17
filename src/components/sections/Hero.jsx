@@ -73,7 +73,7 @@ const SLIDES = [
   }
 ];
 
-const AUTO_SLIDE_INTERVAL = 6000; // 6 seconds auto-sliding limit
+const AUTO_SLIDE_INTERVAL = 2000; // 2 seconds auto-sliding limit
 
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
