@@ -141,7 +141,7 @@ export function BudgetCombosSection() {
               <Tag className="w-3.5 h-3.5" />
               Value For Money
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[40px] font-black tracking-tight text-[#2D0B0C]">
               Budget &amp; Family Combos
             </h2>
             <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
@@ -305,7 +305,7 @@ export function PremiumCombosSection() {
               <Crown className="w-3.5 h-3.5" />
               Premium Packs
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2D0B0C]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[40px] font-black tracking-tight text-[#2D0B0C]">
               Premium Hathras Combos
             </h2>
             <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
