@@ -280,7 +280,7 @@ export default function Navbar() {
 
                         <div className="bg-[#FAF6F0] rounded-xl p-3 border border-[#E8DDD0] flex flex-col justify-between">
                           <div>
-                            <div className="w-full h-24 rounded-lg overflow-hidden bg-white border border-[#E8DDD0] mb-2.5">
+                            <div className="w-full aspect-square rounded-lg overflow-hidden bg-white border border-[#E8DDD0] mb-2.5">
                               <img
                                 src="/assets/images/products/combo-family.png"
                                 alt="Premium Combo & Gifting Packs"
