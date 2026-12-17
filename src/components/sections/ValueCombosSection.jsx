@@ -123,24 +123,24 @@ export function BudgetCombosSection() {
                 className="bg-white rounded-2xl border border-[#E8DDD0] shadow-sm hover:shadow-lg transition-all p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Row: Image + Title & Price */}
-                  <div className="flex gap-4 items-center pb-4 border-b border-[#F2EAE0]">
-                    <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden bg-[#FAF6F0] border border-[#E8DDD0] shrink-0">
+                  {/* Top: Large 1:1 Image + Badge & Title */}
+                  <div className="flex flex-col items-center text-center pb-4 border-b border-[#F2EAE0] gap-3">
+                    <div className="w-full max-w-[240px] sm:max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-[#FAF6F0] border border-[#E8DDD0] mx-auto shadow-xs">
                       <img
                         src={combo.image}
                         alt={combo.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
                     </div>
-                    <div className="min-w-0 flex-1 text-left">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[9.5px] font-extrabold uppercase tracking-wider mb-1.5">
+                    <div className="space-y-1">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[9.5px] font-extrabold uppercase tracking-wider">
                         {combo.badge}
                       </span>
                       <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D0B0C] leading-tight">
                         {combo.title}
                       </h3>
-                      <p className="text-xs text-[#5C534E] mt-0.5">{combo.subtitle}</p>
+                      <p className="text-xs text-[#5C534E]">{combo.subtitle}</p>
                     </div>
                   </div>
 
@@ -242,24 +242,24 @@ export function PremiumCombosSection() {
                 className="bg-white/[0.06] rounded-2xl border border-[#E6B747]/35 shadow-xl p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Row: Image + Title */}
-                  <div className="flex gap-4 items-center pb-4 border-b border-white/10">
-                    <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden bg-black/25 border border-[#E6B747]/30 shrink-0">
+                  {/* Top: Large 1:1 Image + Badge & Title */}
+                  <div className="flex flex-col items-center text-center pb-4 border-b border-white/10 gap-3">
+                    <div className="w-full max-w-[240px] sm:max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-black/25 border border-[#E6B747]/30 mx-auto shadow-md">
                       <img
                         src={combo.image}
                         alt={combo.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
                     </div>
-                    <div className="min-w-0 flex-1 text-left">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6B747] text-[#2D0B0C] text-[9.5px] font-extrabold uppercase tracking-wider mb-1.5">
+                    <div className="space-y-1">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6B747] text-[#2D0B0C] text-[9.5px] font-extrabold uppercase tracking-wider">
                         {combo.badge}
                       </span>
                       <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-tight">
                         {combo.title}
                       </h3>
-                      <p className="text-xs text-[#E8DDD0]/80 mt-0.5">{combo.subtitle}</p>
+                      <p className="text-xs text-[#E8DDD0]/80">{combo.subtitle}</p>
                     </div>
                   </div>
 
