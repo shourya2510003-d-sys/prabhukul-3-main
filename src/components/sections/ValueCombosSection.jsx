@@ -196,7 +196,7 @@ export function BudgetCombosSection() {
                     <span>Add Combo</span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -306,7 +306,7 @@ export function PremiumCombosSection() {
                     <span>Add Combo</span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
