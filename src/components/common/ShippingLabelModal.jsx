@@ -115,7 +115,6 @@ export default function ShippingLabelModal({ order, onClose }) {
 
           <div class="meta">
             <div><strong>Order ID:</strong> #PRB-${orderIdShort}</div>
-            <div style="margin-top:3px;"><strong>Items (${items.length}):</strong> ${itemsSummary}</div>
           </div>
 
           <div class="from">
@@ -196,13 +195,9 @@ export default function ShippingLabelModal({ order, onClose }) {
               <p className="font-bold text-gray-900">Ph: {order.customer?.phone || 'N/A'}</p>
             </div>
 
-            {/* Order Items */}
-            <div className="border-b border-dashed border-gray-400 pb-2 text-[11px] text-gray-800 space-y-0.5">
+            {/* Order ID */}
+            <div className="border-b border-dashed border-gray-400 pb-2 text-[11px] text-gray-800">
               <p><strong>Order ID:</strong> #PRB-{orderIdShort}</p>
-              <p className="line-clamp-2">
-                <strong>Items ({items.length}):</strong>{' '}
-                {items.map((it) => `${it.title || it.name} × ${it.quantity || it.qty || 1}`).join(', ')}
-              </p>
             </div>
 
             {/* From */}

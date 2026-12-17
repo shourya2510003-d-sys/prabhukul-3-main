@@ -33,9 +33,10 @@ export default function InvoiceModal({ order, onClose }) {
   const items = order.items || [];
   const itemsSubtotal = items.reduce((sum, it) => sum + Number(it.price || 0) * Number(it.quantity || it.qty || 1), 0);
   const totalAmount = Number(order.totalAmount || itemsSubtotal);
-  const shippingFee = totalAmount > itemsSubtotal ? totalAmount - itemsSubtotal : 0;
-  const discountAmt = itemsSubtotal > totalAmount ? itemsSubtotal - totalAmount : 0;
+  const shippingFee = Number(order.shippingFee || (totalAmount > itemsSubtotal ? totalAmount - itemsSubtotal : 0));
+  const explicitDiscount = Number(order.discountAmount || order.discount || order.coinsDiscount || 0);
   const netProductAmount = Math.max(0, totalAmount - shippingFee);
+  const discountAmt = explicitDiscount > 0 ? explicitDiscount : (itemsSubtotal > netProductAmount ? itemsSubtotal - netProductAmount : 0);
   const taxableValue = Number((netProductAmount / 1.05).toFixed(2));
   const totalGst = Number((netProductAmount - taxableValue).toFixed(2));
   const cgstAmt = Number((totalGst / 2).toFixed(2));
