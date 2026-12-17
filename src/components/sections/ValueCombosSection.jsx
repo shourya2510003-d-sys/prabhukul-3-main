@@ -125,7 +125,7 @@ export function BudgetCombosSection() {
                 <div>
                   {/* Top Row: Image + Title & Price */}
                   <div className="flex gap-4 items-center pb-4 border-b border-[#F2EAE0]">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#FAF6F0] border border-[#E8DDD0] shrink-0">
+                    <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden bg-[#FAF6F0] border border-[#E8DDD0] shrink-0">
                       <img
                         src={combo.image}
                         alt={combo.title}
@@ -244,7 +244,7 @@ export function PremiumCombosSection() {
                 <div>
                   {/* Top Row: Image + Title */}
                   <div className="flex gap-4 items-center pb-4 border-b border-white/10">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-black/25 border border-[#E6B747]/30 shrink-0">
+                    <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden bg-black/25 border border-[#E6B747]/30 shrink-0">
                       <img
                         src={combo.image}
                         alt={combo.title}
