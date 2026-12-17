@@ -338,22 +338,22 @@ export function PremiumCombosSection() {
                       <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6B747] text-[#2D0B0C] text-[9.5px] font-extrabold uppercase tracking-wider">
                         {combo.badge}
                       </span>
-                      <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-tight">
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D0B0C] leading-tight">
                         {combo.title}
                       </h3>
-                      <p className="text-xs text-[#E8DDD0]/80">{combo.subtitle}</p>
+                      <p className="text-xs text-[#5C534E]">{combo.subtitle}</p>
                     </div>
                   </div>
 
                   {/* Items List */}
                   <div className="py-3.5 text-left">
-                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#E6B747] mb-2">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8D1B1C] mb-2">
                       What&apos;s inside ({combo.items.length} items):
                     </p>
                     <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                       {combo.items.map((it, idx) => (
-                        <div key={idx} className="flex items-center gap-1.5 text-xs text-[#FAF6F0]">
-                          <Sparkles className="w-3 h-3 text-[#E6B747] shrink-0" />
+                        <div key={idx} className="flex items-center gap-1.5 text-xs text-[#2D0B0C]">
+                          <Sparkles className="w-3 h-3 text-[#C8922A] shrink-0" />
                           <span className="truncate">{it}</span>
                         </div>
                       ))}
@@ -362,13 +362,13 @@ export function PremiumCombosSection() {
                 </div>
 
                 {/* Bottom Price & Add Button */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-[#F2EAE0] flex items-center justify-between gap-3">
                   <div className="text-left">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl font-extrabold text-[#E6B747]">₹{combo.price}</span>
-                      <span className="text-xs text-white/50 line-through">₹{combo.originalPrice}</span>
+                      <span className="text-2xl font-extrabold text-[#2D0B0C]">₹{combo.price}</span>
+                      <span className="text-xs text-gray-400 line-through">₹{combo.originalPrice}</span>
                     </div>
-                    <p className="text-[11px] font-semibold text-emerald-300">{combo.saveText}</p>
+                    <p className="text-[11px] font-bold text-emerald-700">{combo.saveText}</p>
                   </div>
 
                   <button
