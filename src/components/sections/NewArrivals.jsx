@@ -175,9 +175,16 @@ export default function NewArrivals() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h2 className="font-serif text-2xl sm:text-4xl md:text-[40px] font-black tracking-tight text-[#2D0B0C] text-center mb-7 sm:mb-9">
-          New Arrivals
-        </h2>
+        <div className="text-center mb-7 sm:mb-9">
+          <h2 className="font-serif text-2xl sm:text-4xl md:text-[40px] font-black tracking-tight text-[#2D0B0C]">
+            New <span className="italic text-[#8D1B1C] underline decoration-[#E6B747]/70 decoration-2 underline-offset-4">Arrivals</span>
+          </h2>
+          <div className="flex items-center justify-center gap-2 mt-2">
+            <div className="w-8 h-[1px] bg-[#D4A64A]" />
+            <span className="text-[#D4A64A] text-xs">❖</span>
+            <div className="w-8 h-[1px] bg-[#D4A64A]" />
+          </div>
+        </div>
 
         <div className="relative group/slider">
           <button

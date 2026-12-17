@@ -142,7 +142,7 @@ export function BudgetCombosSection() {
               Value For Money
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl md:text-[40px] font-black tracking-tight text-[#2D0B0C]">
-              Budget &amp; Family Combos
+              Budget &amp; <span className="italic text-[#8D1B1C] underline decoration-[#E6B747]/70 decoration-2 underline-offset-4">Family Combos</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
               Start with our ₹255 Trial Pack or save ₹100/- on the Family Combo
@@ -306,7 +306,7 @@ export function PremiumCombosSection() {
               Premium Packs
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl md:text-[40px] font-black tracking-tight text-[#2D0B0C]">
-              Premium Hathras Combos
+              Premium <span className="italic text-[#8D1B1C] underline decoration-[#E6B747]/70 decoration-2 underline-offset-4">Hathras Combos</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#5C534E] mt-1">
               Full-size 50gm &amp; 100gm jars for your monthly kitchen stock
