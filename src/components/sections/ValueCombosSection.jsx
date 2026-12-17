@@ -110,7 +110,7 @@ export function BudgetCombosSection() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.4; }}
           onCanPlay={(e) => {
             e.currentTarget.playbackRate = 0.4;
@@ -126,7 +126,7 @@ export function BudgetCombosSection() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.4; }}
           onCanPlay={(e) => {
             e.currentTarget.playbackRate = 0.4;
@@ -274,7 +274,7 @@ export function PremiumCombosSection() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.4; }}
           onCanPlay={(e) => {
             e.currentTarget.playbackRate = 0.4;
@@ -290,7 +290,7 @@ export function PremiumCombosSection() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.4; }}
           onCanPlay={(e) => {
             e.currentTarget.playbackRate = 0.4;
