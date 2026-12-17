@@ -121,10 +121,10 @@ export function BudgetCombosSection() {
             {VALUE_COMBOS.map((combo, idx) => (
               <motion.div
                 key={combo.id}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.1, ease: 'easeOut' }}
+                initial={{ opacity: 0, y: 48, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.1 }}
+                transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-white rounded-2xl border-2 border-[#E6B747]/45 hover:border-[#D4A64A] shadow-sm hover:shadow-[0_14px_34px_rgba(212,166,74,0.28)] hover:-translate-y-1.5 transition-all duration-300 ease-out p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
@@ -244,10 +244,10 @@ export function PremiumCombosSection() {
             {PREMIUM_COMBOS.map((combo, idx) => (
               <motion.div
                 key={combo.id}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.1, ease: 'easeOut' }}
+                initial={{ opacity: 0, y: 48, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.1 }}
+                transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-white/[0.06] rounded-2xl border-2 border-[#E6B747]/45 hover:border-[#E6B747] shadow-xl hover:shadow-[0_14px_36px_rgba(230,183,71,0.25)] hover:-translate-y-1.5 transition-all duration-300 ease-out p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
