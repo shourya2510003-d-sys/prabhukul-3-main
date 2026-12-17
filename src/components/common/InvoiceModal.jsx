@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Printer, FileText } from 'lucide-react';
 import logoImg from '../../assets/images/logo-transparent.png';
+import { products as catalogProducts } from '../../data/catalog';
 
 export default function InvoiceModal({ order, onClose }) {
   if (!order) return null;
@@ -31,12 +32,23 @@ export default function InvoiceModal({ order, onClose }) {
   };
 
   const items = order.items || [];
+  const getItemMrp = (it) => {
+    const inclPrice = Number(it.price || 0);
+    if (it.originalPrice && Number(it.originalPrice) > inclPrice) return Number(it.originalPrice);
+    if (it.mrp && Number(it.mrp) > inclPrice) return Number(it.mrp);
+    const catMatch = catalogProducts.find((p) => Number(p.id) === Number(it.id) || p.title === (it.title || it.name));
+    if (catMatch?.originalPrice && Number(catMatch.originalPrice) > inclPrice) return Number(catMatch.originalPrice);
+    return inclPrice;
+  };
+  const mrpTotal = items.reduce((sum, it) => sum + getItemMrp(it) * Number(it.quantity || it.qty || 1), 0);
   const itemsSubtotal = items.reduce((sum, it) => sum + Number(it.price || 0) * Number(it.quantity || it.qty || 1), 0);
+  const mrpDiscount = Math.max(0, mrpTotal - itemsSubtotal);
   const totalAmount = Number(order.totalAmount || itemsSubtotal);
   const shippingFee = Number(order.shippingFee || (totalAmount > itemsSubtotal ? totalAmount - itemsSubtotal : 0));
   const explicitDiscount = Number(order.discountAmount || order.discount || order.coinsDiscount || 0);
   const netProductAmount = Math.max(0, totalAmount - shippingFee);
-  const discountAmt = explicitDiscount > 0 ? explicitDiscount : (itemsSubtotal > netProductAmount ? itemsSubtotal - netProductAmount : 0);
+  const extraDiscount = explicitDiscount > 0 ? explicitDiscount : (itemsSubtotal > netProductAmount ? itemsSubtotal - netProductAmount : 0);
+  const totalDiscount = mrpDiscount + extraDiscount;
   const taxableValue = Number((netProductAmount / 1.05).toFixed(2));
   const totalGst = Number((netProductAmount - taxableValue).toFixed(2));
   const cgstAmt = Number((totalGst / 2).toFixed(2));
@@ -57,6 +69,8 @@ export default function InvoiceModal({ order, onClose }) {
     const rowsHtml = items.map((item, idx) => {
       const qty = Number(item.quantity || item.qty || 1);
       const inclPrice = Number(item.price || 0);
+      const mrp = getItemMrp(item);
+      const itemDisc = Math.max(0, (mrp - inclPrice) * qty);
       const baseRate = Number((inclPrice / 1.05).toFixed(2));
       const itemGst = Number(((inclPrice - baseRate) * qty).toFixed(2));
       const title = item.title || item.name || 'Product';
@@ -66,6 +80,8 @@ export default function InvoiceModal({ order, onClose }) {
           <td style="padding:8px 10px;border-bottom:1px solid #eee;color:#666;">${idx + 1}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-weight:600;color:#111;">${title}${variant ? ` (${variant})` : ''}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:center;font-weight:700;">${qty}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;color:#777;">₹${mrp.toLocaleString('en-IN')}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;color:#047857;font-weight:600;">${itemDisc > 0 ? `-₹${itemDisc.toLocaleString('en-IN')}` : '—'}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;">₹${baseRate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;color:#555;">₹${itemGst.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700;">₹${(inclPrice * qty).toLocaleString('en-IN')}</td>
@@ -143,6 +159,8 @@ export default function InvoiceModal({ order, onClose }) {
                 <th>#</th>
                 <th>Product Description</th>
                 <th style="text-align:center;">Qty</th>
+                <th style="text-align:right;">MRP</th>
+                <th style="text-align:right;">Disc.</th>
                 <th style="text-align:right;">Base Rate</th>
                 <th style="text-align:right;">GST (5%)</th>
                 <th style="text-align:right;">Total</th>
@@ -154,8 +172,9 @@ export default function InvoiceModal({ order, onClose }) {
           </table>
 
           <div class="totals">
+            ${mrpTotal > itemsSubtotal ? `<div class="row"><span>Total MRP</span><span>₹${mrpTotal.toLocaleString('en-IN')}</span></div>` : ''}
+            ${totalDiscount > 0 ? `<div class="row" style="color:#047857;font-weight:600;"><span>Total Discount</span><span>-₹${totalDiscount.toLocaleString('en-IN')}</span></div>` : ''}
             <div class="row"><span>Items Subtotal</span><span>₹${itemsSubtotal.toLocaleString('en-IN')}</span></div>
-            ${discountAmt > 0 ? `<div class="row" style="color:#047857;font-weight:600;"><span>Discount / Offer</span><span>-₹${discountAmt.toLocaleString('en-IN')}</span></div>` : ''}
             <div class="row" style="border-top:1px dashed #ddd;padding-top:6px;margin-top:4px;"><span>Taxable Value (Excl. GST)</span><span>₹${taxableValue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
             <div class="row"><span>+ CGST (2.5% - HSN 1301)</span><span>₹${cgstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
             <div class="row"><span>+ SGST (2.5% - HSN 1301)</span><span>₹${sgstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
@@ -269,32 +288,38 @@ export default function InvoiceModal({ order, onClose }) {
             <table className="w-full text-left text-[11px] sm:text-xs">
               <thead className="bg-[#FAF6F0] text-[#2D0B0C] font-bold uppercase text-[9.5px]">
                 <tr>
-                  <th className="px-3 py-2.5">#</th>
-                  <th className="px-3 py-2.5">Product</th>
+                  <th className="px-2.5 py-2.5">#</th>
+                  <th className="px-2.5 py-2.5">Product</th>
                   <th className="px-2 py-2.5 text-center">Qty</th>
-                  <th className="px-2 py-2.5 text-right">Base Rate</th>
-                  <th className="px-2 py-2.5 text-right">GST (5%)</th>
-                  <th className="px-3 py-2.5 text-right">Total</th>
+                  <th className="px-2 py-2.5 text-right">MRP</th>
+                  <th className="px-2 py-2.5 text-right">Disc.</th>
+                  <th className="px-2 py-2.5 text-right">Base</th>
+                  <th className="px-2 py-2.5 text-right">GST</th>
+                  <th className="px-2.5 py-2.5 text-right">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8DDD0]">
                 {items.map((item, idx) => {
                   const qty = Number(item.quantity || item.qty || 1);
                   const inclPrice = Number(item.price || 0);
+                  const mrp = getItemMrp(item);
+                  const itemDisc = Math.max(0, (mrp - inclPrice) * qty);
                   const baseRate = Number((inclPrice / 1.05).toFixed(2));
                   const itemGst = Number(((inclPrice - baseRate) * qty).toFixed(2));
                   const title = item.title || item.name || 'Product';
                   const variant = item.weight || item.variant;
                   return (
                     <tr key={idx}>
-                      <td className="px-3 py-2 text-gray-500">{idx + 1}</td>
-                      <td className="px-3 py-2 font-semibold text-gray-900 leading-snug">
+                      <td className="px-2.5 py-2 text-gray-500">{idx + 1}</td>
+                      <td className="px-2.5 py-2 font-semibold text-gray-900 leading-snug">
                         {title}{variant ? ` (${variant})` : ''}
                       </td>
                       <td className="px-2 py-2 text-center font-bold">{qty}</td>
+                      <td className="px-2 py-2 text-right whitespace-nowrap text-gray-500">₹{mrp.toLocaleString('en-IN')}</td>
+                      <td className="px-2 py-2 text-right whitespace-nowrap text-emerald-700 font-semibold">{itemDisc > 0 ? `-₹${itemDisc.toLocaleString('en-IN')}` : '—'}</td>
                       <td className="px-2 py-2 text-right whitespace-nowrap">₹{baseRate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                       <td className="px-2 py-2 text-right whitespace-nowrap text-gray-500">₹{itemGst.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                      <td className="px-3 py-2 text-right font-bold whitespace-nowrap">₹{(inclPrice * qty).toLocaleString('en-IN')}</td>
+                      <td className="px-2.5 py-2 text-right font-bold whitespace-nowrap">₹{(inclPrice * qty).toLocaleString('en-IN')}</td>
                     </tr>
                   );
                 })}
@@ -305,16 +330,22 @@ export default function InvoiceModal({ order, onClose }) {
           {/* Totals */}
           <div className="flex justify-end">
             <div className="w-full sm:w-72 space-y-1 text-xs border-t border-[#E8DDD0] pt-3">
+              {mrpTotal > itemsSubtotal && (
+                <div className="flex justify-between text-gray-500">
+                  <span>Total MRP</span>
+                  <span>₹{mrpTotal.toLocaleString('en-IN')}</span>
+                </div>
+              )}
+              {totalDiscount > 0 && (
+                <div className="flex justify-between text-emerald-700 font-semibold">
+                  <span>Total Discount</span>
+                  <span>-₹{totalDiscount.toLocaleString('en-IN')}</span>
+                </div>
+              )}
               <div className="flex justify-between text-gray-600">
                 <span>Items Subtotal</span>
                 <span>₹{itemsSubtotal.toLocaleString('en-IN')}</span>
               </div>
-              {discountAmt > 0 && (
-                <div className="flex justify-between text-emerald-700 font-semibold">
-                  <span>Discount / Offer</span>
-                  <span>-₹{discountAmt.toLocaleString('en-IN')}</span>
-                </div>
-              )}
               <div className="flex justify-between text-gray-600 border-t border-dashed border-[#E8DDD0] pt-1.5 mt-1">
                 <span>Taxable Value (Excl. GST)</span>
                 <span>₹{taxableValue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
