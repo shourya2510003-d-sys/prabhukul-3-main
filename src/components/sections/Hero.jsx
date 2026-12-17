@@ -185,7 +185,7 @@ export default function Hero() {
                     alt={slide.alt}
                     width="1920"
                     height="900"
-                    className="w-full h-auto block object-contain select-none"
+                    className="w-full h-full block object-cover select-none"
                     style={{ aspectRatio: '1920 / 900' }}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     decoding={index === 0 ? 'sync' : 'async'}
@@ -206,7 +206,7 @@ export default function Hero() {
                       alt={slide.alt}
                       width="1920"
                       height="900"
-                      className="w-full h-auto block object-contain select-none"
+                      className="w-full h-full block object-cover select-none"
                       style={{ aspectRatio: '1920 / 900' }}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding={index === 0 ? 'sync' : 'async'}
