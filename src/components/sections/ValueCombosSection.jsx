@@ -12,7 +12,7 @@ const VALUE_COMBOS = [
     price: 205,
     originalPrice: 255,
     saveText: 'Save ₹50/- instantly',
-    image: '/assets/images/products/trial-pack-combo-34.png',
+    image: '/assets/images/products/combo-trial.png',
     items: [
       '25gm Select Hing',
       '50gm Hing Peda',
@@ -31,7 +31,7 @@ const VALUE_COMBOS = [
     price: 394,
     originalPrice: 495,
     saveText: 'Save ₹101/- instantly',
-    image: '/assets/images/about-digestives.jpg',
+    image: '/assets/images/products/combo-family.png',
     items: [
       '25gm Select Hing',
       '50gm Hing Peda',
@@ -55,7 +55,7 @@ const PREMIUM_COMBOS = [
     price: 499,
     originalPrice: 599,
     saveText: 'Save ₹100/-',
-    image: '/assets/images/products/premium-4-pack-combo-33.png',
+    image: '/assets/images/products/combo-premium-4.png',
     items: [
       '50gm Select Hing',
       '100gm Hing Goli',
@@ -71,7 +71,7 @@ const PREMIUM_COMBOS = [
     price: 730,
     originalPrice: 880,
     saveText: 'Save ₹150/-',
-    image: '/assets/images/about-hing-1.jpg',
+    image: '/assets/images/products/combo-grand-6.png',
     items: [
       '50gm Select Hing',
       '100gm Hing Goli',
