@@ -216,21 +216,92 @@ export default function Navbar() {
 
             {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 2xl:gap-2.5 shrink min-w-0">
-              {primaryNavigation.map((item) => (
-                <NavLink
-                  key={item.name}
-                  to={item.href}
-                  className={({ isActive }) =>
-                    `text-[9.5px] xl:text-[10.5px] tracking-wide uppercase font-semibold transition-colors duration-200 py-1 px-0.5 xl:px-1 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
-                      isActive
-                        ? 'border-[#8D1B1C] text-[#8D1B1C]'
-                        : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
-                    }`
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              ))}
+              {primaryNavigation.map((item) => {
+                const hasMega = item.name === 'Home' || item.name === 'Shop';
+                if (!hasMega) {
+                  return (
+                    <NavLink
+                      key={item.name}
+                      to={item.href}
+                      className={({ isActive }) =>
+                        `text-[9.5px] xl:text-[10.5px] tracking-wide uppercase font-semibold transition-colors duration-200 py-1 px-0.5 xl:px-1 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap ${
+                          isActive
+                            ? 'border-[#8D1B1C] text-[#8D1B1C]'
+                            : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
+                        }`
+                      }
+                    >
+                      {item.name}
+                    </NavLink>
+                  );
+                }
+
+                return (
+                  <div key={item.name} className="relative group/mega py-2">
+                    <NavLink
+                      to={item.href}
+                      className={({ isActive }) =>
+                        `text-[9.5px] xl:text-[10.5px] tracking-wide uppercase font-semibold transition-colors duration-200 py-1 px-0.5 xl:px-1 border-b-2 hover:text-[#8D1B1C] whitespace-nowrap inline-flex items-center gap-0.5 ${
+                          isActive
+                            ? 'border-[#8D1B1C] text-[#8D1B1C]'
+                            : 'border-transparent text-gray-700 hover:border-[#8D1B1C]/45'
+                        }`
+                      }
+                    >
+                      {item.name}
+                    </NavLink>
+
+                    {/* Mega Dropdown Menu */}
+                    <div className="invisible opacity-0 group-hover/mega:visible group-hover/mega:opacity-100 transition-all duration-200 absolute left-0 top-full pt-1 z-50 w-[560px]">
+                      <div className="bg-white rounded-2xl shadow-2xl border border-[#E8DDD0] p-5 grid grid-cols-3 gap-5 text-left">
+                        <div>
+                          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#8D1B1C] mb-2.5">
+                            Shop By Category
+                          </p>
+                          <ul className="space-y-1.5 text-xs text-gray-700">
+                            <li><Link to="/shop?category=Hing" className="hover:text-[#8D1B1C] font-medium block py-0.5">Pure Hathras Hing</Link></li>
+                            <li><Link to="/shop?category=Digestive" className="hover:text-[#8D1B1C] font-medium block py-0.5">Hing Goli &amp; Digestives</Link></li>
+                            <li><Link to="/shop?category=Hing%20Dana" className="hover:text-[#8D1B1C] font-medium block py-0.5">Pure Hing Dana</Link></li>
+                            <li><Link to="/shop?category=Tea" className="hover:text-[#8D1B1C] font-medium block py-0.5">Royal Tea</Link></li>
+                          </ul>
+                        </div>
+
+                        <div>
+                          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#8D1B1C] mb-2.5">
+                            Popular Collections
+                          </p>
+                          <ul className="space-y-1.5 text-xs text-gray-700">
+                            <li><Link to="/best-sellers" className="hover:text-[#8D1B1C] font-medium block py-0.5">Best Sellers</Link></li>
+                            <li><Link to="/shop" className="hover:text-[#8D1B1C] font-medium block py-0.5">All Products</Link></li>
+                            <li><Link to="/ingredients-quality" className="hover:text-[#8D1B1C] font-medium block py-0.5">Ingredients &amp; Quality</Link></li>
+                            <li><Link to="/about-us" className="hover:text-[#8D1B1C] font-medium block py-0.5">Our 1965 Heritage</Link></li>
+                          </ul>
+                        </div>
+
+                        <div className="bg-[#FAF6F0] rounded-xl p-3.5 border border-[#E8DDD0] flex flex-col justify-between">
+                          <div>
+                            <span className="inline-block px-2 py-0.5 rounded-full bg-[#8D1B1C] text-white text-[9px] font-bold uppercase mb-1.5">
+                              Value Offer
+                            </span>
+                            <p className="text-xs font-bold text-[#2D0B0C] leading-snug">
+                              Save Flat ₹101/- on Family Combo
+                            </p>
+                            <p className="text-[10.5px] text-gray-600 mt-1">
+                              7-in-1 Hathras kitchen &amp; digestive pack.
+                            </p>
+                          </div>
+                          <Link
+                            to="/shop"
+                            className="mt-3 inline-block text-center py-1.5 px-3 bg-[#2D0B0C] hover:bg-[#8D1B1C] text-white text-[10.5px] font-bold rounded-lg transition-colors"
+                          >
+                            Explore Combos →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </nav>
 
             {/* Search Icon + Action Icons */}
