@@ -34,15 +34,16 @@ import mobileBanner1 from '../../assets/images/mobile-hero/1.jpeg';
 import mobileBanner2 from '../../assets/images/mobile-hero/2.jpeg';
 import mobileBanner3 from '../../assets/images/mobile-hero/3-new.png';
 import mobileBanner4 from '../../assets/images/mobile-hero/4-new.png';
+import heroDesktop1New from '../../assets/images/hero-desktop-1-new.png';
 
 const MOBILE_SLIDES = [mobileBanner1, mobileBanner4, mobileBanner3, mobileBanner2];
 
 const SLIDES = [
   {
     id: 1,
-    webpSrcSet: `${banner1Webp} 1920w, ${banner1HdWebp} 2560w`,
-    fallbackSrc: banner1HdJpg,
-    fallbackSrcSet: `${banner1Jpg} 1920w, ${banner1HdJpg} 2560w`,
+    webpSrcSet: heroDesktop1New,
+    fallbackSrc: heroDesktop1New,
+    fallbackSrcSet: heroDesktop1New,
     alt: 'Prabhukul Authentic Hathras Hing - Pure Taste, Trust & Tradition',
     link: '/shop'
   },
