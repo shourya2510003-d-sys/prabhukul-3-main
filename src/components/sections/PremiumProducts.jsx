@@ -124,8 +124,9 @@ export default function PremiumProducts() {
         muted
         playsInline
         preload="auto"
+        onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
         style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
