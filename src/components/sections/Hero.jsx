@@ -79,6 +79,7 @@ export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [heroConfig, setHeroConfig] = useState(null);
+  const mobileScrollRef = React.useRef(null);
 
   useEffect(() => {
     const loadHeroConfig = () => {
@@ -119,7 +120,7 @@ export default function Hero() {
     setCurrentIndex((prev) => (prev - 1 + activeSlides.length) % activeSlides.length);
   }, [activeSlides.length]);
 
-  // 6 seconds auto-slide effect
+  // 2 seconds auto-slide effect (desktop + mobile)
   useEffect(() => {
     if (isPaused) return;
 
@@ -129,6 +130,13 @@ export default function Hero() {
 
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
+
+  useEffect(() => {
+    const el = mobileScrollRef.current;
+    if (!el) return;
+    const targetLeft = (currentIndex % MOBILE_SLIDES.length) * el.clientWidth;
+    el.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [currentIndex]);
 
   return (
     <section
@@ -142,7 +150,10 @@ export default function Hero() {
       <h1 className="sr-only">Prabhukul Pure Hathras Hing &amp; Artisanal Digestives</h1>
 
       {/* ── MOBILE VIEW: Touch-Swipeable 4-Banner Carousel (Hidden Scrollbar) ── */}
-      <div className="flex sm:hidden w-full overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div
+        ref={mobileScrollRef}
+        className="flex sm:hidden w-full overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      >
         {MOBILE_SLIDES.map((src, idx) => (
           <Link
             key={idx}
