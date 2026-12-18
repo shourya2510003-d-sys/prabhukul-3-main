@@ -41,7 +41,7 @@ function MobileTimelineCarousel({ cards }) {
               alt={card.alt}
               loading="lazy"
               decoding="async"
-              className={`w-full h-full object-contain ${card.imgClass || ''}`}
+              className={`w-full h-full object-cover ${card.imgClass || ''}`}
             />
           </div>
           <div className="pt-3">
