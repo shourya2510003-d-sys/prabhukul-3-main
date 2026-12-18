@@ -122,7 +122,7 @@ const CustomerProfile = withSuspense(lazyWithRetry(() => import('../pages/Custom
 
 // Admin Portal Pages (Completely isolated into separate deferred bundle)
 const AdminLayout = withSuspense(lazyWithRetry(() => import('../layouts/AdminLayout')));
-const AdminLogin = withSuspense(lazyWithRetry(() => import('../pages/Admin/Login')));
+import AdminLogin from '../pages/Admin/Login';
 const AdminDashboard = withSuspense(lazyWithRetry(() => import('../pages/Admin/Dashboard')));
 const AdminHomepage = withSuspense(lazyWithRetry(() => import('../pages/Admin/Homepage')));
 const AdminProducts = withSuspense(lazyWithRetry(() => import('../pages/Admin/Products')));
