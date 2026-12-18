@@ -153,7 +153,23 @@ const timelineData = [
           In 1985, the family took the next step by establishing <strong>Ram Gopal &amp; Sons</strong>. This chapter marked the beginning of a more structured journey in Hing trading. With growing experience and strong business relationships, the family continued to strengthen its presence in the industry.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl pt-2">
+        <MobileTimelineCarousel
+          cards={[
+            {
+              img: ingredientsComposite,
+              alt: 'Structured Trading Network',
+              title: 'Structured Trading Network',
+              desc: 'Expanded relationships across regional mandis and merchants',
+            },
+            {
+              img: compoundBenefits,
+              alt: 'Compounding Perfection',
+              title: 'Compounding Perfection',
+              desc: 'Standardized natural blend ratios for authentic Indian aroma',
+            },
+          ]}
+        />
+        <div className="hidden sm:grid sm:grid-cols-2 gap-5 max-w-4xl pt-2">
           <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
@@ -204,7 +220,23 @@ const timelineData = [
           In 2000, the family entered a new phase by setting up its own manufacturing unit in Hathras. This important step was led by <strong>Shri Bhagwan Agrawal Ji</strong> and <strong>Late Shri Dharmendra Kumar Agrawal Ji</strong>. Moving from trading into manufacturing gave the business a stronger role in the making and quality of its products, while building on the knowledge and experience accumulated over the years.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl pt-2">
+        <MobileTimelineCarousel
+          cards={[
+            {
+              img: ingredientsComposite,
+              alt: 'Structured Trading Network',
+              title: 'Structured Trading Network',
+              desc: 'Expanded relationships across regional mandis and merchants',
+            },
+            {
+              img: compoundBenefits,
+              alt: 'Compounding Perfection',
+              title: 'Compounding Perfection',
+              desc: 'Standardized natural blend ratios for authentic Indian aroma',
+            },
+          ]}
+        />
+        <div className="hidden sm:grid sm:grid-cols-2 gap-5 max-w-4xl pt-2">
           <div className="snap-start shrink-0 rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
@@ -279,7 +311,23 @@ const timelineData = [
           In April 2021, <strong>Nakul Singhal</strong> established a new firm, <strong>Dharmendra Kumar &amp; Sons</strong>, in memory of his father and to carry the family legacy forward. Alongside this new chapter, the brand <strong>Shree Prabhukul Hing</strong> was established as the family’s brand identity. It represents a renewed commitment to take the experience and values of the previous generations to more customers and markets.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl pt-2">
+        <MobileTimelineCarousel
+          cards={[
+            {
+              img: ingredientsComposite,
+              alt: 'Structured Trading Network',
+              title: 'Structured Trading Network',
+              desc: 'Expanded relationships across regional mandis and merchants',
+            },
+            {
+              img: compoundBenefits,
+              alt: 'Compounding Perfection',
+              title: 'Compounding Perfection',
+              desc: 'Standardized natural blend ratios for authentic Indian aroma',
+            },
+          ]}
+        />
+        <div className="hidden sm:grid sm:grid-cols-2 gap-5 max-w-4xl pt-2">
           <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
