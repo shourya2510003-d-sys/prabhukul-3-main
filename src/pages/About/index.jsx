@@ -93,10 +93,10 @@ const timelineData = [
               desc: 'Late Shri Ram Gopal Ji laid the foundation of Ram Gopal & Sons in Hathras',
             },
             {
-              img: aboutHing2,
-              alt: 'Traditional Hathras Hing Craftsmanship',
-              title: 'Traditional Mortar Craft',
-              desc: 'Time-honored hand-compounding preserves volatile aromatic oils',
+              img: '/assets/images/journey-1965-shop.jpg',
+              alt: 'Our Journey of Trust & Purity - Ram Gopal & Sons, Hathras',
+              title: 'Our Journey of Trust & Purity',
+              desc: 'From a small shop in Hathras to a legacy of wellness',
             },
           ]}
         />
