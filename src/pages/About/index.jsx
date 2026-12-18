@@ -35,13 +35,13 @@ function MobileTimelineCarousel({ cards }) {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)]"
         >
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#FAF6F0]">
             <img
               src={card.img}
               alt={card.alt}
               loading="lazy"
               decoding="async"
-              className={`w-full h-full object-cover ${card.imgClass || ''}`}
+              className={`w-full h-full object-contain ${card.imgClass || ''}`}
             />
           </div>
           <div className="pt-3">
