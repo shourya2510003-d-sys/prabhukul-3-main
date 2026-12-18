@@ -13,21 +13,23 @@ import aboutTea from '../../assets/images/about-tea.jpg';
 import ingredientsComposite from '../../assets/images/uploaded-ingredients-composite.png';
 import compoundBenefits from '../../assets/images/uploaded-hing-compound-benefits.jpg';
 
-function Showcase1965() {
-  const [activeCard1965, setActiveCard1965] = useState(0);
+function MobileTimelineCarousel({ cards }) {
+  const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveCard1965((prev) => (prev === 0 ? 1 : 0));
+      setActiveIdx((prev) => (prev + 1) % cards.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, []);
+  }, [cards.length]);
+
+  const card = cards[activeIdx];
 
   return (
     <div className="sm:hidden max-w-4xl pt-2">
       <div className="relative overflow-hidden rounded-2xl">
         <motion.div
-          key={activeCard1965}
+          key={activeIdx}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
@@ -35,34 +37,28 @@ function Showcase1965() {
         >
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
             <img
-              src={activeCard1965 === 0 ? '/assets/images/founder-1965-ramgopal.jpg' : aboutHing2}
-              alt={activeCard1965 === 0 ? 'Late Shri Ram Gopal Ji - 1st Generation Founder (1965)' : 'Traditional Hathras Hing Craftsmanship'}
+              src={card.img}
+              alt={card.alt}
               loading="lazy"
               decoding="async"
-              className={`w-full h-full object-cover ${activeCard1965 === 0 ? 'object-top' : ''}`}
+              className={`w-full h-full object-cover ${card.imgClass || ''}`}
             />
           </div>
           <div className="pt-3">
-            <h5 className="font-bold text-sm text-[#2D0B0C]">
-              {activeCard1965 === 0 ? 'Raw Resin Selection' : 'Traditional Mortar Craft'}
-            </h5>
-            <p className="text-xs text-[#5C534E] mt-0.5">
-              {activeCard1965 === 0
-                ? 'Authentic organic sourcing from cold arid mountain valleys'
-                : 'Time-honored hand-compounding preserves volatile aromatic oils'}
-            </p>
+            <h5 className="font-bold text-sm text-[#2D0B0C]">{card.title}</h5>
+            <p className="text-xs text-[#5C534E] mt-0.5">{card.desc}</p>
           </div>
         </motion.div>
       </div>
       <div className="flex items-center justify-center gap-1.5 mt-3">
-        {[0, 1].map((idx) => (
+        {cards.map((_, idx) => (
           <button
             key={idx}
             type="button"
-            onClick={() => setActiveCard1965(idx)}
+            onClick={() => setActiveIdx(idx)}
             aria-label={`Slide ${idx + 1}`}
             className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-              activeCard1965 === idx ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#8D1B1C]/25'
+              activeIdx === idx ? 'w-5 bg-[#8D1B1C]' : 'w-1.5 bg-[#8D1B1C]/25'
             }`}
           />
         ))}
@@ -88,7 +84,23 @@ const timelineData = [
         </p>
 
         {/* Responsive Image Showcase (Clean Auto-Sliding Vertical Carousel on Mobile, 2-Col Grid on Desktop) */}
-        <Showcase1965 />
+        <MobileTimelineCarousel
+          cards={[
+            {
+              img: '/assets/images/founder-1965-ramgopal.jpg',
+              alt: 'Late Shri Ram Gopal Ji - 1st Generation Founder (1965)',
+              title: 'Raw Resin Selection',
+              desc: 'Authentic organic sourcing from cold arid mountain valleys',
+              imgClass: 'object-top',
+            },
+            {
+              img: aboutHing2,
+              alt: 'Traditional Hathras Hing Craftsmanship',
+              title: 'Traditional Mortar Craft',
+              desc: 'Time-honored hand-compounding preserves volatile aromatic oils',
+            },
+          ]}
+        />
 
         <div className="hidden sm:grid sm:grid-cols-2 gap-5 max-w-4xl pt-2">
           <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
