@@ -29,9 +29,9 @@ const timelineData = [
           Our journey began in 1965, when our grandfather, <strong>Late Shri Ram Gopal Ji</strong>, laid the foundation of the family business with <strong>Gopal Hing Store</strong> in Hathras. His hard work, core values, and understanding of the raw asafoetida trade created the foundation on which the next generations would build.
         </p>
 
-        {/* Responsive Image Showcase */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl pt-2">
-          <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
+        {/* Responsive Image Showcase (Vertical Sliding Carousel on Mobile, 2-Col Grid on Desktop) */}
+        <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4 sm:gap-5 max-w-4xl pt-2 max-h-[360px] sm:max-h-none overflow-y-auto sm:overflow-visible snap-y snap-mandatory sm:snap-none pr-1 sm:pr-0">
+          <div className="snap-start shrink-0 rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
                 src="/assets/images/founder-1965-ramgopal.jpg"
@@ -47,7 +47,7 @@ const timelineData = [
             </div>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
+          <div className="snap-start shrink-0 rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
                 src={aboutHing2}
@@ -133,7 +133,7 @@ const timelineData = [
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl pt-2">
-          <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
+          <div className="snap-start shrink-0 rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
                 src={aboutHing2}
