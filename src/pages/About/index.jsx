@@ -344,7 +344,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-                className="lg:col-span-7 space-y-6 text-left"
+                className="lg:col-span-7 space-y-6 text-left order-2 lg:order-1"
               >
                 
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8D1B1C]/8 border border-[#D4A64A]/35 text-[#8D1B1C] text-[11px] font-bold uppercase tracking-[0.22em] shadow-2xs">
