@@ -401,23 +401,10 @@ export default function About() {
                 <div className="relative rounded-3xl overflow-hidden border-2 border-[#E8DDD0] bg-white p-3.5 shadow-[0_16px_40px_rgba(45,11,12,0.08)]">
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-stone-100">
                     <img 
-                      src={ingredientsComposite} 
-                      alt="Hathras Spices & Hing Heritage" 
+                      src="/assets/images/about-hero-legacy.jpg" 
+                      alt="Three Generations. One Legacy. - Shree Prabhukul Hing" 
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                    
-                    <div className="absolute bottom-5 left-5 right-5 text-white">
-                      <span className="px-2.5 py-1 bg-[#8D1B1C] text-white text-[10px] font-extrabold uppercase tracking-widest rounded-full">
-                        Hathras Original
-                      </span>
-                      <h3 className="text-xl font-serif font-bold mt-2">
-                        Authentic Compounding Craft
-                      </h3>
-                      <p className="text-xs text-white/80 mt-1 line-clamp-2">
-                        Preserving the exact aroma and natural curing traditions since Gopal Hing Store in 1965.
-                      </p>
-                    </div>
                   </div>
                 </div>
               </motion.div>
