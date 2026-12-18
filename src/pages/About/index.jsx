@@ -396,7 +396,7 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
-                className="lg:col-span-5 relative"
+                className="lg:col-span-5 relative order-1 lg:order-2"
               >
                 <div className="relative rounded-3xl overflow-hidden border-2 border-[#E8DDD0] bg-white p-3.5 shadow-[0_16px_40px_rgba(45,11,12,0.08)]">
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-stone-100">
