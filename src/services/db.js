@@ -440,13 +440,17 @@ function isDraftModeRequested(previewDraft = false) {
   return false;
 }
 
+let _homeDataCache = null;
+
 export function getHomeData(previewDraft = false) {
   initDB();
   if (isDraftModeRequested(previewDraft)) {
     const draft = getFromStorage(HOMEPAGE_DRAFT_KEY);
     if (draft && Object.keys(draft).length > 0) return draft;
   }
-  return getFromStorage(STORAGE_KEYS.HOMEPAGE) || {};
+  if (_homeDataCache) return _homeDataCache;
+  _homeDataCache = getFromStorage(STORAGE_KEYS.HOMEPAGE) || {};
+  return _homeDataCache;
 }
 
 export function getHomeDraftData() {
