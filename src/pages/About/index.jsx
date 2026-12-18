@@ -87,11 +87,10 @@ const timelineData = [
         <MobileTimelineCarousel
           cards={[
             {
-              img: '/assets/images/founder-1965-ramgopal.jpg',
-              alt: 'Late Shri Ram Gopal Ji - 1st Generation Founder (1965)',
-              title: 'Raw Resin Selection',
-              desc: 'Authentic organic sourcing from cold arid mountain valleys',
-              imgClass: 'object-top',
+              img: '/assets/images/founder-1965-poster.jpg',
+              alt: '1965 The Beginning - Ram Gopal and Sons, Hathras',
+              title: '1965 — The Beginning',
+              desc: 'Late Shri Ram Gopal Ji laid the foundation of Ram Gopal & Sons in Hathras',
             },
             {
               img: aboutHing2,
