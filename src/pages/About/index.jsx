@@ -34,11 +34,11 @@ const timelineData = [
           <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
               <img
-                src={aboutHing1}
-                alt="Hathras Traditional Hing Sourcing"
+                src="/assets/images/founder-1965-ramgopal.jpg"
+                alt="Late Shri Ram Gopal Ji - 1st Generation Founder (1965)"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover hover:scale-103 transition-transform duration-500"
+                className="w-full h-full object-cover object-top hover:scale-103 transition-transform duration-500"
               />
             </div>
             <div className="pt-3">
