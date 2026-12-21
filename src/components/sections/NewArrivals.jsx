@@ -65,8 +65,8 @@ export default function NewArrivals() {
         fallback: {
           id: 'na-choice-hing',
           title: 'Choice Hing',
-          price: 250,
-          originalPrice: 300,
+          price: 350,
+          originalPrice: 400,
           image: '/assets/images/products/choice-hing-27.png',
           slug: 'choice-hing',
         },
