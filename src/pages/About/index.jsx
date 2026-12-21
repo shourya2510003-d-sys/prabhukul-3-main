@@ -103,34 +103,34 @@ const timelineData = [
 
         <div className="hidden sm:grid sm:grid-cols-2 gap-5 max-w-4xl pt-2">
           <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#FAF6F0]">
               <img
-                src="/assets/images/founder-1965-ramgopal.jpg"
-                alt="Late Shri Ram Gopal Ji - 1st Generation Founder (1965)"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover object-top hover:scale-103 transition-transform duration-500"
-              />
-            </div>
-            <div className="pt-3">
-              <p className="text-[13px] text-[#2D0B0C] font-bold">Raw Resin Selection</p>
-              <p className="text-[11.5px] text-[#7A6F68] mt-0.5">Authentic organic sourcing from cold arid mountain valleys</p>
-            </div>
-          </div>
-
-          <div className="snap-start shrink-0 rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg transition-all duration-300">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
-              <img
-                src={aboutHing2}
-                alt="Traditional Mortar Craft"
+                src="/assets/images/founder-1965-poster.jpg"
+                alt="1965 The Beginning - Ram Gopal and Sons, Hathras"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-500"
               />
             </div>
             <div className="pt-3">
-              <p className="text-[13px] text-[#2D0B0C] font-bold">Traditional Mortar Craft</p>
-              <p className="text-[11.5px] text-[#7A6F68] mt-0.5">Time-honored hand-compounding preserves volatile aromatic oils</p>
+              <p className="text-[13px] text-[#2D0B0C] font-bold">1965 — The Beginning</p>
+              <p className="text-[11.5px] text-[#7A6F68] mt-0.5">Late Shri Ram Gopal Ji laid the foundation of Ram Gopal &amp; Sons in Hathras</p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-[#E8DDD0] bg-white p-3 shadow-[0_4px_20px_rgba(45,11,12,0.04)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#FAF6F0]">
+              <img
+                src="/assets/images/journey-1965-shop.jpg"
+                alt="Our Journey of Trust & Purity - Ram Gopal & Sons, Hathras"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover hover:scale-103 transition-transform duration-500"
+              />
+            </div>
+            <div className="pt-3">
+              <p className="text-[13px] text-[#2D0B0C] font-bold">Our Journey of Trust &amp; Purity</p>
+              <p className="text-[11.5px] text-[#7A6F68] mt-0.5">From a small shop in Hathras to a legacy of wellness</p>
             </div>
           </div>
         </div>
