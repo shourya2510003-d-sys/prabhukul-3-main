@@ -414,6 +414,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://www.kastoorihing.com/hing.htm"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-[12px] text-gray-300 hover:text-[#E6B747] transition-colors"
+                >
+                  Kastoori Hing (Hathras)
+                </a>
+              </li>
             </ul>
           </div>
 
