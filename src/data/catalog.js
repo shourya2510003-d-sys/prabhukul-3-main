@@ -251,7 +251,7 @@ export const products = [
     "description": "Pure hing dana crystals.",
     "isImageManuallyEdited": false,
     "title": "Pure Hing Dana 1 GM",
-    "visible": false,
+    "visible": true,
     "originalPrice": 40
   },
   {
@@ -298,6 +298,21 @@ export const products = [
     "price": 360,
     "visible": true,
     "originalPrice": 400
+  },
+  {
+    "id": 36,
+    "title": "Pure Hing Dana 50 GM",
+    "category": "Hing Dana",
+    "description": "Pure hing dana crystals.",
+    "price": 1800,
+    "originalPrice": 2000,
+    "rating": 5,
+    "image": "/assets/images/hing-dana/img-1.png",
+    "images": [
+      "/assets/images/hing-dana/img-1.png"
+    ],
+    "isImageManuallyEdited": false,
+    "visible": true
   },
   {
     "price": 82,
