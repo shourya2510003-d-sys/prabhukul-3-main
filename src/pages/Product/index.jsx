@@ -775,7 +775,7 @@ export default function Product() {
       </div>
 
       {/* ── MOBILE STICKY BOTTOM ACTION BAR (Amazon/Flipkart Style) ── */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/98 backdrop-blur-md border-t border-[#E8DDD0] z-50 px-3 py-2 shadow-[0_-6px_25px_rgba(0,0,0,0.12)] flex items-center gap-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-[#D4A64A]/60 z-50 px-3 py-2.5 shadow-[0_-10px_30px_rgba(0,0,0,0.22)] flex items-center gap-2.5 pb-[calc(0.6rem+env(safe-area-inset-bottom,0px))]">
         <div className="flex flex-col min-w-0 pr-1">
           <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider leading-none">Total</span>
           <span className="text-base font-extrabold text-[#2D0B0C] tracking-tight leading-none mt-1">₹{(Number(product?.price || 0) * quantity)}.00</span>
