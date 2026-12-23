@@ -119,7 +119,12 @@ export default function Shop() {
       p.badge === 'bestseller' ||
       (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id)))
     );
-    groupedProducts.sort((a, b) => (isBest(b) ? 1 : 0) - (isBest(a) ? 1 : 0));
+    const rank = (p) => {
+      if (isBest(p) && (p.category === 'Hing' || p.category === 'Hing Dana')) return 2;
+      if (isBest(p)) return 1;
+      return 0;
+    };
+    groupedProducts.sort((a, b) => rank(b) - rank(a));
   }
 
   filteredProducts = groupedProducts;
