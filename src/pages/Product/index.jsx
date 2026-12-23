@@ -597,16 +597,16 @@ export default function Product() {
             <div className="mb-8 p-4 bg-white/70 border border-stone-200/80 rounded-sm">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D0B0C] mb-3">Check Delivery Availability</h4>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <div className="flex border border-stone-300 bg-white h-10 rounded-sm overflow-hidden flex-1 max-w-xs shadow-xs">
+                <div className="flex border border-stone-300 bg-white h-12 rounded-md overflow-hidden flex-1 max-w-sm shadow-xs">
                   <input 
                     type="text" 
                     placeholder="ENTER PIN CODE"
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value)}
-                    className="w-full px-3 text-xs tracking-wider outline-none text-[#2D0B0C]"
+                    className="w-full px-4 text-sm tracking-wider outline-none text-[#2D0B0C]"
                     maxLength={6}
                   />
-                  <button className="px-4 text-[11px] font-bold tracking-wider text-[#8D1B1C] hover:bg-stone-50 border-l border-stone-200 transition-colors">
+                  <button className="px-5 text-xs font-bold tracking-wider text-[#8D1B1C] hover:bg-stone-50 border-l border-stone-200 transition-colors cursor-pointer">
                     CHECK
                   </button>
                 </div>
