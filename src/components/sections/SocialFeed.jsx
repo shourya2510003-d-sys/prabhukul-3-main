@@ -86,7 +86,7 @@ export default function SocialFeed() {
         {/* Reels Showcase:
             - Mobile: Horizontal Instagram Reels Swipe Carousel (snap-x snap-mandatory, hide scrollbar)
             - Tablet & Desktop: Clean 4-column Grid */}
-        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 max-w-6xl mx-auto">
+        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:mx-auto sm:px-0 max-w-5xl justify-start md:justify-center">
           {items.map((item, index) => (
             <div key={index} className="w-[72vw] sm:w-[48vw] md:w-auto shrink-0 snap-center">
               <CleanReelCard item={item} />
