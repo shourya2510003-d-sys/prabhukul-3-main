@@ -53,7 +53,7 @@ export default function NewArrivals() {
         match: (t) => t.includes('ideal hing'),
         fallback: {
           id: 'na-ideal-hing',
-          title: 'Ideal Hing',
+          title: 'Ideal Hing 50 GM',
           price: 450,
           originalPrice: 500,
           image: '/assets/images/products/ideal-hing-23.png',
@@ -64,7 +64,7 @@ export default function NewArrivals() {
         match: (t) => t.includes('choice hing'),
         fallback: {
           id: 'na-choice-hing',
-          title: 'Choice Hing',
+          title: 'Choice Hing 50 GM',
           price: 350,
           originalPrice: 400,
           image: '/assets/images/products/choice-hing-27.png',
@@ -75,7 +75,7 @@ export default function NewArrivals() {
         match: (t) => t.includes('prime hing'),
         fallback: {
           id: 'na-prime-hing',
-          title: 'Prime Hing',
+          title: 'Prime Hing 50 GM',
           price: 900,
           originalPrice: 999,
           image: '/assets/images/products/prime-hing-24.png',
