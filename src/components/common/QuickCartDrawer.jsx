@@ -123,7 +123,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
                   ? 'Tier 1 Unlocked! (Free Delivery pan-India)' 
                   : `Add ₹${399 - eligibleThresholdRupees} more for Free Delivery & ₹1 Deals`}
               </span>
-              <span className="text-[10.5px] font-extrabold text-[#8D1B1C] bg-amber-100 px-2 py-0.5 rounded-full">
+              <span className="text-[10.5px] font-extrabold text-[#8D1B1C] bg-amber-100 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
                 ₹{totalAmount} / ₹{targetThresholdRupees}
               </span>
             </div>
