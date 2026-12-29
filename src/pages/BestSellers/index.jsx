@@ -11,7 +11,8 @@ export default function BestSellersPage() {
     const loadItems = () => {
       const products = getProducts();
       const rawIds = getBestSellerIds();
-      const ids = Array.isArray(rawIds) && rawIds.length > 0 ? rawIds : fallbackBestSellerIds;
+      const baseIds = Array.isArray(rawIds) && rawIds.length > 0 ? rawIds : [];
+      const ids = Array.from(new Set([...baseIds, ...fallbackBestSellerIds].map(Number)));
       const loaded = ids.map((id) => products.find((p) => p.id === Number(id))).filter(Boolean);
       // Ensure only visible genuine best sellers are rendered
       setItems(loaded.filter(p => p.visible !== false));
