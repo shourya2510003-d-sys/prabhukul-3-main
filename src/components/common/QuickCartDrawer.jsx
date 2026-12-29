@@ -334,7 +334,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
 
           {/* Footer with instant Checkout button & Continue shopping */}
           {cart.length > 0 && (
-            <div className="p-3 pb-5 sm:p-4 sm:pb-5 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-2 shrink-0">
+            <div className="p-2.5 pb-3 sm:p-3.5 sm:pb-4 bg-[#FAF6F0] border-t border-[#E8DDD0] space-y-1.5 shrink-0">
               {/* Applied Smart Offers Badges */}
               {offerEval?.appliedOffers && offerEval.appliedOffers.length > 0 && (
                 <div className="space-y-1.5">
@@ -365,15 +365,15 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
               )}
 
               {totalSavings > 0 && (
-                <div className="flex items-center justify-between text-xs font-semibold text-[#8D1B1C] bg-[#8D1B1C]/8 px-3 py-1.5 rounded-lg border border-[#8D1B1C]/15">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#8D1B1C] bg-[#8D1B1C]/8 px-2.5 py-1 rounded-md border border-[#8D1B1C]/15">
                   <span>Your Total Savings</span>
                   <span>Save ₹{totalSavings + (offerEval ? Math.round(offerEval.totalDiscountPaise / 100) : 0)}</span>
                 </div>
               )}
 
               <div className="flex items-baseline justify-between">
-                <span className="text-xs uppercase tracking-wider font-semibold text-gray-500">Subtotal</span>
-                <span className="font-serif text-xl sm:text-2xl font-extrabold text-[#2D0B0C]">
+                <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-500">Subtotal</span>
+                <span className="font-serif text-lg sm:text-xl font-extrabold text-[#2D0B0C]">
                   ₹{offerEval ? Math.round(offerEval.finalPayablePaise / 100) : totalAmount}
                 </span>
               </div>
@@ -382,7 +382,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
               <Link
                 to="/checkout"
                 onClick={onClose}
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#163728] via-[#0E291D] to-[#163728] hover:from-[#8D1B1C] hover:to-[#6E1415] text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg transition-all duration-300 active:scale-98"
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#163728] via-[#0E291D] to-[#163728] hover:from-[#8D1B1C] hover:to-[#6E1415] text-white font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-md transition-all duration-300 active:scale-98"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />
@@ -392,7 +392,7 @@ export default function QuickCartDrawer({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-2 text-center text-xs font-bold text-[#8D1B1C] hover:underline cursor-pointer"
+                className="w-full py-1 text-center text-[11px] font-bold text-[#8D1B1C] hover:underline cursor-pointer"
               >
                 ← Continue Shopping / Add More Items
               </button>
