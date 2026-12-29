@@ -6,7 +6,7 @@ export default function ZigZagTrustStrip() {
     {
       icon: Truck,
       title: 'Free Shipping & Return',
-      desc: 'Free shipping for all orders over ₹500.',
+      desc: 'Free shipping for all orders over ₹399.',
     },
     {
       icon: Clock,

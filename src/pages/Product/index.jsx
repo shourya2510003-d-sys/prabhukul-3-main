@@ -491,7 +491,7 @@ export default function Product() {
               <div className="flex items-center gap-2 mt-2 pt-2 border-t border-stone-100 text-[10.5px] text-stone-500 font-medium">
                 <span className="text-emerald-600 font-bold">✓ Inclusive of all taxes</span>
                 <span className="text-stone-300">•</span>
-                <span>Free shipping on orders above ₹499</span>
+                <span>Free shipping on orders above ₹399</span>
               </div>
             </div>
 
