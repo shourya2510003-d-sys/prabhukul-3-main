@@ -346,7 +346,7 @@ export function getProducts() {
     if (canonical && canonical.image) {
       return {
         ...p,
-        visible: canonical.category === 'Hing Dana' ? canonical.visible : p.visible,
+        visible: canonical.visible !== undefined ? canonical.visible : p.visible,
         image: canonical.image,
         images: (canonical.images && canonical.images.length > 0) ? canonical.images : [canonical.image]
       };
