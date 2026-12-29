@@ -104,21 +104,25 @@ export default function Shop() {
   const groupedProducts = [];
   const seenBaseNames = new Set();
 
+  const isBest = (p) => Boolean(
+    p.isBestseller ||
+    p.isBestSeller ||
+    p.badge === 'bestseller' ||
+    (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id)))
+  );
+
   filteredProducts.forEach(p => {
     const base = getBaseName(p.title);
-    if (!seenBaseNames.has(base)) {
+    const existingIdx = groupedProducts.findIndex(gp => getBaseName(gp.title) === base);
+    if (existingIdx === -1) {
       seenBaseNames.add(base);
       groupedProducts.push(p);
+    } else if (isBest(p) && !isBest(groupedProducts[existingIdx])) {
+      groupedProducts[existingIdx] = p;
     }
   });
 
   if (sortBy === 'default') {
-    const isBest = (p) => Boolean(
-      p.isBestseller ||
-      p.isBestSeller ||
-      p.badge === 'bestseller' ||
-      (Array.isArray(bestSellerIds) && bestSellerIds.includes(Number(p.id)))
-    );
     const rank = (p) => {
       if (isBest(p) && (p.category === 'Hing' || p.category === 'Hing Dana')) return 2;
       if (isBest(p)) return 1;

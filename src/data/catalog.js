@@ -390,6 +390,21 @@ export const products = [
     "originalPrice": 100
   },
   {
+    "id": 37,
+    "title": "Special Pathar Hajam Churan 50 GM",
+    "category": "Digestive",
+    "description": "Special digestive churan.",
+    "price": 82,
+    "originalPrice": 100,
+    "rating": 4.9,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png"
+    ],
+    "isImageManuallyEdited": true,
+    "visible": true
+  },
+  {
     "images": [
       "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png"
     ],
@@ -497,7 +512,7 @@ export const products = [
   {
     "id": 33,
     "slug": "ideal-hing",
-    "title": "Ideal Hing 50 GM",
+    "title": "Ideal Hing",
     "category": "Hing",
     "price": 450,
     "originalPrice": 500,
@@ -510,7 +525,7 @@ export const products = [
   {
     "id": 34,
     "slug": "choice-hing",
-    "title": "Choice Hing 50 GM",
+    "title": "Choice Hing",
     "category": "Hing",
     "price": 350,
     "originalPrice": 400,
@@ -523,7 +538,7 @@ export const products = [
   {
     "id": 35,
     "slug": "prime-hing",
-    "title": "Prime Hing 50 GM",
+    "title": "Prime Hing",
     "category": "Hing",
     "price": 900,
     "originalPrice": 999,
@@ -531,34 +546,6 @@ export const products = [
     "images": ["/assets/images/products/prime-hing-24.png"],
     "description": "Premium grade Hathras Prime Hing with intense aroma and unmatched purity.",
     "rating": 4.9,
-    "visible": true
-  },
-  {
-    "id": 37,
-    "title": "Premium Hing Peda 50 GM",
-    "category": "Digestive",
-    "description": "Digestive hing peda.",
-    "price": 45,
-    "originalPrice": 55,
-    "rating": 4.8,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
-    ],
-    "visible": true
-  },
-  {
-    "id": 38,
-    "title": "Premium Anardana 50 GM",
-    "category": "Digestive",
-    "description": "Tangy premium anardana.",
-    "price": 45,
-    "originalPrice": 55,
-    "rating": 4.8,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png",
-    "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png"
-    ],
     "visible": true
   }
 ];
