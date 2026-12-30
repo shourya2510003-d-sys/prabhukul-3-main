@@ -7,10 +7,10 @@ const RECIPES = [
     id: 'dal-tadka',
     title: 'Dal Tadka & Moong Dal',
     image: '/assets/images/recipes/dal-tadka.jpg',
-    imgClass: 'object-contain p-1 scale-95',
+    imgClass: 'object-cover object-center scale-105',
     hingUsed: 'Select Hing (Granular / Powder)',
     tip: 'Add a pinch of Select Hing to warm ghee with cumin seeds and dried red chillies, then pour over hot dal.',
-    link: '/shop?category=Hing',
+    link: '/product/select-hing-granular-powder-100-gm',
     badge: 'Everyday Favourite',
   },
   {
@@ -20,7 +20,7 @@ const RECIPES = [
     imgClass: 'object-cover object-[50%_75%]',
     hingUsed: 'Pure Hing Dana',
     tip: 'Dissolve a tiny crystal of Pure Hing Dana in warm water or temper with mustard seeds and curry leaves.',
-    link: '/shop?category=Hing',
+    link: '/product/pure-hing-dana-10-gm',
     badge: 'Authentic Aroma',
   },
   {
@@ -30,7 +30,7 @@ const RECIPES = [
     imgClass: 'object-cover object-center',
     hingUsed: 'Special Compound Hing Powder',
     tip: 'A quick pinch in hot oil elevates potato curries, besan kadhi, and festive kachori fillings.',
-    link: '/shop?category=Hing',
+    link: '/product/special-compound-hing-powder-25-gm',
     badge: 'Kitchen Essential',
   },
   {
@@ -39,7 +39,7 @@ const RECIPES = [
     image: '/assets/images/recipes/achar.jpg',
     hingUsed: 'Premium Hing Goli / Anardana',
     tip: 'Blend crushed Hing with mustard oil, mango, or Anardana for long-lasting traditional Indian pickles.',
-    link: '/shop?category=Hing',
+    link: '/product/premium-hing-goli-pellets-100-gm',
     badge: 'Heritage Recipe',
   },
 ];
