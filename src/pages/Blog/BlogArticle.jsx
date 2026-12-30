@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import SEO from '../../components/common/SEO';
 import { hingKnowledgeBlogs } from '../../data/hingKnowledgeBlogs';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
-import { ArrowLeft, ArrowRight, BookOpen, Clock, HelpCircle, Tag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Clock, HelpCircle, Tag } from 'lucide-react';
 
 export default function BlogArticle({ slug: propSlug }) {
   const { slug: paramSlug } = useParams();
@@ -19,8 +19,11 @@ export default function BlogArticle({ slug: propSlug }) {
     (b) => b.slug !== article.slug
   );
 
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    setOpenFaqIndex(0);
   }, [article.slug]);
 
   const articleSchema = {
@@ -244,19 +247,38 @@ export default function BlogArticle({ slug: propSlug }) {
                   </h2>
                 </div>
                 <div className="space-y-3">
-                  {article.faqs.map((faq, idx) => (
-                    <div
-                      key={idx}
-                      className="bg-[#FAF6F0] border border-[#D4A64A]/25 rounded-xl p-4 space-y-1.5"
-                    >
-                      <h3 className="font-sans text-sm font-bold text-[#2D0B0C]">
-                        Q{idx + 1}. {faq.q}
-                      </h3>
-                      <p className="font-sans text-xs sm:text-sm text-[#5C534E] leading-relaxed">
-                        {faq.a}
-                      </p>
-                    </div>
-                  ))}
+                  {article.faqs.map((faq, idx) => {
+                    const isOpen = openFaqIndex === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className="bg-[#FAF6F0] border border-[#D4A64A]/25 rounded-xl overflow-hidden transition-all"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                          className="w-full flex items-center justify-between gap-3 p-4 text-left cursor-pointer hover:bg-[#FAF4EB] transition-colors"
+                          aria-expanded={isOpen}
+                        >
+                          <h3 className="font-sans text-sm font-bold text-[#2D0B0C]">
+                            Q{idx + 1}. {faq.q}
+                          </h3>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#8D1B1C] shrink-0 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div className="px-4 pb-4 pt-0">
+                            <p className="font-sans text-xs sm:text-sm text-[#5C534E] leading-relaxed">
+                              {faq.a}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
             )}
