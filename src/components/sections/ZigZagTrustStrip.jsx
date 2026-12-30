@@ -26,24 +26,24 @@ export default function ZigZagTrustStrip() {
       <div
         className="w-full h-2.5 sm:h-3.5 md:h-4"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpolygon points='0,14 12,0 24,14' fill='%233E0F12'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpolygon points='0,14 12,0 24,14' fill='%23F5EDE0'/%3E%3C/svg%3E")`,
           backgroundRepeat: 'repeat-x',
           backgroundSize: 'auto 100%',
           backgroundPosition: 'bottom left',
         }}
       />
 
-      {/* Main Royal Maroon Band (No icon boxes, clean icons + text) */}
-      <div className="bg-[#3E0F12] text-[#FAF6F0] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      {/* Main Warm Heritage Band (blends seamlessly with page) */}
+      <div className="bg-gradient-to-b from-[#F5EDE0] to-[#FAF6F0] text-[#2D0B0C] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#D4A64A]/20">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-10">
           {pillars.map((p, idx) => {
             const Icon = p.icon;
             return (
               <div key={idx} className="flex items-start gap-3.5 text-left">
-                <Icon className="w-7 h-7 text-[#E6B747] shrink-0 mt-0.5" strokeWidth={1.75} />
+                <Icon className="w-7 h-7 text-[#8D1B1C] shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white">{p.title}</h3>
-                  <p className="text-xs text-[#E8DDD0]/80 mt-1 leading-relaxed">{p.desc}</p>
+                  <h3 className="text-sm sm:text-base font-bold text-[#2D0B0C]">{p.title}</h3>
+                  <p className="text-xs text-[#5C534E] mt-1 leading-relaxed">{p.desc}</p>
                 </div>
               </div>
             );
