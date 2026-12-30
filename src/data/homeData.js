@@ -237,8 +237,11 @@ export const faqs = [
   { q: 'What is your delivery policy?',         a: 'We deliver Pan India. Standard delivery takes 4–7 business days. Expedited options may be available at checkout.' },
 ];
 
+import { hingKnowledgeBlogs } from './hingKnowledgeBlogs';
+
 // 14. Blog / Knowledge
 export const blogs = [
+  ...hingKnowledgeBlogs,
   {
     id: 1,
     title: 'The History of Hing in Indian Cooking',

@@ -115,12 +115,21 @@ export default function Blog() {
                     </p>
                   </div>
                   <div className="pt-3 border-t border-[#D4A64A]/10 flex items-center justify-between">
-                    <button 
-                      onClick={() => setSelectedArticle(blog)}
-                      className="text-[11px] font-bold uppercase tracking-wider text-[#C8922A] hover:text-[#3E0F12] transition-colors cursor-pointer inline-flex items-center gap-1"
-                    >
-                      Read Full Article →
-                    </button>
+                    {blog.slug ? (
+                      <Link
+                        to={`/${blog.slug}/`}
+                        className="text-[11px] font-bold uppercase tracking-wider text-[#C8922A] hover:text-[#3E0F12] transition-colors inline-flex items-center gap-1"
+                      >
+                        Read Full Article →
+                      </Link>
+                    ) : (
+                      <button 
+                        onClick={() => setSelectedArticle(blog)}
+                        className="text-[11px] font-bold uppercase tracking-wider text-[#C8922A] hover:text-[#3E0F12] transition-colors cursor-pointer inline-flex items-center gap-1"
+                      >
+                        Read Full Article →
+                      </button>
+                    )}
                     <Link 
                       to="/shop?category=Hing"
                       className="text-[10px] font-semibold text-[#8D1B1C] hover:underline"

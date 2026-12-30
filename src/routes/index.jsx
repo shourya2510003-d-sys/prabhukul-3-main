@@ -109,6 +109,7 @@ const Recipes = withSuspense(lazyWithRetry(() => import('../pages/Recipes')));
 const Contact = withSuspense(lazyWithRetry(() => import('../pages/Contact')));
 const BulkEnquiry = withSuspense(lazyWithRetry(() => import('../pages/BulkEnquiry')));
 const Blog = withSuspense(lazyWithRetry(() => import('../pages/Blog')));
+const BlogArticle = withSuspense(lazyWithRetry(() => import('../pages/Blog/BlogArticle')));
 const FAQ = withSuspense(lazyWithRetry(() => import('../pages/FAQ')));
 const Privacy = withSuspense(lazyWithRetry(() => import('../pages/Privacy')));
 const Terms = withSuspense(lazyWithRetry(() => import('../pages/Privacy/Terms')));
@@ -223,6 +224,30 @@ export const router = createBrowserRouter([
       {
         path: 'blog',
         element: <Blog />,
+      },
+      {
+        path: 'blog/:slug',
+        element: <BlogArticle />,
+      },
+      {
+        path: 'what-is-hing-asafoetida',
+        element: <BlogArticle slug="what-is-hing-asafoetida" />,
+      },
+      {
+        path: 'types-of-hing-available-in-india',
+        element: <BlogArticle slug="types-of-hing-available-in-india" />,
+      },
+      {
+        path: 'how-is-hing-manufactured',
+        element: <BlogArticle slug="how-is-hing-manufactured" />,
+      },
+      {
+        path: 'pure-hing-vs-adulterated-hing',
+        element: <BlogArticle slug="pure-hing-vs-adulterated-hing" />,
+      },
+      {
+        path: 'why-is-hing-used-in-indian-cooking',
+        element: <BlogArticle slug="why-is-hing-used-in-indian-cooking" />,
       },
       {
         path: 'faq',
