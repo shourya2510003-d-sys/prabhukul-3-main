@@ -330,6 +330,20 @@ export const products = [
     "originalPrice": 100
   },
   {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
+  },
+  {
     "images": [
       "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png"
     ],
@@ -343,6 +357,20 @@ export const products = [
     "rating": 4.7,
     "visible": true,
     "originalPrice": 100
+  },
+  {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
   },
   {
     "isImageManuallyEdited": true,
@@ -360,6 +388,20 @@ export const products = [
     "originalPrice": 100
   },
   {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
+  },
+  {
     "price": 82,
     "category": "Digestive",
     "rating": 4.7,
@@ -375,6 +417,20 @@ export const products = [
     "originalPrice": 100
   },
   {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
+  },
+  {
     "title": "Special Candy 100 GM",
     "rating": 4.5,
     "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png",
@@ -388,6 +444,20 @@ export const products = [
     "description": "Special assorted candy.",
     "visible": true,
     "originalPrice": 100
+  },
+  {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
   },
   {
     "id": 37,
@@ -435,6 +505,20 @@ export const products = [
     "originalPrice": 100
   },
   {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
+  },
+  {
     "id": 28,
     "title": "Mouth Freshner 50 GM",
     "images": [
@@ -448,6 +532,20 @@ export const products = [
     "rating": 4.6,
     "visible": true,
     "originalPrice": 100
+  },
+  {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
   },
   {
     "images": [
@@ -465,6 +563,20 @@ export const products = [
     "originalPrice": 100
   },
   {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
+  },
+  {
     "title": "Shodhit Harad 100 GM",
     "images": [
       "/assets/images/shodhit-harad-100gm.jpg"
@@ -478,6 +590,20 @@ export const products = [
     "rating": 4.8,
     "visible": true,
     "originalPrice": 100
+  },
+  {
+    "id": 901,
+    "category": "Digestive",
+    "rating": 4.8,
+    "price": 45,
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "description": "Digestive hing peda.",
+    "title": "Premium Hing Peda 50 GM",
+    "images": [
+      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+    ],
+    "visible": true,
+    "originalPrice": 55
   },
   {
     "isImageManuallyEdited": true,
