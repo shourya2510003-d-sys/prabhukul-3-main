@@ -13,7 +13,7 @@ export const hingKnowledgeBlogs = [
       'Hing, commonly known as Asafoetida, is a distinctive aromatic spice obtained from the dried oleo-gum-resin of Ferula plants and prized across Indian cuisine.',
     date: 'June 2026',
     readTime: '5 min read',
-    image: '/assets/images/about-hing-1.jpg',
+    image: '/assets/images/cat-hing-dana.jpg',
     featured: true,
     sections: [
       {
@@ -95,7 +95,7 @@ export const hingKnowledgeBlogs = [
       'Not all Hing products are the same. Learn the differences between raw Hing resin, compounded Hing, powdered Hing, and blended Hing.',
     date: 'June 2026',
     readTime: '6 min read',
-    image: '/assets/images/about-hing-2.jpg',
+    image: '/assets/images/cat-hing.jpg',
     featured: true,
     sections: [
       {
@@ -194,7 +194,7 @@ export const hingKnowledgeBlogs = [
       'Trace the journey of Hing from the Ferula plant roots in Central Asia to drying, cleaning, compounding, grinding, and packaging.',
     date: 'June 2026',
     readTime: '6 min read',
-    image: '/assets/images/about-digestives.jpg',
+    image: '/assets/images/about-hero-legacy.jpg',
     featured: false,
     sections: [
       {
@@ -277,7 +277,7 @@ export const hingKnowledgeBlogs = [
       'Learn the difference between natural Asafoetida resin and compounded Hing, how to read FSSAI labels, and what to check before buying.',
     date: 'June 2026',
     readTime: '6 min read',
-    image: '/assets/images/about-tea.jpg',
+    image: '/assets/images/blog/hing-overview-1.jpg',
     featured: false,
     sections: [
       {
@@ -368,7 +368,7 @@ export const hingKnowledgeBlogs = [
       'From dal tadka to regional curries and pickles, discover why a small pinch of Hing transforms Indian cooking.',
     date: 'June 2026',
     readTime: '6 min read',
-    image: '/assets/images/about-hing-1.jpg',
+    image: '/assets/images/blog/hing-overview-2.jpg',
     featured: true,
     sections: [
       {

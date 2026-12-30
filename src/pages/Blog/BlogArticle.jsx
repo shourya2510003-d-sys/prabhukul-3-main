@@ -131,11 +131,11 @@ export default function BlogArticle({ slug: propSlug }) {
               {article.excerpt}
             </p>
 
-            <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#FAF6F0] border border-[#D4A64A]/20 mt-4">
+            <div className="w-full rounded-xl overflow-hidden bg-[#FAF6F0] border border-[#D4A64A]/20 mt-4">
               <img
                 src={article.image}
                 alt={article.title}
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
             </div>
           </div>

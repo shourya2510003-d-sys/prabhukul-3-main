@@ -91,15 +91,33 @@ export default function Blog() {
             </div>
           </div>
 
+          {/* Hing Knowledge & Information Overview Infographics */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white/95 border border-[#D4A64A]/30 rounded-2xl p-3 shadow-sm overflow-hidden">
+              <img
+                src="/assets/images/blog/hing-overview-2.jpg"
+                alt="Hing Knowledge & Information - Everything About Hing (Asafoetida)"
+                className="w-full h-auto object-contain rounded-xl"
+              />
+            </div>
+            <div className="bg-white/95 border border-[#D4A64A]/30 rounded-2xl p-3 shadow-sm overflow-hidden">
+              <img
+                src="/assets/images/blog/hing-overview-1.jpg"
+                alt="Hing (Asafoetida) Small Spice Big Benefits - Prabhukul Hing"
+                className="w-full h-auto object-contain rounded-xl"
+              />
+            </div>
+          </div>
+
           {/* Blog Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
             {blogs.map((blog) => (
               <div key={blog.id} className="group flex flex-col bg-white border border-[#D4A64A]/25 overflow-hidden hover:shadow-lg transition-all duration-300 rounded-lg">
-                <div className="aspect-[16/10] overflow-hidden bg-[#FAF6F0] relative">
+                <div className="w-full overflow-hidden bg-[#FAF6F0] relative">
                   <img loading="lazy" decoding="async" 
                     src={blog.image} 
                     alt={blog.title} 
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" 
+                    className="w-full h-auto object-contain group-hover:scale-102 transition-transform duration-500" 
                   />
                   <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#8D1B1C]/90 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs">
                     Editorial Guide
