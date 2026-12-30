@@ -57,19 +57,21 @@ function matchSeo(title) {
 const FAQItem = ({ q, a }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="border border-black/[0.04] rounded-sm bg-white mb-3">
+    <div className="border border-[#D4A64A]/30 rounded-xl bg-white hover:border-[#8D1B1C]/40 transition-colors overflow-hidden shadow-xs mb-3">
       <button 
+        type="button"
         onClick={() => setIsOpen(!isOpen)} 
-        className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none hover:bg-gray-50/50"
+        aria-expanded={isOpen}
+        className="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left focus:outline-none hover:bg-[#FAF6F0]/60 transition-colors cursor-pointer"
       >
-        <h4 className="text-[#2D0B0C] font-bold text-base md:text-[1.05rem] pr-4">{q}</h4>
-        {isOpen ? <Minus className="w-5 h-5 text-[#D4A64A] shrink-0" /> : <Plus className="w-5 h-5 text-[#D4A64A] shrink-0" />}
+        <h4 className="text-[#2D0B0C] font-bold text-sm sm:text-base leading-snug">{q}</h4>
+        <span className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${isOpen ? 'bg-[#8D1B1C] text-white' : 'bg-[#FAF4EB] text-[#8D1B1C]'}`}>
+          {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+        </span>
       </button>
-      {isOpen && (
-        <div className="px-6 pb-5 pt-1 text-gray-600 text-sm md:text-base leading-relaxed">
-          {a}
-        </div>
-      )}
+      <div className={`px-4 sm:px-5 border-t border-[#D4A64A]/15 bg-[#FAF6F0]/40 text-[#443833] text-xs sm:text-sm leading-relaxed ${isOpen ? 'py-3.5 block' : 'hidden'}`}>
+        {a}
+      </div>
     </div>
   );
 };
