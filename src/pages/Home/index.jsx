@@ -7,6 +7,7 @@ import TrustStatsStrip from '../../components/sections/TrustStatsStrip';
 import PremiumProducts from '../../components/sections/PremiumProducts';
 import NewArrivals from '../../components/sections/NewArrivals';
 import { BudgetCombosSection, PremiumCombosSection } from '../../components/sections/ValueCombosSection';
+import ShopWithRecipeSection from '../../components/sections/ShopWithRecipeSection';
 import ShopBestsellersCarousel from '../../components/sections/ShopBestsellersCarousel';
 import ZigZagTrustStrip from '../../components/sections/ZigZagTrustStrip';
 
@@ -89,6 +90,9 @@ export default function Home() {
 
       {/* 5. Premium Hathras Combos */}
       <PremiumCombosSection />
+
+      {/* 6b. Shop With Recipe Section */}
+      <ShopWithRecipeSection />
 
       {/* 5. Best Sellers */}
       <ShopBestsellersCarousel />

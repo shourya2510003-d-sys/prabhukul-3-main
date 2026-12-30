@@ -753,7 +753,7 @@ export default function Product() {
           const productFaqs = getFAQsByProduct(product.id, product.category);
           if (productFaqs.length === 0) return null;
           return (
-            <div className="mt-16 pt-12 border-t border-black/[0.06]">
+            <div className="mt-8 pt-6 border-t border-black/[0.06]">
               <FAQAccordion
                 faqs={productFaqs}
                 title={`${product.name || product.title} — Frequently Asked Questions`}
@@ -766,7 +766,7 @@ export default function Product() {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-20 pt-14 border-t border-[#D4A64A]/20">
+          <div className="mt-10 pt-8 border-t border-[#D4A64A]/20">
             <div className="text-center space-y-2 mb-10">
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8922A]">
                 Prabhukul Recommendations
