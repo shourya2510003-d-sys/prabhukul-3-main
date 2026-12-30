@@ -764,26 +764,67 @@ export default function Product() {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-24 pt-16 border-t border-black/[0.04]">
-            <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#2D0B0C] mb-12 font-sans tracking-tight">
-              You May Also Like
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {relatedProducts.map(rp => (
-                <div key={rp.id} onClick={() => navigate(getProductUrl(rp))} className="cursor-pointer group">
-                  <div className="bg-white border border-black/[0.04] shadow-[0_4px_15px_rgba(0,0,0,0.02)] p-6 aspect-square flex items-center justify-center mb-4 relative overflow-hidden">
-                    <img loading="lazy" decoding="async" src={rp.image || '/assets/images/logo.png'} onError={(e)=>{e.target.src='/assets/images/logo.png'}} alt={rp.title} className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+          <div className="mt-20 pt-14 border-t border-[#D4A64A]/20">
+            <div className="text-center space-y-2 mb-10">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8922A]">
+                Prabhukul Recommendations
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2D0B0C] tracking-tight">
+                You May Also Like
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C534E]">
+                Curated Hathras essentials to pair with your order
+              </p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+              {relatedProducts.map(rp => {
+                const hasDiscount = Boolean(rp.originalPrice && Number(rp.originalPrice) > Number(rp.price));
+                const discountPct = hasDiscount
+                  ? Math.round(((Number(rp.originalPrice) - Number(rp.price)) / Number(rp.originalPrice)) * 100)
+                  : 0;
+                return (
+                  <div
+                    key={rp.id}
+                    onClick={() => navigate(getProductUrl(rp))}
+                    className="cursor-pointer group bg-white rounded-2xl border border-[#D4A64A]/25 shadow-sm hover:shadow-xl hover:border-[#D4A64A] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                  >
+                    <div className="bg-gradient-to-b from-[#FAF6F0]/70 to-white p-4 sm:p-5 aspect-square flex items-center justify-center relative overflow-hidden">
+                      {hasDiscount && discountPct > 0 && (
+                        <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-[#8D1B1C] text-white text-[9px] font-bold uppercase tracking-wider shadow-xs">
+                          {discountPct}% OFF
+                        </span>
+                      )}
+                      <span className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-[#FAF4EB] border border-[#E2CEB1] text-[#2D0B0C] text-[9px] font-bold uppercase tracking-wider">
+                        {getWeight(rp.title)}
+                      </span>
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={rp.image || '/assets/images/logo.png'}
+                        onError={(e) => { e.target.src = '/assets/images/logo.png'; }}
+                        alt={rp.title}
+                        className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-3.5 sm:p-4 border-t border-[#F0E6D8] flex flex-col gap-2 bg-white">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors line-clamp-2 min-h-[2.25rem]">
+                        {getBaseName(rp.title)}
+                      </h3>
+                      <div className="flex items-center justify-between pt-1">
+                        <div className="flex items-baseline gap-1.5">
+                          <p className="text-sm sm:text-base font-extrabold text-[#8D1B1C]">₹{rp.price}</p>
+                          {hasDiscount && (
+                            <span className="text-[11px] text-gray-400 line-through">₹{rp.originalPrice}</span>
+                          )}
+                        </div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#C8922A] group-hover:text-[#8D1B1C] transition-colors">
+                          View →
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-sm font-semibold text-[#2D0B0C] mb-1 group-hover:text-[#8D1B1C] transition-colors line-clamp-1">{getBaseName(rp.title)}</h3>
-                  <p className="text-[11px] text-gray-500 mb-2 uppercase font-medium tracking-wider">{getWeight(rp.title)}</p>
-                  <div className="flex items-baseline gap-1.5">
-                    <p className="text-[#C79C47] font-bold">₹{rp.price}.00</p>
-                    {Boolean(rp.originalPrice && Number(rp.originalPrice) > Number(rp.price)) && (
-                      <span className="text-[11px] text-gray-400 line-through">₹{rp.originalPrice}.00</span>
-                    )}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
