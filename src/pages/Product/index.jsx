@@ -10,6 +10,8 @@ import { getProductWhatsAppOrderUrl } from '../../services/whatsappService';
 import { toggleWishlist, isProductInWishlist } from '../../services/wishlistService';
 import { slugify, getProductUrl, getProductSlug } from '../../utils/slugify';
 import { fetchActiveOffers } from '../../services/offerApi';
+import FAQAccordion from '../../components/common/FAQAccordion';
+import { getFAQsByProduct } from '../../services/faqService';
 
 function getBaseName(title) {
   return title.replace(/\s*\d+\s*[gG][mM].*/, '').trim();
@@ -491,7 +493,7 @@ export default function Product() {
               <div className="flex items-center gap-2 mt-2 pt-2 border-t border-stone-100 text-[10.5px] text-stone-500 font-medium">
                 <span className="text-emerald-600 font-bold">✓ Inclusive of all taxes</span>
                 <span className="text-stone-300">•</span>
-                <span>Free shipping on orders above ₹399</span>
+                <span>Free shipping on orders above ₹499</span>
               </div>
             </div>
 
@@ -743,6 +745,22 @@ export default function Product() {
             </div>
           </div>
         )}
+
+        {/* Centralized Product & Category FAQs (Always in DOM for SSR & AI/SEO) */}
+        {product && (() => {
+          const productFaqs = getFAQsByProduct(product.id, product.category);
+          if (productFaqs.length === 0) return null;
+          return (
+            <div className="mt-16 pt-12 border-t border-black/[0.06]">
+              <FAQAccordion
+                faqs={productFaqs}
+                title={`${product.name || product.title} — Frequently Asked Questions`}
+                subtitle="Verified answers about ingredients, usage, storage, and ordering."
+                showAnchors={true}
+              />
+            </div>
+          );
+        })()}
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (

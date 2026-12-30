@@ -1,216 +1,565 @@
-import React, { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, Check, AlertCircle } from 'lucide-react';
-import { getFAQs, saveFAQs } from '../../services/db';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Plus,
+  Edit2,
+  Trash2,
+  Check,
+  AlertCircle,
+  Upload,
+  Search,
+  Archive,
+  Eye,
+  CheckCircle2,
+  AlertTriangle,
+} from 'lucide-react';
+import {
+  getAllFAQs,
+  createFAQ,
+  updateFAQ,
+  deleteFAQ,
+  importFAQsFromCSV,
+  detectDuplicateQuestions,
+  validateFAQSchema,
+} from '../../services/faqService';
+import { FAQ_CATEGORIES } from '../../data/faqBank';
+import { products as catalogProducts } from '../../data/catalog';
+import { hingKnowledgeBlogs } from '../../data/hingKnowledgeBlogs';
 
 export default function FAQs() {
   const [faqs, setFaqs] = useState([]);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [categoryFilter, setCategoryFilter] = useState('All');
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingFaq, setEditingFaq] = useState(null);
-
-  const [formFields, setFormFields] = useState({
-    q: '',
-    a: ''
-  });
-
+  const [previewFaq, setPreviewFaq] = useState(null);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
+
+  const [formFields, setFormFields] = useState({
+    question: '',
+    answer: '',
+    category: 'Hing Products',
+    status: 'draft',
+    priority: 50,
+    relatedProductIds: [],
+    relatedArticleIds: [],
+    needsReview: false,
+  });
+
+  const loadData = () => {
+    setFaqs(getAllFAQs());
+  };
 
   useEffect(() => {
     loadData();
   }, []);
 
-  const loadData = () => {
-    setFaqs(getFAQs());
+  const stats = useMemo(() => {
+    return {
+      total: faqs.length,
+      published: faqs.filter((f) => f.status === 'published').length,
+      draft: faqs.filter((f) => f.status === 'draft').length,
+      archived: faqs.filter((f) => f.status === 'archived').length,
+      needsReview: faqs.filter((f) => f.needsReview).length,
+    };
+  }, [faqs]);
+
+  const duplicates = useMemo(() => detectDuplicateQuestions(faqs), [faqs]);
+
+  const filteredFaqs = useMemo(() => {
+    return faqs.filter((f) => {
+      if (statusFilter === 'review' && !f.needsReview) return false;
+      if (statusFilter !== 'all' && statusFilter !== 'review' && f.status !== statusFilter) {
+        return false;
+      }
+      if (categoryFilter !== 'All' && f.category !== categoryFilter) return false;
+      const q = search.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        (f.question || '').toLowerCase().includes(q) ||
+        (f.answer || '').toLowerCase().includes(q) ||
+        (f.id || '').toLowerCase().includes(q) ||
+        (f.productHint || '').toLowerCase().includes(q)
+      );
+    });
+  }, [faqs, statusFilter, categoryFilter, search]);
+
+  const notify = (msg) => {
+    setSuccess(msg);
+    setTimeout(() => setSuccess(''), 3500);
   };
 
-  const handleOpenAddForm = () => {
+  const handleOpenAdd = () => {
     setEditingFaq(null);
     setFormFields({
-      q: '',
-      a: ''
+      question: '',
+      answer: '',
+      category: 'Hing Products',
+      status: 'draft',
+      priority: 50,
+      relatedProductIds: [],
+      relatedArticleIds: [],
+      needsReview: false,
     });
+    setError('');
     setIsFormOpen(true);
   };
 
-  const handleOpenEditForm = (f) => {
+  const handleOpenEdit = (f) => {
     setEditingFaq(f);
     setFormFields({
-      q: f.q || '',
-      a: f.a || ''
+      question: f.question || '',
+      answer: f.answer || '',
+      category: f.category || 'Hing Products',
+      status: f.status || 'draft',
+      priority: f.priority || 50,
+      relatedProductIds: f.relatedProductIds || [],
+      relatedArticleIds: f.relatedArticleIds || [],
+      needsReview: Boolean(f.needsReview),
     });
+    setError('');
     setIsFormOpen(true);
-  };
-
-  const handleDelete = (questionText) => {
-    if (window.confirm('Are you sure you want to delete this FAQ?')) {
-      const updated = faqs.filter((f) => f.q !== questionText);
-      saveFAQs(updated);
-      setFaqs(updated);
-      setSuccess('FAQ deleted successfully.');
-      setTimeout(() => setSuccess(''), 3000);
-    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
-
-    if (!formFields.q.trim() || !formFields.a.trim()) {
-      setError('Please fill in required fields (Question, Answer).');
+    if (!formFields.question.trim()) {
+      setError('Question is required.');
       return;
     }
-
-    let updated = [...faqs];
-
-    if (editingFaq) {
-      // Edit
-      updated = updated.map((f) => 
-        f.q === editingFaq.q 
-          ? { ...f, ...formFields } 
-          : f
-      );
-    } else {
-      // Add
-      updated.push({
-        ...formFields
-      });
+    if (formFields.status === 'published' && !formFields.answer.trim()) {
+      setError('Cannot publish an FAQ without a complete answer.');
+      return;
     }
+    if (editingFaq) {
+      updateFAQ(editingFaq.id, formFields);
+      notify(`Updated ${editingFaq.id}`);
+    } else {
+      createFAQ(formFields);
+      notify('Created new FAQ');
+    }
+    loadData();
+    setIsFormOpen(false);
+  };
 
-    try {
-      saveFAQs(updated);
-      setFaqs(updated);
-      setIsFormOpen(false);
-      setSuccess(editingFaq ? 'FAQ updated successfully.' : 'FAQ created successfully.');
-      setTimeout(() => setSuccess(''), 3000);
-    } catch (err) {
-      setError('Failed to save FAQ: ' + err.message);
+  const handleTogglePublish = (f) => {
+    if (f.status !== 'published' && (!f.answer || !f.answer.trim())) {
+      setError(`Cannot publish ${f.id}: please write and approve an answer first.`);
+      setTimeout(() => setError(''), 4000);
+      return;
+    }
+    const nextStatus = f.status === 'published' ? 'draft' : 'published';
+    updateFAQ(f.id, { status: nextStatus, needsReview: false });
+    loadData();
+    notify(`${f.id} marked as ${nextStatus}.`);
+  };
+
+  const handleArchive = (id) => {
+    updateFAQ(id, { status: 'archived' });
+    loadData();
+    notify(`${id} archived.`);
+  };
+
+  const handleDelete = (id) => {
+    if (window.confirm(`Delete ${id} permanently?`)) {
+      deleteFAQ(id);
+      loadData();
+      notify(`${id} deleted.`);
     }
   };
 
-  return (
-    <div className="space-y-6 text-left">
-      
-      {/* Head section */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#E8DDD0] p-6 shadow-sm rounded-sm">
-        <div>
-          <h2 className="font-serif text-xl font-bold text-[#2D0B0C] uppercase tracking-wider">Frequently Asked Questions</h2>
-          <p className="font-sans text-[12px] text-[#5C534E] mt-1">Manage standard questions and answers rendered in the FAQ accordions.</p>
-        </div>
+  const handleCSVUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const res = importFAQsFromCSV(ev.target?.result || '');
+      loadData();
+      notify(
+        `CSV Import: ${res.imported} imported as DRAFTS, ${res.skipped} skipped, ${res.flagged} flagged for review.`
+      );
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
 
-        <button
-          onClick={handleOpenAddForm}
-          className="flex items-center justify-center gap-2 bg-[#3E0F12] text-white text-[11px] font-bold tracking-widest uppercase px-5 py-3 hover:bg-[#2D0B0C] transition-colors rounded-sm"
-        >
-          <Plus className="w-4 h-4" />
-          Add FAQ
-        </button>
+  return (
+    <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-[#2D0B0C]">FAQ Knowledge Manager</h1>
+          <p className="text-xs text-[#5C534E]">
+            Manage product FAQs, category FAQs, CSV drafts, and schema validation.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="px-3.5 py-2 rounded-lg border border-[#D4A64A] bg-white text-xs font-semibold text-[#2D0B0C] hover:bg-[#FAF6F0] cursor-pointer inline-flex items-center gap-1.5">
+            <Upload className="w-3.5 h-3.5" />
+            <span>Import CSV (Drafts)</span>
+            <input type="file" accept=".csv" onChange={handleCSVUpload} className="hidden" />
+          </label>
+          <button
+            type="button"
+            onClick={handleOpenAdd}
+            className="px-4 py-2 rounded-lg bg-[#8D1B1C] text-white text-xs font-semibold hover:bg-[#6c1415] inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            Add New FAQ
+          </button>
+        </div>
       </div>
 
-      {/* Success/Error Alerts */}
+      {/* Alerts */}
       {success && (
-        <div className="bg-green-50 border border-green-200 text-green-800 p-4 text-[12px] flex items-center gap-2.5 rounded-sm">
-          <Check className="w-4.5 h-4.5 text-green-600 shrink-0" />
+        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <Check className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
       )}
-
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-800 p-4 text-[12px] flex items-center gap-2.5 rounded-sm">
-          <AlertCircle className="w-4.5 h-4.5 text-red-600 shrink-0" />
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
-
-      {!isFormOpen ? (
-        /* List FAQs */
-        <div className="bg-white border border-[#E8DDD0] shadow-sm rounded-sm divide-y divide-[#E8DDD0]">
-          {faqs.length === 0 ? (
-            <p className="p-8 text-center text-gray-400">No FAQ entries registered.</p>
-          ) : (
-            faqs.map((faq) => (
-              <div key={faq.q} className="p-5 flex justify-between items-start gap-4">
-                <div className="space-y-1.5 flex-1">
-                  <h4 className="font-serif text-[14px] font-bold text-[#2D0B0C]">Q: {faq.q}</h4>
-                  <p className="font-sans text-[12px] text-gray-500 leading-relaxed">A: {faq.a}</p>
-                </div>
-                
-                <div className="flex gap-1.5 shrink-0">
-                  <button
-                    onClick={() => handleOpenEditForm(faq)}
-                    className="p-1.5 border border-[#E8DDD0] text-gray-500 hover:text-[#3E0F12] rounded-sm transition-colors"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(faq.q)}
-                    className="p-1.5 border border-red-100 text-red-500 hover:text-red-700 rounded-sm transition-colors"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
+      {duplicates.length > 0 && (
+        <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>{duplicates.length} duplicate question(s) detected. Review before publishing.</span>
         </div>
-      ) : (
-        /* Create/Edit FAQ Form */
-        <div className="bg-white border border-[#E8DDD0] shadow-sm rounded-sm p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-[#FAF6F0] pb-4">
-            <h3 className="font-serif text-lg font-bold text-[#2D0B0C]">
-              {editingFaq ? 'Edit FAQ Entry' : 'Add New FAQ Entry'}
-            </h3>
-            <button
-              onClick={() => setIsFormOpen(false)}
-              className="text-[10px] uppercase font-bold tracking-widest text-[#5C534E] hover:text-[#3E0F12] border border-[#E8DDD0] px-3.5 py-1.5 hover:bg-[#FAF6F0] transition-colors"
-            >
-              Cancel
-            </button>
-          </div>
+      )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-4">
-              <div className="space-y-1">
-                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Question Text *</label>
-                <input
-                  type="text"
-                  required
-                  value={formFields.q}
-                  onChange={(e) => setFormFields({ ...formFields, q: e.target.value })}
-                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] text-[#2D0B0C] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
-                />
+      {/* Dashboard Counters */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div className="p-4 rounded-xl bg-white border border-stone-200">
+          <p className="text-[11px] text-stone-500 uppercase font-semibold">Total FAQs</p>
+          <p className="text-2xl font-bold text-[#2D0B0C]">{stats.total}</p>
+        </div>
+        <div className="p-4 rounded-xl bg-white border border-emerald-200">
+          <p className="text-[11px] text-emerald-700 uppercase font-semibold">Published</p>
+          <p className="text-2xl font-bold text-emerald-700">{stats.published}</p>
+        </div>
+        <div className="p-4 rounded-xl bg-white border border-amber-200">
+          <p className="text-[11px] text-amber-700 uppercase font-semibold">Drafts</p>
+          <p className="text-2xl font-bold text-amber-700">{stats.draft}</p>
+        </div>
+        <div className="p-4 rounded-xl bg-white border border-red-200">
+          <p className="text-[11px] text-red-700 uppercase font-semibold">Needs Review</p>
+          <p className="text-2xl font-bold text-red-700">{stats.needsReview}</p>
+        </div>
+        <div className="p-4 rounded-xl bg-white border border-stone-200">
+          <p className="text-[11px] text-stone-500 uppercase font-semibold">Archived</p>
+          <p className="text-2xl font-bold text-stone-600">{stats.archived}</p>
+        </div>
+      </div>
+
+      {/* Search & Filter Bar */}
+      <div className="flex flex-wrap gap-3 bg-white p-3 rounded-xl border border-stone-200">
+        <div className="relative flex-1 min-w-[220px]">
+          <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by ID, question, answer, or SKU hint..."
+            className="w-full pl-9 pr-3 py-2 text-xs border border-stone-200 rounded-lg"
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="px-3 py-2 text-xs border border-stone-200 rounded-lg bg-white"
+        >
+          <option value="all">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Drafts</option>
+          <option value="review">Needs Review</option>
+          <option value="archived">Archived</option>
+        </select>
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="px-3 py-2 text-xs border border-stone-200 rounded-lg bg-white"
+        >
+          <option value="All">All Categories</option>
+          {FAQ_CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* FAQ Table */}
+      <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-[#FAF6F0] text-[#2D0B0C] border-b border-stone-200">
+            <tr>
+              <th className="p-3 font-bold">ID</th>
+              <th className="p-3 font-bold">Question &amp; Mapping</th>
+              <th className="p-3 font-bold">Category</th>
+              <th className="p-3 font-bold">Status / Schema</th>
+              <th className="p-3 font-bold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-stone-100">
+            {filteredFaqs.slice(0, 60).map((f) => {
+              const validation = validateFAQSchema(f);
+              return (
+                <tr key={f.id} className="hover:bg-stone-50">
+                  <td className="p-3 font-mono font-semibold text-[#8D1B1C] whitespace-nowrap">
+                    {f.id}
+                  </td>
+                  <td className="p-3 max-w-md">
+                    <p className="font-semibold text-[#2D0B0C]">{f.question}</p>
+                    <p className="text-[11px] text-stone-500 line-clamp-1 mt-0.5">
+                      {f.answer || 'No answer yet (Draft)'}
+                    </p>
+                    {f.productHint && (
+                      <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded bg-stone-100 text-stone-600">
+                        SKU Hint: {f.productHint}
+                      </span>
+                    )}
+                  </td>
+                  <td className="p-3 whitespace-nowrap">{f.category}</td>
+                  <td className="p-3 space-y-1">
+                    <span
+                      className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        f.status === 'published'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : f.status === 'archived'
+                          ? 'bg-stone-200 text-stone-700'
+                          : 'bg-amber-100 text-amber-800'
+                      }`}
+                    >
+                      {f.status}
+                    </span>
+                    {!validation.valid && (
+                      <p className="text-[10px] text-red-600">{validation.errors[0]}</p>
+                    )}
+                  </td>
+                  <td className="p-3 text-right whitespace-nowrap space-x-1">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewFaq(f)}
+                      className="p-1.5 rounded hover:bg-stone-100 text-stone-600"
+                      title="Preview"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEdit(f)}
+                      className="p-1.5 rounded hover:bg-stone-100 text-blue-600"
+                      title="Edit"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleTogglePublish(f)}
+                      className="p-1.5 rounded hover:bg-stone-100 text-emerald-600"
+                      title={f.status === 'published' ? 'Unpublish' : 'Publish'}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleArchive(f.id)}
+                      className="p-1.5 rounded hover:bg-stone-100 text-amber-600"
+                      title="Archive"
+                    >
+                      <Archive className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(f.id)}
+                      className="p-1.5 rounded hover:bg-stone-100 text-red-600"
+                      title="Delete"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {filteredFaqs.length > 60 && (
+          <p className="p-3 text-center text-xs text-stone-500 border-t">
+            Showing first 60 of {filteredFaqs.length} matching FAQs. Use search or filters to narrow down.
+          </p>
+        )}
+      </div>
+
+      {/* Add/Edit Modal */}
+      {isFormOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl"
+          >
+            <h2 className="text-lg font-bold text-[#2D0B0C]">
+              {editingFaq ? `Edit ${editingFaq.id}` : 'Add New FAQ'}
+            </h2>
+
+            <div className="space-y-1">
+              <label className="text-xs font-semibold text-stone-700">Question *</label>
+              <input
+                type="text"
+                value={formFields.question}
+                onChange={(e) => setFormFields({ ...formFields, question: e.target.value })}
+                className="w-full p-2.5 text-sm border border-stone-300 rounded-lg"
+                required
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs font-semibold text-stone-700">
+                Answer (Required before publishing)
+              </label>
+              <textarea
+                rows={4}
+                value={formFields.answer}
+                onChange={(e) => setFormFields({ ...formFields, answer: e.target.value })}
+                className="w-full p-2.5 text-sm border border-stone-300 rounded-lg"
+                placeholder="Write a factually accurate, label-consistent answer..."
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-stone-700">Category</label>
+                <select
+                  value={formFields.category}
+                  onChange={(e) => setFormFields({ ...formFields, category: e.target.value })}
+                  className="w-full p-2 text-xs border border-stone-300 rounded-lg"
+                >
+                  {FAQ_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
               </div>
-
-              <div className="space-y-1">
-                <label className="text-[10px] uppercase tracking-wider text-[#5C534E] font-bold">Answer Description *</label>
-                <textarea
-                  rows={4}
-                  required
-                  value={formFields.a}
-                  onChange={(e) => setFormFields({ ...formFields, a: e.target.value })}
-                  className="w-full border border-[#D4A64A]/30 px-3 py-2.5 text-[12px] text-[#2D0B0C] focus:outline-none focus:border-[#3E0F12] rounded-sm bg-white"
+              <div>
+                <label className="text-xs font-semibold text-stone-700">Status</label>
+                <select
+                  value={formFields.status}
+                  onChange={(e) => setFormFields({ ...formFields, status: e.target.value })}
+                  className="w-full p-2 text-xs border border-stone-300 rounded-lg"
+                >
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-stone-700">Priority</label>
+                <input
+                  type="number"
+                  value={formFields.priority}
+                  onChange={(e) =>
+                    setFormFields({ ...formFields, priority: Number(e.target.value) })
+                  }
+                  className="w-full p-2 text-xs border border-stone-300 rounded-lg"
                 />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#FAF6F0] flex items-center justify-end gap-3">
+            <div>
+              <label className="text-xs font-semibold text-stone-700">
+                Map to Products (Hold Cmd/Ctrl for multiple)
+              </label>
+              <select
+                multiple
+                value={formFields.relatedProductIds.map(String)}
+                onChange={(e) => {
+                  const vals = Array.from(e.target.selectedOptions, (o) => Number(o.value));
+                  setFormFields({ ...formFields, relatedProductIds: vals });
+                }}
+                className="w-full p-2 text-xs border border-stone-300 rounded-lg h-28"
+              >
+                {catalogProducts.slice(0, 40).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name || p.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold text-stone-700">
+                Map to Hing Knowledge Articles
+              </label>
+              <select
+                multiple
+                value={formFields.relatedArticleIds.map(String)}
+                onChange={(e) => {
+                  const vals = Array.from(e.target.selectedOptions, (o) => Number(o.value));
+                  setFormFields({ ...formFields, relatedArticleIds: vals });
+                }}
+                className="w-full p-2 text-xs border border-stone-300 rounded-lg h-24"
+              >
+                {hingKnowledgeBlogs.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
-                className="text-[10px] uppercase font-bold tracking-widest text-[#5C534E] border border-[#E8DDD0] px-6 py-3 hover:bg-[#FAF6F0] transition-colors rounded-sm"
+                className="px-4 py-2 text-xs font-semibold rounded-lg border border-stone-300"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="bg-[#3E0F12] text-white text-[11px] font-bold tracking-widest uppercase px-8 py-3 hover:bg-[#2D0B0C] transition-colors rounded-sm"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#8D1B1C] text-white"
               >
-                {editingFaq ? 'Update FAQ' : 'Create FAQ'}
+                Save FAQ
               </button>
             </div>
           </form>
         </div>
       )}
 
+      {/* Preview Modal */}
+      {previewFaq && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setPreviewFaq(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#FAF4EB] text-[#8D1B1C]">
+              {previewFaq.category} • {previewFaq.status}
+            </span>
+            <h3 className="text-base font-bold text-[#2D0B0C]">{previewFaq.question}</h3>
+            <p className="text-sm text-[#5C534E]">
+              {previewFaq.answer || 'Draft — No answer written yet.'}
+            </p>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setPreviewFaq(null)}
+                className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-stone-100"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

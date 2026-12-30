@@ -1,20 +1,20 @@
-# Prabhukul - Pure Hathras Hing & Heritage Wellness
+# Prabhukul (Shree Prabhukul Hing) — Official Public Resources
 
-> Prabhukul crafts 100% authentic, hand-pounded Hathras Asafoetida (Hing) and natural wellness essentials rooted in traditional Indian heritage.
+> Prabhukul is a Hathras, Uttar Pradesh (GI Tag & ODOP) Indian heritage food brand specializing in Pure Hing (Asafoetida), Compounded Hing, Digestive Churans/Watis, Traditional Food Products, and Tea.
 
-## Key Links & Resources
+## Core Pages
+- Home: https://www.prabhukul.com/
+- Shop All Products: https://www.prabhukul.com/shop
+- Premium Combo & Gifting Packs: https://www.prabhukul.com/combos
+- About Our 3-Generation Hathras Heritage: https://www.prabhukul.com/about-us
+- Central FAQ Knowledge Centre: https://www.prabhukul.com/faq
 
-- [Home Page](https://www.prabhukul.com/): Official Prabhukul store front
-- [Shop Catalog](https://www.prabhukul.com/shop): Browse all pure Hing grades and variants
-- [About Prabhukul](https://www.prabhukul.com/about): Our story, Hathras lineage, and traditional manufacturing
-- [Contact Us](https://www.prabhukul.com/contact): Customer support and wholesale inquiries
-- [Privacy Policy](https://www.prabhukul.com/privacy-policy): Privacy and data safety guidelines
-- [Terms of Service](https://www.prabhukul.com/terms): Store terms and conditions
-- [Sitemap](https://www.prabhukul.com/sitemap.xml): XML sitemap for search crawlers
+## Hing Knowledge & Educational Guides
+- What is Hing (Asafoetida)?: https://www.prabhukul.com/what-is-hing-asafoetida/
+- Types of Hing Available in India: https://www.prabhukul.com/types-of-hing-available-in-india/
+- How is Hing Manufactured?: https://www.prabhukul.com/how-is-hing-manufactured/
+- Pure Hing vs Adulterated Hing: https://www.prabhukul.com/pure-hing-vs-adulterated-hing/
+- Why is Hing Used in Indian Cooking?: https://www.prabhukul.com/why-is-hing-used-in-indian-cooking/
 
-## Products
-
-- [Special Compound Hing Powder 10g](https://www.prabhukul.com/product/special-compound-hing-powder-10-gm)
-- [Special Compound Hing Powder 25g](https://www.prabhukul.com/product/special-compound-hing-powder-25-gm)
-- [Special Compound Hing Powder 50g](https://www.prabhukul.com/product/special-compound-hing-powder-50-gm)
-- [Special Compound Hing Powder 100g](https://www.prabhukul.com/product/special-compound-hing-powder-100-gm)
+## Sitemap
+- XML Sitemap: https://www.prabhukul.com/sitemap.xml
