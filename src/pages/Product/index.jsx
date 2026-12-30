@@ -674,16 +674,16 @@ export default function Product() {
             
             {/* Modern Segmented / Pill Tab Bar */}
             <div className="max-w-4xl mx-auto px-2 sm:px-4 mb-8">
-              <div className="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-[#E8DDD0] shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5">
+              <div className="bg-white/90 backdrop-blur-md p-1 rounded-xl sm:rounded-2xl border border-[#E8DDD0] shadow-sm flex items-center justify-between gap-1 overflow-x-auto scrollbar-none">
                 {availableTabs.map(tab => {
                   const isActive = activeTab === tab;
                   return (
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`sm:flex-1 py-2 px-3.5 sm:px-5 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap text-center ${
+                      className={`shrink-0 sm:flex-1 py-1.5 sm:py-2.5 px-2.5 sm:px-5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap text-center ${
                         isActive
-                          ? 'bg-[#8D1B1C] text-white shadow-md shadow-[#8D1B1C]/20'
+                          ? 'bg-[#8D1B1C] text-white shadow-sm shadow-[#8D1B1C]/20'
                           : 'text-stone-600 hover:text-[#8D1B1C] hover:bg-[#FAF6F0]'
                       }`}
                     >
