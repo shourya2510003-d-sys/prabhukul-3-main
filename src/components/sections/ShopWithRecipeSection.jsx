@@ -24,7 +24,7 @@ const RECIPES = [
     title: 'Aloo Sabzi & Kadhi',
     image: '/assets/images/recipes/aloo-sabzi.jpg',
     imgClass: 'object-cover object-center',
-    hingUsed: 'Special Compound Hing',
+    hingUsed: 'Compound Hing',
     link: '/product/special-compound-hing-powder-25-gm',
   },
   {
@@ -75,7 +75,7 @@ export default function ShopWithRecipeSection() {
                 <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors">
                   {r.title}
                 </h3>
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-[#D4A64A]/40 group-hover:bg-[#8D1B1C] group-hover:text-white group-hover:border-[#8D1B1C] text-[#8D1B1C] text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors shadow-xs">
+                <span className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white border border-[#D4A64A]/40 group-hover:bg-[#8D1B1C] group-hover:text-white group-hover:border-[#8D1B1C] text-[#8D1B1C] text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors shadow-xs">
                   <span>Shop {r.hingUsed}</span>
                   <ArrowRight className="w-3 h-3 shrink-0" />
                 </span>

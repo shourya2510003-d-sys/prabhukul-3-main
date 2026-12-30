@@ -25,16 +25,21 @@ export default function ZigZagTrustStrip() {
       className="w-full relative z-20 overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F3E7D3] to-[#F5EDE0] border-y border-[#D4A64A]/25"
       id="zigzag-trust"
     >
-      <div className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-10">
+      <div className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {pillars.map((p, idx) => {
             const Icon = p.icon;
             return (
-              <div key={idx} className="flex items-start gap-3.5 text-left">
-                <Icon className="w-7 h-7 text-[#8D1B1C] shrink-0 mt-0.5" strokeWidth={1.75} />
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-[#2D0B0C]">{p.title}</h3>
-                  <p className="text-xs text-[#5C534E] mt-1 leading-relaxed">{p.desc}</p>
+              <div
+                key={idx}
+                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/80 border border-[#D4A64A]/25 shadow-xs"
+              >
+                <div className="w-11 h-11 rounded-full bg-[#8D1B1C]/10 flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={1.9} />
+                </div>
+                <div className="text-left">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#2D0B0C]">{p.title}</h3>
+                  <p className="text-[11px] sm:text-xs text-[#5C534E] mt-0.5 leading-snug">{p.desc}</p>
                 </div>
               </div>
             );
