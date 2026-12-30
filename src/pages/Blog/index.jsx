@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SEO from '../../components/common/SEO';
 import { getBlogs } from '../../services/db';
+import { hingKnowledgeBlogs } from '../../data/hingKnowledgeBlogs';
 import bgImg from '../../assets/images/WhatsApp Image 2026-07-14 at 03.25.12.jpeg';
 import { Clock, BookOpen, ExternalLink, Sparkles, ArrowRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -10,7 +11,10 @@ export default function Blog() {
   const [selectedArticle, setSelectedArticle] = useState(null);
 
   useEffect(() => {
-    setBlogs(getBlogs().filter(b => b.published !== false));
+    const dbBlogs = getBlogs().filter(b => b.published !== false);
+    const existingSlugs = new Set(dbBlogs.map(b => b.slug).filter(Boolean));
+    const missingKnowledgeBlogs = hingKnowledgeBlogs.filter(b => !existingSlugs.has(b.slug));
+    setBlogs([...missingKnowledgeBlogs, ...dbBlogs]);
   }, []);
 
   return (
