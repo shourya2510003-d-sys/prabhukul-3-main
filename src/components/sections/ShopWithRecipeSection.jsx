@@ -5,7 +5,7 @@ import { ArrowRight, ChefHat } from 'lucide-react';
 const RECIPES = [
   {
     id: 'dal-tadka',
-    title: 'Dal Tadka & Moong Dal',
+    title: 'Dal Tadka',
     image: '/assets/images/recipes/dal-tadka.jpg',
     imgClass: 'object-cover object-center scale-105',
     hingUsed: 'Select Hing',
