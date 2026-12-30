@@ -7,6 +7,7 @@ const RECIPES = [
     id: 'dal-tadka',
     title: 'Dal Tadka & Moong Dal',
     image: '/assets/images/recipes/dal-tadka.jpg',
+    imgClass: 'object-contain p-1 scale-95',
     hingUsed: 'Select Hing (Granular / Powder)',
     tip: 'Add a pinch of Select Hing to warm ghee with cumin seeds and dried red chillies, then pour over hot dal.',
     link: '/shop?category=Hing',
@@ -16,6 +17,7 @@ const RECIPES = [
     id: 'sambar-rasam',
     title: 'South Indian Sambar & Rasam',
     image: '/assets/images/recipes/sambar.jpg',
+    imgClass: 'object-cover object-[50%_75%]',
     hingUsed: 'Pure Hing Dana',
     tip: 'Dissolve a tiny crystal of Pure Hing Dana in warm water or temper with mustard seeds and curry leaves.',
     link: '/shop?category=Hing',
@@ -24,7 +26,8 @@ const RECIPES = [
   {
     id: 'sabzi-kadhi',
     title: 'Aloo Sabzi, Kadhi & Kachori',
-    image: '/assets/images/about-hing-1.jpg',
+    image: '/assets/images/recipes/aloo-sabzi.jpg',
+    imgClass: 'object-cover object-center',
     hingUsed: 'Special Compound Hing Powder',
     tip: 'A quick pinch in hot oil elevates potato curries, besan kadhi, and festive kachori fillings.',
     link: '/shop?category=Hing',
@@ -77,7 +80,7 @@ export default function ShopWithRecipeSection() {
                     decoding="async"
                     src={r.image}
                     alt={r.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${r.imgClass || 'object-cover object-center'}`}
                   />
                 </div>
 
