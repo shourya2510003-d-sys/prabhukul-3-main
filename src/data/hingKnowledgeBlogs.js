@@ -11,7 +11,7 @@ export const hingKnowledgeBlogs = [
       'Discover what Hing (Asafoetida) is, where it comes from, how it is processed and why this aromatic spice is essential in Indian cooking.',
     excerpt:
       'Hing, commonly known as Asafoetida, is a distinctive aromatic spice obtained from the dried oleo-gum-resin of Ferula plants and prized across Indian cuisine.',
-    date: 'June 2026',
+    date: 'December 28, 2026',
     readTime: '5 min read',
     image: '/assets/images/cat-hing-dana.jpg',
     featured: true,
@@ -93,7 +93,7 @@ export const hingKnowledgeBlogs = [
       'Explore different types of Hing available in India, including raw Hing resin, compounded Hing, powdered Hing and their culinary uses.',
     excerpt:
       'Not all Hing products are the same. Learn the differences between raw Hing resin, compounded Hing, powdered Hing, and blended Hing.',
-    date: 'June 2026',
+    date: 'December 24, 2026',
     readTime: '6 min read',
     image: '/assets/images/cat-hing.jpg',
     featured: true,
@@ -192,7 +192,7 @@ export const hingKnowledgeBlogs = [
       'Learn how Hing is manufactured, from harvesting resin from Ferula plants to drying, processing, grinding and packaging Asafoetida.',
     excerpt:
       'Trace the journey of Hing from the Ferula plant roots in Central Asia to drying, cleaning, compounding, grinding, and packaging.',
-    date: 'June 2026',
+    date: 'December 19, 2026',
     readTime: '6 min read',
     image: '/assets/images/about-hero-legacy.jpg',
     featured: false,
@@ -275,7 +275,7 @@ export const hingKnowledgeBlogs = [
       'Understand the difference between pure and compounded Hing, learn how to read ingredient labels and discover what to check when buying quality Asafoetida.',
     excerpt:
       'Learn the difference between natural Asafoetida resin and compounded Hing, how to read FSSAI labels, and what to check before buying.',
-    date: 'June 2026',
+    date: 'December 14, 2026',
     readTime: '6 min read',
     image: '/assets/images/blog/hing-overview-1.jpg',
     featured: false,
@@ -366,7 +366,7 @@ export const hingKnowledgeBlogs = [
       'Discover why Hing is an essential Indian spice, how it enhances flavour and aroma, and how it is used in traditional Indian recipes.',
     excerpt:
       'From dal tadka to regional curries and pickles, discover why a small pinch of Hing transforms Indian cooking.',
-    date: 'June 2026',
+    date: 'December 09, 2026',
     readTime: '6 min read',
     image: '/assets/images/blog/hing-overview-2.jpg',
     featured: true,
