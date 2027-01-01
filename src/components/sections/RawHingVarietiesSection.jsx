@@ -6,25 +6,25 @@ const VARIETIES = [
   {
     num: '01',
     title: 'Paste Hing',
-    image: '/assets/images/about-hing-1.jpg',
+    image: '/assets/images/varieties/paste-hing.jpg',
     link: '/bulk-enquiry',
   },
   {
     num: '02',
     title: 'Dana Hing',
-    image: '/assets/images/cat-hing-dana.jpg',
+    image: '/assets/images/varieties/dana-hing.jpg',
     link: '/bulk-enquiry',
   },
   {
     num: '03',
     title: 'Kabuli Hing',
-    image: '/assets/images/about-hing-2.jpg',
+    image: '/assets/images/varieties/kabuli-hing.jpg',
     link: '/bulk-enquiry',
   },
   {
     num: '04',
     title: 'Sirkus Hing',
-    image: '/assets/images/cat-hing.jpg',
+    image: '/assets/images/varieties/sirkus-hing.jpg',
     link: '/bulk-enquiry',
   },
 ];

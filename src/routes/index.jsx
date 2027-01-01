@@ -3,6 +3,13 @@ import { createBrowserRouter, useRouteError } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
 import Home from '../pages/Home';
 import Product from '../pages/Product';
+import Shop from '../pages/Shop';
+import About from '../pages/About';
+import CombosPage from '../pages/Combos';
+import Blog from '../pages/Blog';
+import BlogArticle from '../pages/Blog/BlogArticle';
+import FAQ from '../pages/FAQ';
+import BulkEnquiry from '../pages/BulkEnquiry';
 import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
 
 // Fallback Error Boundary Component for Real Errors Only
@@ -97,20 +104,13 @@ const withSuspense = (Component) => (props) => (
 
 // High-Priority Public Pages
 const ConnectPage = withSuspense(lazyWithRetry(() => import('../pages/Connect')));
-const Shop = withSuspense(lazyWithRetry(() => import('../pages/Shop')));
-const About = withSuspense(lazyWithRetry(() => import('../pages/About')));
 const OurStory = withSuspense(lazyWithRetry(() => import('../pages/OurStory')));
 const IngredientsQuality = withSuspense(lazyWithRetry(() => import('../pages/IngredientsQuality')));
 const BestSellersPage = withSuspense(lazyWithRetry(() => import('../pages/BestSellers')));
-const CombosPage = withSuspense(lazyWithRetry(() => import('../pages/Combos')));
 const WhyChooseUs = withSuspense(lazyWithRetry(() => import('../pages/WhyChooseUs')));
 const Recipes = withSuspense(lazyWithRetry(() => import('../pages/Recipes')));
-// Product is eagerly imported above to prevent chunk load errors on direct product links
+// Product, Shop, About, Combos, Blog, FAQ, BulkEnquiry are eagerly imported above for instant navigation
 const Contact = withSuspense(lazyWithRetry(() => import('../pages/Contact')));
-const BulkEnquiry = withSuspense(lazyWithRetry(() => import('../pages/BulkEnquiry')));
-const Blog = withSuspense(lazyWithRetry(() => import('../pages/Blog')));
-const BlogArticle = withSuspense(lazyWithRetry(() => import('../pages/Blog/BlogArticle')));
-const FAQ = withSuspense(lazyWithRetry(() => import('../pages/FAQ')));
 const Privacy = withSuspense(lazyWithRetry(() => import('../pages/Privacy')));
 const Terms = withSuspense(lazyWithRetry(() => import('../pages/Privacy/Terms')));
 const NotFound = withSuspense(lazyWithRetry(() => import('../pages/NotFound')));
