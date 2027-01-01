@@ -10,6 +10,7 @@ import { BudgetCombosSection, PremiumCombosSection } from '../../components/sect
 import ShopWithRecipeSection from '../../components/sections/ShopWithRecipeSection';
 import NewYearWinterBanner from '../../components/sections/NewYearWinterBanner';
 import ShopBestsellersCarousel from '../../components/sections/ShopBestsellersCarousel';
+import RawHingByCountrySection from '../../components/sections/RawHingByCountrySection';
 import ZigZagTrustStrip from '../../components/sections/ZigZagTrustStrip';
 
 // Lazy-load below-the-fold sections for fast initial page speed
@@ -100,6 +101,9 @@ export default function Home() {
 
       {/* 5. Best Sellers */}
       <ShopBestsellersCarousel />
+
+      {/* Explore Raw Hing by Country */}
+      <RawHingByCountrySection />
 
       {/* 6. Zig-Zag Trust Design (Prabhukul Maroon & Gold) */}
       <ZigZagTrustStrip />
