@@ -76,6 +76,9 @@ export default function Home() {
         </div>
       )}
 
+      {/* 0. New Year 2027 & Winter Sale Banner (Immediate on open) */}
+      <NewYearWinterBanner />
+
       {/* 1. Hero & Trust Stats */}
       <Hero />
       <TrustStatsStrip />
@@ -94,9 +97,6 @@ export default function Home() {
 
       {/* 6b. Shop With Recipe Section */}
       <ShopWithRecipeSection />
-
-      {/* 6c. New Year 2027 & Winter Sale Banner */}
-      <NewYearWinterBanner />
 
       {/* 5. Best Sellers */}
       <ShopBestsellersCarousel />
