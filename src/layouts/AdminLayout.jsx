@@ -67,6 +67,33 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const isAuthenticated = checkAuth();
 
+  // Track seen IDs in localStorage so badges clear once admin opens that section
+  const getSeenSet = (key) => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+    } catch {
+      return new Set();
+    }
+  };
+  const markAllSeen = (key, ids) => {
+    try {
+      const s = getSeenSet(key);
+      ids.forEach((id) => s.add(id));
+      localStorage.setItem(key, JSON.stringify([...s]));
+    } catch {}
+  };
+
+  // Clear badge when admin visits Orders, Leads, or Customers
+  useEffect(() => {
+    if (location.pathname.startsWith('/admin/orders')) {
+      setCounts((prev) => ({ ...prev, orders: 0 }));
+    } else if (location.pathname.startsWith('/admin/leads')) {
+      setCounts((prev) => ({ ...prev, leads: 0 }));
+    } else if (location.pathname.startsWith('/admin/customers')) {
+      setCounts((prev) => ({ ...prev, customers: 0 }));
+    }
+  }, [location.pathname]);
+
   // Realtime notification state
   const [counts, setCounts] = useState({
     leads: 0,
@@ -135,8 +162,15 @@ export default function AdminLayout() {
     let unsubLeads = () => {};
     try {
       unsubLeads = onSnapshot(collection(db, 'leads'), (snap) => {
-        const unreadLeads = snap.docs.filter(d => (d.data().status || 'New') === 'New').length;
-        setCounts(prev => ({ ...prev, leads: unreadLeads }));
+        const ids = snap.docs.map(d => d.id);
+        if (window.location.pathname.startsWith('/admin/leads')) {
+          markAllSeen('prabhukul_seen_leads', ids);
+          setCounts(prev => ({ ...prev, leads: 0 }));
+        } else {
+          const seen = getSeenSet('prabhukul_seen_leads');
+          const unreadLeads = snap.docs.filter(d => !seen.has(d.id) && (d.data().status || 'New') === 'New').length;
+          setCounts(prev => ({ ...prev, leads: unreadLeads }));
+        }
         
         // Add to recent notifications list
         const items = snap.docs.slice(0, 5).map(d => {
@@ -162,8 +196,15 @@ export default function AdminLayout() {
     let unsubOrders = () => {};
     try {
       unsubOrders = onSnapshot(collection(db, 'orders'), (snap) => {
-        const pendingOrders = snap.docs.filter(d => (d.data().shippingStatus || 'PENDING') === 'PENDING').length;
-        setCounts(prev => ({ ...prev, orders: pendingOrders }));
+        const ids = snap.docs.map(d => d.id);
+        if (window.location.pathname.startsWith('/admin/orders')) {
+          markAllSeen('prabhukul_seen_orders', ids);
+          setCounts(prev => ({ ...prev, orders: 0 }));
+        } else {
+          const seen = getSeenSet('prabhukul_seen_orders');
+          const unseenOrders = snap.docs.filter(d => !seen.has(d.id)).length;
+          setCounts(prev => ({ ...prev, orders: unseenOrders }));
+        }
 
         const items = snap.docs.slice(0, 5).map(d => {
           const data = d.data();
