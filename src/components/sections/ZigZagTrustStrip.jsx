@@ -22,7 +22,7 @@ export default function ZigZagTrustStrip() {
 
   return (
     <section
-      className="w-full relative z-20 overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F3E7D3] to-[#F5EDE0] border-y border-[#D4A64A]/25"
+      className="w-full relative z-20 overflow-hidden bg-gradient-to-r from-[#1B3B2B] via-[#234B37] to-[#1B3B2B] border-y border-[#D4A64A]/40"
       id="zigzag-trust"
     >
       <div className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
@@ -32,14 +32,14 @@ export default function ZigZagTrustStrip() {
             return (
               <div
                 key={idx}
-                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/80 border border-[#D4A64A]/25 shadow-xs"
+                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 backdrop-blur-xs border border-[#D4A64A]/35 shadow-sm"
               >
-                <div className="w-11 h-11 rounded-full bg-[#8D1B1C]/10 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-[#8D1B1C]" strokeWidth={1.9} />
+                <div className="w-11 h-11 rounded-full bg-[#D4A64A]/20 border border-[#D4A64A]/50 flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-[#F6DF9C]" strokeWidth={1.9} />
                 </div>
                 <div className="text-left">
-                  <h3 className="text-xs sm:text-sm font-bold text-[#2D0B0C]">{p.title}</h3>
-                  <p className="text-[11px] sm:text-xs text-[#5C534E] mt-0.5 leading-snug">{p.desc}</p>
+                  <h3 className="text-xs sm:text-sm font-bold text-white">{p.title}</h3>
+                  <p className="text-[11px] sm:text-xs text-[#E8DDD0]/90 mt-0.5 leading-snug">{p.desc}</p>
                 </div>
               </div>
             );
