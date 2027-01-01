@@ -8,6 +8,7 @@ import PremiumProducts from '../../components/sections/PremiumProducts';
 import NewArrivals from '../../components/sections/NewArrivals';
 import { BudgetCombosSection, PremiumCombosSection } from '../../components/sections/ValueCombosSection';
 import ShopWithRecipeSection from '../../components/sections/ShopWithRecipeSection';
+import NewYearWinterBanner from '../../components/sections/NewYearWinterBanner';
 import ShopBestsellersCarousel from '../../components/sections/ShopBestsellersCarousel';
 import ZigZagTrustStrip from '../../components/sections/ZigZagTrustStrip';
 
@@ -93,6 +94,9 @@ export default function Home() {
 
       {/* 6b. Shop With Recipe Section */}
       <ShopWithRecipeSection />
+
+      {/* 6c. New Year 2027 & Winter Sale Banner */}
+      <NewYearWinterBanner />
 
       {/* 5. Best Sellers */}
       <ShopBestsellersCarousel />
