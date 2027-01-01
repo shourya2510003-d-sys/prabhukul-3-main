@@ -94,7 +94,7 @@ export function createGrowthRoutes(prisma: PrismaClient) {
   // DELETE /api/growth/admin/deals/:id - Remove deal product
   router.delete('/admin/deals/:id', async (req: Request, res: Response) => {
     try {
-      const id = parseInt(req.params.id);
+      const id = parseInt(String(req.params.id));
       await prisma.campaignDealProduct.delete({ where: { id } });
       res.json({ success: true, message: 'Deal product removed successfully' });
     } catch (error: any) {
@@ -109,7 +109,7 @@ export function createGrowthRoutes(prisma: PrismaClient) {
   // GET /api/growth/wallet/:customerId - Get authoritative customer coin balance & history
   router.get('/wallet/:customerId', async (req: Request, res: Response) => {
     try {
-      const customerId = parseInt(req.params.customerId);
+      const customerId = parseInt(String(req.params.customerId));
       let wallet = await prisma.goldCoinWallet.findUnique({
         where: { customerId },
         include: {
@@ -161,7 +161,7 @@ export function createGrowthRoutes(prisma: PrismaClient) {
   // GET /api/growth/loyalty/:customerId - Get stamp progress
   router.get('/loyalty/:customerId', async (req: Request, res: Response) => {
     try {
-      const customerId = parseInt(req.params.customerId);
+      const customerId = parseInt(String(req.params.customerId));
       let card = await prisma.loyaltyCard.findUnique({
         where: { customerId },
         include: {
@@ -205,7 +205,7 @@ export function createGrowthRoutes(prisma: PrismaClient) {
   // GET /api/growth/referral/:customerId - Get or create unique referral code
   router.get('/referral/:customerId', async (req: Request, res: Response) => {
     try {
-      const customerId = parseInt(req.params.customerId);
+      const customerId = parseInt(String(req.params.customerId));
       let referral = await prisma.referralCode.findUnique({
         where: { customerId },
         include: {

@@ -201,7 +201,7 @@ export function createAdminOfferRoutes(prisma: PrismaClient) {
   // GET /api/admin/offers/:id
   router.get('/:id', async (req: Request, res: Response) => {
     try {
-      const id = parseInt(req.params.id);
+      const id = parseInt(String(req.params.id));
       const offer = await prisma.offer.findUnique({
         where: { id },
         include: {
@@ -227,7 +227,7 @@ export function createAdminOfferRoutes(prisma: PrismaClient) {
   // PUT /api/admin/offers/:id
   router.put('/:id', async (req: Request, res: Response) => {
     try {
-      const id = parseInt(req.params.id);
+      const id = parseInt(String(req.params.id));
       const b = req.body;
 
       const updated = await prisma.offer.update({
@@ -267,7 +267,7 @@ export function createAdminOfferRoutes(prisma: PrismaClient) {
   // PATCH /api/admin/offers/:id/status - Quick toggle active/pause
   router.patch('/:id/status', async (req: Request, res: Response) => {
     try {
-      const id = parseInt(req.params.id);
+      const id = parseInt(String(req.params.id));
       const { isActive } = req.body;
       const updated = await prisma.offer.update({
         where: { id },
@@ -292,7 +292,7 @@ export function createAdminOfferRoutes(prisma: PrismaClient) {
   // DELETE /api/admin/offers/:id - Archive offer
   router.delete('/:id', async (req: Request, res: Response) => {
     try {
-      const id = parseInt(req.params.id);
+      const id = parseInt(String(req.params.id));
       // Soft-archive by marking inactive and unsetting priority
       const archived = await prisma.offer.update({
         where: { id },
