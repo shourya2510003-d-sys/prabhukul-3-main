@@ -3,11 +3,11 @@ export const products = [
     "isImageManuallyEdited": true,
     "id": 1,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052401/prabhukul/product_images/11.png"
     ],
     "price": 18,
     "description": "Authentic hing goli.",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052401/prabhukul/product_images/11.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052401/prabhukul/product_images/11.png",
     "category": "Digestive",
     "rating": 4.8,
     "title": "Premium Hing Goli (Pellets) 10 GM",
@@ -20,10 +20,10 @@ export const products = [
     "price": 32,
     "category": "Digestive",
     "id": 2,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052399/prabhukul/product_images/10.png",
     "isImageManuallyEdited": true,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052399/prabhukul/product_images/10.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052399/prabhukul/product_images/10.png"
     ],
     "title": "Premium Hing Goli (Pellets) 20 GM",
     "visible": true,
@@ -32,9 +32,9 @@ export const products = [
   {
     "isImageManuallyEdited": true,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052398/prabhukul/product_images/9.png"
     ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052398/prabhukul/product_images/9.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052398/prabhukul/product_images/9.png",
     "title": "Premium Hing Goli (Pellets) 50 GM",
     "description": "Authentic hing goli.",
     "id": 3,
@@ -45,13 +45,13 @@ export const products = [
     "originalPrice": 85
   },
   {
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052397/prabhukul/product_images/8.png",
     "title": "Premium Hing Goli (Pellets) 100 GM",
     "category": "Digestive",
     "id": 4,
     "rating": 4.8,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052397/prabhukul/product_images/8.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052397/prabhukul/product_images/8.png"
     ],
     "isImageManuallyEdited": true,
     "description": "Authentic hing goli.",
@@ -67,9 +67,9 @@ export const products = [
     "title": "Local Hing (Granular / Powder) 5 GM",
     "category": "Hing",
     "description": "Local hing powder.",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052421/prabhukul/product_images/18.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052421/prabhukul/product_images/18.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052421/prabhukul/product_images/18.png"
     ],
     "visible": false,
     "originalPrice": 10
@@ -94,11 +94,11 @@ export const products = [
     "isImageManuallyEdited": true,
     "id": 7,
     "rating": 4.5,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052427/prabhukul/product_images/20.png",
     "category": "Hing",
     "description": "Local hing powder.",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052427/prabhukul/product_images/20.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052427/prabhukul/product_images/20.png"
     ],
     "price": 40,
     "visible": false,
@@ -106,11 +106,11 @@ export const products = [
   },
   {
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052433/prabhukul/product_images/22.png"
     ],
     "price": 76,
     "id": 8,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052433/prabhukul/product_images/22.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052433/prabhukul/product_images/22.png",
     "rating": 4.5,
     "description": "Local hing powder.",
     "title": "Local Hing (Granular / Powder) 50 GM",
@@ -126,21 +126,21 @@ export const products = [
     "isImageManuallyEdited": true,
     "title": "Select Hing (Granular / Powder) 25 GM",
     "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052402/prabhukul/product_images/12.png",
     "description": "Select premium hing.",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052402/prabhukul/product_images/12.png"
     ],
     "visible": true,
     "originalPrice": 120
   },
   {
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052430/prabhukul/product_images/21.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052430/prabhukul/product_images/21.png"
     ],
     "id": 10,
     "title": "Select Hing (Granular / Powder) 50 GM",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052402/prabhukul/product_images/12.png",
     "category": "Hing",
     "isImageManuallyEdited": true,
     "price": 207,
@@ -154,10 +154,10 @@ export const products = [
     "title": "Select Hing (Granular / Powder) 100 GM",
     "rating": 4.9,
     "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052402/prabhukul/product_images/12.png",
     "price": 387,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052402/prabhukul/product_images/12.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052402/prabhukul/product_images/12.png"
     ],
     "isImageManuallyEdited": true,
     "id": 11,
@@ -170,9 +170,9 @@ export const products = [
     "isImageManuallyEdited": true,
     "price": 32,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052407/prabhukul/product_images/16.png"
     ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052407/prabhukul/product_images/16.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052407/prabhukul/product_images/16.png",
     "rating": 4.7,
     "title": "Compound Hing Powder 10 GM",
     "id": 12,
@@ -187,9 +187,9 @@ export const products = [
     "title": "Compound Hing Powder 25 GM",
     "description": "Compound hing powder.",
     "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052406/prabhukul/product_images/15.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052406/prabhukul/product_images/15.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052406/prabhukul/product_images/15.png"
     ],
     "visible": true,
     "originalPrice": 85
@@ -197,14 +197,14 @@ export const products = [
   {
     "price": 65,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052409/prabhukul/product_images/17.png"
     ],
     "rating": 4.9,
     "category": "Hing",
     "title": "Super Compound Hing Powder 10 GM",
     "id": 14,
     "description": "Super compound hing.",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052409/prabhukul/product_images/17.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052409/prabhukul/product_images/17.png",
     "isImageManuallyEdited": true,
     "visible": true,
     "originalPrice": 72
@@ -217,9 +217,9 @@ export const products = [
     "title": "Special Compound Hing Powder 10 GM",
     "id": 15,
     "category": "Hing",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052405/prabhukul/product_images/14.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052405/prabhukul/product_images/14.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052405/prabhukul/product_images/14.png"
     ],
     "visible": true,
     "originalPrice": 152
@@ -228,9 +228,9 @@ export const products = [
     "rating": 5,
     "category": "Hing",
     "price": 333,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052404/prabhukul/product_images/13.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052404/prabhukul/product_images/13.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052404/prabhukul/product_images/13.png"
     ],
     "isImageManuallyEdited": true,
     "id": 16,
@@ -317,14 +317,14 @@ export const products = [
   {
     "price": 82,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052392/prabhukul/product_images/4.png"
     ],
     "category": "Digestive",
     "rating": 4.6,
     "title": "Amla Candy 100 GM",
     "isImageManuallyEdited": true,
     "id": 21,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052392/prabhukul/product_images/4.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052392/prabhukul/product_images/4.png",
     "description": "Healthy and tasty amla candy.",
     "visible": true,
     "originalPrice": 100
@@ -334,20 +334,20 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
   },
   {
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052388/prabhukul/product_images/3.png"
     ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052388/prabhukul/product_images/3.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052388/prabhukul/product_images/3.png",
     "title": "Masala Aam Papad 100 GM",
     "description": "Tangy masala aam papad.",
     "isImageManuallyEdited": true,
@@ -363,11 +363,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -378,11 +378,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 82,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 100 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 100
@@ -392,11 +392,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -410,9 +410,9 @@ export const products = [
     "title": "Special Pudina Wati 100 GM",
     "id": 24,
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052396/prabhukul/product_images/7.png"
     ],
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052396/prabhukul/product_images/7.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052396/prabhukul/product_images/7.png",
     "visible": true,
     "originalPrice": 100
   },
@@ -421,11 +421,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -433,10 +433,10 @@ export const products = [
   {
     "title": "Special Candy 100 GM",
     "rating": 4.5,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052386/prabhukul/product_images/2.png",
     "category": "Digestive",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052386/prabhukul/product_images/2.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052386/prabhukul/product_images/2.png"
     ],
     "price": 82,
     "id": 25,
@@ -450,11 +450,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -467,20 +467,20 @@ export const products = [
     "price": 82,
     "originalPrice": 100,
     "rating": 4.9,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052393/prabhukul/product_images/5.png",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052393/prabhukul/product_images/5.png"
     ],
     "isImageManuallyEdited": true,
     "visible": true
   },
   {
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052393/prabhukul/product_images/5.png"
     ],
     "category": "Digestive",
     "title": "Special Pathar Hajam Churan 100 GM",
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052393/prabhukul/product_images/5.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052393/prabhukul/product_images/5.png",
     "isImageManuallyEdited": true,
     "price": 164,
     "rating": 4.9,
@@ -492,12 +492,12 @@ export const products = [
   {
     "title": "Premium Anardana 100 GM",
     "rating": 4.8,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052394/prabhukul/product_images/6.png",
     "id": 27,
     "price": 82,
     "description": "Tangy premium anardana.",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052394/prabhukul/product_images/6.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052394/prabhukul/product_images/6.png"
     ],
     "category": "Digestive",
     "isImageManuallyEdited": true,
@@ -509,11 +509,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -538,11 +538,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -567,11 +567,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -596,11 +596,11 @@ export const products = [
     "category": "Digestive",
     "rating": 4.8,
     "price": 41,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png",
     "description": "Digestive hing peda.",
     "title": "Premium Hing Peda 50 GM",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052385/prabhukul/product_images/1.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052385/prabhukul/product_images/1.png"
     ],
     "visible": true,
     "originalPrice": 50
@@ -611,10 +611,10 @@ export const products = [
     "id": 31,
     "description": "Premium quality tea leaves.",
     "price": 90,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052437/prabhukul/product_images/24.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052437/prabhukul/product_images/24.png",
     "category": "Tea",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052437/prabhukul/product_images/24.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052437/prabhukul/product_images/24.png"
     ],
     "title": "Premium Tea 250 GM",
     "visible": true,
@@ -625,11 +625,11 @@ export const products = [
     "rating": 4.9,
     "id": 32,
     "price": 98,
-    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png",
+    "image": "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052435/prabhukul/product_images/23.png",
     "title": "Diamond Tea 250 GM",
     "category": "Tea",
     "images": [
-      "https://res.cloudinary.com/qdq7ult5/image/upload/v1793052435/prabhukul/product_images/23.png"
+      "https://res.cloudinary.com/qdq7ult5/image/upload/f_auto,q_auto,w_600/v1793052435/prabhukul/product_images/23.png"
     ],
     "isImageManuallyEdited": true,
     "visible": true,
