@@ -11,6 +11,7 @@ import ShopWithRecipeSection from '../../components/sections/ShopWithRecipeSecti
 import NewYearWinterBanner from '../../components/sections/NewYearWinterBanner';
 import ShopBestsellersCarousel from '../../components/sections/ShopBestsellersCarousel';
 import RawHingByCountrySection from '../../components/sections/RawHingByCountrySection';
+import RawHingVarietiesSection from '../../components/sections/RawHingVarietiesSection';
 import ZigZagTrustStrip from '../../components/sections/ZigZagTrustStrip';
 
 // Lazy-load below-the-fold sections for fast initial page speed
@@ -111,6 +112,9 @@ export default function Home() {
       {/* 7. Remaining Below-the-Fold Sections (Lazy Loaded for Speed) */}
       <Suspense fallback={null}>
         <BrandStory />
+
+      {/* Our Raw Hing Varieties */}
+      <RawHingVarietiesSection />
         <Testimonials />
         <Certifications />
         <PartnerPortalHighlights />

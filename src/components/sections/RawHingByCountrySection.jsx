@@ -78,16 +78,18 @@ export default function RawHingByCountrySection() {
                 />
               </div>
 
-              <div className="space-y-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#C8922A]">
-                  Origin: {item.country}
-                </span>
-                <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] font-semibold text-[#5C534E]">
-                  {item.grades}
-                </p>
+              <div className="space-y-1.5 flex-1 flex flex-col justify-between items-center w-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#C8922A] block">
+                    Origin: {item.country}
+                  </span>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] font-semibold text-[#5C534E] min-h-[2.25rem] flex items-center justify-center">
+                    {item.grades}
+                  </p>
+                </div>
                 <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-[#D4A64A]/40 group-hover:bg-[#8D1B1C] group-hover:text-white group-hover:border-[#8D1B1C] text-[#8D1B1C] text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors shadow-xs">
                   <span>Enquire Now</span>
                   <ArrowRight className="w-3 h-3 shrink-0" />
