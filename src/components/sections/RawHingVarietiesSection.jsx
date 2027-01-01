@@ -58,17 +58,14 @@ export default function RawHingVarietiesSection() {
                   loading="lazy"
                   decoding="async"
                   src={v.image}
-                  alt={`${v.num}. ${v.title}`}
+                  alt={v.title}
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
                 />
-                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#2D0B0C]/90 text-[#F6DF9C] text-[10px] font-bold tracking-widest">
-                  {v.num}
-                </span>
               </div>
 
               <div className="space-y-1.5">
                 <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D0B0C] group-hover:text-[#8D1B1C] transition-colors">
-                  {v.num}. {v.title}
+                  {v.title}
                 </h3>
                 <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-[#D4A64A]/40 group-hover:bg-[#8D1B1C] group-hover:text-white group-hover:border-[#8D1B1C] text-[#8D1B1C] text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors shadow-xs">
                   <span>Request Quote</span>
