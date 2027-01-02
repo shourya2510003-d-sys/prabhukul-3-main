@@ -65,7 +65,7 @@ export default function RawHingByCountrySection() {
           {ORIGINS.map((item) => (
             <Link
               key={item.id}
-              to={item.link}
+              to={`/raw-hing/${item.id}`}
               className="group flex flex-col items-center text-center space-y-3.5"
             >
               <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full ring-4 ring-[#D4A64A]/45 group-hover:ring-[#8D1B1C] shadow-lg group-hover:shadow-2xl overflow-hidden bg-white transition-all duration-300 group-hover:-translate-y-1.5">
