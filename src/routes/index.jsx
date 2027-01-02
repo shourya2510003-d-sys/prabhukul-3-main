@@ -10,6 +10,7 @@ import Blog from '../pages/Blog';
 import BlogArticle from '../pages/Blog/BlogArticle';
 import FAQ from '../pages/FAQ';
 import BulkEnquiry from '../pages/BulkEnquiry';
+import RawHingOrigin from '../pages/RawHingOrigin';
 import SmartRootDispatcher from '../pages/Connect/SmartRootDispatcher.jsx';
 
 // Fallback Error Boundary Component for Real Errors Only
@@ -220,6 +221,10 @@ export const router = createBrowserRouter([
       {
         path: 'bulk-enquiry',
         element: <BulkEnquiry />,
+      },
+      {
+        path: 'raw-hing/:country',
+        element: <RawHingOrigin />,
       },
       {
         path: 'blog',
